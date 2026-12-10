@@ -1,14 +1,15 @@
--- Grizzle knacks (doc/grizzle/knacks.md). Measured Swing, the Warrior knack (doc/grizzle/warrior.md): while the Warrior
+-- Grizzle knacks (doc/grizzle/knacks.md). Tempered Strike, the Warrior knack (doc/grizzle/warrior.md): while the Warrior
 -- draws (the Drawing aura), a cast-bar-style bar fills over the draw, with a band where the strike peaks. The server sets
--- the aura's length to one main-hand swing plus MeasuredSwing.AutoRelease; the peak is one swing in, give or take
--- MeasuredSwing.SweetSpot. Keep AUTO_RELEASE and SWEET_SPOT in step with those settings (defaults 500 and 250 ms).
+-- the aura's length to the next main-hand swing (the peak, at least TemperedStrike.MinDraw away) plus
+-- TemperedStrike.AutoRelease, so the bar finds the peak from the aura; the window is the peak give or take
+-- TemperedStrike.SweetSpot. Keep AUTO_RELEASE and SWEET_SPOT in step with those settings (defaults 500 and 250 ms).
 
-local DRAW_SPELL_ID = 94861;   -- Drawing (SPELL_MEASURED_SWING_DRAW)
+local DRAW_SPELL_ID = 94861;   -- Drawing (SPELL_TEMPERED_STRIKE_DRAW)
 local AUTO_RELEASE = 0.5;      -- seconds from the peak to the release by itself
 local SWEET_SPOT = 0.25;       -- seconds either side of the peak
 local WIDTH, HEIGHT = 195, 13; -- the stock cast bar's size
 
-local bar = CreateFrame("StatusBar", "GrizzleMeasuredSwingBar", UIParent);
+local bar = CreateFrame("StatusBar", "GrizzleTemperedStrikeBar", UIParent);
 bar:SetSize(WIDTH, HEIGHT);
 bar:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 160);
 bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar");
@@ -37,7 +38,7 @@ spark:SetBlendMode("ADD");
 
 local label = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall");
 label:SetPoint("CENTER", bar, "CENTER", 0, 1);
-label:SetText("Measured Swing");
+label:SetText("Tempered Strike");
 
 -- the draw's start and length, from the aura; nil while not drawing
 local start, length;
