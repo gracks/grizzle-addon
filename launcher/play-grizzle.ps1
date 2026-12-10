@@ -4,8 +4,10 @@
 # Play button. The realm decides the branch it downloads (main or test), since the client patch only matches its own
 # server, and the choice is remembered through the realm pinned in WTF/Config.wtf. -Branch test preselects Veilmoor
 # Test (the old play-grizzle-test.cmd passes it).
-# If the update fails (no internet, GitHub down), it says so and you can play with what you have. If the window can't
-# open, it carries on in the console as the launcher did before (-Console forces that).
+# If the update fails (no internet, GitHub down), it says so and you can play with what you have, as long as that's the
+# chosen realm's addon and client patch (otherwise it offers Retry). It downloads only when the realm's branch has a
+# new commit, and not while WoW is running (WoW locks the client patch). If the window can't open, it carries on in
+# the console as the launcher did before (-Console forces that).
 # It updates itself: when the download has a newer play-grizzle.ps1, it replaces this file and runs
 # the new one (-NoSelfUpdate stops that from repeating).
 
@@ -22,6 +24,7 @@ $AddOns = Join-Path $WowDir "Interface\AddOns"
 $Addon  = Join-Path $AddOns "grizzle"
 $Config = Join-Path $WowDir "WTF\Config.wtf"
 $PatchName = "patch-G.MPQ"
+$Installed = Join-Path $WowDir "WTF\grizzle-installed.txt"   # what the addon and client patch came from (Get-Installed)
 $TmpRoot = Join-Path ([IO.Path]::GetTempPath()) ("grizzle-" + [Guid]::NewGuid())
 $Rerun  = $false
 
@@ -34,26 +37,69 @@ if ($Branch -ne "test") { $Branch = "main" }
 
 function Get-Url($B) { "https://github.com/$Repo/archive/refs/heads/$B.zip" }
 
+# What the installed addon and client patch came from: @{ Branch; Sha; When } (the addon repo's commit and when it was
+# published, ISO time; "" if unknown), "partial" if an install broke off, or $null if no launcher recorded it (installed
+# before Oct 31 2026)
+function Get-Installed {
+    if (-not (Test-Path $Installed)) { return $null }
+    $W = @("$(Get-Content -Raw $Installed)".Trim() -split '\s+')
+    if ($W[0] -notin "main", "test") { return "partial" }
+    @{ Branch = $W[0]; Sha = $(if ($W.Count -gt 1) { $W[1] } else { "" }); When = $(if ($W.Count -gt 2) { $W[2] } else { "" }) }
+}
+
+# When the installed files were published, in local time ("Oct 31, 8:41 PM"), or "" if unknown
+function Get-FilesDate {
+    $I = Get-Installed
+    if (-not ($I -is [hashtable] -and $I.When)) { return "" }
+    try { ([DateTimeOffset]::Parse($I.When, [Globalization.CultureInfo]::InvariantCulture)).LocalDateTime.ToString("MMM d, h:mm tt") }
+    catch { "" }
+}
+
+# "Up to date: Oct 31, 8:41 PM", so a player can tell which files they have
+function Get-UpToDate {
+    $D = Get-FilesDate
+    "Up to date" + $(if ($D) { ": $D" } else { "" }) + "."
+}
+
+# Whether the installed files can play realm $B: they're its own, or from before the launcher recorded that
+function Test-FilesFor($B) {
+    $I = Get-Installed
+    ($null -eq $I) -or ($I -is [hashtable] -and $I.Branch -eq $B)
+}
+
+# WoW keeps patch-G.MPQ locked while it runs, so an update then would get the addon in but not the patch
+function Test-WowRunning {
+    $Exe = Join-Path $WowDir "Wow.exe"
+    try { [bool](Get-Process -Name Wow -ErrorAction SilentlyContinue | Where-Object { -not $_.Path -or $_.Path -eq $Exe }) }
+    catch { $false }   # can't tell: update as before
+}
+
 # Installs a downloaded addon zip: the addon, the client patch, and the patch notes and banner the window shows (kept in
-# the addon folder; WoW only loads what grizzle.toc lists). Returns $true if the zip's launcher replaced this script.
-function Install-Download($Zip) {
+# the addon folder; WoW only loads what grizzle.toc lists), and records them as branch $B, commit $Sha published at
+# $When. Returns $true if the zip's launcher replaced this script.
+function Install-Download($Zip, $B, $Sha, $When) {
     $Out = Join-Path (Split-Path $Zip) "unzipped"
     Expand-Archive -Path $Zip -DestinationPath $Out
     $Src = Get-ChildItem -Path $Out -Directory -Recurse -Filter "grizzle" |
         Where-Object { Test-Path (Join-Path $_.FullName "grizzle.toc") } | Select-Object -First 1
     if (-not $Src) { throw "the download has no addon folder" }
     $Root = $Src.Parent.FullName
+    New-Item -ItemType Directory -Force -Path (Split-Path $Installed) | Out-Null
+    Set-Content -Encoding ASCII -Path $Installed -Value "partial"
     New-Item -ItemType Directory -Force -Path $AddOns | Out-Null
     if (Test-Path $Addon) { Remove-Item -Recurse -Force $Addon }
     Copy-Item -Recurse -Path $Src.FullName -Destination $Addon
     Remove-Item -Force -Path (Join-Path $WowDir "WTF\grizzle-notes-*.txt") -ErrorAction SilentlyContinue   # the old "new since" copies
-    foreach ($F in "PATCHNOTES.md", "PATCHNOTES.dates", "launcher\banner.jpg", "launcher\banner.png") {
+    foreach ($F in "PATCHNOTES.md", "PATCHNOTES.dates") {
         $P = Join-Path $Root $F
         if (Test-Path $P) { Copy-Item -Force -Path $P -Destination $Addon }
     }
+    Get-ChildItem -Path (Join-Path $Root "launcher") -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match '^(banner.*\.(jpg|png)|title\.png)$' } | Copy-Item -Force -Destination $Addon
     # Client patch: WoW loads it on top of its own files. Deleting it puts the client back to stock.
     $Patch = Join-Path $Root "client-patch\$PatchName"
     if (Test-Path $Patch) { Copy-Item -Force -Path $Patch -Destination (Join-Path $WowDir "Data\$PatchName") }
+    Set-Content -Encoding ASCII -Path $Installed -Value "$B $Sha $When"
     # Launcher: replace this script with the downloaded one if it differs and has no syntax errors.
     $New = Join-Path $Root "launcher\play-grizzle.ps1"
     if (-not $NoSelfUpdate -and (Test-Path $New) -and
@@ -123,7 +169,7 @@ function Invoke-Console {
         New-Item -ItemType Directory -Force -Path $TmpRoot | Out-Null
         $Zip = Join-Path $TmpRoot "addon.zip"
         Invoke-WebRequest -UseBasicParsing -Uri (Get-Url $Branch) -OutFile $Zip
-        $script:Rerun = Install-Download $Zip
+        $script:Rerun = Install-Download $Zip $Branch "" ""
         Write-Host "The addon and client patch are up to date."
     }
     catch {
@@ -265,69 +311,215 @@ function Show-Notes($View = "recent") {
     $Notes.Rtf = $Rtf.ToString()
 }
 
+# From bytes, not the file: an image loaded from a file keeps it locked, and the next update replaces it
+function Read-Image($P) {
+    try { [Drawing.Image]::FromStream((New-Object IO.MemoryStream(, [IO.File]::ReadAllBytes($P)))) } catch { $null }
+}
+
+# The banner's pictures: every banner*.jpg or .png from the addon repo's launcher folder, in name order. With more than
+# one, the banner shows each for 10 seconds (BannerTimer), fading from one to the next (Set-BannerIndex). title.png, the
+# realm's name, goes on top of them.
 function Show-Banner {
-    foreach ($Name in "banner.jpg", "banner.png") {
-        $P = Join-Path $Addon $Name
-        if (Test-Path $P) {
-            # From bytes, not the file: an image loaded from a file keeps it locked, and the next update replaces it
-            $Banner.Image = [Drawing.Image]::FromStream((New-Object IO.MemoryStream(, [IO.File]::ReadAllBytes($P))))
-            return
-        }
+    $Old = @($script:BannerImages) + @($script:TitleImage)
+    $New = @()
+    $Files = Get-ChildItem -Path $Addon -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match '^banner.*\.(jpg|png)$' } | Sort-Object Name
+    foreach ($F in $Files) {
+        $I = Read-Image $F.FullName
+        if ($I) { $New += $I }
     }
+    $script:BannerImages = $New
+    $script:BannerIndex = 0
+    $script:BannerFrom = -1
+    $T = Join-Path $Addon "title.png"
+    $script:TitleImage = if (Test-Path $T) { Read-Image $T } else { $null }
+    foreach ($I in $Old) { if ($I) { $I.Dispose() } }
+    $Banner.Invalidate()
+}
+
+# Shows picture $I, fading in over the one before it for a second (FadeTimer repaints until it's done)
+function Set-BannerIndex($I) {
+    $script:BannerFrom = $script:BannerIndex
+    $script:BannerIndex = $I
+    $script:FadeClock = [Diagnostics.Stopwatch]::StartNew()
+    $FadeTimer.Start()
+    $Banner.Invalidate()
+}
+
+# Draws $Img over a $W x $H area, scaled to cover it and centered, at opacity $A (0 to 1)
+function Draw-Cover($G, $Img, $W, $H, $A) {
+    $Scale = [Math]::Max($W / $Img.Width, $H / $Img.Height)
+    $DW = [int][Math]::Ceiling($Img.Width * $Scale)
+    $DH = [int][Math]::Ceiling($Img.Height * $Scale)
+    $Rect = New-Object Drawing.Rectangle([int](($W - $DW) / 2), [int](($H - $DH) / 2), $DW, $DH)
+    if ($A -ge 1) {
+        $G.DrawImage($Img, $Rect)
+        return
+    }
+    $Matrix = New-Object Drawing.Imaging.ColorMatrix
+    $Matrix.Matrix33 = [single]$A
+    $Attr = New-Object Drawing.Imaging.ImageAttributes
+    $Attr.SetColorMatrix($Matrix)
+    $G.DrawImage($Img, $Rect, 0, 0, $Img.Width, $Img.Height, [Drawing.GraphicsUnit]::Pixel, $Attr)
+    $Attr.Dispose()
+}
+
+# Where the banner's controls are, for $N pictures in a $W x $H banner: a dot per picture along the bottom (Dots, with
+# a bigger click area in Hits), and the previous/next arrows at the edges
+function Get-BannerParts($W, $H, $N) {
+    $Size = 10
+    $Gap = 10
+    $X = [int](($W - ($N * $Size + ($N - 1) * $Gap)) / 2)
+    $Y = $H - $Size - 14
+    $Dots = @()
+    $Hits = @()
+    for ($I = 0; $I -lt $N; $I++) {
+        $R = New-Object Drawing.Rectangle(($X + $I * ($Size + $Gap)), $Y, $Size, $Size)
+        $Dots += $R
+        $Hits += New-Object Drawing.Rectangle(($R.X - 5), ($R.Y - 8), ($Size + 10), ($Size + 16))
+    }
+    $A = 40
+    @{
+        Dots = $Dots
+        Hits = $Hits
+        Prev = New-Object Drawing.Rectangle(12, [int](($H - $A) / 2), $A, $A)
+        Next = New-Object Drawing.Rectangle(($W - $A - 12), [int](($H - $A) / 2), $A, $A)
+    }
+}
+
+# Which banner control is at point $P: "prev", "next", a picture's index, or $null
+function Get-BannerHit($P) {
+    $N = $script:BannerImages.Count
+    if ($N -lt 2) { return $null }
+    $Parts = Get-BannerParts $Banner.ClientSize.Width $Banner.ClientSize.Height $N
+    if ($Parts.Prev.Contains($P)) { return "prev" }
+    if ($Parts.Next.Contains($P)) { return "next" }
+    for ($I = 0; $I -lt $N; $I++) { if ($Parts.Hits[$I].Contains($P)) { return $I } }
+    $null
 }
 
 # The realm's address comes from the player's own realmlist (no address in this public script)
 function Start-ServerCheck {
-    if ($script:Check) { $script:Check.Client.Close() }
+    if ($script:Check) { $script:Check.Login.Close(); $script:Check.World.Close() }
     $script:Check = $null
     $Server.Text = ""
     $Host_ = $null
+    $LoginPort = 3724
     $Files = @(Get-ChildItem -Path (Join-Path $WowDir "Data\*\realmlist.wtf") -ErrorAction SilentlyContinue) +
         @(Get-Item -Path (Join-Path $WowDir "Data\realmlist.wtf"), $Config -ErrorAction SilentlyContinue)
     foreach ($F in $Files) {
-        if ((Get-Content -Raw $F.FullName) -match '(?im)^\s*set\s+realmlist\s+"?([^"\s:]+)') { $Host_ = $Matches[1]; break }
+        if ((Get-Content -Raw $F.FullName) -match '(?im)^\s*set\s+realmlist\s+"?([^"\s:]+)(?::(\d+))?') {
+            $Host_ = $Matches[1]
+            if ($Matches[2]) { $LoginPort = [int]$Matches[2] }
+            break
+        }
     }
     if (-not $Host_) { return }
     try {
-        $Client = New-Object Net.Sockets.TcpClient
-        $script:Check = @{ Client = $Client; Task = $Client.ConnectAsync($Host_, $Ports[$Branch]); Start = Get-Date }
+        # The login server too: with only the realm up, nobody gets in
+        $Login = New-Object Net.Sockets.TcpClient
+        $World = New-Object Net.Sockets.TcpClient
+        $script:Check = @{ Login = $Login; World = $World; Start = Get-Date
+            LoginTask = $Login.ConnectAsync($Host_, $LoginPort); WorldTask = $World.ConnectAsync($Host_, $Ports[$Branch]) }
         $Server.ForeColor = $Dim
         $Server.Text = "Checking $($Realms[$Branch])..."
     } catch { }
 }
 
-# The download and the server check run in the background and the timer polls them, so nothing calls back into
-# PowerShell from another thread.
+# The Play button: "busy" (updating, off), "play", or "retry" (the update didn't happen and the installed files can't
+# play this realm, so pressing it updates again)
+function Set-Play($Mode) {
+    $script:PlayMode = $Mode
+    $Play.Text = if ($Mode -eq "retry") { "Retry" } else { "Play" }
+    $Play.Enabled = $Mode -ne "busy"
+    $Busy.Visible = $Mode -eq "busy"
+}
+
+# The update didn't happen. Playing with what's installed is fine if it's this realm's; another realm's addon and
+# client patch would show spells and items wrong here, so then it's Retry instead of Play.
+function Stop-Update($Why) {
+    if (Test-FilesFor $Branch) {
+        $D = Get-FilesDate
+        $Status.Text = "$Why You can still play with what you have" + $(if ($D) { " (from $D)" } else { "" }) + "."
+        Set-Play "play"
+    }
+    else {
+        $Status.Text = "$Why $($Realms[$Branch]) needs its own files, so press Retry or pick the other realm."
+        Set-Play "retry"
+    }
+}
+
+function Stop-ForWow {
+    $Status.Text = "WoW is still running. Close it, then press Retry to update."
+    Set-Play "retry"
+}
+
+# Updating: first ask GitHub's API for the branch's latest commit and when it was published; when the installed files
+# came from it, there's nothing to download. Otherwise download that commit's zip (Complete-Check). The requests and the server
+# check run in the background and the timer polls them, so nothing calls back into PowerShell from another thread.
 function Start-Update {
     if ($script:Download) { $script:Download.Web.CancelAsync() }   # an update for the other realm
-    $Play.Enabled = $false
-    $Busy.Visible = $true
-    $Status.Text = "Updating for $($Realms[$Branch])..."
+    Set-Play "busy"
+    $Status.Text = "Checking for updates to $($Realms[$Branch])..."
+    $Web = New-Object Net.WebClient
+    $Web.Headers["User-Agent"] = "play-grizzle"   # GitHub's API refuses requests without one
+    $Web.Headers["Accept"] = "application/vnd.github+json"
+    $script:Download = @{ Web = $Web; Branch = $Branch; Stage = "check"; Start = Get-Date
+        Task = $Web.DownloadStringTaskAsync([Uri]"https://api.github.com/repos/$Repo/commits/$Branch") }
+}
+
+function Complete-Check {
+    $D = $script:Download
+    $script:Download = $null
+    $Sha = ""
+    $When = ""
+    if ($D.Task.Status -eq "RanToCompletion") {
+        try {
+            $J = $D.Task.Result | ConvertFrom-Json
+            if ("$($J.sha)" -match '^[0-9a-f]{40}$') {
+                $Sha = $Matches[0]
+                $When = $J.commit.committer.date   # a string in PowerShell 5, a DateTime in 7
+                if ($When -is [datetime]) { $When = $When.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ") }
+                $When = "$When" -replace '\s', ''
+            }
+        } catch { }
+    }
+    $I = Get-Installed
+    if ($Sha -and $I -is [hashtable] -and $I.Branch -eq $D.Branch -and $I.Sha -eq $Sha) {
+        $Status.Text = Get-UpToDate
+        Set-Play "play"
+        return
+    }
+    if (Test-WowRunning) { Stop-ForWow; return }
+    # No commit (no answer, or the API's limit of 60 requests an hour per address): the branch's newest zip
+    $Url = if ($Sha) { "https://github.com/$Repo/archive/$Sha.zip" } else { Get-Url $D.Branch }
+    $Status.Text = "Updating for $($Realms[$D.Branch])..."
     $Dir = Join-Path $TmpRoot ([Guid]::NewGuid())
     New-Item -ItemType Directory -Force -Path $Dir | Out-Null
     $Web = New-Object Net.WebClient
     $Zip = Join-Path $Dir "addon.zip"
-    $script:Download = @{ Web = $Web; Zip = $Zip; Start = Get-Date; Task = $Web.DownloadFileTaskAsync([Uri](Get-Url $Branch), $Zip) }
+    $script:Download = @{ Web = $Web; Branch = $D.Branch; Sha = $Sha; When = $When; Stage = "zip"; Zip = $Zip; Size = 0; Seen = Get-Date
+        Task = $Web.DownloadFileTaskAsync([Uri]$Url, $Zip) }
 }
 
 function Complete-Update {
     $D = $script:Download
     $script:Download = $null
     try {
-        if ($D.Task.IsCanceled) { throw "GitHub took too long to answer." }
+        if ($D.Task.IsCanceled) { throw "GitHub stopped answering." }
         if ($D.Task.IsFaulted) { throw $D.Task.Exception.InnerException }
-        if (Install-Download $D.Zip) {
+        if (Test-WowRunning) { Stop-ForWow; return }   # started during the download
+        if (Install-Download $D.Zip $D.Branch $D.Sha $D.When) {
             $script:Rerun = $true   # the launcher changed: open the new one
             $Form.Close()
             return
         }
-        $Status.Text = "Up to date."
+        $Status.Text = Get-UpToDate
+        Set-Play "play"
     }
     catch {
-        $Status.Text = "Couldn't update: $($_.Exception.Message) You can still play with what you have."
+        Stop-Update "Couldn't update: $($_.Exception.Message)"
     }
-    $Busy.Visible = $false
-    $Play.Enabled = $true
     Show-Banner
     Read-Notes
 }
@@ -335,16 +527,34 @@ function Complete-Update {
 function Update-Timers {
     $D = $script:Download
     if ($D) {
-        if ($D.Task.IsCompleted) { Complete-Update }
-        elseif (((Get-Date) - $D.Start).TotalSeconds -gt 30) { $D.Web.CancelAsync() }
+        if ($D.Task.IsCompleted) { if ($D.Stage -eq "check") { Complete-Check } else { Complete-Update } }
+        elseif ($D.Stage -eq "check") {
+            if (((Get-Date) - $D.Start).TotalSeconds -gt 10) { $D.Web.CancelAsync() }   # then it downloads anyway
+        }
+        else {
+            # The zip: give up when nothing has arrived for 30 s (on a slow line the whole zip takes longer than that)
+            $F = Get-Item -Path $D.Zip -ErrorAction SilentlyContinue
+            $Size = if ($F) { $F.Length } else { 0 }
+            if ($Size -gt $D.Size) {
+                $D.Size = $Size
+                $D.Seen = Get-Date
+                $Status.Text = "Updating for $($Realms[$D.Branch])... $([Math]::Round($Size / 1MB, 1)) MB"
+            }
+            elseif (((Get-Date) - $D.Seen).TotalSeconds -gt 30) { $D.Web.CancelAsync() }
+        }
     }
     $C = $script:Check
     if (-not $C) { return }
-    if ($C.Task.IsCompleted -or ((Get-Date) - $C.Start).TotalSeconds -gt 5) {
-        $Up = $C.Task.Status -eq "RanToCompletion"
-        $Server.ForeColor = if ($Up) { $Green } else { $Red }
-        $Server.Text = [string][char]0x25CF + " $($Realms[$Branch]) is " + $(if ($Up) { "up" } else { "down" })
-        $C.Client.Close()
+    if (($C.LoginTask.IsCompleted -and $C.WorldTask.IsCompleted) -or ((Get-Date) - $C.Start).TotalSeconds -gt 5) {
+        $WorldUp = $C.WorldTask.Status -eq "RanToCompletion"
+        $LoginUp = $C.LoginTask.Status -eq "RanToCompletion"
+        $Server.ForeColor = if ($WorldUp -and $LoginUp) { $Green } else { $Red }
+        $Server.Text = [string][char]0x25CF + " " + $(
+            if (-not $WorldUp) { "$($Realms[$Branch]) is down" }
+            elseif (-not $LoginUp) { "The login server is down" }
+            else { "$($Realms[$Branch]) is up" })
+        $C.Login.Close()
+        $C.World.Close()
         $script:Check = $null
     }
 }
@@ -459,22 +669,141 @@ try {
     $Form.Controls.Add($Bottom)
     $Form.AcceptButton = $Play
 
-    # Banner: launcher/banner.jpg (or .png) from the addon repo, scaled to fill; the name in big letters until there is one
+    # Banner: launcher/banner*.jpg (or .png) from the addon repo, in turn (Show-Banner), 40% of the window's height. The image is scaled to cover
+    # it and centered, its overflow cut off, so any shape works (a 16:9 screenshot loses some top and bottom). The name in
+    # big letters until there is one.
+    $script:BannerImages = @()
+    $script:BannerIndex = 0
+    $script:BannerFrom = -1
+    $script:FadeClock = $null
+    $script:TitleImage = $null
     $Banner = New-Object Windows.Forms.PictureBox
     $Banner.Dock = "Top"
-    $Banner.Height = 190
-    $Banner.SizeMode = "Zoom"
+    $Banner.Height = [int]($Form.ClientSize.Height * 0.4)
     $Banner.BackColor = $Back
     $Banner.Margin = New-Object Windows.Forms.Padding(0)
     $Banner.add_Paint({
         param($S, $E)
-        if ($Banner.Image) { return }
+        if ($script:BannerImages.Count) {
+            $Count = $script:BannerImages.Count
+            $W = $Banner.ClientSize.Width
+            $H = $Banner.ClientSize.Height
+            $E.Graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+            # During a fade: the picture before, with the new one over it, more opaque as the second goes by
+            $A = 1
+            if ($script:FadeClock -and $script:BannerFrom -ge 0) {
+                $A = [Math]::Min(1, $script:FadeClock.ElapsedMilliseconds / 1000)
+            }
+            if ($A -lt 1) {
+                # Cheaper scaling while it moves (the pictures are only shrunk a little, so it looks the same)
+                $E.Graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::Bilinear
+                Draw-Cover $E.Graphics $script:BannerImages[$script:BannerFrom % $Count] $W $H 1
+            }
+            Draw-Cover $E.Graphics $script:BannerImages[$script:BannerIndex % $Count] $W $H $A
+            # The name, top left (where the pictures are sky or fog), 24% of the banner's height
+            $T = $script:TitleImage
+            if ($T) {
+                $TH = [int]($H * 0.24)
+                $TW = [int]($T.Width * $TH / $T.Height)
+                $E.Graphics.DrawImage($T, [int]($H * 0.06), [int]($H * 0.04), $TW, $TH)
+            }
+            # With more than one picture: dots showing how many and which, and arrows while the mouse is over the banner
+            $N = $script:BannerImages.Count
+            if ($N -gt 1) {
+                $G = $E.Graphics
+                $G.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::AntiAlias
+                $Parts = Get-BannerParts $W $H $N
+                $Shade = New-Object Drawing.SolidBrush([Drawing.Color]::FromArgb(120, 0, 0, 0))
+                $On = New-Object Drawing.SolidBrush($Ink)
+                $Off = New-Object Drawing.SolidBrush([Drawing.Color]::FromArgb(110, $Ink))
+                for ($I = 0; $I -lt $N; $I++) {
+                    $R = $Parts.Dots[$I]
+                    $G.FillEllipse($Shade, ($R.X - 2), ($R.Y - 2), ($R.Width + 4), ($R.Height + 4))
+                    $G.FillEllipse($(if ($I -eq $script:BannerIndex % $N) { $On } else { $Off }), $R)
+                }
+                if ($script:BannerHover) {
+                    $Pen = New-Object Drawing.Pen($Ink, 3)
+                    foreach ($Side in "Prev", "Next") {
+                        $R = $Parts[$Side]
+                        $G.FillEllipse($Shade, $R)
+                        $CX = $R.X + $R.Width / 2
+                        $CY = $R.Y + $R.Height / 2
+                        $D = if ($Side -eq "Prev") { 3 } else { -3 }   # the chevron's point, toward its side
+                        $G.DrawLines($Pen, [Drawing.PointF[]]@(
+                            (New-Object Drawing.PointF(($CX + $D + 0.0), ($CY - 8.0))),
+                            (New-Object Drawing.PointF(($CX - $D - 0.0), $CY)),
+                            (New-Object Drawing.PointF(($CX + $D + 0.0), ($CY + 8.0)))))
+                    }
+                    $Pen.Dispose()
+                }
+                $Shade.Dispose(); $On.Dispose(); $Off.Dispose()
+            }
+            return
+        }
         $Flags = [Windows.Forms.TextFormatFlags]"HorizontalCenter, VerticalCenter"
         $Big = New-Object Drawing.Font("Georgia", 44, [Drawing.FontStyle]::Bold)
         [Windows.Forms.TextRenderer]::DrawText($E.Graphics, "VEILMOOR", $Big, $Banner.ClientRectangle, $Gold, $Flags)
         $Big.Dispose()
     })
+    # Clicking a dot or an arrow picks the picture and starts its 10 seconds over
+    $script:BannerHover = $false
+    $Banner.add_MouseEnter({ $script:BannerHover = $true; $Banner.Invalidate() })
+    $Banner.add_MouseLeave({ $script:BannerHover = $false; $Banner.Invalidate() })
+    $Banner.add_MouseMove({
+        param($S, $E)
+        try {
+            $Banner.Cursor = if ($null -ne (Get-BannerHit $E.Location)) { [Windows.Forms.Cursors]::Hand }
+                             else { [Windows.Forms.Cursors]::Default }
+        }
+        catch { }
+    })
+    $Banner.add_MouseClick({
+        param($S, $E)
+        try {
+            $Hit = Get-BannerHit $E.Location
+            if ($null -eq $Hit) { return }
+            $N = $script:BannerImages.Count
+            $I = if ($Hit -is [int]) { $Hit }
+                 elseif ($Hit -eq "prev") { ($script:BannerIndex + $N - 1) % $N }
+                 else { ($script:BannerIndex + 1) % $N }
+            if ($I -ne $script:BannerIndex) { Set-BannerIndex $I }
+            $BannerTimer.Stop()
+            $BannerTimer.Start()
+        }
+        catch { }
+    })
     $Form.Controls.Add($Banner)
+    $Form.add_Resize({
+        try {
+            $Banner.Height = [int]($Form.ClientSize.Height * 0.4)
+            $Banner.Invalidate()
+        }
+        catch { }
+    })
+
+    $BannerTimer = New-Object Windows.Forms.Timer
+    $BannerTimer.Interval = 10000
+    $BannerTimer.add_Tick({
+        try {
+            if ($script:BannerImages.Count -gt 1) {
+                Set-BannerIndex (($script:BannerIndex + 1) % $script:BannerImages.Count)
+            }
+        }
+        catch { }
+    })
+    # Repaints the banner about 30 times a second while a fade is under way
+    $FadeTimer = New-Object Windows.Forms.Timer
+    $FadeTimer.Interval = 33
+    $FadeTimer.add_Tick({
+        try {
+            if (-not $script:FadeClock -or $script:FadeClock.ElapsedMilliseconds -ge 1000) {
+                $FadeTimer.Stop()
+                $script:BannerFrom = -1
+            }
+            $Banner.Invalidate()
+        }
+        catch { $FadeTimer.Stop() }
+    })
 
     $Timer = New-Object Windows.Forms.Timer
     $Timer.Interval = 250
@@ -487,9 +816,13 @@ try {
             Start-Update
             Start-ServerCheck
         }
-        catch { $Status.Text = "Couldn't update: $($_.Exception.Message)"; $Play.Enabled = $true; $Busy.Visible = $false }
+        catch { Stop-Update "Couldn't update: $($_.Exception.Message)" }
     })
     $Play.add_Click({
+        if ($PlayMode -eq "retry") {
+            try { Start-Update } catch { Stop-Update "Couldn't update: $($_.Exception.Message)" }
+            return
+        }
         try {
             Set-Realm $Branch
             if (Start-Wow) { $Form.Close() }
@@ -499,13 +832,14 @@ try {
     })
     $Form.add_Shown({
         $Timer.Start()
+        $BannerTimer.Start()
         try {
             Start-Update
             Show-Banner
             Read-Notes
             Start-ServerCheck
         }
-        catch { $Status.Text = "Couldn't update: $($_.Exception.Message)"; $Play.Enabled = $true; $Busy.Visible = $false }
+        catch { Stop-Update "Couldn't update: $($_.Exception.Message)" }
         Set-ConsoleShown $false
     })
 }
