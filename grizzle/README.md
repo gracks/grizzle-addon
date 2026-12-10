@@ -95,3 +95,7 @@ leftText:SetText("Your custom warning message here.");
   - Action bar tooltips
 - If you change spell IDs in `worldserver.conf`, remember to update them in `grizzle.lua` as well.
 
+
+### Measured Swing bar (knacks.lua)
+While a Warrior draws Measured Swing (doc/grizzle/warrior.md), a cast-bar-style bar fills over the draw, with a gold
+band where the strike peaks.
