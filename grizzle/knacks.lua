@@ -11,7 +11,8 @@ local WIDTH, HEIGHT = 195, 13; -- the stock cast bar's size
 
 local bar = CreateFrame("StatusBar", "GrizzleTemperedStrikeBar", UIParent);
 bar:SetSize(WIDTH, HEIGHT);
-bar:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 160);
+-- exactly where the player's cast bar shows; it follows the cast bar when the UI moves it (extra action bars)
+bar:SetPoint("CENTER", CastingBarFrame, "CENTER", 0, 0);
 bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar");
 bar:SetStatusBarColor(0.75, 0.2, 0.1);
 bar:SetMinMaxValues(0, 1);
