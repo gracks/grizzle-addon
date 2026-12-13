@@ -8,10 +8,13 @@
 - For now, every race starts in Northshire and both sides are friendly. You can rest at any inn, set your hearthstone with any innkeeper, and revive at any graveyard
 
 ## Classes
-- **Warriors:** Brace replaces Slip (80% less physical damage for 1 second, 20 rage). Tempered Strike (lvl 4): press, then press again on the peak of your swing for 200% damage and a stun
-- **Rogues:** Sucker Punch (lvl 4): right after you dodge, hit back for a short stun
-- **Mages:** Glint is now Repel, which throws melee attackers back. Invisibility (lvl 10), on yourself or a friend. Evocation moves to lvl 16
-- **Slip** cooldown 20 seconds (was 1 minute)
+- **Warrior:** Brace replaces Slip: 80% less physical damage for 1 second, and 20 rage
+- **Warrior:** Tempered Strike (lvl 4): press, then press again on the peak of your swing for 200% damage and a stun
+- **Rogue:** Sucker Punch (lvl 4): right after you dodge, hit back for a short stun
+- **Mage:** Glint is now Repel, which throws melee attackers back
+- **Mage:** Invisibility (lvl 10), on yourself or a friend
+- **Mage:** Evocation moves to lvl 16
+- **Slip:** cooldown 20 seconds (was 1 minute)
 
 ## Mobs
 - **Runners:** hurt humanoids and beasts run away when alone
