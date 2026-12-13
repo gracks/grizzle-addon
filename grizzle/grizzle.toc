@@ -15,3 +15,5 @@ levels.lua
 launcher.lua
 realm.lua
 knacks.lua
+reagents.lua
+curios.lua
