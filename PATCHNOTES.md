@@ -1,6 +1,93 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.4 (12/13/2026)
+# ================================================================================
+
+## Truce
+- For now, every race starts in Northshire and both sides are friendly. You can rest at any inn, set your hearthstone with any innkeeper, and revive at any graveyard
+
+## Classes
+- **Warrior:** Brace replaces Slip. For 1 second, physical attacks do 80% less damage to you, and the first one gives you 20 rage
+- **Warrior:** Tempered Strike (lvl 4): press, then press again on the peak of your swing for 200% damage and a stun
+- **Rogue:** Sucker Punch (lvl 4): for 2 seconds after you dodge an attack, you can use it on that enemy to stun it
+- **Mage:** Glint is renamed Repel. For 1 second, physical attacks do 80% less damage to you, and melee attackers are thrown back 9 yards. No more shimmer or Mana Stone
+- **Mage:** Invisibility (lvl 10), from the class quest: makes you or a friend invisible for up to 10 minutes. Out of combat only
+- **Mage:** Evocation now comes from the trainer at lvl 16
+- **Slip:** cooldown 20 seconds (was 1 minute)
+
+## Mobs
+- **Runners:** a hurt humanoid or beast with no allies nearby runs away from you
+- **Elwynn camps:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher
+- **Elwynn haunted camps:** at night, undead replace the members of three camps
+- **Defias rogues:** use Smoke Cloud in about a third of fights (was every fight)
+- **Rusty Harvest Golems:** hit harder
+
+## Loot and Crafting
+- **Profession tools:** you no longer need a Mining Pick, Skinning Knife, Blacksmith Hammer or any other tool to gather or craft. Enchanting still needs its rods
+- **Professions:** you can learn four primary professions (was 3)
+- **Salvage:** metal scrap and gears drop more often. Hides, cloth and sludge drop less often, but each piece gives more XP and money. Undead, demons, elves, naga, troggs and level 1-5 mobs drop scrap now
+- **Item colors:** a white trade good is used by at least one recipe. A gray one is used by none: sell it
+- **Tooltips:** items that recipes use say "Crafting Material", and curios say "Curio"
+- **Recipe drops:** potion, enchant, bag and gem recipes that only drop now drop from mobs of their level, along with the gear patterns
+- **Season's food:** renamed to rations, Scant Ration to Lavish Ration, with new icons
+- **Queasy:** reduces the mana from Season's teas again (a bug gave full mana)
+- **Cloak of Borrowed Faces:** vendors no longer sell it. Tailors make it from Faceless Gauze, which drops from Twilight Lord Kelris in Blackfathom Deeps
+
+## Odds and Ends
+- **Quests:** 13 more quests removed
+- **Darkmoon Faire:** removed
+- **Sitting:** shows a buff while you sit, for the faster regen
+- **Death marks:** the debuff name ends in "(Death Mark)"
+
+# ================================================================================
+# v1.3 (11/06/2026)
+# ================================================================================
+
+## At a Glance
+- Five more zones get the full treatment: Redridge, Loch Modan, Dun Morogh (with Coldridge Valley), Duskwood and the Wetlands
+- Wind is a new weather of its own
+- Creature levels are hidden: you see only how dangerous they look
+- Death Knights can't be created, and logging out takes 10 seconds outside inns and cities
+
+## The World Grows
+- **Redridge, Loch Modan, Dun Morogh, Duskwood and the Wetlands** now have what Elwynn and Westfall have
+- **Elite areas are back:** places that were elite in vanilla are elite again, such as Stonewatch Keep, Mo'grosh Stronghold, Vagash, Gnomeregan's front tunnel, Dun Modr and Direforge Hill. Some of them have fewer mobs, so a pull stays manageable. Elite spells hit as hard as normal mobs' spells now (+15%)
+- **Livelier camps:** the gnolls, troggs, kobolds, Frostmane, worgen, Defias and others in these zones move around their camps instead of standing still, so a patient player can pull fewer at once
+- **Roamers by night:** each zone's roamers walk wider loops, and two more come out only at night (a Towering Wendigo in Dun Morogh, a Hulking Nightbane Worgen in Duskwood, and others)
+- **More to find:** treasure maps, shore bottles, chests with leads, the dead to bury or rob, and fished letters in these zones
+- **More mobs fight their own way:** Loch Modan's lurkers poison sooner and the Forest Lurker webs, the Stonesplinter Geomancer casts Flamestrike, leper gnomes spread Infected Wound, and seven kinds in the Wetlands got a move
+- **People:** Shady Dealers at Lakeshire, Kharanos and Menethil Harbor, and wandering tutors near Lakeshire, Thelsamar, Kharanos, Darkshire and Menethil Harbor. The dealers sell only what the other side needs, now including Mild Spices and Tea Leaves
+
+## Weather
+- **Wind:** open country gets its own windy weather, fitting the landscape: dust streaks, gusts from any direction, gust sounds, and dead leaves in the fall. It is for the look and sound only for now
+
+## Hidden Levels
+- **No level numbers on creatures:** the target frame shows a ring in the danger color (green to red, or a skull) instead of the number, and tooltips drop "Level 24". You know when to run, but not by how much
+
+## Loot and Crafting
+- **Trade crates** give a recipe for your level too, along with the reward
+- **Bigger stacks:** trade goods that stacked to 20 now stack to 40, salvage scrap to 40, Rusted Coffers to 20
+- **Drop-only patterns** drop from a mob at least 0.5% of the time again
+
+## Horde and Alliance
+- **Disguise:** the Shady Dealers sell the Turncloak for 1 gold. Wear it and use it to look like one of the other side (your mount changes too), and their towns let you walk in, trade, train and take quests. Your own side's guards don't know you, though, and will attack
+- **Inspections:** get within a few yards of a guard and he stops you and asks questions. For 15 seconds he looks you over and follows you, and only breaking his line of sight (or stealth) gets you away. If he finishes, he sees through you: he calls you out, the disguise is gone, and every guard nearby attacks
+
+## Classes and Death
+- **Slip, Ward of Light and Glint** last 1 second (was 0.75)
+- **Glint:** one chance per Glint. The first spell you cast once the shimmer shows decides it
+- **Corpse light:** as a ghost you see a column of light over your corpse from far away. No one else sees it
+- **Losing a level** on death now plays its own sound when you reach the graveyard, instead of the level-up ding
+
+## Odds and Ends
+- **No Death Knights:** the class can't be created. They start at 55 in their own zone, outside the leveling journey
+- **Logout** (/camp and /quit) takes 10 seconds outside inns and cities (was instant)
+- **Hired horses:** the Horse Lead Rope takes 10 seconds to mount
+- The Eastern Kingdoms loading screen shows a Lordaeron street at dusk
+- **Play Grizzle launcher:** works on Mac (with CrossOver) and Linux too, shows when your files were published, and has new banner art
+
+# ================================================================================
 # v1.2 (10/30/2026)
 # ================================================================================
 
