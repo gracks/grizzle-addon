@@ -8,28 +8,37 @@
 - For now, every race starts in Northshire and both sides are friendly. You can rest at any inn, set your hearthstone with any innkeeper, and revive at any graveyard
 
 ## Classes
-- **Warrior:** Brace replaces Slip: 80% less physical damage for 1 second, and 20 rage
+- **Warrior:** Brace replaces Slip. For 1 second, physical attacks do 80% less damage to you, and the first one gives you 20 rage
 - **Warrior:** Tempered Strike (lvl 4): press, then press again on the peak of your swing for 200% damage and a stun
-- **Rogue:** Sucker Punch (lvl 4): right after you dodge, hit back for a short stun
-- **Mage:** Glint is now Repel, which throws melee attackers back
-- **Mage:** Invisibility (lvl 10), on yourself or a friend
-- **Mage:** Evocation moves to lvl 16
+- **Rogue:** Sucker Punch (lvl 4): for 2 seconds after you dodge an attack, you can use it on that enemy to stun it
+- **Mage:** Glint is renamed Repel. For 1 second, physical attacks do 80% less damage to you, and melee attackers are thrown back 9 yards. No more shimmer or Mana Stone
+- **Mage:** Invisibility (lvl 10), from the class quest: makes you or a friend invisible for up to 10 minutes. Out of combat only
+- **Mage:** Evocation now comes from the trainer at lvl 16
 - **Slip:** cooldown 20 seconds (was 1 minute)
 
 ## Mobs
-- **Runners:** hurt humanoids and beasts run away when alone
-- **Elwynn:** camps mix in other local kinds, about 1 in 5 a few levels stronger. At night the dead take over three camps
-- Defias rogues use Smoke Cloud less often; Rusty Harvest Golems hit harder
+- **Runners:** a hurt humanoid or beast with no allies nearby runs away from you
+- **Elwynn camps:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher
+- **Elwynn haunted camps:** at night, undead replace the members of three camps
+- **Defias rogues:** use Smoke Cloud in about a third of fights (was every fight)
+- **Rusty Harvest Golems:** hit harder
 
 ## Loot and Crafting
-- **No profession tools** (except Enchanting's rods), and four primary professions
-- **Salvage:** more metal and gears; hides, cloth and sludge are rarer but worth more. More mobs drop scrap
-- **Item colors:** white trade goods are used by a recipe, gray ones are for selling. Tooltips mark crafting materials and curios
-- More drop-only recipes, Season's food is now rations, and Queasy lowers tea mana again
-- **Cloak of Borrowed Faces:** made by tailors from Faceless Gauze (Twilight Lord Kelris), no longer sold
+- **Profession tools:** you no longer need a Mining Pick, Skinning Knife, Blacksmith Hammer or any other tool to gather or craft. Enchanting still needs its rods
+- **Professions:** you can learn four primary professions (was 3)
+- **Salvage:** metal scrap and gears drop more often. Hides, cloth and sludge drop less often, but each piece gives more XP and money. Undead, demons, elves, naga, troggs and level 1-5 mobs drop scrap now
+- **Item colors:** a white trade good is used by at least one recipe. A gray one is used by none: sell it
+- **Tooltips:** items that recipes use say "Crafting Material", and curios say "Curio"
+- **Recipe drops:** potion, enchant, bag and gem recipes that only drop now drop from mobs of their level, along with the gear patterns
+- **Season's food:** renamed to rations, Scant Ration to Lavish Ration, with new icons
+- **Queasy:** reduces the mana from Season's teas again (a bug gave full mana)
+- **Cloak of Borrowed Faces:** vendors no longer sell it. Tailors make it from Faceless Gauze, which drops from Twilight Lord Kelris in Blackfathom Deeps
 
 ## Odds and Ends
-- 13 more quests cut, no Darkmoon Faire, a Sitting buff, death marks named as such
+- **Quests:** 13 more quests removed
+- **Darkmoon Faire:** removed
+- **Sitting:** shows a buff while you sit, for the faster regen
+- **Death marks:** the debuff name ends in "(Death Mark)"
 
 # ================================================================================
 # v1.3 (11/06/2026)
