@@ -248,7 +248,8 @@ function Add-Version($Rtf, [int]$Start) {
     for ($I = $Start; $I -lt $NoteLines.Count; $I++) {
         $T = $NoteLines[$I].Text
         if ($I -gt $Start -and $T -match '^# v') { break }
-        if ($T.Trim() -and $T -notmatch '^# =+\s*$') { [void]$Rtf.Append((Format-NoteLine $T)) }
+        if ($I -eq $Start) { [void]$Rtf.Append((Format-VersionHead $T $false)) }
+        elseif ($T.Trim() -and $T -notmatch '^# =+\s*$') { [void]$Rtf.Append((Format-NoteLine $T)) }
     }
 }
 
@@ -270,9 +271,26 @@ function Format-NoteLine([string]$Line) {
     "\pard\sa50\tx360\f0\fs20\cf1$Indent " + $Body + "\par`n"
 }
 
+# A version's heading ("# v1.5 (12/14/2026)"): bigger than a section's, and with $Rule (every version but the first
+# shown) a dim line across the box and space above it, so versions stand apart when scrolling. The line is box-drawing
+# characters, counted to fit the box's width (Show-Notes runs again when that changes), since RichTextBox doesn't
+# draw RTF paragraph borders on every Windows version.
+function Format-VersionHead([string]$Line, [bool]$Rule) {
+    $Out = ""
+    if ($Rule) {
+        $Each = [Windows.Forms.TextRenderer]::MeasureText(("$([char]0x2500)" * 40), $FontBody).Width / 40
+        $Room = $Notes.ClientSize.Width - [Windows.Forms.SystemInformation]::VerticalScrollBarWidth - 24
+        $N = [Math]::Max(10, [int][Math]::Floor($Room / [Math]::Max(1, $Each)))
+        $Out = "\pard\sb480\sa0\f0\fs20\cf3 " + ("\u9472?" * $N) + "\par`n"
+    }
+    $Out + "\pard\sb$(if ($Rule) { 120 } else { 0 })\sa120\f1\fs40\b\cf2 " + (ConvertTo-Rtf ($Line -replace '^# ', '')) + "\b0\par`n"
+}
+
 # View: "recent", or the index of a version's heading line in $NoteLines. Built as one RTF string: appending to the box
 # piece by piece took seconds for the whole file.
 function Show-Notes($View = "recent") {
+    $script:NotesView = $View
+    $script:NotesWidth = $Notes.ClientSize.Width
     $Rtf = New-Object Text.StringBuilder
     [void]$Rtf.Append('{\rtf1\ansi\deff0{\fonttbl{\f0 Segoe UI;}{\f1 Georgia;}}')
     [void]$Rtf.Append("{\colortbl;\red$($Ink.R)\green$($Ink.G)\blue$($Ink.B);\red$($Gold.R)\green$($Gold.G)\blue$($Gold.B);\red$($Dim.R)\green$($Dim.G)\blue$($Dim.B);}`n")
@@ -283,7 +301,7 @@ function Show-Notes($View = "recent") {
     elseif ("recent" -eq $View) {
         # Changed lines under the headings they sit under (version, section, subsection), each heading once
         $Since = [DateTimeOffset]::UtcNow.AddDays(-$RecentDays).ToUnixTimeSeconds()
-        $Heads = @{}; $Shown = @{}; $Any = $false
+        $Heads = @{}; $Shown = @{}; $Any = $false; $Versions = 0
         foreach ($L in $Lines) {
             if ($L.Text -match '^(#+) ') {
                 $Level = $Matches[1].Length
@@ -294,7 +312,11 @@ function Show-Notes($View = "recent") {
             }
             elseif ($L.Time -ge $Since) {
                 foreach ($K in @($Heads.Keys | Sort-Object)) {
-                    if (-not $Shown[$K]) { [void]$Rtf.Append((Format-NoteLine $Heads[$K])); $Shown[$K] = $true }
+                    if (-not $Shown[$K]) {
+                        if ($K -eq 1) { [void]$Rtf.Append((Format-VersionHead $Heads[$K] ($Versions -gt 0))); $Versions++ }
+                        else { [void]$Rtf.Append((Format-NoteLine $Heads[$K])) }
+                        $Shown[$K] = $true
+                    }
                 }
                 [void]$Rtf.Append((Format-NoteLine $L.Text))
                 $Any = $true
@@ -598,6 +620,11 @@ try {
     $Notes.ForeColor = $Ink
     $Notes.DetectUrls = $false
     $Notes.Font = $FontBody
+    # The dividers between versions are counted to the box's width: draw again when it changes
+    $Notes.add_SizeChanged({
+        try { if ($null -ne $script:NotesView -and $Notes.ClientSize.Width -ne $script:NotesWidth) { Show-Notes $script:NotesView } }
+        catch { }
+    })
     $Form.Controls.Add($Notes)
 
     # Above the notes, the dropdown picking what they show: Last 3 days, then each version (Read-Notes fills it)
@@ -669,7 +696,7 @@ try {
     $Form.Controls.Add($Bottom)
     $Form.AcceptButton = $Play
 
-    # Banner: launcher/banner*.jpg (or .png) from the addon repo, in turn (Show-Banner), 40% of the window's height. The image is scaled to cover
+    # Banner: launcher/banner*.jpg (or .png) from the addon repo, in turn (Show-Banner), 30% of the window's height. The image is scaled to cover
     # it and centered, its overflow cut off, so any shape works (a 16:9 screenshot loses some top and bottom). The name in
     # big letters until there is one.
     $script:BannerImages = @()
@@ -679,7 +706,7 @@ try {
     $script:TitleImage = $null
     $Banner = New-Object Windows.Forms.PictureBox
     $Banner.Dock = "Top"
-    $Banner.Height = [int]($Form.ClientSize.Height * 0.4)
+    $Banner.Height = [int]($Form.ClientSize.Height * 0.3)
     $Banner.BackColor = $Back
     $Banner.Margin = New-Object Windows.Forms.Padding(0)
     $Banner.add_Paint({
@@ -775,7 +802,7 @@ try {
     $Form.Controls.Add($Banner)
     $Form.add_Resize({
         try {
-            $Banner.Height = [int]($Form.ClientSize.Height * 0.4)
+            $Banner.Height = [int]($Form.ClientSize.Height * 0.3)
             $Banner.Invalidate()
         }
         catch { }

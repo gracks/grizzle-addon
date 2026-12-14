@@ -25,7 +25,7 @@
 
 ## Loot, Money and Finds
 - **Treasure maps** drop half as often: 1.5% from normal mobs (was 3%), 2.5% from elites and bosses (was 5%). Rare mobs and world chests are unchanged
-- **Strongboxes:** a blue item 10% of the time (was 20%; sea-worn 25%, was 50%), and at most 4 levels above the map. Money is unchanged
+- **Strongboxes:** a blue item 10% of the time (was 20%; sea-worn 25%, was 50%), and at most 4 levels above the map. The lowest tier gives greens only. Money is unchanged
 - **Bags:** strongboxes and map guardians can drop a plain bag: 8 slots at low levels, 10 in the middle, 12 higher up
 - **Chest leads** are half as common: town supplies 10% (was 20%), letters, notes and keys 5% (was 10%)
 - **World chests:** about half are out at a time. They come back faster when more players are nearby
@@ -45,7 +45,7 @@
 - **Wind** is about twice as common
 
 ## Travel
-- **Hired horses:** 25%, 35% or 45% faster (was 40/50/60%). The fee now grows with your level: cheap early, more later. The faster horses cost 2x and 3x
+- **Hired horses:** 30%, 40% or 50% faster (was 40/50/60%). The fee now grows with your level: cheap early, more later. The faster horses cost 2x and 3x
 
 ## Mobs
 - **Camp chiefs:** two members of the camp stand guard at each place the chief walks to, so you can't pull him alone
@@ -60,7 +60,7 @@
 - **Concussed** (death mark): rage and energy build 10% slower
 
 ## Interface
-- **Danger colors:** blue is 1-2 levels below you, off-white is your level, yellow is 1-2 above (yellow was all of these). The quest log and nameplates use the same colors
+- **Danger colors:** creatures 1-2 levels below you are blue now (was yellow). Yellow is your level to 2 above. The quest log and nameplates use the same colors
 
 # ================================================================================
 # v1.4 (12/13/2026)

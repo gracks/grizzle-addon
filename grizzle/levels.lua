@@ -21,8 +21,8 @@ end
 
 -- --- con colors -------------------------------------------------------------------------------
 -- Stock 3.3.5 shows everything from 2 below you to 2 above you in yellow. With the number hidden, that hides the gap
--- between an easy fight and a hard one, so the band splits in three: 1-2 below blue, your own level off-white (plain
--- white is the tooltip's color for creatures you can't attack), 1-2 above yellow. The rest is stock. The client's
+-- between an easy fight and a hard one, so 1-2 below turns blue and yellow keeps your level to 2 above (one kind of
+-- fight in 3.3.5's combat math; the big step is at +3, orange). The rest is stock. The client's
 -- GetQuestDifficultyColor is replaced, so the quest log and Blizzard's frames use the same scale.
 local function AddColor(key, r, g, b)
     local font = CreateFont("GrizzleQuestDifficulty_" .. key);
@@ -33,7 +33,6 @@ local function AddColor(key, r, g, b)
     QuestDifficultyColors[key] = { r = r, g = g, b = b, font = font };
 end
 AddColor("grizzle_lower", 0.35, 0.6, 1.0);
-AddColor("grizzle_even", 0.92, 0.9, 0.8);
 
 function GetQuestDifficultyColor(level)
     local diff = level - UnitLevel("player");
@@ -41,10 +40,8 @@ function GetQuestDifficultyColor(level)
         return QuestDifficultyColors["impossible"];
     elseif diff >= 3 then
         return QuestDifficultyColors["verydifficult"];
-    elseif diff >= 1 then
+    elseif diff >= 0 then
         return QuestDifficultyColors["difficult"];
-    elseif diff == 0 then
-        return QuestDifficultyColors["grizzle_even"];
     elseif diff >= -2 then
         return QuestDifficultyColors["grizzle_lower"];
     elseif -diff <= GetQuestGreenRange() then
