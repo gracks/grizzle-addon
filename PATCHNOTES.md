@@ -9,7 +9,7 @@
 
 ## Classes
 - **Warrior:** Brace replaces Slip. For 1 second, physical attacks do 80% less damage to you, and the first one gives you 20 rage
-- **Warrior:** Tempered Strike (lvl 4): press, then press again on the peak of your swing for 200% damage and a stun
+- **Warrior:** Vendetta (lvl 4): press, then press again on the peak of your swing. It hits for weapon damage plus a bonus that grows with the damage you took in the 6 seconds before you pressed. New ranks from the trainer up to lvl 70
 - **Rogue:** Sucker Punch (lvl 4): for 2 seconds after you dodge an attack, you can use it on that enemy to stun it
 - **Mage:** Glint is renamed Repel. For 1 second, physical attacks do 80% less damage to you, and melee attackers are thrown back 9 yards. No more shimmer or Mana Stone
 - **Mage:** Invisibility (lvl 10), from the class quest: makes you or a friend invisible for up to 10 minutes. Out of combat only
