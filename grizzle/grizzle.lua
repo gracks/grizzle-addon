@@ -1,15 +1,15 @@
 -- Grizzle Addon
--- Custom tooltip overrides for Basic Campfire and Cozy Fire
+-- Custom tooltip overrides for Basic Campfire and Campfire Warmth
 
 -- Spell IDs (from worldserver.conf)
 local CAMPFIRE_SPELL_ID = 818;    -- Basic Campfire (ColdSystem.CampfireSpellId)
-local WARMTH_SPELL_ID = 7358;     -- Cozy Fire: the campfire rest buff (CampfireRest.SpellId)
-local REST_TEXT = "Spirit increased by 8. Rain takes 5 min to drench you, and you dry off in 15 sec.";
+local WARMTH_SPELL_ID = 7358;     -- Campfire Warmth (once Cozy Fire): the campfire rest buff (CampfireRest.SpellId)
+local REST_TEXT = "Health and mana regenerate 20% faster. Rain takes 5 min to drench you, and you dry off in 15 sec.";
 local WET_SPELL_ID = 61870;       -- Drenched (Wet.SpellId)
 
 -- Campfire values (from worldserver.conf)
 local CAMPFIRE_CAST_TIME = 5;     -- Cast time in seconds (ColdSystem.CampfireCastTime = 5000ms)
-local CAMPFIRE_COOLDOWN = 5;      -- Cooldown in minutes (ColdSystem.CampfireCooldown = 300000ms)
+local CAMPFIRE_COOLDOWN = 30;     -- Cooldown in minutes (ColdSystem.CampfireCooldown = 1800000ms)
 
 -- Function to modify campfire tooltip
 local function ModifyCampfireTooltip()
@@ -52,7 +52,7 @@ local function ModifyCampfireTooltip()
     end
 end
 
--- Function to override the Cozy Fire tooltip (campfire rest buff: adds what it does to Drenched)
+-- Function to override the Campfire Warmth tooltip (campfire rest buff: adds what it does to Drenched)
 local function ModifyWarmthTooltip()
     local numLines = GameTooltip:NumLines();
     local foundDescription = false;
@@ -63,7 +63,7 @@ local function ModifyWarmthTooltip()
             local text = leftText:GetText();
             if text and not foundDescription then
                 -- Look for the main description line
-                if string.len(text) > 10 and not string.find(text, "Rank") and not string.find(text, "Requires") and not string.find(text, "Cozy") then
+                if string.len(text) > 10 and not string.find(text, "Rank") and not string.find(text, "Requires") and not string.find(text, "Campfire Warmth") then
                     leftText:SetText(REST_TEXT);
                     foundDescription = true;
                 end
@@ -149,7 +149,7 @@ frame:SetScript("OnEvent", function(self, event, addonName)
                     local text = firstLine:GetText();
                     if text then
                         local lowerText = string.lower(text);
-                        if string.find(lowerText, "cozy") then
+                        if string.find(lowerText, "campfire warmth") then
                             ModifyWarmthTooltip();
                             self:SetScript("OnUpdate", nil);
                             return;
@@ -188,7 +188,7 @@ frame:SetScript("OnEvent", function(self, event, addonName)
                         local text = firstLine:GetText();
                         if text then
                             local lowerText = string.lower(text);
-                            if string.find(lowerText, "cozy") then
+                            if string.find(lowerText, "campfire warmth") then
                                 self._grizzleModified = true;
                                 ModifyWarmthTooltip();
                             end
@@ -270,7 +270,7 @@ local MARKER_TEXT = {
         mobOld = "Blowing sand makes attacks and spells against distant targets miss more often. Mana regenerates more slowly unless sitting.",
         mobText = "Blowing sand makes attacks and spells against distant targets miss more often. Shortens how far enemies are noticed.",
     },
-    -- Cozy Fire (CampfireRest.SpellId) is handled by ModifyWarmthTooltip above
+    -- Campfire Warmth (CampfireRest.SpellId) is handled by ModifyWarmthTooltip above
 };
 
 local function AddMarkerText(tooltip, unit, spellId)

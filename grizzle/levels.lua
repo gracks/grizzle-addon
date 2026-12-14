@@ -19,6 +19,40 @@ local function Skull(unit, level)
     return level <= 0 or level >= UnitLevel("player") + SKULL_LEVELS or UnitClassification(unit) == "worldboss";
 end
 
+-- --- con colors -------------------------------------------------------------------------------
+-- Stock 3.3.5 shows everything from 2 below you to 2 above you in yellow. With the number hidden, that hides the gap
+-- between an easy fight and a hard one, so the band splits in three: 1-2 below blue, your own level off-white (plain
+-- white is the tooltip's color for creatures you can't attack), 1-2 above yellow. The rest is stock. The client's
+-- GetQuestDifficultyColor is replaced, so the quest log and Blizzard's frames use the same scale.
+local function AddColor(key, r, g, b)
+    local font = CreateFont("GrizzleQuestDifficulty_" .. key);
+    if QuestDifficulty_Standard then
+        font:CopyFontObject(QuestDifficulty_Standard);         -- the quest log sets titles' font from color.font
+    end
+    font:SetTextColor(r, g, b);
+    QuestDifficultyColors[key] = { r = r, g = g, b = b, font = font };
+end
+AddColor("grizzle_lower", 0.35, 0.6, 1.0);
+AddColor("grizzle_even", 0.92, 0.9, 0.8);
+
+function GetQuestDifficultyColor(level)
+    local diff = level - UnitLevel("player");
+    if diff >= 5 then
+        return QuestDifficultyColors["impossible"];
+    elseif diff >= 3 then
+        return QuestDifficultyColors["verydifficult"];
+    elseif diff >= 1 then
+        return QuestDifficultyColors["difficult"];
+    elseif diff == 0 then
+        return QuestDifficultyColors["grizzle_even"];
+    elseif diff >= -2 then
+        return QuestDifficultyColors["grizzle_lower"];
+    elseif -diff <= GetQuestGreenRange() then
+        return QuestDifficultyColors["standard"];
+    end
+    return QuestDifficultyColors["trivial"];
+end
+
 local function MakeDot(parent, anchor, size)
     local dot = parent:CreateTexture(nil, "OVERLAY");
     dot:SetTexture(DOT);
@@ -190,9 +224,14 @@ local function UpdatePlate(plate)
     plate.dot:Hide();
     plate.skull:Hide();
     if plate.level:IsShown() then
-        local level = tonumber(plate.level:GetText());
+        local level = tonumber((plate.level:GetText() or ""):match("%d+"));
         if level and level >= UnitLevel("player") + SKULL_LEVELS then
             plate.skull:Show();
+        elseif level then
+            -- the client colors the number itself with the stock bands, so the dot takes ours
+            local color = GetQuestDifficultyColor(level);
+            plate.dot:SetVertexColor(color.r, color.g, color.b);
+            plate.dot:Show();
         else
             plate.dot:SetVertexColor(plate.level:GetTextColor());
             plate.dot:Show();

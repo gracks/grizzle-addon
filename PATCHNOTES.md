@@ -1,6 +1,68 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.5 (12/14/2026)
+# ================================================================================
+
+## Classes
+- **Rogue:** Juke replaces Slip. The same 1 second dodge and 20 second cooldown, and the first attack it dodges gives you 25 energy
+- **Rogue:** Sucker Punch cooldown 15 seconds (was 17). It misses, or is dodged, parried or blocked, half as often. Its button glows while you can use it
+- **Mage:** Invisibility can be on several party members at the same time (was one at a time). You can cast it only on yourself or a party member
+- **Warrior:** Victory Rush can be used for 3 seconds after you parry an attack (was after a kill). 25 second cooldown
+- **Stuns:** a mob stunned mid-step no longer looks turned to the side, so you can see where its back really is
+
+## Cooking and Campfires
+- **Meals:** each tier has a meat (Stamina and attack power), a fish (Stamina and spell power) and a stew (more Stamina). No meal gives Spirit
+- **New recipes:** Meat Skewer, Pan-Fried Smallfish, Hunter's Stew and Frontier Stew. Blood Sausage and Redridge Goulash are back at the trainers
+- **Old recipes:** many are removed and cooks forget them. Dishes already in your bags still work
+- **Meat:** beasts drop one kind of meat by their level: Meat Scraps, Lean Meat, Gamey Haunch, Tough Brisket (was Mystery Meat), Choice Cut and Prime Cut. Fish still comes by kind
+- **Spices** go only into stews and Season. Vendors that sell Mild Spices sell Hot Spices too
+- **Quest dishes** such as Roast Raptor no longer give Well Fed
+- **Meals** need a level 5 below the meal's own level
+- **Campfire Warmth** (was Cozy Fire): health and mana come back 20% faster (was +8 Spirit)
+- **Buffs last 2 hours** (was 1): Campfire Warmth, Well Fed, Hearty Stew, Warmed Through and the camp kit buffs
+- **Season:** 2 second cast (was 1). Season and Assay put what they make onto stacks you already have
+
+## Loot, Money and Finds
+- **Treasure maps** drop half as often: 1.5% from normal mobs (was 3%), 2.5% from elites and bosses (was 5%). Rare mobs and world chests are unchanged
+- **Strongboxes:** a blue item 10% of the time (was 20%; sea-worn 25%, was 50%), and at most 4 levels above the map. Money is unchanged
+- **Bags:** strongboxes and map guardians can drop a plain bag: 8 slots at low levels, 10 in the middle, 12 higher up
+- **Chest leads** are half as common: town supplies 10% (was 20%), letters, notes and keys 5% (was 10%)
+- **World chests:** about half are out at a time. They come back faster when more players are nearby
+- **Starting zones:** early finds hold more coin: 25-75 copper (was 5-25)
+
+## Professions
+- **Professions:** at most 2 gathering (Herbalism, Mining, Skinning) and 2 crafting. Still 4 in all. Cooking, First Aid and Fishing don't count
+- **Profession bags:** 12 slots, from the trainer at Journeyman (skill 75), made around lvl 10. Tailors make the Herbalist's Pouch (herbs) and Enchanter's Pouch (enchanting). Leatherworkers make the Hide Hauler's Pack (leatherworking), Prospector's Sack (mining) and Tinker's Tool Roll (engineering)
+- **Recipe drops:** recipes that vendors sell in limited stock now drop from mobs too
+- **Salvage scrap and Rusted Coffers** are Bind on Pickup. What you make from them can still be traded
+- **Salvage XP:** each piece gives the XP of a kill at your level, up to the scrap's top level (copper 15, bronze 25, iron 35, mithril 45, thorium 60). It goes gray only when you are well past that level
+
+## Westfall
+- **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher
+- **Harvest golems:** Harvester Slam hits a 6 yard circle (was 5)
+- **Dust Storm** is now the Scouring Dust Devil, and bigger
+- **Wind** is about twice as common
+
+## Travel
+- **Hired horses:** 25%, 35% or 45% faster (was 40/50/60%). The fee now grows with your level: cheap early, more later. The faster horses cost 2x and 3x
+
+## Mobs
+- **Camp chiefs:** two members of the camp stand guard at each place the chief walks to, so you can't pull him alone
+- **Night:** night events, such as the haunted camps, now come at night. They came 8 hours early
+- **Chases:** a mob chases you for up to 60 seconds (was 3 minutes). Each hit you land on it adds 5 seconds, up to 60. Hamstring or Gouge no longer gives it the whole chase back. While it is stunned, feared, polymorphed or incapacitated, it doesn't give up, and it keeps at least 10 seconds after
+
+## Towns and Ailments
+- **Combat log:** spells, heals, misses and party kills show only within 100 yards
+- **Town crier:** speaks like an old herald. When guards or other NPCs did most of the damage to a creature, the crier names them, not you
+- **Contagion:** you cough only while standing still (no more sliding while running)
+- **Deep Wound:** a mob that hits you while you sit (eating, drinking, resting at camp) always leaves a Deep Wound, at any level. Gray mobs never do. Crushing blows no longer wound. It lasts 15 minutes (was 30)
+- **Concussed** (death mark): rage and energy build 10% slower
+
+## Interface
+- **Danger colors:** blue is 1-2 levels below you, off-white is your level, yellow is 1-2 above (yellow was all of these). The quest log and nameplates use the same colors
+
+# ================================================================================
 # v1.4 (12/13/2026)
 # ================================================================================
 

@@ -100,3 +100,97 @@ events:SetScript("OnEvent", function(_, event, unit)
         bar:Hide();
     end
 end);
+
+-- Sucker Punch, the Rogue knack (doc/grizzle/rogue.md): while its window is open (the hidden Opening aura, the spell's
+-- CasterAuraSpell, SuckerPunch.Window long) and it's off cooldown, every Sucker Punch button on the stock action bars
+-- glows and pulses. 3.3.5 has no spell-alert glow of its own, so this draws one: the equipped-item border in gold, over
+-- the button. The window shows as the spell being usable (IsUsableSpell is false without its CasterAuraSpell).
+
+local SUCKER_PUNCH = "Sucker Punch";
+local BARS = { "ActionButton", "BonusActionButton", "MultiBarBottomLeftButton", "MultiBarBottomRightButton",
+               "MultiBarRightButton", "MultiBarLeftButton" };
+
+local glows = {};   -- button -> its glow texture, made on first use
+
+local function IsSuckerPunch(button)
+    local slot = button.action or (ActionButton_GetPagedID and ActionButton_GetPagedID(button));
+    if not slot or not HasAction(slot) then
+        return false;
+    end
+    local kind, id, _, spellId = GetActionInfo(slot);
+    if kind ~= "spell" then
+        return false;
+    end
+    local name = spellId and GetSpellInfo(spellId) or GetSpellName(id, BOOKTYPE_SPELL);
+    return name == SUCKER_PUNCH;
+end
+
+local function Glow(button)
+    local glow = glows[button];
+    if not glow then
+        glow = button:CreateTexture(nil, "OVERLAY");
+        glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border");
+        glow:SetBlendMode("ADD");
+        glow:SetVertexColor(1, 0.8, 0.2);
+        glow:SetPoint("CENTER", button, "CENTER", 0, 0);
+        glow:SetSize(button:GetWidth() * 1.8, button:GetHeight() * 1.8);
+        glows[button] = glow;
+    end
+    return glow;
+end
+
+-- the window is open and the punch is off cooldown (the global cooldown doesn't count)
+local function IsOpen()
+    local usable, noMana = IsUsableSpell(SUCKER_PUNCH);
+    if not usable and not noMana then
+        return false;
+    end
+    local start, duration = GetSpellCooldown(SUCKER_PUNCH);
+    return not start or start == 0 or duration <= 1.5;
+end
+
+local pulse = CreateFrame("Frame");
+pulse:Hide();
+
+local function HideGlows()
+    for _, glow in pairs(glows) do
+        glow:Hide();
+    end
+end
+
+-- while open: find the buttons again each frame (bar pages change with stealth and paging), and pulse
+pulse:SetScript("OnUpdate", function(self)
+    if not IsOpen() then
+        self:Hide();
+        HideGlows();
+        return;
+    end
+    local alpha = 0.6 + 0.4 * math.sin(GetTime() * 12);
+    for _, bar in ipairs(BARS) do
+        for i = 1, 12 do
+            local button = _G[bar .. i];
+            if button then
+                if button:IsVisible() and IsSuckerPunch(button) then
+                    local glow = Glow(button);
+                    glow:SetAlpha(alpha);
+                    glow:Show();
+                elseif glows[button] then
+                    glows[button]:Hide();
+                end
+            end
+        end
+    end
+end);
+
+local opening = CreateFrame("Frame");
+opening:RegisterEvent("SPELL_UPDATE_USABLE");
+opening:RegisterEvent("SPELL_UPDATE_COOLDOWN");
+opening:RegisterEvent("UNIT_AURA");
+opening:SetScript("OnEvent", function(_, event, unit)
+    if event == "UNIT_AURA" and unit ~= "player" then
+        return;
+    end
+    if IsOpen() then
+        pulse:Show();
+    end
+end);
