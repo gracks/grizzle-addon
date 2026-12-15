@@ -272,16 +272,13 @@ function Format-NoteLine([string]$Line) {
 }
 
 # A version's heading ("# v1.5 (12/14/2026)"): bigger than a section's, and with $Rule (every version but the first
-# shown) a dim line across the box and space above it, so versions stand apart when scrolling. The line is box-drawing
-# characters, counted to fit the box's width (Show-Notes runs again when that changes), since RichTextBox doesn't
-# draw RTF paragraph borders on every Windows version.
+# shown) a short dim line and space above it, so versions stand apart when scrolling. The line is a fixed run of
+# box-drawing characters, short enough to stay on one line in any window size, since RichTextBox doesn't draw RTF
+# paragraph borders on every Windows version.
 function Format-VersionHead([string]$Line, [bool]$Rule) {
     $Out = ""
     if ($Rule) {
-        $Each = [Windows.Forms.TextRenderer]::MeasureText(("$([char]0x2500)" * 40), $FontBody).Width / 40
-        $Room = $Notes.ClientSize.Width - [Windows.Forms.SystemInformation]::VerticalScrollBarWidth - 24
-        $N = [Math]::Max(10, [int][Math]::Floor($Room / [Math]::Max(1, $Each)))
-        $Out = "\pard\sb480\sa0\f0\fs20\cf3 " + ("\u9472?" * $N) + "\par`n"
+        $Out = "\pard\sb480\sa0\f0\fs20\cf3 " + ("\u9472?" * 20) + "\par`n"
     }
     $Out + "\pard\sb$(if ($Rule) { 120 } else { 0 })\sa120\f1\fs40\b\cf2 " + (ConvertTo-Rtf ($Line -replace '^# ', '')) + "\b0\par`n"
 }
@@ -289,8 +286,6 @@ function Format-VersionHead([string]$Line, [bool]$Rule) {
 # View: "recent", or the index of a version's heading line in $NoteLines. Built as one RTF string: appending to the box
 # piece by piece took seconds for the whole file.
 function Show-Notes($View = "recent") {
-    $script:NotesView = $View
-    $script:NotesWidth = $Notes.ClientSize.Width
     $Rtf = New-Object Text.StringBuilder
     [void]$Rtf.Append('{\rtf1\ansi\deff0{\fonttbl{\f0 Segoe UI;}{\f1 Georgia;}}')
     [void]$Rtf.Append("{\colortbl;\red$($Ink.R)\green$($Ink.G)\blue$($Ink.B);\red$($Gold.R)\green$($Gold.G)\blue$($Gold.B);\red$($Dim.R)\green$($Dim.G)\blue$($Dim.B);}`n")
@@ -620,11 +615,6 @@ try {
     $Notes.ForeColor = $Ink
     $Notes.DetectUrls = $false
     $Notes.Font = $FontBody
-    # The dividers between versions are counted to the box's width: draw again when it changes
-    $Notes.add_SizeChanged({
-        try { if ($null -ne $script:NotesView -and $Notes.ClientSize.Width -ne $script:NotesWidth) { Show-Notes $script:NotesView } }
-        catch { }
-    })
     $Form.Controls.Add($Notes)
 
     # Above the notes, the dropdown picking what they show: Last 3 days, then each version (Read-Notes fills it)
