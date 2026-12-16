@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="GRIZZLE_JOURNAL" header="GRIZZLE">
+        GrizzleJournal_Toggle();
+    </Binding>
+</Bindings>

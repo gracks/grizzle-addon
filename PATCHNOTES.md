@@ -1,14 +1,51 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.6 (in progress)
+# ================================================================================
+
+## Classes
+- **Rogue:** Sucker Punch misses, or is dodged, parried, or blocked, as often as other attacks again (v1.5 made that half as often)
+
+## Mobs
+- **Attacks you can see coming** (a boar's charge, a quilboar's bristle, and others) come at any time in the first 18 seconds of a fight, sometimes on the first swing (was always 2-5 seconds in). Mobs in the starting valleys use them in the first 5 seconds. Harvest golems and the valley roamers keep their old timing
+- **Rares:** every rare has at least 1.5 times a normal mob's health (most had 1 to 1.35 times), and rares hit about 17% harder than normal mobs of their level. Rares that are not higher level than the mobs around them hit about 40% harder
+- **Shaggy Forest Bear** (Elwynn's roamer): level 22-23 (was 18-19) and more health. Gigantic Blow is gone. Now it rears up and slams the ground in a 5 yard circle, and you are Staggered if you're in it
+- **Bigger roamers:** the Scouring Dust Devil in Westfall, and the Giant Tarantula and Dire Condor Matriarch in Redridge
+
+## Weather
+- **Lightning** strikes a quarter as often, but hits harder: 30% of your maximum health (was 20%), 13% to those near you (was 10%), and the slow lasts 7 seconds (was 5)
+- **Lightning:** after a strike hits you, another one is much less likely for 3 minutes
+
+## Loot and Items
+- **Cloth:** humanoids drop cloth 40% of the time (was every kill), and only one kind (no more Linen and Wool from the same mob). Cloth sells at its full price again (was less than half)
+- **Meat:** beasts drop their meat 40% of the time (was every kill)
+- **Food and drink:** each humanoid drops one kind of food and one kind of drink, fit for its level (was several kinds). They drop as much food as before
+- **Leatherworking:** recipes no longer use Coarse Thread, except recipes that need only thread. This includes the Hide Lean-to and the profession bags
+- **Featherstitched Cuffs** use Light Feather (was Ruffled Feather). Ruffled Feather is a gray item again, for selling
+- **New icons:** the Dressing Station is a crate, with a shorter tooltip. The Rebuilt Bronze Gearbox is a gear (was a chest)
+
+## Finds and Quests
+- **Finds** (leads, letters, early finds, and burial leads) can't be shared. When someone turns one in, its spot comes back after 3 seconds (was 3 minutes), so a friend with the same find doesn't have to wait
+- **The Defias Brotherhood** (Westfall) is removed. Red Silk Bandanas no longer needs it
+
+## Camps and Travel
+- **Campfires:** resting and drying off now work in caves and buildings
+- **Hired horses:** the deposit is 4 half hours, 2 hours of riding (was 10). You still get back what you don't use
+
+## Truce
+- **Wandering tutors** don't train anyone during the truce. Ask, and they grumble
+
+# ================================================================================
 # v1.5 (12/14/2026)
 # ================================================================================
 
 ## Classes
-- **Rogue:** Juke replaces Slip. The same 1 second dodge and 20 second cooldown, and the first attack it dodges gives you 25 energy
+- **Rogue:** Juke replaces Slip. The same 1 second dodge with a 30 second cooldown, and the first attack it dodges gives you 25 energy
 - **Rogue:** Sucker Punch cooldown 15 seconds (was 17). It misses, or is dodged, parried, or blocked, half as often. Its button glows while you can use it
 - **Mage:** Invisibility can be on several party members at the same time (was one at a time). You can cast it only on yourself or a party member
 - **Warrior:** Victory Rush can be used for 3 seconds after you parry an attack (was after a kill). 25 second cooldown
+- **Warrior:** Vendetta's most bonus damage lowered for the first three ranks: rank 1 40 (was 60), rank 2 70 (was 105), rank 3 155 (was 180)
 - **Stuns:** a mob stunned mid-step no longer looks turned to the side, so you can see where its back really is
 
 ## Cooking and Campfires
@@ -53,11 +90,12 @@
 - **Chases:** a mob chases you for up to 60 seconds (was 3 minutes). Each hit you land on it adds 5 seconds, up to 60. Hamstring or Gouge no longer gives it the whole chase back. While it is stunned, feared, polymorphed, or incapacitated, it doesn't give up, and it keeps at least 10 seconds after
 
 ## Towns and Ailments
+- **Death wounds:** the debuff name ends in "(Death Wound)" (was "(Death Mark)")
 - **Combat log:** spells, heals, misses, and party kills show only within 100 yards
 - **Town crier:** all news is now a herald's proclamation ("Woe! Ill news from Duskwood..."). When guards or other NPCs did most of the damage to a creature, the crier names them, not you
 - **Contagion:** you cough only while standing still (no more sliding while running)
-- **Deep Wound:** a mob that hits you while you sit always leaves a Deep Wound, at any level. Gray mobs never do. Crushing blows no longer wound. It lasts 15 minutes (was 30)
-- **Concussed** (death mark): rage and energy build 10% slower
+- **Grievous Injury** (was Deep Wound): a mob that hits you while you sit always leaves a Grievous Injury, at any level. Gray mobs never do. Crushing blows no longer wound. It lasts 15 minutes (was 30)
+- **Concussed** (death wound): rage and energy build 10% slower
 
 ## Interface
 - **Danger colors:** creatures 1-2 levels below you are blue now (was yellow). Yellow is your level to 2 above. The quest log and nameplates use the same colors
