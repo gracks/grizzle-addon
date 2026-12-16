@@ -11,25 +11,25 @@ BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
 
 -- the tag each entry type shows, by the server's JournalMgr::EntryType: name, color on the dark window, ink on parchment
 local TAGS = {
-    [1]  = { "Death",      "ff4040", "8b1a1a" },
-    [2]  = { "Level",      "ffff66", "7a5a00" },
-    [3]  = { "Level",      "ffff66", "7a5a00" },
-    [4]  = { "Ability",    "71d5ff", "1f4f8f" },
-    [5]  = { "Close call", "ff8000", "a64b00" },
-    [6]  = { "Loot",       "0070dd", "0b4aa8" },
-    [7]  = { "Rare",       "c0c0c0", "4a4a4a" },
-    [8]  = { "Find",       "1eff00", "2a6b12" },
-    [9]  = { "Boss",       "a335ee", "5e2a8a" },
-    [10] = { "Travel",     "d2b48c", "6e4b26" },
-    [11] = { "Roamer",     "ff9966", "9a3d22" },
-    [12] = { "Roamer",     "ff9966", "9a3d22" },
-    [13] = { "Weather",    "66ffff", "156a72" },
-    [14] = { "Camp",       "ffcc66", "8a5c10" },
-    [15] = { "Friend",     "ff99cc", "9a2f66" },
-    [16] = { "Friend",     "ff99cc", "9a2f66" },
-    [17] = { "Journal",    "999999", "6a5a48" },
+    [1]  = { "Death",      "ff4040", "cc0000" },
+    [2]  = { "Level",      "ffff66", "c08800" },
+    [3]  = { "Level",      "ffff66", "c08800" },
+    [4]  = { "Ability",    "71d5ff", "6a3fd0" },
+    [5]  = { "Close call", "ff8000", "e06000" },
+    [6]  = { "Loot",       "0070dd", "0070dd" },
+    [7]  = { "Rare",       "c0c0c0", "505078" },
+    [8]  = { "Find",       "1eff00", "2e8b00" },
+    [9]  = { "Boss",       "a335ee", "a000a0" },
+    [10] = { "Travel",     "d2b48c", "6b8e23" },
+    [11] = { "Roamer",     "ff9966", "8b4513" },
+    [12] = { "Roamer",     "ff9966", "8b4513" },
+    [13] = { "Weather",    "66ffff", "008b8b" },
+    [14] = { "Camp",       "ffcc66", "a0522d" },
+    [15] = { "Friend",     "ff99cc", "d0307a" },
+    [16] = { "Friend",     "ff99cc", "d0307a" },
+    [17] = { "Journal",    "999999", "7a6a58" },
 };
-local OTHER_TAG = { "Misc", "999999", "6a5a48" };
+local OTHER_TAG = { "Misc", "999999", "7a6a58" };
 
 local entries = {};      -- by id
 local order = {};        -- ids, newest first
@@ -80,6 +80,7 @@ title:SetPoint("TOP", 0, -22);
 if parchment then
     title:SetFont("Fonts\\MORPHEUS.TTF", 20);
     title:SetTextColor(INK[1], INK[2], INK[3]);
+    title:SetShadowOffset(0, 0);   -- a shadow blurs dark ink, as the game's letters show none
 end
 title:SetText("Journal");
 
@@ -102,6 +103,7 @@ text:SetJustifyV("TOP");
 text:SetSpacing(3);
 if parchment then
     text:SetTextColor(INK[1], INK[2], INK[3]);
+    text:SetShadowOffset(0, 0);
 end
 
 local older = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate");
