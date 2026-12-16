@@ -6,12 +6,18 @@
 
 ## Classes
 - **Rogue:** Sucker Punch misses, and is dodged, parried, or blocked, as often as other attacks again (v1.5 had halved those chances)
+- **Knacks can fail:** Slip, Juke, Brace, Ward of Light, and Repel roll for each physical attack they would catch. They always work against gray mobs, 91% of the time against mobs of your level, and 3% less for each level above you. When one fails, that attack hits you as usual, gives no payoff (no energy, rage, Sucker Punch, Lingering Light, or knockback), and you flinch
 
 ## Mobs
 - **Attacks you can see coming** (a boar's charge, a quilboar's bristle, and others): the first one can come at any time in the first 18 seconds of a fight, even on the first swing (was always 2-5 seconds in). In the starting valleys it comes in the first 5 seconds. Harvest golems and the valley roamers keep their old timing
+- **Openers:** a wolf or a boar that runs at you from a distance sometimes stops about 10 yards away and opens with its leap or charge. A wolf's opening leap aims where you are running to, so change direction after it jumps
+- **Boars** with a charge no longer get a sudden burst of speed when they first run at you
 - **Rares** are tougher: at least 50% more health than a normal mob of their level (most had 0-35% more), and they hit about 17% harder. A rare that is no higher level than the mobs around it hits about 40% harder
 - **Shaggy Forest Bear** (Elwynn's roamer): level 22-23 (was 18-19), with more health. In place of Gigantic Blow, it rears up and slams the ground. Anyone within 5 yards is Staggered
 - **Bigger roamers:** the Scouring Dust Devil (Westfall), the Giant Tarantula, and the Dire Condor Matriarch (Redridge) are bigger
+
+## Journal
+- **Character journal:** your character writes short lines about big moments: deaths, levels, close calls, blue items, rares, bosses, finds, new zones, roamers, weather, and friends. Open it with the book button on the character window, with /journal, or with a key you set in Key Bindings. Characters that already exist start a new journal at their next login
 
 ## Weather
 - **Lightning** strikes a quarter as often, but hits harder: 30% of your maximum health (was 20%), and 13% to everyone within 8 yards of you (was 10%). The slow lasts 7 seconds (was 5)

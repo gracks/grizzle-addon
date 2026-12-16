@@ -9,27 +9,27 @@ local PREFIX = "GRZ_JOURNAL";
 BINDING_HEADER_GRIZZLE = "Veilmoor";
 BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
 
--- the tag each entry type shows, by the server's JournalMgr::EntryType
+-- the tag each entry type shows, by the server's JournalMgr::EntryType: name, color on the dark window, ink on parchment
 local TAGS = {
-    [1]  = { "Death",      "ff4040" },
-    [2]  = { "Level",      "ffff66" },
-    [3]  = { "Level",      "ffff66" },
-    [4]  = { "Ability",    "71d5ff" },
-    [5]  = { "Close call", "ff8000" },
-    [6]  = { "Loot",       "0070dd" },
-    [7]  = { "Rare",       "c0c0c0" },
-    [8]  = { "Find",       "1eff00" },
-    [9]  = { "Boss",       "a335ee" },
-    [10] = { "Travel",     "d2b48c" },
-    [11] = { "Roamer",     "ff9966" },
-    [12] = { "Roamer",     "ff9966" },
-    [13] = { "Weather",    "66ffff" },
-    [14] = { "Camp",       "ffcc66" },
-    [15] = { "Friend",     "ff99cc" },
-    [16] = { "Friend",     "ff99cc" },
-    [17] = { "Journal",    "999999" },
+    [1]  = { "Death",      "ff4040", "8b1a1a" },
+    [2]  = { "Level",      "ffff66", "7a5a00" },
+    [3]  = { "Level",      "ffff66", "7a5a00" },
+    [4]  = { "Ability",    "71d5ff", "1f4f8f" },
+    [5]  = { "Close call", "ff8000", "a64b00" },
+    [6]  = { "Loot",       "0070dd", "0b4aa8" },
+    [7]  = { "Rare",       "c0c0c0", "4a4a4a" },
+    [8]  = { "Find",       "1eff00", "2a6b12" },
+    [9]  = { "Boss",       "a335ee", "5e2a8a" },
+    [10] = { "Travel",     "d2b48c", "6e4b26" },
+    [11] = { "Roamer",     "ff9966", "9a3d22" },
+    [12] = { "Roamer",     "ff9966", "9a3d22" },
+    [13] = { "Weather",    "66ffff", "156a72" },
+    [14] = { "Camp",       "ffcc66", "8a5c10" },
+    [15] = { "Friend",     "ff99cc", "9a2f66" },
+    [16] = { "Friend",     "ff99cc", "9a2f66" },
+    [17] = { "Journal",    "999999", "6a5a48" },
 };
-local OTHER_TAG = { "Misc", "999999" };
+local OTHER_TAG = { "Misc", "999999", "6a5a48" };
 
 local entries = {};      -- by id
 local order = {};        -- ids, newest first
@@ -59,8 +59,28 @@ frame:SetClampedToScreen(true);
 frame:Hide();
 tinsert(UISpecialFrames, "GrizzleJournalFrame");   -- Escape closes it
 
+-- the page: the parchment of in-game letters, in dark ink. If the client has no such texture, the dark window stays.
+local pageLeft = frame:CreateTexture(nil, "BACKGROUND");
+pageLeft:SetPoint("TOPLEFT", 11, -12);
+pageLeft:SetPoint("BOTTOMRIGHT", frame, "BOTTOMLEFT", 11 + (420 - 23) * 0.8, 11);
+local pageRight = frame:CreateTexture(nil, "BACKGROUND");
+pageRight:SetPoint("TOPLEFT", pageLeft, "TOPRIGHT");
+pageRight:SetPoint("BOTTOMRIGHT", -12, 11);
+local parchment = pageLeft:SetTexture("Interface\\Stationery\\StationeryTest1")
+    and pageRight:SetTexture("Interface\\Stationery\\StationeryTest2");
+if not parchment then
+    pageLeft:Hide();
+    pageRight:Hide();
+end
+local INK = { 0.18, 0.12, 0.06 };
+local DATE_COLOR = parchment and "4a2e12" or "ffd100";
+
 local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge");
-title:SetPoint("TOP", 0, -20);
+title:SetPoint("TOP", 0, -22);
+if parchment then
+    title:SetFont("Fonts\\MORPHEUS.TTF", 20);
+    title:SetTextColor(INK[1], INK[2], INK[3]);
+end
 title:SetText("Journal");
 
 local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton");
@@ -80,6 +100,9 @@ text:SetWidth(350);
 text:SetJustifyH("LEFT");
 text:SetJustifyV("TOP");
 text:SetSpacing(3);
+if parchment then
+    text:SetTextColor(INK[1], INK[2], INK[3]);
+end
 
 local older = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate");
 older:SetSize(130, 22);
@@ -96,11 +119,11 @@ local function Render()
             if lastDay then
                 tinsert(lines, " ");
             end
-            tinsert(lines, "|cffffd100" .. day .. "|r");
+            tinsert(lines, "|cff" .. DATE_COLOR .. day .. "|r");
             lastDay = day;
         end
         local tag = TAGS[e.type] or OTHER_TAG;
-        tinsert(lines, "|cff" .. tag[2] .. "[" .. tag[1] .. "]|r " .. e.text);
+        tinsert(lines, "|cff" .. (parchment and tag[3] or tag[2]) .. "[" .. tag[1] .. "]|r " .. e.text);
     end
     if #lines == 0 then
         lines[1] = waiting and "..." or "The pages are empty.";
@@ -128,6 +151,7 @@ older:SetScript("OnClick", function()
 end);
 
 frame:SetScript("OnShow", function()
+    title:SetText(UnitName("player") .. "'s Journal");
     if not asked then
         asked = true;
         AskPage(0);
@@ -169,6 +193,9 @@ end);
 
 local function Add(id, time, type, line)
     if entries[id] then
+        -- an entry written again (a death that took a level): the new text, in the same place
+        entries[id].type = type;
+        entries[id].text = line or "";
         return;
     end
     entries[id] = { time = time, type = type, text = line or "" };

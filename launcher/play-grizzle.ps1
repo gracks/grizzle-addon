@@ -326,6 +326,11 @@ function Show-Notes($View = "recent") {
     }
     [void]$Rtf.Append('}')
     $Notes.Rtf = $Rtf.ToString()
+    # New text keeps the old scroll offset, so after scrolling down a shorter view showed only its last lines: start
+    # every view at the top
+    $Notes.SelectionStart = 0
+    $Notes.SelectionLength = 0
+    $Notes.ScrollToCaret()
 }
 
 # From bytes, not the file: an image loaded from a file keeps it locked, and the next update replaces it
