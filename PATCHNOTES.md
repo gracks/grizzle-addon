@@ -20,7 +20,7 @@
 - **Character journal:** your character writes short lines about big moments: deaths, levels, close calls, blue items, rares, bosses, finds, new zones, roamers, weather, and friends. Open it with the book button on the character window, with /journal, or with a key you set in Key Bindings. Characters that already exist start a new journal at their next login
 
 ## Concoctions
-- **Concoctions replace Murky Vials.** Eleven new brews drop from humanoids and treasure chests, as often as the vials did. Each gives a strong effect, such as walking on water, for 10 or 15 minutes, and a side effect for the same time. The label says only what it's for
+- **Concoctions replace Murky Vials.** Eleven new brews drop from humanoids and treasure chests of level 10 and up, as often as the vials did. More kinds drop at levels 20, 30, and 40, and you can drink each kind at 5 levels below the first mobs that drop it (for example, from level 5 for the level 10 kinds). Each gives a strong effect, such as walking on water, for 10 or 15 minutes, and a side effect for the same time. The label says only what it's for
 - **Assay:** alchemists can Assay a sealed concoction to learn its side effect before drinking it. Everyone else finds out when they drink
 - **Drinking:** one concoction at a time, with no cooldown. A new one ends the old one. If you cancel either half, both end
 - **Murky Vials are gone**, also from bags, banks, and mail. Healing potions, mana potions, and elixirs come only from their usual sources again
