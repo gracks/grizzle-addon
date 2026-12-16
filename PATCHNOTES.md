@@ -5,36 +5,36 @@
 # ================================================================================
 
 ## Classes
-- **Rogue:** Sucker Punch misses, or is dodged, parried, or blocked, as often as other attacks again (v1.5 made that half as often)
+- **Rogue:** Sucker Punch misses, and is dodged, parried, or blocked, as often as other attacks again (v1.5 had halved those chances)
 
 ## Mobs
-- **Attacks you can see coming** (a boar's charge, a quilboar's bristle, and others) come at any time in the first 18 seconds of a fight, sometimes on the first swing (was always 2-5 seconds in). Mobs in the starting valleys use them in the first 5 seconds. Harvest golems and the valley roamers keep their old timing
-- **Rares:** every rare has at least 1.5 times a normal mob's health (most had 1 to 1.35 times), and rares hit about 17% harder than normal mobs of their level. Rares that are not higher level than the mobs around them hit about 40% harder
-- **Shaggy Forest Bear** (Elwynn's roamer): level 22-23 (was 18-19) and more health. Gigantic Blow is gone. Now it rears up and slams the ground in a 5 yard circle, and you are Staggered if you're in it
-- **Bigger roamers:** the Scouring Dust Devil in Westfall, and the Giant Tarantula and Dire Condor Matriarch in Redridge
+- **Attacks you can see coming** (a boar's charge, a quilboar's bristle, and others): the first one can come at any time in the first 18 seconds of a fight, even on the first swing (was always 2-5 seconds in). In the starting valleys it comes in the first 5 seconds. Harvest golems and the valley roamers keep their old timing
+- **Rares** are tougher: at least 50% more health than a normal mob of their level (most had 0-35% more), and they hit about 17% harder. A rare that is no higher level than the mobs around it hits about 40% harder
+- **Shaggy Forest Bear** (Elwynn's roamer): level 22-23 (was 18-19), with more health. In place of Gigantic Blow, it rears up and slams the ground. Anyone within 5 yards is Staggered
+- **Bigger roamers:** the Scouring Dust Devil (Westfall), the Giant Tarantula, and the Dire Condor Matriarch (Redridge) are bigger
 
 ## Weather
-- **Lightning** strikes a quarter as often, but hits harder: 30% of your maximum health (was 20%), 13% to those near you (was 10%), and the slow lasts 7 seconds (was 5)
-- **Lightning:** after a strike hits you, another one is much less likely for 3 minutes
+- **Lightning** strikes a quarter as often, but hits harder: 30% of your maximum health (was 20%), and 13% to everyone within 8 yards of you (was 10%). The slow lasts 7 seconds (was 5)
+- **Lightning:** after a strike hits you, another one is much less likely for the next 3 minutes
 
 ## Loot and Items
-- **Cloth:** humanoids drop cloth 40% of the time (was every kill), and only one kind (no more Linen and Wool from the same mob). Cloth sells at its full price again (was less than half)
+- **Cloth:** humanoids drop cloth 40% of the time (was every kill), and only one kind (no more Linen and Wool from the same mob). Cloth sells for its full price again (was 45%)
 - **Meat:** beasts drop their meat 40% of the time (was every kill)
-- **Food and drink:** each humanoid drops one kind of food and one kind of drink, fit for its level (was several kinds). They drop as much food as before
-- **Leatherworking:** recipes no longer use Coarse Thread, except recipes that need only thread. This includes the Hide Lean-to and the profession bags
-- **Featherstitched Cuffs** use Light Feather (was Ruffled Feather). Ruffled Feather is a gray item again, for selling
-- **New icons:** the Dressing Station is a crate, with a shorter tooltip. The Rebuilt Bronze Gearbox is a gear (was a chest)
+- **Food and drink:** each humanoid drops one kind of food and one kind of drink, fit for its level (was several kinds). In total, they drop food and drink as often as before
+- **Leatherworking:** recipes no longer use Coarse Thread, the Hide Lean-to and the profession bags included. Only recipes that use nothing but thread still need it
+- **Featherstitched Cuffs** use Light Feather (was Ruffled Feather). Ruffled Feather is a gray item again, to sell to vendors
+- **New icons:** the Dressing Station has a crate icon and a shorter tooltip. The Rebuilt Bronze Gearbox has a gear icon (was a chest)
 
 ## Finds and Quests
-- **Finds** (leads, letters, early finds, and burial leads) can't be shared. When someone turns one in, its spot comes back after 3 seconds (was 3 minutes), so a friend with the same find doesn't have to wait
-- **The Defias Brotherhood** (Westfall) is removed. Red Silk Bandanas no longer needs it
+- **Finds** (leads, letters, early finds, and burial leads) can't be shared with your party. When someone turns one in, the object they turned it in at comes back after 3 seconds (was 3 minutes), so a friend with the same find doesn't have to wait
+- **The Defias Brotherhood** quest (Westfall) is removed. The Red Silk Bandanas quest no longer needs it first
 
 ## Camps and Travel
 - **Campfires:** resting and drying off now work in caves and buildings
-- **Hired horses:** the deposit is 4 half hours, 2 hours of riding (was 10). You still get back what you don't use
+- **Hired horses:** the deposit pays for 2 hours of riding (was 5 hours), so you put down less money. You still get back what you don't use
 
 ## Truce
-- **Wandering tutors** don't train anyone during the truce. Ask, and they grumble
+- **Wandering tutors** don't train anyone during the truce. Talk to one, and they grumble about it
 
 # ================================================================================
 # v1.5 (12/14/2026)

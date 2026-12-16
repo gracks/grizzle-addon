@@ -1,6 +1,6 @@
 -- The character journal (doc/grizzle/journal.md). The server keeps it; this window asks for it a page at a time
 -- with an addon whisper to oneself, "GRZ_JOURNAL" "page\t<before id>" (0: the newest), and gets
--- "e\t<id>\t<time>\t<zone>\t<text>" for each entry, newest first, then "end\t<1 if older entries remain>".
+-- "e\t<id>\t<time>\t<type>\t<text>" for each entry, newest first, then "end\t<1 if older entries remain>".
 -- New entries come as "e" lines as they're written. Open it with the book on the character window, /journal,
 -- or a key (Key Bindings, Veilmoor).
 
@@ -8,6 +8,28 @@ local PREFIX = "GRZ_JOURNAL";
 
 BINDING_HEADER_GRIZZLE = "Veilmoor";
 BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
+
+-- the tag each entry type shows, by the server's JournalMgr::EntryType
+local TAGS = {
+    [1]  = { "Death",      "ff4040" },
+    [2]  = { "Level",      "ffff66" },
+    [3]  = { "Level",      "ffff66" },
+    [4]  = { "Ability",    "71d5ff" },
+    [5]  = { "Close call", "ff8000" },
+    [6]  = { "Loot",       "0070dd" },
+    [7]  = { "Rare",       "c0c0c0" },
+    [8]  = { "Find",       "1eff00" },
+    [9]  = { "Boss",       "a335ee" },
+    [10] = { "Travel",     "d2b48c" },
+    [11] = { "Roamer",     "ff9966" },
+    [12] = { "Roamer",     "ff9966" },
+    [13] = { "Weather",    "66ffff" },
+    [14] = { "Camp",       "ffcc66" },
+    [15] = { "Friend",     "ff99cc" },
+    [16] = { "Friend",     "ff99cc" },
+    [17] = { "Journal",    "999999" },
+};
+local OTHER_TAG = { "Misc", "999999" };
 
 local entries = {};      -- by id
 local order = {};        -- ids, newest first
@@ -77,8 +99,8 @@ local function Render()
             tinsert(lines, "|cffffd100" .. day .. "|r");
             lastDay = day;
         end
-        local zone = (e.zone ~= "" and ("|cff999999" .. e.zone .. ":|r ") or "");
-        tinsert(lines, zone .. e.text);
+        local tag = TAGS[e.type] or OTHER_TAG;
+        tinsert(lines, "|cff" .. tag[2] .. "[" .. tag[1] .. "]|r " .. e.text);
     end
     if #lines == 0 then
         lines[1] = waiting and "..." or "The pages are empty.";
@@ -145,11 +167,11 @@ end);
 
 -- --- server messages ---------------------------------------------------------------------------
 
-local function Add(id, time, zone, line)
+local function Add(id, time, type, line)
     if entries[id] then
         return;
     end
-    entries[id] = { time = time, zone = zone or "", text = line or "" };
+    entries[id] = { time = time, type = type, text = line or "" };
     tinsert(order, id);
     table.sort(order, function(a, b) return a > b; end);
     if not oldest or id < oldest then
@@ -169,7 +191,7 @@ events:SetScript("OnEvent", function(self, event, prefix, message, channel)
         if id and time then
             -- a new entry before the first page: the first page brings it
             if asked then
-                Add(id, time, c, d);
+                Add(id, time, tonumber(c), d);
             end
         end
     elseif kind == "end" then
