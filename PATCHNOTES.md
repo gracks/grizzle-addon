@@ -19,6 +19,12 @@
 ## Journal
 - **Character journal:** your character writes short lines about big moments: deaths, levels, close calls, blue items, rares, bosses, finds, new zones, roamers, weather, and friends. Open it with the book button on the character window, with /journal, or with a key you set in Key Bindings. Characters that already exist start a new journal at their next login
 
+## Concoctions
+- **Concoctions replace Murky Vials.** Eleven new brews drop from humanoids and treasure chests, as often as the vials did. Each gives a strong effect, such as walking on water, for 10 or 15 minutes, and a side effect for the same time. The label says only what it's for
+- **Assay:** alchemists can Assay a sealed concoction to learn its side effect before drinking it. Everyone else finds out when they drink
+- **Drinking:** one concoction at a time, with no cooldown. A new one ends the old one. If you cancel either half, both end
+- **Murky Vials are gone**, also from bags, banks, and mail. Healing potions, mana potions, and elixirs come only from their usual sources again
+
 ## Weather
 - **Lightning** strikes a quarter as often, but hits harder: 30% of your maximum health (was 20%), and 13% to everyone within 8 yards of you (was 10%). The slow lasts 7 seconds (was 5)
 - **Lightning:** after a strike hits you, another one is much less likely for the next 3 minutes
