@@ -9,27 +9,28 @@ local PREFIX = "GRZ_JOURNAL";
 BINDING_HEADER_GRIZZLE = "Veilmoor";
 BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
 
--- the tag each entry type shows, by the server's JournalMgr::EntryType: name, color on the dark window, ink on parchment
+-- the tag each entry type shows, by the server's JournalMgr::EntryType: name and color (on the parchment tags are in ink, like the text:
+-- no set of colors reads well on it)
 local TAGS = {
-    [1]  = { "Death",      "ff4040", "cc0000" },
-    [2]  = { "Level",      "ffff66", "c08800" },
-    [3]  = { "Level",      "ffff66", "c08800" },
-    [4]  = { "Ability",    "71d5ff", "6a3fd0" },
-    [5]  = { "Close call", "ff8000", "e06000" },
-    [6]  = { "Loot",       "0070dd", "0070dd" },
-    [7]  = { "Rare",       "c0c0c0", "505078" },
-    [8]  = { "Find",       "1eff00", "2e8b00" },
-    [9]  = { "Boss",       "a335ee", "a000a0" },
-    [10] = { "Travel",     "d2b48c", "6b8e23" },
-    [11] = { "Roamer",     "ff9966", "8b4513" },
-    [12] = { "Roamer",     "ff9966", "8b4513" },
-    [13] = { "Weather",    "66ffff", "008b8b" },
-    [14] = { "Camp",       "ffcc66", "a0522d" },
-    [15] = { "Friend",     "ff99cc", "d0307a" },
-    [16] = { "Friend",     "ff99cc", "d0307a" },
-    [17] = { "Journal",    "999999", "7a6a58" },
+    [1]  = { "Death",      "ff4040" },
+    [2]  = { "Level",      "ffff66" },
+    [3]  = { "Level",      "ffff66" },
+    [4]  = { "Ability",    "71d5ff" },
+    [5]  = { "Close call", "ff8000" },
+    [6]  = { "Loot",       "0070dd" },
+    [7]  = { "Rare",       "c0c0c0" },
+    [8]  = { "Find",       "1eff00" },
+    [9]  = { "Boss",       "a335ee" },
+    [10] = { "Travel",     "d2b48c" },
+    [11] = { "Roamer",     "ff9966" },
+    [12] = { "Roamer",     "ff9966" },
+    [13] = { "Weather",    "66ffff" },
+    [14] = { "Camp",       "ffcc66" },
+    [15] = { "Friend",     "ff99cc" },
+    [16] = { "Friend",     "ff99cc" },
+    [17] = { "Journal",    "999999" },
 };
-local OTHER_TAG = { "Misc", "999999", "7a6a58" };
+local OTHER_TAG = { "Misc", "999999" };
 
 local entries = {};      -- by id
 local order = {};        -- ids, newest first
@@ -125,7 +126,11 @@ local function Render()
             lastDay = day;
         end
         local tag = TAGS[e.type] or OTHER_TAG;
-        tinsert(lines, "|cff" .. (parchment and tag[3] or tag[2]) .. "[" .. tag[1] .. "]|r " .. e.text);
+        if parchment then
+            tinsert(lines, "[" .. tag[1] .. "] " .. e.text);
+        else
+            tinsert(lines, "|cff" .. tag[2] .. "[" .. tag[1] .. "]|r " .. e.text);
+        end
     end
     if #lines == 0 then
         lines[1] = waiting and "..." or "The pages are empty.";
