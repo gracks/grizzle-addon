@@ -1,0 +1,231 @@
+-- The character journal (doc/grizzle/journal.md). The server keeps it; this window asks for it a page at a time
+-- with an addon whisper to oneself, "GRZ_JOURNAL" "page\t<before id>" (0: the newest), and gets
+-- "e\t<id>\t<time>\t<type>\t<text>" for each entry, newest first, then "end\t<1 if older entries remain>".
+-- New entries come as "e" lines as they're written. Open it with the book on the character window, /journal,
+-- or a key (Key Bindings, Veilmoor).
+
+local PREFIX = "GRZ_JOURNAL";
+
+BINDING_HEADER_GRIZZLE = "Veilmoor";
+BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
+
+-- the tag each entry type shows, by the server's JournalMgr::EntryType: name, color on the dark window, ink on parchment
+local TAGS = {
+    [1]  = { "Death",      "ff4040", "8b1a1a" },
+    [2]  = { "Level",      "ffff66", "7a5a00" },
+    [3]  = { "Level",      "ffff66", "7a5a00" },
+    [4]  = { "Ability",    "71d5ff", "1f4f8f" },
+    [5]  = { "Close call", "ff8000", "a64b00" },
+    [6]  = { "Loot",       "0070dd", "0b4aa8" },
+    [7]  = { "Rare",       "c0c0c0", "4a4a4a" },
+    [8]  = { "Find",       "1eff00", "2a6b12" },
+    [9]  = { "Boss",       "a335ee", "5e2a8a" },
+    [10] = { "Travel",     "d2b48c", "6e4b26" },
+    [11] = { "Roamer",     "ff9966", "9a3d22" },
+    [12] = { "Roamer",     "ff9966", "9a3d22" },
+    [13] = { "Weather",    "66ffff", "156a72" },
+    [14] = { "Camp",       "ffcc66", "8a5c10" },
+    [15] = { "Friend",     "ff99cc", "9a2f66" },
+    [16] = { "Friend",     "ff99cc", "9a2f66" },
+    [17] = { "Journal",    "999999", "6a5a48" },
+};
+local OTHER_TAG = { "Misc", "999999", "6a5a48" };
+
+local entries = {};      -- by id
+local order = {};        -- ids, newest first
+local oldest = nil;      -- the oldest id loaded
+local more = false;      -- older entries remain on the server
+local asked = false;     -- the first page has been asked for
+local waiting = false;   -- a page is on its way
+
+-- --- window ------------------------------------------------------------------------------------
+
+local frame = CreateFrame("Frame", "GrizzleJournalFrame", UIParent);
+frame:SetSize(420, 480);
+frame:SetPoint("CENTER");
+frame:SetFrameStrata("DIALOG");
+frame:SetBackdrop({
+    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+    tile = true, tileSize = 32, edgeSize = 32,
+    insets = { left = 11, right = 12, top = 12, bottom = 11 },
+});
+frame:SetMovable(true);
+frame:EnableMouse(true);
+frame:RegisterForDrag("LeftButton");
+frame:SetScript("OnDragStart", frame.StartMoving);
+frame:SetScript("OnDragStop", frame.StopMovingOrSizing);
+frame:SetClampedToScreen(true);
+frame:Hide();
+tinsert(UISpecialFrames, "GrizzleJournalFrame");   -- Escape closes it
+
+-- the page: the parchment of in-game letters, in dark ink. If the client has no such texture, the dark window stays.
+local pageLeft = frame:CreateTexture(nil, "BACKGROUND");
+pageLeft:SetPoint("TOPLEFT", 11, -12);
+pageLeft:SetPoint("BOTTOMRIGHT", frame, "BOTTOMLEFT", 11 + (420 - 23) * 0.8, 11);
+local pageRight = frame:CreateTexture(nil, "BACKGROUND");
+pageRight:SetPoint("TOPLEFT", pageLeft, "TOPRIGHT");
+pageRight:SetPoint("BOTTOMRIGHT", -12, 11);
+local parchment = pageLeft:SetTexture("Interface\\Stationery\\StationeryTest1")
+    and pageRight:SetTexture("Interface\\Stationery\\StationeryTest2");
+if not parchment then
+    pageLeft:Hide();
+    pageRight:Hide();
+end
+local INK = { 0.18, 0.12, 0.06 };
+local DATE_COLOR = parchment and "4a2e12" or "ffd100";
+
+local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge");
+title:SetPoint("TOP", 0, -22);
+if parchment then
+    title:SetFont("Fonts\\MORPHEUS.TTF", 20);
+    title:SetTextColor(INK[1], INK[2], INK[3]);
+end
+title:SetText("Journal");
+
+local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton");
+close:SetPoint("TOPRIGHT", -6, -6);
+
+local scroll = CreateFrame("ScrollFrame", "GrizzleJournalScroll", frame, "UIPanelScrollFrameTemplate");
+scroll:SetPoint("TOPLEFT", 22, -48);
+scroll:SetPoint("BOTTOMRIGHT", -40, 50);
+
+local content = CreateFrame("Frame", nil, scroll);
+content:SetSize(350, 10);
+scroll:SetScrollChild(content);
+
+local text = content:CreateFontString(nil, "OVERLAY", "GameFontHighlight");
+text:SetPoint("TOPLEFT");
+text:SetWidth(350);
+text:SetJustifyH("LEFT");
+text:SetJustifyV("TOP");
+text:SetSpacing(3);
+if parchment then
+    text:SetTextColor(INK[1], INK[2], INK[3]);
+end
+
+local older = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate");
+older:SetSize(130, 22);
+older:SetPoint("BOTTOM", 0, 18);
+older:SetText("Older entries");
+
+local function Render()
+    local lines = {};
+    local lastDay;
+    for _, id in ipairs(order) do
+        local e = entries[id];
+        local day = date("%B %d, %Y", e.time);
+        if day ~= lastDay then
+            if lastDay then
+                tinsert(lines, " ");
+            end
+            tinsert(lines, "|cff" .. DATE_COLOR .. day .. "|r");
+            lastDay = day;
+        end
+        local tag = TAGS[e.type] or OTHER_TAG;
+        tinsert(lines, "|cff" .. (parchment and tag[3] or tag[2]) .. "[" .. tag[1] .. "]|r " .. e.text);
+    end
+    if #lines == 0 then
+        lines[1] = waiting and "..." or "The pages are empty.";
+    end
+    text:SetText(table.concat(lines, "\n"));
+    content:SetHeight(text:GetStringHeight() + 4);
+    scroll:UpdateScrollChildRect();
+    if more and not waiting then
+        older:Enable();
+    else
+        older:Disable();
+    end
+end
+
+local function AskPage(before)
+    waiting = true;
+    SendAddonMessage(PREFIX, "page\t" .. (before or 0), "WHISPER", UnitName("player"));
+    Render();
+end
+
+older:SetScript("OnClick", function()
+    if oldest then
+        AskPage(oldest);
+    end
+end);
+
+frame:SetScript("OnShow", function()
+    title:SetText(UnitName("player") .. "'s Journal");
+    if not asked then
+        asked = true;
+        AskPage(0);
+    else
+        Render();
+    end
+end);
+
+function GrizzleJournal_Toggle()
+    if frame:IsShown() then
+        frame:Hide();
+    else
+        frame:Show();
+    end
+end
+
+SLASH_GRIZZLEJOURNAL1 = "/journal";
+SlashCmdList["GRIZZLEJOURNAL"] = GrizzleJournal_Toggle;
+
+-- --- the book on the character window -----------------------------------------------------------
+
+local book = CreateFrame("Button", "GrizzleJournalButton", PaperDollFrame);
+book:SetSize(28, 28);
+book:SetPoint("TOPLEFT", CharacterModelFrame, "TOPLEFT", 4, -4);
+book:SetNormalTexture("Interface\\Icons\\INV_Misc_Book_09");
+book:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD");
+book:SetFrameLevel(CharacterModelFrame:GetFrameLevel() + 2);
+book:SetScript("OnClick", GrizzleJournal_Toggle);
+book:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
+    GameTooltip:SetText("Journal");
+    GameTooltip:Show();
+end);
+book:SetScript("OnLeave", function()
+    GameTooltip:Hide();
+end);
+
+-- --- server messages ---------------------------------------------------------------------------
+
+local function Add(id, time, type, line)
+    if entries[id] then
+        -- an entry written again (a death that took a level): the new text, in the same place
+        entries[id].type = type;
+        entries[id].text = line or "";
+        return;
+    end
+    entries[id] = { time = time, type = type, text = line or "" };
+    tinsert(order, id);
+    table.sort(order, function(a, b) return a > b; end);
+    if not oldest or id < oldest then
+        oldest = id;
+    end
+end
+
+local events = CreateFrame("Frame");
+events:RegisterEvent("CHAT_MSG_ADDON");
+events:SetScript("OnEvent", function(self, event, prefix, message, channel)
+    if prefix ~= PREFIX or channel ~= "WHISPER" then
+        return;
+    end
+    local kind, a, b, c, d = strsplit("\t", message or "");
+    if kind == "e" then
+        local id, time = tonumber(a), tonumber(b);
+        if id and time then
+            -- a new entry before the first page: the first page brings it
+            if asked then
+                Add(id, time, tonumber(c), d);
+            end
+        end
+    elseif kind == "end" then
+        waiting = false;
+        more = a == "1";
+    end
+    if frame:IsShown() then
+        Render();
+    end
+end);
