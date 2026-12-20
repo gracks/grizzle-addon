@@ -90,10 +90,8 @@ function Install-Download($Zip, $B, $Sha, $When) {
     if (Test-Path $Addon) { Remove-Item -Recurse -Force $Addon }
     Copy-Item -Recurse -Path $Src.FullName -Destination $Addon
     Remove-Item -Force -Path (Join-Path $WowDir "WTF\grizzle-notes-*.txt") -ErrorAction SilentlyContinue   # the old "new since" copies
-    foreach ($F in "PATCHNOTES.md", "PATCHNOTES.dates") {
-        $P = Join-Path $Root $F
-        if (Test-Path $P) { Copy-Item -Force -Path $P -Destination $Addon }
-    }
+    $P = Join-Path $Root "PATCHNOTES.md"
+    if (Test-Path $P) { Copy-Item -Force -Path $P -Destination $Addon }
     Get-ChildItem -Path (Join-Path $Root "launcher") -File -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -match '^(banner.*\.(jpg|png)|title\.png)$' } | Copy-Item -Force -Destination $Addon
     # Client patch: WoW loads it on top of its own files. Deleting it puts the client back to stock.
@@ -211,36 +209,27 @@ if (-not $Hidden) {
 
 # ---- The window ----
 
-# Patch notes: PATCHNOTES.md from the last download. The window opens on the lines changed in the last 3 days (the
-# times come from PATCHNOTES.dates, one per line, which publish-addon.sh makes from git blame) under their headings,
-# and the dropdown above them picks a version's notes instead ("# v1.2 ..." headings), newest first.
-$RecentDays = 3
+# Patch notes: PATCHNOTES.md from the last download. The dropdown above them picks a version ("# v1.2 ..." headings),
+# newest first, and the window opens on the newest.
 
-# Reads the notes into $NoteLines (Text, Time; Time 0 without dates) and fills the dropdown: Last 3 days, then each
-# version. Selecting Last 3 days at the end shows it (the dropdown's change event draws the notes).
+# Reads the notes into $NoteLines and fills the dropdown with each version. Selecting the first at the end shows it
+# (the dropdown's change event draws the notes).
 function Read-Notes {
     $script:NoteLines = @()
     $Path = Join-Path $Addon "PATCHNOTES.md"
     if (Test-Path $Path) {
-        $Lines = @(Get-Content -Encoding UTF8 $Path)
-        $DatesPath = Join-Path $Addon "PATCHNOTES.dates"
-        $Dates = if (Test-Path $DatesPath) { @(Get-Content $DatesPath) } else { @() }
-        if ($Dates.Count -ne $Lines.Count) { $Dates = @() }   # notes and dates from different publishes
-        $script:NoteLines = @(for ($I = 0; $I -lt $Lines.Count; $I++) {
-            @{ Text = $Lines[$I]; Time = $(if ($Dates) { [long]$Dates[$I] } else { 0 }) }
-        })
+        $script:NoteLines = @(Get-Content -Encoding UTF8 $Path | ForEach-Object { @{ Text = $_ } })
     }
-    # $ViewKeys: what each dropdown item shows ("recent", or the line index of a version's heading)
-    $script:ViewKeys = @("recent")
+    # $ViewKeys: the line index of each dropdown item's version heading
+    $script:ViewKeys = @()
     $Pick.Items.Clear()
-    [void]$Pick.Items.Add("Last $RecentDays days")
     for ($I = 0; $I -lt $NoteLines.Count; $I++) {
         if ($NoteLines[$I].Text -match '^# (v\S+)') {
             [void]$Pick.Items.Add($Matches[1])
             $script:ViewKeys += $I
         }
     }
-    $Pick.SelectedIndex = 0
+    if ($Pick.Items.Count) { $Pick.SelectedIndex = 0 } else { Show-Notes }
 }
 
 # A version's notes, from its heading (line index) to the next version
@@ -283,43 +272,14 @@ function Format-VersionHead([string]$Line, [bool]$Rule) {
     $Out + "\pard\sb$(if ($Rule) { 120 } else { 0 })\sa120\f1\fs40\b\cf2 " + (ConvertTo-Rtf ($Line -replace '^# ', '')) + "\b0\par`n"
 }
 
-# View: "recent", or the index of a version's heading line in $NoteLines. Built as one RTF string: appending to the box
-# piece by piece took seconds for the whole file.
-function Show-Notes($View = "recent") {
+# View: the index of a version's heading line in $NoteLines ($null when there are no versions). Built as one RTF
+# string: appending to the box piece by piece took seconds for the whole file.
+function Show-Notes($View = $null) {
     $Rtf = New-Object Text.StringBuilder
     [void]$Rtf.Append('{\rtf1\ansi\deff0{\fonttbl{\f0 Segoe UI;}{\f1 Georgia;}}')
     [void]$Rtf.Append("{\colortbl;\red$($Ink.R)\green$($Ink.G)\blue$($Ink.B);\red$($Gold.R)\green$($Gold.G)\blue$($Gold.B);\red$($Dim.R)\green$($Dim.G)\blue$($Dim.B);}`n")
-    $Lines = $NoteLines | Where-Object { $_.Text.Trim() -and $_.Text -notmatch '^# =+\s*$' }
-    if (-not $NoteLines) {
+    if ($null -eq $View) {
         [void]$Rtf.Append("\pard\f0\fs20\cf3 No patch notes yet. They come with the next update.\par")
-    }
-    elseif ("recent" -eq $View) {
-        # Changed lines under the headings they sit under (version, section, subsection), each heading once
-        $Since = [DateTimeOffset]::UtcNow.AddDays(-$RecentDays).ToUnixTimeSeconds()
-        $Heads = @{}; $Shown = @{}; $Any = $false; $Versions = 0
-        foreach ($L in $Lines) {
-            if ($L.Text -match '^(#+) ') {
-                $Level = $Matches[1].Length
-                if ($Level -eq 1 -and $L.Text -notmatch '^# v') { continue }   # the file's title
-                $Heads[$Level] = $L.Text
-                foreach ($K in @($Heads.Keys)) { if ($K -gt $Level) { $Heads.Remove($K) } }
-                foreach ($K in @($Shown.Keys)) { if ($K -ge $Level) { $Shown.Remove($K) } }
-            }
-            elseif ($L.Time -ge $Since) {
-                foreach ($K in @($Heads.Keys | Sort-Object)) {
-                    if (-not $Shown[$K]) {
-                        if ($K -eq 1) { [void]$Rtf.Append((Format-VersionHead $Heads[$K] ($Versions -gt 0))); $Versions++ }
-                        else { [void]$Rtf.Append((Format-NoteLine $Heads[$K])) }
-                        $Shown[$K] = $true
-                    }
-                }
-                [void]$Rtf.Append((Format-NoteLine $L.Text))
-                $Any = $true
-            }
-        }
-        if (-not $Any) {
-            [void]$Rtf.Append("\pard\sa120\f0\fs20\cf3 Nothing new in the last $RecentDays days. Pick a version above to read its notes.\par`n")
-        }
     }
     else {
         Add-Version $Rtf $View
@@ -622,7 +582,7 @@ try {
     $Notes.Font = $FontBody
     $Form.Controls.Add($Notes)
 
-    # Above the notes, the dropdown picking what they show: Last 3 days, then each version (Read-Notes fills it)
+    # Above the notes, the dropdown picking which version they show (Read-Notes fills it)
     $Views = New-Object Windows.Forms.FlowLayoutPanel
     $Views.Dock = "Top"
     $Views.AutoSize = $true
