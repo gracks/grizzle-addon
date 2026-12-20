@@ -18,3 +18,4 @@ knacks.lua
 reagents.lua
 curios.lua
 journal.lua
+tradeskill.lua

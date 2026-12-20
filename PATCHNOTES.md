@@ -1,23 +1,34 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
-# v1.6 (in progress)
+# v1.6 (12/20/2026)
 # ================================================================================
 
 ## Classes
 - **Rogue:** Sucker Punch misses, and is dodged, parried, or blocked, as often as other attacks again (v1.5 had halved those chances)
 - **Knacks can fail:** Slip, Juke, Brace, Ward of Light, and Repel roll for each physical attack they would catch. They always work against gray mobs, 91% of the time against mobs of your level, and 3% less for each level above you. When one fails, that attack hits you as usual, gives no payoff (no energy, rage, Sucker Punch, Lingering Light, or knockback), and you flinch
+- **Stealth:** a harmful spell from a neutral (yellow) mob breaks stealth, as its melee attacks already did. A Goretusk's bleed no longer ticks on you while you stay hidden
+- **Rogue, Klaven's Tower:** the Malformed Defias Drone drops the Defias Tower Key even before you have the quest, and the key opens the Duskwood Chest (Lockpicking 70 still does). The chest has no trap, so the Touch of Zanzil quests are gone. The two Defias Tower Sentries no longer die at once to Backstab or Ambush, and have 20% less health
 
 ## Mobs
 - **Attacks you can see coming** (a boar's charge, a quilboar's bristle, and others): the first one can come at any time in the first 18 seconds of a fight, even on the first swing (was always 2-5 seconds in). In the starting valleys it comes in the first 5 seconds. Harvest golems and the valley roamers keep their old timing
 - **Openers:** a wolf or a boar that runs at you from a distance sometimes stops about 10 yards away and opens with its leap or charge. A wolf's opening leap aims where you are running to, so change direction after it jumps
+- **Leaps and slams:** when the ground stops one short, it lands as near to its full distance as it can (it could fall a third short)
 - **Boars** with a charge no longer get a sudden burst of speed when they first run at you
+- **Heavy Swing** hits for 230% of a normal swing on every mob that has it (was 300%, and 200% on the valley roamers)
 - **Rares** are tougher: at least 50% more health than a normal mob of their level (most had 0-35% more), and they hit about 17% harder. A rare that is no higher level than the mobs around it hits about 40% harder
 - **Shaggy Forest Bear** (Elwynn's roamer): level 22-23 (was 18-19), with more health. In place of Gigantic Blow, it rears up and slams the ground. Anyone within 5 yards is Staggered
 - **Bigger roamers:** the Scouring Dust Devil (Westfall), the Giant Tarantula, and the Dire Condor Matriarch (Redridge) are bigger
 
+## Redridge
+- **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are
+- **Gnoll camps and murloc packs** keep their own kind, but now and then one of them is 2 or 3 levels higher
+- **Open country:** about 1 in 10 fewer mobs. Camps, Stonewatch, the Tower of Ilgalar, Render's Camp, Rethban Caverns, and Lakeshire keep all of theirs
+
 ## Journal
-- **Character journal:** your character writes short lines about big moments: deaths, levels, close calls, blue items, rares, bosses, finds, new zones, roamers, weather, and friends. Open it with the book button on the character window, with /journal, or with a key you set in Key Bindings. Characters that already exist start a new journal at their next login
+- **Character journal:** your character writes short lines about big moments: deaths, levels, close calls, blue items, rares, bosses, finds, new zones, roamers, weather, sickness, and friends. Open it with the book button on the character window, with /journal, or with a key you set in Key Bindings. Characters that already exist start a new journal at their next login
+- **Finds:** only rare finds get a line. Rusted Coffers, Waterlogged Satchels, and robbing or burying remains don't
+- **Rotlung:** a line the first time you catch it, and who or what gave it to you
 
 ## Concoctions
 - **Concoctions replace Murky Vials.** Eleven new brews drop from humanoids and treasure chests of level 10 and up, as often as the vials did. More kinds drop at levels 20, 30, and 40, and you can drink each kind at 5 levels below the first mobs that drop it (for example, from level 5 for the level 10 kinds). Each gives a strong effect, such as walking on water, for 10 or 15 minutes, and a side effect for the same time. The label says only what it's for
@@ -25,25 +36,56 @@
 - **Drinking:** one concoction at a time, with no cooldown. A new one ends the old one. If you cancel either half, both end
 - **Murky Vials are gone**, also from bags, banks, and mail. Healing potions, mana potions, and elixirs come only from their usual sources again
 
+## Curios
+- **Form curios are trinkets:** the Riverpaw Totem Paw, Tunneler's Candle Stub, Stonesplinter Idol, Stitched Ogre Hide, Bundle of Harpy Down, Grinning Skull, Imp in a Jar, Feathered Idol, and Baelgun's Boot Flask go in a trinket slot. Use one, and the form lasts while you wear it
+- **Learned curios:** the Goblin Skyrocket, Paper Flying Machine Kit, Seed of the Ancients, Mote of Winter Air, Pressed Summer Flowers, Titan-Lens Spyglass, and Steel Gate Lodestone teach you their spell when you use them. It goes in the General tab of your spellbook, and the item is used up
+- **Bael'dun Fire Stout** and **Stoppered Tuskarr Tonic** stack to 20 and are used up when you drink them
+- **Removed:** curios that did nothing useful, or copied a class's own ability, are gone, also from bags and banks. Among them: the Siren's Pearl, Ogre's Skipping Stone, Smuggler's Signal Flare, Rune of the Earthen, and Bottled Storm Spark
+
 ## Weather
 - **Lightning** strikes a quarter as often, but hits harder: 30% of your maximum health (was 20%), and 13% to everyone within 8 yards of you (was 10%). The slow lasts 7 seconds (was 5)
 - **Lightning:** after a strike hits you, another one is much less likely for the next 3 minutes
 
 ## Loot and Items
+- **Level requirements:** gear, bags, and consumables such as food and potions need 2 levels less (never below level 1). Recipes, riding, and items that need a profession skill keep their level
+- **Herbs:** about 60% more herbs grow in Eastern Kingdoms and Kalimdor at any time. Outland and Northrend are unchanged
 - **Cloth:** humanoids drop cloth 40% of the time (was every kill), and only one kind (no more Linen and Wool from the same mob). Cloth sells for its full price again (was 45%)
 - **Meat:** beasts drop their meat 40% of the time (was every kill)
 - **Food and drink:** each humanoid drops one kind of food and one kind of drink, fit for its level (was several kinds). In total, they drop food and drink as often as before
-- **Leatherworking:** recipes no longer use Coarse Thread, the Hide Lean-to and the profession bags included. Only recipes that use nothing but thread still need it
 - **Featherstitched Cuffs** use Light Feather (was Ruffled Feather). Ruffled Feather is a gray item again, to sell to vendors
 - **New icons:** the Dressing Station has a crate icon and a shorter tooltip. The Rebuilt Bronze Gearbox has a gear icon (was a chest)
+- **Light Armor Kit** stacks to 20 (was 10)
+
+## Professions and Cooking
+- **Waterproofing Kit** (Leatherworking 60, from the trainer): 1 Flask of Oil and 2 Light Leather. It oils any cloak, so the cloak keeps the rain off like the oiled cloaks do. The Oiled Linen Cloak and Greased Leather Cloak recipes leave the trainers, but cloaks you already have still work
+- **Leatherworking:** recipes no longer use Coarse Thread, the Hide Lean-to and the profession bags included. Only recipes that use nothing but thread still need it
+- **Jerky:** each jerky recipe takes 1 Swiftthistle and makes 2 (Drover's and Wayfarer's Jerky took 2, and all three made 1)
+- **Carrion Surprise:** cooking trainers teach it at Cooking 125, so the Alliance has a meat dish for levels 30-35
+- **Blood Sausage:** the recipe makes 1 (was 2)
+- **Recipe: Hot Wolf Ribs** is no longer sold. The dish was removed in v1.5
 
 ## Finds and Quests
 - **Finds** (leads, letters, early finds, and burial leads) can't be shared with your party. When someone turns one in, the object they turned it in at comes back after 3 seconds (was 3 minutes), so a friend with the same find doesn't have to wait
+- **Trade crates** stay in your bags until you hand in their quest (accepting the quest took the crate)
 - **The Defias Brotherhood** quest (Westfall) is removed. The Red Silk Bandanas quest no longer needs it first
+- **Cooking quests removed** where the reward was a recipe for a dish that v1.5 removed: Beer Basted Boar Ribs, Soothing Turtle Bisque, Dig Rat Stew, Easy Strider Living, and Recipe of the Kaldorei. Thelsamar Blood Sausages stays
+- **Quest chains:** when you turn in a quest and the next quest in its chain can't be offered to you, the window closes (it stayed open and looked stuck)
+- **Riding letters:** no mail about riding trainers at levels 20 and 40 (riding starts at 40 here)
 
 ## Camps and Travel
 - **Campfires:** resting and drying off now work in caves and buildings
+- **Campfire kits:** a kit placed by a fire gives its buff at once to players who already sit there, so they don't have to stand up and sit again
+- **Health regeneration** out of combat is slower: half as fast while standing, and a little more than half as fast while sitting
 - **Hired horses:** the deposit pays for 2 hours of riding (was 5 hours), so you put down less money. You still get back what you don't use
+- **Party on the compass:** an arrow in their class color shows each party member in your zone who is out of follow range
+- **Dungeon deaths:** a party's tombstones and shades spread out around the entrance (they all stood on one spot)
+
+## Interface and World
+- **Trade skill window** is taller and shows up to 16 recipes (was 8)
+- **Campfire kits** are listed under "Other" in the trade skill window (was "Junk")
+- **Combat log:** sitting down and standing up by a campfire no longer add lines
+- **Fences** are now titled Black Marketeer (was Shady Dealer, the same as some ordinary NPCs)
+- **Ian Drake**, the old promotion NPC in Stormwind, is gone
 
 ## Truce
 - **Wandering tutors** don't train anyone during the truce. Talk to one, and they grumble about it

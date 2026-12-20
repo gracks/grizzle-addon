@@ -313,10 +313,16 @@ end);
 local WEATHER_MARKERS = { [WET_SPELL_ID] = true, [90000] = true, [90001] = true, [90060] = true };
 local MARKER_LOG_EVENTS = { SPELL_AURA_APPLIED = true, SPELL_AURA_REMOVED = true, SPELL_AURA_REFRESH = true };
 
+-- Sitting down by a campfire and standing up swap Warming Up (the sit's countdown) and By the Fire (the reminder to
+-- sit): a pair of lines each time anyone near sits or stands, so those two stay out of the log for everyone
+-- (Dec 20 2026 playtest). Campfire Warmth and the kits' buffs, what the sit earns, still show.
+local SIT_MARKERS = { [94350] = true, [94351] = true };
+
 local function IsHiddenMarkerEvent(...)
     local _, event, _, _, _, _, _, dstFlags, spellId = ...;
-    return MARKER_LOG_EVENTS[event] and WEATHER_MARKERS[spellId]
-        and bit.band(dstFlags or 0, COMBATLOG_OBJECT_TYPE_PLAYER) == 0;
+    if not MARKER_LOG_EVENTS[event] then return false; end
+    return SIT_MARKERS[spellId]
+        or (WEATHER_MARKERS[spellId] and bit.band(dstFlags or 0, COMBATLOG_OBJECT_TYPE_PLAYER) == 0);
 end
 
 local addingLiveEvent = false;
