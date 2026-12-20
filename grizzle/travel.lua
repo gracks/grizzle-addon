@@ -247,3 +247,75 @@ compass:SetScript("OnUpdate", function()
         end
     end
 end);
+
+-- Party members on the compass (doc/grizzle/small-features.md "Party on the compass"): a small arrowhead in their
+-- class color under the letter row, like the bindstone's (the strip sits too near the top of the screen for a row above), toward each party member in your zone who's out of follow range (28 yd). Behind
+-- you: at the nearer end of the strip, dimmer. Bearings come from the map positions; a zone map's yards run 3:2.
+local PARTY_SIZE = 7;
+local PARTY_ALPHA = 0.9;
+local partyMarks = {};
+for i = 1, 4 do
+    local m = compass:CreateTexture(nil, "OVERLAY");
+    m:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_marker");
+    m:SetBlendMode("ADD");
+    m:SetSize(PARTY_SIZE, PARTY_SIZE);
+    m:Hide();
+    partyMarks[i] = m;
+end
+
+local function PlaceParty()
+    local px, py = GetPlayerMapPosition("player");
+    for i = 1, 4 do
+        local m, unit = partyMarks[i], "party" .. i;
+        local x, y = GetPlayerMapPosition(unit);
+        if not UnitExists(unit) or not px or (px == 0 and py == 0) or not x or (x == 0 and y == 0)
+            or CheckInteractDistance(unit, 4) then
+            m:Hide();
+        else
+            local bearing = math.deg(math.atan2((x - px) * 1.5, py - y)) % 360;
+            local delta = (bearing - heading + 540) % 360 - 180;
+            local alpha = PARTY_ALPHA;
+            if math.abs(delta) > 90 then
+                delta = delta > 0 and 90 or -90;
+                alpha = alpha * 0.5;
+            end
+            local _, class = UnitClass(unit);
+            local color = class and RAID_CLASS_COLORS[class];
+            if color then
+                m:SetVertexColor(color.r, color.g, color.b);
+            else
+                m:SetVertexColor(1, 1, 1);
+            end
+            m:SetAlpha(alpha);
+            m:ClearAllPoints();
+            m:SetPoint("TOP", compass, "BOTTOM", delta * COMPASS_WIDTH / 180, -1);
+            m:Show();
+        end
+    end
+end
+
+-- map positions are on the map the world map shows: back to your own zone when it isn't open
+local partyFrame = CreateFrame("Frame");
+partyFrame:RegisterEvent("ZONE_CHANGED_NEW_AREA");
+partyFrame:RegisterEvent("PLAYER_ENTERING_WORLD");
+partyFrame:SetScript("OnEvent", function()
+    if not WorldMapFrame:IsShown() then
+        SetMapToCurrentZone();
+    end
+end);
+WorldMapFrame:HookScript("OnHide", SetMapToCurrentZone);
+local partyElapsed = 0;
+partyFrame:SetScript("OnUpdate", function(self, elapsed)
+    partyElapsed = partyElapsed + elapsed;
+    if partyElapsed < 0.1 then
+        return;
+    end
+    partyElapsed = 0;
+    if GetNumPartyMembers() == 0 then
+        for i = 1, 4 do
+            partyMarks[i]:Hide();
+        end
+        return;
+    end
+    PlaceParty();
+end);
