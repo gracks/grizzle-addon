@@ -1,6 +1,14 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.7 (not yet released)
+# ================================================================================
+
+## Loch Modan
+- **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are
+- **Trogg and kobold camps** keep their own kind, as do Stonesplinter Valley, Silver Stream Mine, and Mo'grosh Stronghold, but now and then one of them is 2 or 3 levels higher
+
+# ================================================================================
 # v1.6 (12/20/2026)
 # ================================================================================
 
