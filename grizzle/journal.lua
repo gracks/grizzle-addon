@@ -77,7 +77,8 @@ local PIECES = {                                          -- file, texture pixel
 local pages = {};
 local parchment = true;
 for i, p in ipairs(PIECES) do
-    local tex = frame:CreateTexture(nil, "BACKGROUND");
+    -- BORDER, not BACKGROUND: the backdrop (black at 60%) can draw over BACKGROUND textures and darken the page
+    local tex = frame:CreateTexture(nil, "BORDER");
     local x = (i % 2 == 1) and 0 or (256 - 21) * SX;
     local y = (i <= 2) and 0 or (256 - 75) * SY;
     tex:SetPoint("TOPLEFT", 11 + x, -12 - y);
