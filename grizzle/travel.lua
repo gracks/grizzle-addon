@@ -249,7 +249,7 @@ compass:SetScript("OnUpdate", function()
 end);
 
 -- Party members on the compass (doc/grizzle/small-features.md "Party on the compass"): a small arrowhead in their
--- class color under the letter row, like the bindstone's (the strip sits too near the top of the screen for a row above), toward each party member in your zone who's out of follow range (28 yd). Behind
+-- class color under the letter row, like the bindstone's (the strip sits too near the top of the screen for a row above), toward each party member in your zone who's out of trade range (11 yd). Behind
 -- you: at the nearer end of the strip, dimmer. Bearings come from the map positions; a zone map's yards run 3:2.
 local PARTY_SIZE = 7;
 local PARTY_ALPHA = 0.9;
@@ -269,7 +269,7 @@ local function PlaceParty()
         local m, unit = partyMarks[i], "party" .. i;
         local x, y = GetPlayerMapPosition(unit);
         if not UnitExists(unit) or not px or (px == 0 and py == 0) or not x or (x == 0 and y == 0)
-            or CheckInteractDistance(unit, 4) then
+            or CheckInteractDistance(unit, 2) then
             m:Hide();
         else
             local bearing = math.deg(math.atan2((x - px) * 1.5, py - y)) % 360;
