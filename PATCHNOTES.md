@@ -6,7 +6,8 @@
 
 ## Dun Morogh
 - **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are
-- **Coldridge Valley:** fewer mobs, and about 1 in 5 are 2 or 3 levels higher. The Frostmane troll whelps west of Anvilmar are back in their small groups
+- **Fog:** Dun Morogh and Coldridge Valley are no longer clear to the horizon. On a clear day you see about 400 yards, and at night about 250
+- **Coldridge Valley:** fewer mobs, they wander more, and about 1 in 5 are 2 or 3 levels higher. The Frostmane troll whelps west of Anvilmar are back in their small groups
 - **Trogg, Frostmane, and leper gnome camps** keep their own kind, as do the caves, Helm's Bed Lake, Gol'Bolar Quarry, Gnomeregan, Ironband's Compound, and Shimmer Ridge, but now and then one of them is 2 or 3 levels higher
 
 ## Loch Modan
