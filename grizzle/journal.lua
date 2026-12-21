@@ -30,6 +30,7 @@ local TAGS = {
     [16] = { "Friend",     "ff99cc" },
     [17] = { "Journal",    "999999" },
     [18] = { "Sickness",   "9acd32" },
+    [19] = { "Invader",    "d2691e" },
 };
 local OTHER_TAG = { "Misc", "999999" };
 
