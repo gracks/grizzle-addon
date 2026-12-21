@@ -13,15 +13,15 @@ BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
 -- parchment (dark manuscript inks, each with a contrast of about 4.5 or more against the page)
 local TAGS = {
     [1]  = { "Death",      "ff4040", "8e1414" },
-    [2]  = { "Level",      "ffff66", "5e4a00" },
-    [3]  = { "Level",      "ffff66", "5e4a00" },
+    [2]  = { "Level",      "ffff66", "3a3a90" },
+    [3]  = { "Level",      "ffff66", "3a3a90" },
     [4]  = { "Ability",    "71d5ff", "1a4480" },
-    [5]  = { "Close call", "ff8000", "8a3c00" },
+    [5]  = { "Close call", "ff8000", "9a3000" },
     [6]  = { "Loot",       "0070dd", "16348c" },
     [7]  = { "Rare",       "c0c0c0", "3c4856" },
     [8]  = { "Find",       "1eff00", "1f5a12" },
     [9]  = { "Boss",       "a335ee", "52207c" },
-    [10] = { "Travel",     "d2b48c", "5a3a18" },
+    [10] = { "Travel",     "d2b48c", "1d5a4a" },
     [11] = { "Roamer",     "ff9966", "723410" },
     [12] = { "Roamer",     "ff9966", "723410" },
     [13] = { "Weather",    "66ffff", "0e5458" },
@@ -64,14 +64,14 @@ tinsert(UISpecialFrames, "GrizzleJournalFrame");   -- Escape closes it
 
 -- the page: the quest log's parchment (its UI-QuestDetails textures, as QuestLogDetailFrame shows them), in dark ink.
 -- The four textures (256 + 128 wide, 256 + 256 tall) draw a whole frame; only its parchment is used, texture pixels
--- x 21-322 and y 75-414: the soft left margin, the top edge, the torn right and bottom edges. If the client has no
--- such texture, the dark window stays.
+-- x 48-322 and y 75-414: a soft left margin (the parchment starts at x 21, but its dark band there was too heavy), the
+-- top edge, the torn right and bottom edges. If the client has no such texture, the dark window stays.
 local PAGE_W, PAGE_H = 420 - 23, 480 - 23;                -- inside the dialog border
-local SX, SY = PAGE_W / (322 - 21), PAGE_H / (414 - 75);  -- frame size per texture pixel
+local SX, SY = PAGE_W / (322 - 48), PAGE_H / (414 - 75);  -- frame size per texture pixel
 local PIECES = {                                          -- file, texture pixels used (left, right, top, bottom), file size
-    { "TopLeft",  21, 256, 75, 256, 256 },
+    { "TopLeft",  48, 256, 75, 256, 256 },
     { "TopRight",  0,  66, 75, 256, 128 },
-    { "BotLeft",  21, 256,  0, 158, 256 },
+    { "BotLeft",  48, 256,  0, 158, 256 },
     { "BotRight",  0,  66,  0, 158, 128 },
 };
 local pages = {};
@@ -79,7 +79,7 @@ local parchment = true;
 for i, p in ipairs(PIECES) do
     -- BORDER, not BACKGROUND: the backdrop (black at 60%) can draw over BACKGROUND textures and darken the page
     local tex = frame:CreateTexture(nil, "BORDER");
-    local x = (i % 2 == 1) and 0 or (256 - 21) * SX;
+    local x = (i % 2 == 1) and 0 or (256 - 48) * SX;
     local y = (i <= 2) and 0 or (256 - 75) * SY;
     tex:SetPoint("TOPLEFT", 11 + x, -12 - y);
     tex:SetSize((p[3] - p[2]) * SX, (p[5] - p[4]) * SY);
