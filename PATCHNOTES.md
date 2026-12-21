@@ -4,6 +4,10 @@
 # v1.7 (not yet released)
 # ================================================================================
 
+## Dun Morogh
+- **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are. Coldridge Valley is not changed yet
+- **Trogg, Frostmane, and leper gnome camps** keep their own kind, as do the caves, Helm's Bed Lake, Gol'Bolar Quarry, Gnomeregan, Ironband's Compound, and Shimmer Ridge, but now and then one of them is 2 or 3 levels higher
+
 ## Loch Modan
 - **Highland Yetis** are much bigger
 - **Large Loch Crocolisk**, the rare, is now **Keelbreaker**
