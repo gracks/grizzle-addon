@@ -5,8 +5,13 @@
 # ================================================================================
 
 ## Loch Modan
+- **Highland Yetis** are much bigger
+- **Large Loch Crocolisk**, the rare, is now **Keelbreaker**
 - **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are
 - **Trogg and kobold camps** keep their own kind, as do Stonesplinter Valley, Silver Stream Mine, and Mo'grosh Stronghold, but now and then one of them is 2 or 3 levels higher
+
+## Rares
+- Five rares with plain names have their own names now: **Longshanks** (was Strider Clutchmother, Darkshore), **Morgash the Red** (was Dragonmaw Battlemaster, Wetlands), **Stingtail** (was Pridewing Patriarch, Stonetalon), **Nestwarden Krala** (was Razormaw Matriarch, Wetlands), and **Moonbitten** (was Terrowulf Packlord, Ashenvale)
 
 # ================================================================================
 # v1.6 (12/20/2026)
