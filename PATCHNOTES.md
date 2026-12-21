@@ -49,19 +49,19 @@
 - **More winter snow:** Elwynn Forest and Westfall get twice as much snow in winter. Stormwind City, Redridge, Duskwood, Loch Modan, Hillsbrad, Arathi, Silverpine, Tirisfal, Ashenvale, Darkshore, Stonetalon, Mulgore, and Thunder Bluff get more too. It is still light snow there, never deep enough to make you Snowbound
 
 ## Camps and Fire
-- **Fire burns:** every campfire and bonfire in the world burns you while you stand in it, your own campfire too. Each burn takes a share of your maximum health (more for a bonfire), so fire hurts at every level (it did a small, fixed amount)
+- **Fire burns:** every campfire and bonfire in the world burns you while you stand in it, including the campfires players build. Each burn takes a share of your maximum health (more for a bonfire), so fire hurts at every level (it did a small, fixed amount)
 - **Warming Up** by a campfire takes 30 seconds (was 40)
 
 ## Trinkets
-- **Gnawed Bone Fetish:** use it for 15 seconds of lifesteal, once every 10 minutes. Each weapon hit heals you: melee swings, ranged auto attacks, and strikes such as Sinister Strike or Steady Shot. Fast and slow weapons heal about the same each second, two-handers a little more (it healed 60 when you made a kill)
-- **Spiritbound Totem:** gives 200 mana when you make a kill (was 120, at most once every 10 seconds)
+- **Gnawed Bone Fetish:** use it for 15 seconds of lifesteal, once every 10 minutes. Each weapon hit heals you: melee swings, ranged auto attacks, and strikes such as Sinister Strike or Steady Shot. Fast and slow weapons heal about the same each second, two-handers a little more. It used to heal 60 health each time you killed an enemy
+- **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
 
 ## Journal
 - **Invaders** are named as people ("Wick, a human rogue of the Defias Brotherhood"), and killing one gets a line, with a note when that invader had killed you before
 - **Rewording:** the lines for seeing a roamer, killing one, and lightning that arcs to you read better
 
 ## Items
-- **Bags:** every bag has 2 more slots, also the bags you have now (at your next login). Quivers and ammo pouches keep their size
+- **Bags:** every bag has 2 more slots. Quivers and ammo pouches keep their size
 
 ## Interface
 - **Party on the compass:** a party member's arrow hides only when they are within 11 yards of you (was 28)
