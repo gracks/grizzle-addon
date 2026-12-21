@@ -9,30 +9,30 @@ local PREFIX = "GRZ_JOURNAL";
 BINDING_HEADER_GRIZZLE = "Veilmoor";
 BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
 
--- the tag each entry type shows, by the server's JournalMgr::EntryType: name and color (on the parchment tags are in ink, like the text:
--- no set of colors reads well on it)
+-- the tag each entry type shows, by the server's JournalMgr::EntryType: name, color on the dark window, and color on the
+-- parchment (dark manuscript inks, each with a contrast of about 4.5 or more against the page)
 local TAGS = {
-    [1]  = { "Death",      "ff4040" },
-    [2]  = { "Level",      "ffff66" },
-    [3]  = { "Level",      "ffff66" },
-    [4]  = { "Ability",    "71d5ff" },
-    [5]  = { "Close call", "ff8000" },
-    [6]  = { "Loot",       "0070dd" },
-    [7]  = { "Rare",       "c0c0c0" },
-    [8]  = { "Find",       "1eff00" },
-    [9]  = { "Boss",       "a335ee" },
-    [10] = { "Travel",     "d2b48c" },
-    [11] = { "Roamer",     "ff9966" },
-    [12] = { "Roamer",     "ff9966" },
-    [13] = { "Weather",    "66ffff" },
-    [14] = { "Camp",       "ffcc66" },
-    [15] = { "Friend",     "ff99cc" },
-    [16] = { "Friend",     "ff99cc" },
-    [17] = { "Journal",    "999999" },
-    [18] = { "Sickness",   "9acd32" },
-    [19] = { "Invader",    "d2691e" },
+    [1]  = { "Death",      "ff4040", "8e1414" },
+    [2]  = { "Level",      "ffff66", "5e4a00" },
+    [3]  = { "Level",      "ffff66", "5e4a00" },
+    [4]  = { "Ability",    "71d5ff", "1a4480" },
+    [5]  = { "Close call", "ff8000", "8a3c00" },
+    [6]  = { "Loot",       "0070dd", "16348c" },
+    [7]  = { "Rare",       "c0c0c0", "3c4856" },
+    [8]  = { "Find",       "1eff00", "1f5a12" },
+    [9]  = { "Boss",       "a335ee", "52207c" },
+    [10] = { "Travel",     "d2b48c", "5a3a18" },
+    [11] = { "Roamer",     "ff9966", "723410" },
+    [12] = { "Roamer",     "ff9966", "723410" },
+    [13] = { "Weather",    "66ffff", "0e5458" },
+    [14] = { "Camp",       "ffcc66", "6a3e04" },
+    [15] = { "Friend",     "ff99cc", "84205a" },
+    [16] = { "Friend",     "ff99cc", "84205a" },
+    [17] = { "Journal",    "999999", "4a4234" },
+    [18] = { "Sickness",   "9acd32", "465406" },
+    [19] = { "Invader",    "d2691e", "6c1230" },
 };
-local OTHER_TAG = { "Misc", "999999" };
+local OTHER_TAG = { "Misc", "999999", "4a4234" };
 
 local entries = {};      -- by id
 local order = {};        -- ids, newest first
@@ -146,7 +146,7 @@ local function Render()
         end
         local tag = TAGS[e.type] or OTHER_TAG;
         if parchment then
-            tinsert(lines, "[" .. tag[1] .. "] " .. e.text);
+            tinsert(lines, "|cff" .. tag[3] .. "[" .. tag[1] .. "]|r " .. e.text);
         else
             tinsert(lines, "|cff" .. tag[2] .. "[" .. tag[1] .. "]|r " .. e.text);
         end
