@@ -10,27 +10,28 @@ BINDING_HEADER_GRIZZLE = "Veilmoor";
 BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
 
 -- the tag each entry type shows, by the server's JournalMgr::EntryType: name, color on the dark window, and color on the
--- parchment (dark manuscript inks, each with a contrast of about 4.5 or more against the page)
+-- parchment (dark manuscript inks, each with a contrast of about 3.5 or more against the page). Seven tags, each far from
+-- the others in color: Death, Peril, Victory, Treasure, Progression, Discovery, Friend.
 local TAGS = {
-    [1]  = { "Death",      "ff4040", "8e1414" },
-    [2]  = { "Level",      "ffff66", "3a3a90" },
-    [3]  = { "Level",      "ffff66", "3a3a90" },
-    [4]  = { "Ability",    "71d5ff", "1a4480" },
-    [5]  = { "Close call", "ff8000", "9a3000" },
-    [6]  = { "Loot",       "0070dd", "16348c" },
-    [7]  = { "Rare",       "c0c0c0", "3c4856" },
-    [8]  = { "Find",       "1eff00", "1f5a12" },
-    [9]  = { "Boss",       "a335ee", "52207c" },
-    [10] = { "Travel",     "d2b48c", "1d5a4a" },
-    [11] = { "Roamer",     "ff9966", "723410" },
-    [12] = { "Roamer",     "ff9966", "723410" },
-    [13] = { "Weather",    "66ffff", "0e5458" },
-    [14] = { "Camp",       "ffcc66", "6a3e04" },
-    [15] = { "Friend",     "ff99cc", "84205a" },
-    [16] = { "Friend",     "ff99cc", "84205a" },
-    [17] = { "Journal",    "999999", "4a4234" },
-    [18] = { "Sickness",   "9acd32", "465406" },
-    [19] = { "Invader",    "d2691e", "6c1230" },
+    [1]  = { "Death",       "ff4040", "8a0a28" },   -- death
+    [2]  = { "Progression", "ffff66", "4e4e4e" },   -- level gained
+    [3]  = { "Progression", "ffff66", "4e4e4e" },   -- level lost
+    [4]  = { "Progression", "ffff66", "4e4e4e" },   -- ability
+    [5]  = { "Peril",       "ff8000", "8f4000" },   -- close call
+    [6]  = { "Treasure",    "0070dd", "16348c" },   -- loot
+    [7]  = { "Victory",     "a335ee", "52207c" },   -- rare killed
+    [8]  = { "Treasure",    "0070dd", "16348c" },   -- find
+    [9]  = { "Victory",     "a335ee", "52207c" },   -- boss
+    [10] = { "Discovery",   "1eff00", "1f5a12" },   -- new zone
+    [11] = { "Discovery",   "1eff00", "1f5a12" },   -- roamer sighted
+    [12] = { "Victory",     "a335ee", "52207c" },   -- roamer killed
+    [13] = { "Discovery",   "1eff00", "1f5a12" },   -- weather
+    [14] = { "Discovery",   "1eff00", "1f5a12" },   -- night by a fire
+    [15] = { "Friend",      "ff99cc", "84205a" },   -- grouped with a friend
+    [16] = { "Friend",      "ff99cc", "84205a" },   -- a friend fell
+    [17] = { "Discovery",   "1eff00", "1f5a12" },   -- the first line
+    [18] = { "Peril",       "ff8000", "8f4000" },   -- Rotlung
+    [19] = { "Victory",     "a335ee", "52207c" },   -- invader killed
 };
 local OTHER_TAG = { "Misc", "999999", "4a4234" };
 
