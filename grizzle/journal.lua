@@ -62,18 +62,34 @@ frame:SetClampedToScreen(true);
 frame:Hide();
 tinsert(UISpecialFrames, "GrizzleJournalFrame");   -- Escape closes it
 
--- the page: the parchment of in-game letters, in dark ink. If the client has no such texture, the dark window stays.
-local pageLeft = frame:CreateTexture(nil, "BACKGROUND");
-pageLeft:SetPoint("TOPLEFT", 11, -12);
-pageLeft:SetPoint("BOTTOMRIGHT", frame, "BOTTOMLEFT", 11 + (420 - 23) * 0.8, 11);
-local pageRight = frame:CreateTexture(nil, "BACKGROUND");
-pageRight:SetPoint("TOPLEFT", pageLeft, "TOPRIGHT");
-pageRight:SetPoint("BOTTOMRIGHT", -12, 11);
-local parchment = pageLeft:SetTexture("Interface\\Stationery\\StationeryTest1")
-    and pageRight:SetTexture("Interface\\Stationery\\StationeryTest2");
+-- the page: the quest log's parchment (its UI-QuestDetails textures, as QuestLogDetailFrame shows them), in dark ink.
+-- The four textures (256 + 128 wide, 256 + 256 tall) draw a whole frame; only its parchment is used, texture pixels
+-- x 21-322 and y 75-414: the soft left margin, the top edge, the torn right and bottom edges. If the client has no
+-- such texture, the dark window stays.
+local PAGE_W, PAGE_H = 420 - 23, 480 - 23;                -- inside the dialog border
+local SX, SY = PAGE_W / (322 - 21), PAGE_H / (414 - 75);  -- frame size per texture pixel
+local PIECES = {                                          -- file, texture pixels used (left, right, top, bottom), file size
+    { "TopLeft",  21, 256, 75, 256, 256 },
+    { "TopRight",  0,  66, 75, 256, 128 },
+    { "BotLeft",  21, 256,  0, 158, 256 },
+    { "BotRight",  0,  66,  0, 158, 128 },
+};
+local pages = {};
+local parchment = true;
+for i, p in ipairs(PIECES) do
+    local tex = frame:CreateTexture(nil, "BACKGROUND");
+    local x = (i % 2 == 1) and 0 or (256 - 21) * SX;
+    local y = (i <= 2) and 0 or (256 - 75) * SY;
+    tex:SetPoint("TOPLEFT", 11 + x, -12 - y);
+    tex:SetSize((p[3] - p[2]) * SX, (p[5] - p[4]) * SY);
+    tex:SetTexCoord(p[2] / p[6], p[3] / p[6], p[4] / 256, p[5] / 256);
+    parchment = tex:SetTexture("Interface\\QuestFrame\\UI-QuestDetails-" .. p[1]) and parchment;
+    pages[i] = tex;
+end
 if not parchment then
-    pageLeft:Hide();
-    pageRight:Hide();
+    for _, tex in ipairs(pages) do
+        tex:Hide();
+    end
 end
 local INK = { 0.18, 0.12, 0.06 };
 local DATE_COLOR = parchment and "4a2e12" or "ffd100";

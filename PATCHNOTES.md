@@ -12,7 +12,13 @@
 - **Caught off guard:** a band you attack first needs a moment to react: each member stands up and turns to you before it acts, and longer when it sits at its fire. Polymorph one of them, and the rest of the band attacks
 - **Coming back:** an invader who runs away while a friend still fights may stop out of sight, heal or drink a potion, and come back
 - **Never in towns:** a band doesn't attack you in a town or an instance, while you are flying, or while you fight something else. Get far enough away and they give up
-- **Reward:** an invader carries money and a piece of gear for your level (from about level 15, sometimes blue), and often a potion, materials, a recipe, a class item such as poison, or Defias gear. A kill gives three times the usual XP. Lose, and it's a normal death
+- **Who they are:** invaders show <Defias Invader> or <Horde Invader> under their names
+- **Reward:** an invader carries a fat purse (ten times a normal humanoid's) and a piece of gear for your level that its own class would wear, or a ring, necklace, cloak, or trinket (from about level 15 it is sometimes blue). It still drops its loot and gives XP when a wild mob hurt it first. It often has a potion, materials, a recipe, a class item such as poison, or Defias gear. A kill gives three times the usual XP. Lose, and it's a normal death
+
+## Classes
+- **Undead see through invisibility:** the Mage's Invisibility and invisibility potions don't hide you from undead mobs. Stealth works on them as before
+- **Priest:** Invisibility versus Undead, from the trainer at level 16. It works like the Mage's Invisibility (you or a party member, out of combat, up to 10 minutes), but only undead can't see you
+- **Mage:** the 3-second fade of Invisibility is now a channel. Damage to you or your target breaks it, and then there is no invisibility. The Priest's spell fades the same way
 
 ## Dun Morogh
 - **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are
@@ -36,6 +42,7 @@
 
 ## Roamers
 - **Giants:** a Lumbering Hill Giant (level 38-39) walks Darrow Hill in Hillsbrad, and three Weathered Mountain Giants (level 48-49) walk Arathi, by day and at night
+- **Bigger roamers:** 36 roamers grow, most of them a lot, as far as the ground they walk leaves room. The Scouring Dust Devil (Westfall) is almost twice as big
 - **Heavy steps:** the Shaggy Forest Bear makes the ground shake as it walks, and the Thunder Lizard Patriarch's steps thud and shake it hard
 
 ## Weather
@@ -45,13 +52,16 @@
 - **Fire burns:** every campfire and bonfire in the world burns you while you stand in it, your own campfire too. Each burn takes a share of your maximum health (more for a bonfire), so fire hurts at every level (it did a small, fixed amount)
 - **Warming Up** by a campfire takes 30 seconds (was 40)
 
-## Curios
+## Trinkets
 - **Gnawed Bone Fetish:** use it for 15 seconds of lifesteal, once every 10 minutes. Each weapon hit heals you: melee swings, ranged auto attacks, and strikes such as Sinister Strike or Steady Shot. Fast and slow weapons heal about the same each second, two-handers a little more (it healed 60 when you made a kill)
 - **Spiritbound Totem:** gives 200 mana when you make a kill (was 120, at most once every 10 seconds)
 
 ## Journal
 - **Invaders** are named as people ("Wick, a human rogue of the Defias Brotherhood"), and killing one gets a line, with a note when that invader had killed you before
 - **Rewording:** the lines for seeing a roamer, killing one, and lightning that arcs to you read better
+
+## Items
+- **Bags:** every bag has 2 more slots, also the bags you have now (at your next login). Quivers and ammo pouches keep their size
 
 ## Interface
 - **Party on the compass:** a party member's arrow hides only when they are within 11 yards of you (was 28)
