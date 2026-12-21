@@ -1,6 +1,36 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.7 (not yet released)
+# ================================================================================
+
+## Invasions
+- **Invaders in Westfall:** now and then a band of Defias or Horde scouts comes into Westfall, makes camp, and looks for players of level 10 and up out in the open. A band has 1 to 4 members and fits your group: about one per player, near your level. When it has more members than you have players, its members are a few levels lower
+- **Brawlers and stalkers:** some bands charge with a war cry as soon as they see you. Others follow you without a sound and strike when you come close, or when a fight has worn you down
+- **Signs:** you can see their campfire, and the town criers in Goldshire and at Sentinel Hill tell where a band has made camp. Some days the bands are busier than on others
+- **They fight like players:** rogues come out of stealth with a stun and kick your casts, healers heal their friends, mages freeze you and blink away, and warriors charge and hamstring. Some of them run away when they are hurt
+- **Never in towns:** a band doesn't attack you in a town or an instance, while you are flying, or while you fight something else. Get far enough away and they give up
+- **Reward:** an invader carries money and a piece of gear for your level (sometimes blue), and often a potion, materials, a recipe, a class item such as poison, or Defias gear. A kill gives three times the usual XP. Lose, and it's a normal death
+
+## Dun Morogh
+- **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are
+- **Fog:** Dun Morogh and Coldridge Valley are no longer clear to the horizon. On a clear day you see about 400 yards, and at night about 250
+- **Coldridge Valley:** fewer mobs, they wander more, and about 1 in 5 are 2 or 3 levels higher. The Frostmane troll whelps west of Anvilmar are back in their small groups
+- **Trogg, Frostmane, and leper gnome camps** keep their own kind, as do the caves, Helm's Bed Lake, Gol'Bolar Quarry, Gnomeregan, Ironband's Compound, and Shimmer Ridge, but now and then one of them is 2 or 3 levels higher
+
+## Loch Modan
+- **Highland Yetis** are much bigger
+- **Large Loch Crocolisk**, the rare, is now **Keelbreaker**
+- **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are
+- **Trogg and kobold camps** keep their own kind, as do Stonesplinter Valley, Silver Stream Mine, and Mo'grosh Stronghold, but now and then one of them is 2 or 3 levels higher
+
+## Rares
+- Five rares with plain names have their own names now: **Longshanks** (was Strider Clutchmother, Darkshore), **Morgash the Red** (was Dragonmaw Battlemaster, Wetlands), **Stingtail** (was Pridewing Patriarch, Stonetalon), **Nestwarden Krala** (was Razormaw Matriarch, Wetlands), and **Moonbitten** (was Terrowulf Packlord, Ashenvale)
+
+## Weather
+- **More winter snow:** Elwynn Forest and Westfall get twice as much snow in winter. Stormwind City, Redridge, Duskwood, Loch Modan, Hillsbrad, Arathi, Silverpine, Tirisfal, Ashenvale, Darkshore, Stonetalon, Mulgore, and Thunder Bluff get more too. It is still light snow there, never deep enough to make you Snowbound
+
+# ================================================================================
 # v1.6 (12/20/2026)
 # ================================================================================
 
@@ -34,6 +64,7 @@
 - **Concoctions replace Murky Vials.** Eleven new brews drop from humanoids and treasure chests of level 10 and up, as often as the vials did. More kinds drop at levels 20, 30, and 40, and you can drink each kind at 5 levels below the first mobs that drop it (for example, from level 5 for the level 10 kinds). Each gives a strong effect, such as walking on water, for 10 or 15 minutes, and a side effect for the same time. The label says only what it's for
 - **Assay:** alchemists can Assay a sealed concoction to learn its side effect before drinking it. Everyone else finds out when they drink
 - **Drinking:** one concoction at a time, with no cooldown. A new one ends the old one. If you cancel either half, both end
+- **Rares:** a humanoid rare drops a concoction 25% of the time (was 10%)
 - **Murky Vials are gone**, also from bags, banks, and mail. Healing potions, mana potions, and elixirs come only from their usual sources again
 
 ## Curios
@@ -41,6 +72,7 @@
 - **Learned curios:** the Goblin Skyrocket, Paper Flying Machine Kit, Seed of the Ancients, Mote of Winter Air, Pressed Summer Flowers, Titan-Lens Spyglass, and Steel Gate Lodestone teach you their spell when you use them. It goes in the General tab of your spellbook, and the item is used up
 - **Bael'dun Fire Stout** and **Stoppered Tuskarr Tonic** stack to 20 and are used up when you drink them
 - **Removed:** curios that did nothing useful, or copied a class's own ability, are gone, also from bags and banks. Among them: the Siren's Pearl, Ogre's Skipping Stone, Smuggler's Signal Flare, Rune of the Earthen, and Bottled Storm Spark
+- **Chests and strongboxes** can now hold a Goblin Skyrocket or a Paper Flying Machine Kit, as well as Pressed Summer Flowers. Strongboxes hold a curio about half as often as before
 
 ## Weather
 - **Lightning** strikes a quarter as often, but hits harder: 30% of your maximum health (was 20%), and 13% to everyone within 8 yards of you (was 10%). The slow lasts 7 seconds (was 5)
