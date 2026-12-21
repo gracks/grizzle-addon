@@ -14,9 +14,9 @@ BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
 -- the others in color: Death, Peril, Victory, Treasure, Progression, Discovery, Friend.
 local TAGS = {
     [1]  = { "Death",       "ff4040", "8a0a28" },   -- death
-    [2]  = { "Progression", "ffff66", "4e4e4e" },   -- level gained
-    [3]  = { "Progression", "ffff66", "4e4e4e" },   -- level lost
-    [4]  = { "Progression", "ffff66", "4e4e4e" },   -- ability
+    [2]  = { "Progression", "ffff66", "393939" },   -- level gained
+    [3]  = { "Progression", "ffff66", "393939" },   -- level lost
+    [4]  = { "Progression", "ffff66", "393939" },   -- ability
     [5]  = { "Peril",       "ff8000", "8f4000" },   -- close call
     [6]  = { "Treasure",    "0070dd", "16348c" },   -- loot
     [7]  = { "Victory",     "a335ee", "52207c" },   -- rare killed
