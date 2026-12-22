@@ -4,7 +4,7 @@
 # v1.7 (not yet released)
 # ================================================================================
 
-## Invasions
+## Warbands
 - **Bands in Westfall:** bands of 1 to 4 Defias or Long Hunt fighters (level 10-20) now live in Westfall. They camp for a while, move on to another camp, and attack players they meet in the open. Usually 2 to 4 bands are out at a time
 - **The Defias Brotherhood** wants revenge and your purse. They follow you in plain sight, call out, and then attack. You can turn on them first, or shake them off
 - **The Long Hunt** are orc, troll, and tauren trophy seekers. They track you from far away, attack openly, and seldom run
@@ -25,8 +25,10 @@
 - **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. Elites are unchanged
 - **Camps and caves:** troggs, Frostmane trolls, and leper gnomes still keep to their own kind, but now and then one is 2 or 3 levels higher
 - **Coldridge Valley, new dangers:** Rockjaw Raiders and young snow leopards of level 5 and 6 now walk the valley away from Anvilmar, and they attack on sight. The Raiders are bigger than the other troggs
-- **Coldridge Valley, troggs and trolls:** they now attack on sight, Grik'nir the Cold too. Wolves and boars still leave you alone until you attack
-- **Coldridge Valley:** there are fewer mobs, and they wander more. About 1 in 5 are 2 or 3 levels higher. The Frostmane troll whelps west of Anvilmar are back in their small groups
+- **Coldridge Valley, trogg camps:** many of the troggs south of Anvilmar have gathered into two camps, each with a fire, stolen dwarven goods, and a Trogg Hoard
+- **Coldridge Valley, runaways:** Frostmane whelps and novices run when they are badly hurt, and they can bring friends back
+- **Coldridge Valley, troggs and trolls:** they now attack on sight, Grik'nir the Cold too, and notice you from as far away as mobs do elsewhere. Wolves and boars still leave you alone until you attack
+- **Coldridge Valley:** there are fewer mobs, and they wander more. About 1 in 5 are 1 to 3 levels higher, but never above level 5. The Frostmane troll whelps west of Anvilmar are back in their small groups
 - **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
 
 ## Duskwood
@@ -74,7 +76,7 @@
 ## Journal
 - **New look:** the journal is written on parchment, and each kind of entry has its own ink color
 - **Long journals** show all their entries. The oldest ones used to be cut off
-- **Invasions:** your journal names the Defias and Long Hunt fighters you meet ("Wick, a human rogue of the Defias Brotherhood"). Defeating one gets a line, and the line says so if that one had killed you before
+- **Warbands:** your journal names the Defias and Long Hunt fighters you meet ("Wick, a human rogue of the Defias Brotherhood"). Defeating one gets a line, and the line says so if that one had killed you before
 - **Better wording** for seeing a roamer, killing one, and being hit by lightning that arcs to you
 
 ## Interface
