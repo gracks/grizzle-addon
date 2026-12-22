@@ -63,7 +63,8 @@
 
 ## Items
 - **Bags:** every bag has 2 more slots. Quivers and ammo pouches keep their size
-- **Potion of Invisibility versus Undead:** a new potion that hides you from undead for 15 minutes. Any action or damage ends it, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. Rares, treasure map strongboxes, and invaders can also drop the potion
+- **Potion of Invisibility versus Undead:** a new potion that hides you from undead for 15 minutes. Any action or damage ends it, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. It can also drop
+- **More potions in the world:** creatures that drop healing and mana potions now also have a small chance to drop another potion or elixir, such as Swiftness or Invisibility. Chests have a somewhat better chance, and treasure map strongboxes always hold one. Rares and invaders can drop more kinds than before
 - **Invisibility potions:** Lesser Invisibility Potion lasts 5 minutes (was 15 seconds), and Invisibility Potion lasts 15 minutes (was 18 seconds). You can drink one every 2 minutes (was 10), at any level, and you still see creatures while you are invisible. Any action or damage ends the effect
 - **Gnawed Bone Fetish:** use it, and your weapon hits heal you for 15 seconds. You can use it once every 10 minutes. It used to heal 60 health each time you killed an enemy
 - **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
@@ -147,7 +148,7 @@
 
 ## Finds and Quests
 - **Robbing the dead** is twice as risky: they rise 30% of the time (was 15%), and 70% in Duskwood (was 35%). Most who rise are ghouls, and they claw their way out of the ground before they attack
-- **Remains in Duskwood** that rise at night now do it when you are close by, so you can see it happen
+- **Remains in Duskwood** rise at night more often (20%, was 5%), and they do it when you are close by, so you can see it happen
 - **Finds** (leads, letters, early finds, and burial leads) can't be shared with your party. When someone turns one in, the object they turned it in at comes back after 3 seconds (was 3 minutes), so a friend with the same find doesn't have to wait
 - **Trade crates** stay in your bags until you hand in their quest (accepting the quest took the crate)
 - **The Defias Brotherhood** quest (Westfall) is removed. The Red Silk Bandanas quest no longer needs it first
