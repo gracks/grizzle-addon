@@ -63,6 +63,7 @@
 - **Heavy steps:** the ground shakes when one of the biggest roamers walks near you. Big bears shake it only a little
 - **Scouring Dust Devil:** it roars like a tornado. Dust devils and other whirling air elementals no longer glow through the haze
 - **New names:** six rares have their own names now. They are **Keelbreaker** (was Large Loch Crocolisk, Loch Modan), **Longshanks** (was Strider Clutchmother, Darkshore), **Morgash the Red** (was Dragonmaw Battlemaster, Wetlands), **Nestwarden Krala** (was Razormaw Matriarch, Wetlands), **Stingtail** (was Pridewing Patriarch, Stonetalon), and **Moonbitten** (was Terrowulf Packlord, Ashenvale)
+- **Rare loot you can wear:** the gear picked for a rare now needs no more than the rare's own level. Greens used to need up to 5 levels more than the rare had. Rares of level 12 and lower drop greens only
 
 ## Weather
 - **More winter snow:** Elwynn Forest and Westfall get twice as much snow in winter. Stormwind City, Redridge, Duskwood, Loch Modan, Hillsbrad, Arathi, Silverpine, Tirisfal, Ashenvale, Darkshore, Stonetalon, Mulgore, and Thunder Bluff get more too. It is light snow, never deep enough to make you Snowbound
@@ -74,8 +75,18 @@
 ## Camps and Fire
 - **Fire burns:** every campfire and bonfire burns you while you stand in its flames, including the ones players build. Sitting beside a fire is safe. Each burn takes a share of your maximum health, and a bonfire takes more (it was a small, fixed amount)
 - **Rain puts out campfires:** rain that drenches you also puts out any fire a player built, and you can't light one in it. The fire lights again when the rain ends, with the time it had left. Build under a roof or in a cave to keep it burning
+- **Smoke:** a thin white smoke rises from every campfire a player builds outdoors. It is much shorter and fainter than the smoke over a warband's camp
 - **Warming Up** by a campfire takes 30 seconds (was 40)
 - **Basic Campfire:** the fire appears straight in front of you (was off to your left)
+
+## Rest
+- **Rested XP while you are away** builds at the same speed wherever you log out: about 15% of a level per day. That is twice as fast as an inn was, and 8 times as fast as the wild was
+- **More rested XP:** you can save up one full level of it (was three quarters), which takes about a week away
+- **Calm rest:** out of combat, you build rested XP a third as fast as before. An hour of it doubles the XP of about 10 kills of your level (was 30). In an inn it starts at once (was after 5 minutes)
+- **Inns:** sit anywhere in an inn for 30 seconds to get Warmth, the same buff a campfire gives. The buffs from bedrolls, stew pots, and other camp gear still need a campfire
+- **Warmth** is the new name of Campfire Warmth
+- **Bedroll:** it gives 2-5% attack and casting speed and 5-20 Spirit, depending on the bedroll. It no longer gives bonus XP from kills or faster rested XP. By a fire with a bedroll, calm rest still starts at once
+- **Camp gear tooltips** are shorter and say what you gain
 
 ## Death Wounds
 - **Twisted Ankle** (from a fatal fall): you move 10% slower. It no longer slows you after a jump or makes short falls hurt
@@ -91,6 +102,16 @@
 - **Gnawed Bone Fetish:** use it, and your weapon hits heal you for 15 seconds. You can use it once every 10 minutes. It used to heal 60 health each time you killed an enemy
 - **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
 - **Missing drops:** the Sewer Beast (Stormwind) drops its scales, fangs, and ham again, and Rabid Dire Wolves (Duskwood) drop Mutton Chops again
+- **Strongboxes:** Iron-bound and Reinforced Strongboxes, and the guardians of their caches, give gear that needs about 3 levels less
+- **Dungeon quest rewards:** a boss that drops the rewards of its old quest now drops one of them per kill (was all of them). The four Scarlet Monastery bosses drop two, a weapon and an off-hand or necklace (was all seven)
+- **Singe** (Redridge) always drops one of three items for her level. She no longer drops level 60 gear, or the documents for Warlord's Command
+- **Boss Tho'grun** (Badlands) no longer drops the rewards of Tremors of the Earth and Broken Alliances. Blacklash and Hematus can drop them now
+- **Warlord's Command:** Highlord Omokk, War Master Voone, and Overlord Wyrmthalak can drop its rewards
+- **Raids, Outland, and Northrend:** bosses and named enemies that dropped all of their quest rewards on every kill now drop one. Those with six or more drop two: one for fighters and one for casters
+- **Old quest rewards:** some enemies whose quests are gone drop those quests' rewards about three times as often, such as the yetis in Hillsbrad and Feralas, the Burning Blade in Durotar, and the ravasaurs in Un'Goro
+- **Dungeon trash:** Deviate Vipers and Twilight Acolytes no longer drop a quest reward on every kill
+- **Stalvan** (Duskwood) no longer drops the Ring or the Crescent of Forlorn Spirits. They are still the rewards of his quest, The Legend of Stalvan
+- **Chests and finds:** some chests, the Waterlogged Satchels of level 20-29 murlocs, and the Grave-cold Caches at haunted camps give less gear that needs a higher level than yours
 
 ## Journal
 - **New look:** the journal is written on parchment, and each kind of entry has its own ink color
