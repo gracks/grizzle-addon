@@ -8,53 +8,47 @@
 - **Bands in Westfall:** bands of 1 to 4 Defias or Long Hunt fighters (level 10-20) now live in Westfall. They camp for a while, move on to another camp, and attack players they meet in the open. Usually 2 to 4 bands are out at a time
 - **The Defias Brotherhood** wants revenge and your purse. They follow you in plain sight, call out, and then attack. You can turn on them first, or shake them off
 - **The Long Hunt** are orc, troll, and tauren trophy seekers. They track you from far away, attack openly, and seldom run
-- **Finding them:** smoke rises over every camp and can be seen from 400 yards. The town criers in Goldshire and at Sentinel Hill also tell where a band has made camp
-- **Whom they attack:** a band goes after players who are about as strong as it is, or somewhat stronger. It leaves much weaker and much stronger players alone unless they come close
 - **They fight like players:** rogues stun you from stealth, mages freeze you and blink away, healers heal their friends, and warriors charge. A hurt one may run, recover, and come back to the fight
+- **Whom they attack:** a band goes after players who are about as strong as it is, or somewhat stronger. It leaves much weaker and much stronger players alone unless they come close
 - **Getting away:** they don't attack you in towns, in instances, or while you fly. Get far enough away, and they give up
-- **Revenge:** a band that kills you goes back to its camp and stays there for at least 15 minutes, or about an hour if it robbed you. Follow the blood trail from where you fell, then look for the smoke
-- **Thieves:** if a Defias band kills you, one of them takes 30% of your money and tears pages from your journal, which hold 5% of a level. Kill the thief to get them back: the money is on the body, and reading the Torn Journal Pages gives the experience. Another player's money is yours to keep, and their pages are worth half as much to you, or less
-- **Gloating:** a few minutes after a robbery, the thief whispers to you, and may let slip where they are camped. They also yell when they see you again
 - **Rewards:** each one you kill gives three times the usual XP, about ten times the usual money, and a piece of gear near its level. Many also carry potions, materials, or recipes
+- **Thieves:** if a Defias band kills you, one of them takes 30% of your money and tears pages from your journal, which hold 5% of a level. Kill the thief to get them back: the money is on the body, and reading the Torn Journal Pages gives the experience. Another player's money is yours to keep, and their pages are worth half as much to you, or less
+- **Finding them:** smoke rises over every camp and can be seen from 400 yards. The town criers in Goldshire and at Sentinel Hill also tell where a band has made camp
+- **Revenge:** a band that kills you goes back to its camp and stays there for at least 15 minutes, or about an hour if it robbed you. Follow the blood trail from where you fell, then look for the smoke. A thief also whispers to you a few minutes after the robbery, and may let slip where they are camped
 
-## Classes
-- **Mana costs:** most spells that use mana cost more, closer to what they cost in Classic. The change is biggest at low level: rank 1 Fireball costs 20 mana instead of 8. Lightning Shield is no longer free. Tooltips show the new costs
-- **Undead see through invisibility:** the Mage's Invisibility and invisibility potions no longer hide you from undead. Stealth still does
-- **Priest:** new spell, Invisibility versus Undead, from the trainer at level 16. It hides you or a party member from undead for up to 10 minutes. Everything else still sees you. You can cast it only out of combat
-- **Mage:** Invisibility is now a 3-second channel. If you or your target takes damage during the channel, the spell fails
-- **Mage and Priest:** casting an invisibility spell ends your own invisibility, so hide your friends first and yourself last
+## Mana Costs
+- **Most spells that use mana cost more,** closer to what they cost in Classic. The change is biggest at low level: rank 1 Fireball costs 20 mana instead of 8. Lightning Shield is no longer free. Tooltips show the new costs
 
-## Dun Morogh
-- **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. Elites are unchanged
-- **Camps and caves:** troggs, Frostmane trolls, and leper gnomes still keep to their own kind, but now and then one is 2 or 3 levels higher
-- **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
+## Rest and Rested XP
+- **Rested XP while you are away** builds at the same speed wherever you log out: about 15% of a level per day. That is twice as fast as an inn was, and 8 times as fast as the wild was. You can save up one full level (was three quarters)
+- **Calm rest:** out of combat, you build rested XP a third as fast as before. An hour of it doubles the XP of about 10 kills of your level (was 30). In an inn it starts at once (was after 5 minutes)
+- **Inns:** sit anywhere in an inn for 30 seconds to get Warmth (was Campfire Warmth), the same buff a campfire gives. The buffs from bedrolls, stew pots, and other camp gear still need a campfire
+- **Bedroll:** it gives 2-5% attack and casting speed and 5-20 Spirit, depending on the bedroll. It no longer gives bonus XP from kills or faster rested XP. By a fire with a bedroll, calm rest still starts at once
+
+## Campfires
+- **Rain puts out campfires:** rain that drenches you also puts out any fire a player built, and you can't light one in it. The fire lights again when the rain ends, with the time it had left. Build under a roof or in a cave to keep it burning
+- **Fire burns:** every campfire and bonfire burns you while you stand in its flames, including the ones players build. Sitting beside a fire is safe. Each burn takes a share of your maximum health, and a bonfire takes more (it was a small, fixed amount)
+- **Warming Up** by a campfire takes 30 seconds (was 40)
+- **Building one:** the fire appears straight in front of you (was off to your left). Outdoors, a thin white smoke rises from it, much shorter and fainter than the smoke over a warband's camp
 
 ## Coldridge Valley
 - **Troggs and trolls** attack on sight, and they notice you from as far away as mobs do elsewhere. Wolves and boars still leave you alone until you attack
 - **New dangers:** Rockjaw Raiders and young snow leopards of level 5 and 6 walk the valley away from Anvilmar, and they attack on sight. The Raiders are bigger than the other troggs
-- **Mobs:** there are fewer, and they wander more. About 1 in 5 are 1 to 3 levels higher, but never above level 5
-- **Trogg camps:** many of the troggs south of Anvilmar have gathered into two camps, each with a fire, stolen dwarven goods, and a Trogg Hoard
-- **Frostmane trolls:** the whelps west of Anvilmar are back in their small groups. Whelps and novices run when they are badly hurt, and they can bring friends back
-- **The troll cave** has fewer trolls, and some of them now walk around. Watch them to choose when to pull
-- **Grik'nir** (was Grik'nir the Cold) is level 6 and tougher, and he carries a stone hammer
 - **New quest, Wanted: Grik'nir:** from level 4, on a poster below Anvilmar's gate or from Grelin Whitebeard. You can also kill Grik'nir first: he always drops the journal that starts the quest. The reward is one of four new Coldridge weapons
+- **Grik'nir** (was Grik'nir the Cold) is level 6 and tougher, and he carries a stone hammer
+- **Trogg camps:** many of the troggs south of Anvilmar have gathered into two camps, each with a fire, stolen dwarven goods, and a Trogg Hoard
+- **Frostmane trolls:** the whelps west of Anvilmar are back in their small groups. Whelps and novices run when they are badly hurt, and they can bring friends back. The troll cave has fewer trolls, and some of them now walk around
+- **Mobs:** there are fewer, and they wander more. About 1 in 5 are 1 to 3 levels higher, but never above level 5
 
-## Duskwood
-- **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. There are slightly fewer in the open woods. Elites are unchanged
-- **Graveyards:** the dead of Raven Hill Cemetery and Tranquil Gardens are mixed too, so expect a stronger one among them
-- **Camps and caves:** worgen, Defias, and ogres in their camps still keep to their own kind, but now and then one is 2 or 3 levels higher
-
-## Loch Modan
-- **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. Elites are unchanged
-- **Camps and caves:** troggs, kobolds, and ogres still keep to their own kind, but now and then one is 2 or 3 levels higher
+## Dun Morogh, Loch Modan, and Duskwood
+- **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. That includes the dead in Duskwood's graveyards. Elites are unchanged, and Duskwood's open woods have slightly fewer mobs
+- **Camps and caves:** troggs, trolls, leper gnomes, kobolds, ogres, worgen, and Defias still keep to their own kind, but now and then one is 2 or 3 levels higher
 
 ## Mobs
-- **Sitting:** a melee attack makes you stand up again. Before, you stayed seated, and every hit was a critical hit
-- **Gray mobs** leave you alone even while you sit near them. Sitting down used to draw their attention
-- **Runners:** more kinds of humanoids and beasts run away when they are badly hurt, such as Mangy Wolves in Elwynn. The Mosshide gnolls of the Wetlands now run like the others
 - **Rain, sand, and night** hide you less than before. Rain shortens the distance at which mobs notice you by 15% (was 30%), blowing sand by 20% (was 25%), and night by 10% (was 25%). Snow stays at 20%
-- **Big mobs** notice you from the edge of their body, not from its center, so a huge roamer sees you sooner
-- **Longest range:** no mob notices you from farther than 35 yards (was 45)
+- **Big mobs** notice you from the edge of their body, not from its center, so a huge roamer sees you sooner. No mob notices you from farther than 35 yards (was 45)
+- **Sitting:** a melee attack makes you stand up again. Before, you stayed seated, and every hit was a critical hit. Gray mobs now leave you alone even while you sit near them
+- **Runners:** more kinds of humanoids and beasts run away when they are badly hurt, such as Mangy Wolves in Elwynn and the Mosshide gnolls of the Wetlands
 - **Chases:** a creature that chases a slow or hurt creature no longer flickers in place. It runs along behind it
 
 ## Roamers and Rares
@@ -63,64 +57,45 @@
 - **Heavy steps:** the ground shakes when one of the biggest roamers walks near you. Big bears shake it only a little
 - **Scouring Dust Devil:** it roars like a tornado. Dust devils and other whirling air elementals no longer glow through the haze
 - **New names:** six rares have their own names now. They are **Keelbreaker** (was Large Loch Crocolisk, Loch Modan), **Longshanks** (was Strider Clutchmother, Darkshore), **Morgash the Red** (was Dragonmaw Battlemaster, Wetlands), **Nestwarden Krala** (was Razormaw Matriarch, Wetlands), **Stingtail** (was Pridewing Patriarch, Stonetalon), and **Moonbitten** (was Terrowulf Packlord, Ashenvale)
-- **Rare loot you can wear:** the gear picked for a rare now needs no more than the rare's own level. Greens used to need up to 5 levels more than the rare had. Rares of level 12 and lower drop greens only
 
-## Weather
-- **More winter snow:** Elwynn Forest and Westfall get twice as much snow in winter. Stormwind City, Redridge, Duskwood, Loch Modan, Hillsbrad, Arathi, Silverpine, Tirisfal, Ashenvale, Darkshore, Stonetalon, Mulgore, and Thunder Bluff get more too. It is light snow, never deep enough to make you Snowbound
-
-## Remains
+## Death and Remains
 - **Robbing the dead** is twice as risky: they rise 30% of the time (was 15%), and 70% in Duskwood (was 35%). Most who rise are ghouls, and they claw their way out of the ground before they attack
 - **Remains in Duskwood** rise at night more often (20%, was 5%), and they do it when you are close by, so you can see it happen
-
-## Camps and Fire
-- **Fire burns:** every campfire and bonfire burns you while you stand in its flames, including the ones players build. Sitting beside a fire is safe. Each burn takes a share of your maximum health, and a bonfire takes more (it was a small, fixed amount)
-- **Rain puts out campfires:** rain that drenches you also puts out any fire a player built, and you can't light one in it. The fire lights again when the rain ends, with the time it had left. Build under a roof or in a cave to keep it burning
-- **Smoke:** a thin white smoke rises from every campfire a player builds outdoors. It is much shorter and fainter than the smoke over a warband's camp
-- **Warming Up** by a campfire takes 30 seconds (was 40)
-- **Basic Campfire:** the fire appears straight in front of you (was off to your left)
-
-## Rest
-- **Rested XP while you are away** builds at the same speed wherever you log out: about 15% of a level per day. That is twice as fast as an inn was, and 8 times as fast as the wild was
-- **More rested XP:** you can save up one full level of it (was three quarters), which takes about a week away
-- **Calm rest:** out of combat, you build rested XP a third as fast as before. An hour of it doubles the XP of about 10 kills of your level (was 30). In an inn it starts at once (was after 5 minutes)
-- **Inns:** sit anywhere in an inn for 30 seconds to get Warmth, the same buff a campfire gives. The buffs from bedrolls, stew pots, and other camp gear still need a campfire
-- **Warmth** is the new name of Campfire Warmth
-- **Bedroll:** it gives 2-5% attack and casting speed and 5-20 Spirit, depending on the bedroll. It no longer gives bonus XP from kills or faster rested XP. By a fire with a bedroll, calm rest still starts at once
-- **Camp gear tooltips** are shorter and say what you gain
-
-## Death Wounds
 - **Twisted Ankle** (from a fatal fall): you move 10% slower. It no longer slows you after a jump or makes short falls hurt
 - **Raw Burns** (from a death by fire): fire deals 15% more damage to you (was 10%)
 
+## Snow and Fog
+- **More winter snow:** Elwynn Forest and Westfall get twice as much snow in winter. Stormwind City, Redridge, Duskwood, Loch Modan, Hillsbrad, Arathi, Silverpine, Tirisfal, Ashenvale, Darkshore, Stonetalon, Mulgore, and Thunder Bluff get more too. It is light snow, never deep enough to make you Snowbound
+- **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
+
+## Invisibility
+- **Undead see through it:** the Mage's Invisibility and the usual invisibility potions no longer hide you from undead. Stealth still does
+- **Priest:** new spell, Invisibility versus Undead, from the trainer at level 16. It hides you or a party member from undead for up to 10 minutes. Everything else still sees you. You can cast it only out of combat
+- **Potion of Invisibility versus Undead:** a new potion that hides you from undead for 15 minutes. Any action or damage ends it, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. It can also drop
+- **Invisibility potions:** Lesser Invisibility Potion lasts 5 minutes (was 15 seconds), and Invisibility Potion lasts 15 minutes (was 18 seconds). You can drink one every 2 minutes (was 10), at any level, and you still see creatures while you are invisible. Any action or damage ends the effect
+- **Mage:** Invisibility is now a 3-second channel. If you or your target takes damage during the channel, the spell fails
+- **Mage and Priest:** casting an invisibility spell ends your own invisibility, so hide your friends first and yourself last
+
 ## Items
 - **Bags:** every bag has 2 more slots. Quivers and ammo pouches keep their size
-- **Levitation Concoction:** a new concoction from level 30 enemies and chests. You levitate over water and fall slowly for 15 minutes, and damage doesn't end it. It has a side effect, like the others
-- **Elixir of Levitation retired:** alchemists can no longer make it, and its recipe no longer drops. Any you still have work as before
-- **Potion of Invisibility versus Undead:** a new potion that hides you from undead for 15 minutes. Any action or damage ends it, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. It can also drop
 - **More potions in the world:** creatures that drop healing and mana potions now also have a small chance to drop another potion or elixir, such as Swiftness or Invisibility. Chests have a somewhat better chance, and treasure map strongboxes always hold one. Rares and warband fighters can drop more kinds than before
-- **Invisibility potions:** Lesser Invisibility Potion lasts 5 minutes (was 15 seconds), and Invisibility Potion lasts 15 minutes (was 18 seconds). You can drink one every 2 minutes (was 10), at any level, and you still see creatures while you are invisible. Any action or damage ends the effect
+- **Levitation Concoction:** a new concoction from level 30 enemies and chests. You levitate over water and fall slowly for 15 minutes, and damage doesn't end it. It has a side effect, like the others. It replaces the Elixir of Levitation, which alchemists can no longer make. Any elixirs you still have work as before
 - **Gnawed Bone Fetish:** use it, and your weapon hits heal you for 15 seconds. You can use it once every 10 minutes. It used to heal 60 health each time you killed an enemy
 - **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
-- **Missing drops:** the Sewer Beast (Stormwind) drops its scales, fangs, and ham again, and Rabid Dire Wolves (Duskwood) drop Mutton Chops again
-- **Strongboxes:** Iron-bound and Reinforced Strongboxes, and the guardians of their caches, give gear that needs about 3 levels less
-- **Dungeon quest rewards:** a boss that drops the rewards of its old quest now drops one of them per kill (was all of them). The four Scarlet Monastery bosses drop two, a weapon and an off-hand or necklace (was all seven)
-- **Singe** (Redridge) always drops one of three items for her level. She no longer drops level 60 gear, or the documents for Warlord's Command
-- **Boss Tho'grun** (Badlands) no longer drops the rewards of Tremors of the Earth and Broken Alliances. Blacklash and Hematus can drop them now
-- **Warlord's Command:** Highlord Omokk, War Master Voone, and Overlord Wyrmthalak can drop its rewards
-- **Raids, Outland, and Northrend:** bosses and named enemies that dropped all of their quest rewards on every kill now drop one. Those with six or more drop two: one for fighters and one for casters
+
+## Loot
+- **Gear you can wear when you find it:** gear from rares needs no more than the rare's own level (greens needed up to 5 more), and rares of level 12 and lower drop greens only. Treasure map strongboxes and their guardians give gear that needs about 3 levels less. Some chests, murloc satchels, and Grave-cold Caches also give less gear above your level
+- **Bosses with quest rewards:** a boss that dropped all the rewards of its old quests on every kill now drops one. The four Scarlet Monastery bosses drop two, a weapon and an off-hand or necklace. In raids, Outland, and Northrend, those with six or more rewards also drop two: one for fighters and one for casters
 - **Old quest rewards:** some enemies whose quests are gone drop those quests' rewards about three times as often, such as the yetis in Hillsbrad and Feralas, the Burning Blade in Durotar, and the ravasaurs in Un'Goro
-- **Dungeon trash:** Deviate Vipers and Twilight Acolytes no longer drop a quest reward on every kill
-- **Stalvan** (Duskwood) no longer drops the Ring or the Crescent of Forlorn Spirits. They are still the rewards of his quest, The Legend of Stalvan
-- **Chests and finds:** some chests, the Waterlogged Satchels of level 20-29 murlocs, and the Grave-cold Caches at haunted camps give less gear that needs a higher level than yours
+- **Moved rewards:** Highlord Omokk, War Master Voone, and Overlord Wyrmthalak can drop the rewards of Warlord's Command. Blacklash and Hematus (Badlands) can drop those of Tremors of the Earth and Broken Alliances, and Boss Tho'grun no longer does
+- **Singe** (Redridge) always drops one of three items for her level. She no longer drops level 60 gear, or the documents for Warlord's Command
+- **Fewer rewards:** Deviate Vipers and Twilight Acolytes no longer drop a quest reward on every kill. Stalvan (Duskwood) no longer drops the Ring or the Crescent of Forlorn Spirits, which his quest still gives
+- **Missing drops:** the Sewer Beast (Stormwind) drops its scales, fangs, and ham again, and Rabid Dire Wolves (Duskwood) drop Mutton Chops again
 
-## Journal
-- **New look:** the journal is written on parchment, and each kind of entry has its own ink color
-- **Long journals** show all their entries. The oldest ones used to be cut off
-- **Warbands:** your journal names the Defias and Long Hunt fighters you meet ("Wick, a human rogue of the Defias Brotherhood"). Defeating one gets a line, and the line says so if that one had killed you before
-- **Better wording** for seeing a roamer, killing one, and being hit by lightning that arcs to you
-
-## Interface
+## Journal and Interface
 - **Surnames:** from level 20, your character can have a surname, shown over your head as a title. Ask the server's owner for the one you want
+- **Journal:** it is written on parchment, and each kind of entry has its own ink color. Long journals show all their entries (the oldest ones used to be cut off)
+- **Warbands in the journal:** it names the Defias and Long Hunt fighters you meet ("Wick, a human rogue of the Defias Brotherhood"). Defeating one gets a line, and the line says so if that one had killed you before. It also records what a thief stole from you, and what you got back
 - **Combat log:** it shows only what happens within 50 yards of you (was 100)
 - **Party on the compass:** a party member's arrow hides only when they are within 11 yards of you (was 28)
 
