@@ -29,10 +29,10 @@
 - **Coldridge Valley, new dangers:** Rockjaw Raiders and young snow leopards of level 5 and 6 now walk the valley away from Anvilmar, and they attack on sight. The Raiders are bigger than the other troggs
 - **Coldridge Valley, trogg camps:** many of the troggs south of Anvilmar have gathered into two camps, each with a fire, stolen dwarven goods, and a Trogg Hoard
 - **Coldridge Valley, runaways:** Frostmane whelps and novices run when they are badly hurt, and they can bring friends back
-- **Grik'nir the Cold** is now level 6 and tougher, and carries a stone hammer
+- **Grik'nir the Cold** is now just Grik'nir. He is level 6 and tougher, and carries a stone hammer
 - **Coldridge Valley's troll cave** has fewer trolls, and some of them now walk around. Watch them to choose when to pull
-- **New quest, Wanted: Grik'nir the Cold:** from level 4, on a poster below Anvilmar's gate or from Grelin Whitebeard. You can also kill Grik'nir first: he always drops the journal that starts the quest. The reward is one of four new Coldridge weapons
-- **Coldridge Valley, troggs and trolls:** they now attack on sight, Grik'nir the Cold too, and notice you from as far away as mobs do elsewhere. Wolves and boars still leave you alone until you attack
+- **New quest, Wanted: Grik'nir:** from level 4, on a poster below Anvilmar's gate or from Grelin Whitebeard. You can also kill Grik'nir first: he always drops the journal that starts the quest. The reward is one of four new Coldridge weapons
+- **Coldridge Valley, troggs and trolls:** they now attack on sight, Grik'nir too, and notice you from as far away as mobs do elsewhere. Wolves and boars still leave you alone until you attack
 - **Coldridge Valley:** there are fewer mobs, and they wander more. About 1 in 5 are 1 to 3 levels higher, but never above level 5. The Frostmane troll whelps west of Anvilmar are back in their small groups
 - **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
 
@@ -49,6 +49,7 @@
 - **Rain, sand, and night** hide you less than before. Rain shortens the distance at which mobs notice you by 15% (was 30%), blowing sand by 20% (was 25%), and night by 10% (was 25%). Snow stays at 20%
 - **Big mobs** notice you from the edge of their body, not from its center, so a huge roamer sees you sooner
 - **Longest range:** no mob notices you from farther than 35 yards (was 45)
+- **Chases:** a creature that chases a slow or hurt creature no longer flickers in place. It runs along behind it
 
 ## Roamers and Rares
 - **Giants:** a Lumbering Hill Giant (level 38-39) walks Darrow Hill in Hillsbrad, and two Weathered Mountain Giants (level 48-49) walk Arathi, day and night
