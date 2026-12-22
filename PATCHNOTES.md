@@ -124,6 +124,8 @@
 - **Assay:** alchemists can Assay a sealed concoction to learn its side effect before drinking it. Everyone else finds out when they drink
 - **Drinking:** one concoction at a time, with no cooldown. A new one ends the old one. If you cancel either half, both end
 - **Rares:** a humanoid rare drops a concoction 25% of the time (was 10%)
+- **New: Levitation Concoction,** from level 30 enemies and chests. You levitate over water and fall slowly for 15 minutes, and damage doesn't end it. It has a side effect, like the others
+- **Elixir of Levitation retired:** alchemists can no longer make it, and its recipe no longer drops. Any you still have work as before
 - **Murky Vials are gone**, also from bags, banks, and mail. Healing potions, mana potions, and elixirs come only from their usual sources again
 
 ## Curios
