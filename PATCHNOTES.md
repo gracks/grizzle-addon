@@ -12,11 +12,12 @@
 - **Whom they attack:** a band goes after players who are about as strong as it is, or somewhat stronger. It leaves much weaker and much stronger players alone unless they come close
 - **They fight like players:** rogues stun you from stealth, mages freeze you and blink away, healers heal their friends, and warriors charge. A hurt one may run, recover, and come back to the fight
 - **Getting away:** they don't attack you in towns, in instances, or while you fly. Get far enough away, and they give up
-- **Revenge:** a band that kills you goes back to its camp and stays there for at least 15 minutes. Follow the blood trail from where you fell, then look for the smoke
+- **Revenge:** a band that kills you goes back to its camp and stays there for at least 15 minutes, or about an hour if it robbed you. Follow the blood trail from where you fell, then look for the smoke
+- **Thieves:** if a Defias band kills you, one of them takes 30% of your money and tears pages from your journal, which hold 5% of a level. Kill the thief to get them back: the money is on the body, and reading the Torn Journal Pages gives the experience. Another player's money is yours to keep, and their pages are worth half as much to you, or less
 - **Rewards:** each one you kill gives three times the usual XP, about ten times the usual money, and a piece of gear near its level. Many also carry potions, materials, or recipes
 
 ## Classes
-- **Mana costs:** most spells that use mana cost more, closer to what they cost in Classic. The change is biggest at low level: rank 1 Fireball costs 20 mana instead of 8. Tooltips show the new costs.
+- **Mana costs:** most spells that use mana cost more, closer to what they cost in Classic. The change is biggest at low level: rank 1 Fireball costs 20 mana instead of 8. Lightning Shield is no longer free. Tooltips show the new costs.
 - **Undead see through invisibility:** the Mage's Invisibility and invisibility potions no longer hide you from undead. Stealth still does
 - **Priest:** new spell, Invisibility versus Undead, from the trainer at level 16. It hides you or a party member from undead for up to 10 minutes. Everything else still sees you. You can cast it only out of combat
 - **Mage:** Invisibility is now a 3-second channel. If you or your target takes damage during the channel, the spell fails
@@ -28,7 +29,8 @@
 - **Coldridge Valley, new dangers:** Rockjaw Raiders and young snow leopards of level 5 and 6 now walk the valley away from Anvilmar, and they attack on sight. The Raiders are bigger than the other troggs
 - **Coldridge Valley, trogg camps:** many of the troggs south of Anvilmar have gathered into two camps, each with a fire, stolen dwarven goods, and a Trogg Hoard
 - **Coldridge Valley, runaways:** Frostmane whelps and novices run when they are badly hurt, and they can bring friends back
-- **Grik'nir the Cold** is now level 6 and tougher
+- **Grik'nir the Cold** is now level 6 and tougher, and carries a stone hammer
+- **Coldridge Valley's troll cave** has fewer trolls, and some of them now walk around. Watch them to choose when to pull
 - **New quest, Wanted: Grik'nir the Cold:** from level 4, on a poster below Anvilmar's gate or from Grelin Whitebeard. You can also kill Grik'nir first: he always drops the journal that starts the quest. The reward is one of four new Coldridge weapons
 - **Coldridge Valley, troggs and trolls:** they now attack on sight, Grik'nir the Cold too, and notice you from as far away as mobs do elsewhere. Wolves and boars still leave you alone until you attack
 - **Coldridge Valley:** there are fewer mobs, and they wander more. About 1 in 5 are 1 to 3 levels higher, but never above level 5. The Frostmane troll whelps west of Anvilmar are back in their small groups
