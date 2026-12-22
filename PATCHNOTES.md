@@ -27,6 +27,7 @@
 - **Coldridge Valley, new dangers:** Rockjaw Raiders and young snow leopards of level 5 and 6 now walk the valley away from Anvilmar, and they attack on sight. The Raiders are bigger than the other troggs
 - **Coldridge Valley, trogg camps:** many of the troggs south of Anvilmar have gathered into two camps, each with a fire, stolen dwarven goods, and a Trogg Hoard
 - **Coldridge Valley, runaways:** Frostmane whelps and novices run when they are badly hurt, and they can bring friends back
+- **Grik'nir the Cold** is now level 6 and tougher
 - **Coldridge Valley, troggs and trolls:** they now attack on sight, Grik'nir the Cold too, and notice you from as far away as mobs do elsewhere. Wolves and boars still leave you alone until you attack
 - **Coldridge Valley:** there are fewer mobs, and they wander more. About 1 in 5 are 1 to 3 levels higher, but never above level 5. The Frostmane troll whelps west of Anvilmar are back in their small groups
 - **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
