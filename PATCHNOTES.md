@@ -16,6 +16,7 @@
 - **Rewards:** each one you kill gives three times the usual XP, about ten times the usual money, and a piece of gear near its level. Many also carry potions, materials, or recipes
 
 ## Classes
+- **Mana costs:** most spells that use mana cost more, closer to what they cost in Classic. The change is biggest at low level: rank 1 Fireball costs 20 mana instead of 8. Tooltips show the new costs.
 - **Undead see through invisibility:** the Mage's Invisibility and invisibility potions no longer hide you from undead. Stealth still does
 - **Priest:** new spell, Invisibility versus Undead, from the trainer at level 16. It hides you or a party member from undead for up to 10 minutes. Everything else still sees you. You can cast it only out of combat
 - **Mage:** Invisibility is now a 3-second channel. If you or your target takes damage during the channel, the spell fails
@@ -28,6 +29,7 @@
 - **Coldridge Valley, trogg camps:** many of the troggs south of Anvilmar have gathered into two camps, each with a fire, stolen dwarven goods, and a Trogg Hoard
 - **Coldridge Valley, runaways:** Frostmane whelps and novices run when they are badly hurt, and they can bring friends back
 - **Grik'nir the Cold** is now level 6 and tougher
+- **New quest, Wanted: Grik'nir the Cold:** from level 4, on a poster below Anvilmar's gate or from Grelin Whitebeard. You can also kill Grik'nir first: he always drops the journal that starts the quest. The reward is one of four new Coldridge weapons
 - **Coldridge Valley, troggs and trolls:** they now attack on sight, Grik'nir the Cold too, and notice you from as far away as mobs do elsewhere. Wolves and boars still leave you alone until you attack
 - **Coldridge Valley:** there are fewer mobs, and they wander more. About 1 in 5 are 1 to 3 levels higher, but never above level 5. The Frostmane troll whelps west of Anvilmar are back in their small groups
 - **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
