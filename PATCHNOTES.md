@@ -57,7 +57,7 @@
 
 ## Items
 - **Bags:** every bag has 2 more slots. Quivers and ammo pouches keep their size
-- **Potion of Invisibility versus Undead:** a new potion that hides you from undead for up to 5 minutes. It needs level 15, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. Rares, treasure map strongboxes, and invaders can also drop the potion
+- **Potion of Invisibility versus Undead:** a new potion that hides you from undead for 15 minutes. Any action or damage ends it, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. Rares, treasure map strongboxes, and invaders can also drop the potion
 - **Gnawed Bone Fetish:** use it, and your weapon hits heal you for 15 seconds. You can use it once every 10 minutes. It used to heal 60 health each time you killed an enemy
 - **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
 
