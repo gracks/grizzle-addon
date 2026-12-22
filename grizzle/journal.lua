@@ -116,15 +116,40 @@ local content = CreateFrame("Frame", nil, scroll);
 content:SetSize(350, 10);
 scroll:SetScrollChild(content);
 
-local text = content:CreateFontString(nil, "OVERLAY", "GameFontHighlight");
-text:SetPoint("TOPLEFT");
-text:SetWidth(350);
-text:SetJustifyH("LEFT");
-text:SetJustifyV("TOP");
-text:SetSpacing(3);
-if parchment then
-    text:SetTextColor(INK[1], INK[2], INK[3]);
-    text:SetShadowOffset(0, 0);
+-- the entries, in blocks one below the other: the client cuts a single font string off at about 8190 characters
+local BLOCK_CHARS = 4000;
+local LINE_GAP = 3;
+local blocks = {};
+local function Block(i)
+    if not blocks[i] then
+        local text = content:CreateFontString(nil, "OVERLAY", "GameFontHighlight");
+        text:SetWidth(350);
+        text:SetJustifyH("LEFT");
+        text:SetJustifyV("TOP");
+        text:SetSpacing(LINE_GAP);
+        if parchment then
+            text:SetTextColor(INK[1], INK[2], INK[3]);
+            text:SetShadowOffset(0, 0);
+        end
+        blocks[i] = text;
+    end
+    return blocks[i];
+end
+
+local function ShowBlocks(texts)
+    local height = 0;
+    for i, t in ipairs(texts) do
+        local block = Block(i);
+        block:SetPoint("TOPLEFT", 0, -height);
+        block:SetText(t);
+        block:Show();
+        height = height + block:GetStringHeight() + LINE_GAP;
+    end
+    for i = #texts + 1, #blocks do
+        blocks[i]:Hide();
+    end
+    content:SetHeight(height + 4);
+    scroll:UpdateScrollChildRect();
 end
 
 local older = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate");
@@ -133,7 +158,9 @@ older:SetPoint("BOTTOM", 0, 18);
 older:SetText("Older entries");
 
 local function Render()
-    local lines = {};
+    local texts = {};   -- full blocks
+    local lines = {};   -- the block being filled
+    local chars = 0;
     local lastDay;
     for _, id in ipairs(order) do
         local e = entries[id];
@@ -146,18 +173,22 @@ local function Render()
             lastDay = day;
         end
         local tag = TAGS[e.type] or OTHER_TAG;
-        if parchment then
-            tinsert(lines, "|cff" .. tag[3] .. "[" .. tag[1] .. "]|r " .. e.text);
-        else
-            tinsert(lines, "|cff" .. tag[2] .. "[" .. tag[1] .. "]|r " .. e.text);
+        local line = "|cff" .. (parchment and tag[3] or tag[2]) .. "[" .. tag[1] .. "]|r " .. e.text;
+        tinsert(lines, line);
+        chars = chars + #line;
+        if chars > BLOCK_CHARS then
+            tinsert(texts, table.concat(lines, "\n"));
+            lines = {};
+            chars = 0;
         end
     end
-    if #lines == 0 then
+    if #order == 0 then
         lines[1] = waiting and "..." or "The pages are empty.";
     end
-    text:SetText(table.concat(lines, "\n"));
-    content:SetHeight(text:GetStringHeight() + 4);
-    scroll:UpdateScrollChildRect();
+    if #lines > 0 then
+        tinsert(texts, table.concat(lines, "\n"));
+    end
+    ShowBlocks(texts);
     if more and not waiting then
         older:Enable();
     else
