@@ -325,13 +325,85 @@ local function IsHiddenMarkerEvent(...)
         or (WEATHER_MARKERS[spellId] and bit.band(dstFlags or 0, COMBATLOG_OBJECT_TYPE_PLAYER) == 0);
 end
 
+-- Far fights: the server sends spell damage and heals only within CombatLog.Range, but the client writes the cast and
+-- aura lines itself, from the packets that draw the spells, out to view distance. Those lines show only for the player's
+-- side (own, group, their pets), the target or focus, and units known to be near: a hit or heal line named them in the
+-- last minute or two, and no far swing since. Dodged, parried and missed spells follow the same rule and are no proof
+-- of being near: the client may make them from the cast packet.
+-- Swings come from view distance too, for their animation. The server marks the far ones with an impossible overkill
+-- (Unit::SendAttackStateUpdate); a missed swing has no overkill to mark, so it shows only for the player and near units.
+-- A marked hit also ends both fighters' time as near units, so their misses and casts stop with their hits.
+local FAR_SWING_OVERKILL = 900000001;
+local NEAR_LOG_EVENTS = {
+    SWING_DAMAGE = true, RANGE_DAMAGE = true, SPELL_DAMAGE = true, SPELL_HEAL = true,
+    SPELL_PERIODIC_DAMAGE = true, SPELL_PERIODIC_HEAL = true,
+};
+-- besides SPELL_AURA_*
+local FAR_SPELL_EVENTS = {
+    SPELL_CAST_START = true, SPELL_CAST_SUCCESS = true, SPELL_MISSED = true, RANGE_MISSED = true,
+};
+local ALWAYS_LOGGED_UNITS = bit.bor(COMBATLOG_OBJECT_AFFILIATION_MINE, COMBATLOG_OBJECT_AFFILIATION_PARTY,
+    COMBATLOG_OBJECT_AFFILIATION_RAID, COMBATLOG_OBJECT_TARGET, COMBATLOG_OBJECT_FOCUS);
+
+-- A set that forgets: keys last between one and two periods (seconds)
+local function NewFadingSet(period)
+    local current, previous, started = {}, {}, GetTime();
+    local function Turn()
+        local age = GetTime() - started;
+        if age < period then return end
+        previous = age < 2 * period and current or {};
+        current, started = {}, GetTime();
+    end
+    return {
+        Add = function(key) Turn(); current[key] = true; end,
+        Remove = function(key) current[key], previous[key] = nil, nil; end,
+        Has = function(key) Turn(); return current[key] or previous[key]; end,
+    };
+end
+
+local nearUnits = NewFadingSet(60);
+local hiddenFarLines = NewFadingSet(600); -- a redraw repeats the choice made when the line came in
+
+-- arg9 is the spell, or a swing's damage or kind of miss
+local function FarLineKey(timestamp, event, srcGUID, _, _, dstGUID, _, _, arg9)
+    return strjoin(":", tostring(timestamp), tostring(event), tostring(srcGUID), tostring(dstGUID), tostring(arg9));
+end
+
+local function IsFarFightEvent(...)
+    local _, event, srcGUID, _, srcFlags, dstGUID, _, dstFlags, _, overkill = ...;
+    if event == "SWING_DAMAGE" and overkill == FAR_SWING_OVERKILL then
+        if srcGUID then nearUnits.Remove(srcGUID); end
+        if dstGUID then nearUnits.Remove(dstGUID); end
+        hiddenFarLines.Add(FarLineKey(...));
+        return true;
+    end
+    if NEAR_LOG_EVENTS[event] then
+        -- an all-zero GUID means no unit
+        if srcGUID and tonumber(srcGUID) ~= 0 then nearUnits.Add(srcGUID); end
+        if dstGUID and tonumber(dstGUID) ~= 0 then nearUnits.Add(dstGUID); end
+        return false;
+    end
+    local alwaysLogged = ALWAYS_LOGGED_UNITS;
+    if event == "SWING_MISSED" then
+        alwaysLogged = COMBATLOG_OBJECT_AFFILIATION_MINE;
+    elseif not FAR_SPELL_EVENTS[event] and not strfind(event or "", "^SPELL_AURA_") then
+        return false;
+    end
+    if bit.band(bit.bor(srcFlags or 0, dstFlags or 0), alwaysLogged) ~= 0
+        or (srcGUID and nearUnits.Has(srcGUID)) or (dstGUID and nearUnits.Has(dstGUID)) then
+        return false;
+    end
+    hiddenFarLines.Add(FarLineKey(...));
+    return true;
+end
+
 local addingLiveEvent = false;
 
 local function HookCombatLog()
     if type(CombatLog_AddEvent) ~= "function" or CombatLog_AddEvent_Grizzle then return end
     CombatLog_AddEvent_Grizzle = CombatLog_AddEvent;
     CombatLog_AddEvent = function(...)
-        if IsHiddenMarkerEvent(...) then return; end
+        if IsHiddenMarkerEvent(...) or IsFarFightEvent(...) then return; end
         -- a new line can arrive mid-refilter; it isn't the current entry, so AddMessage mustn't check it
         addingLiveEvent = true;
         local ok, err = pcall(CombatLog_AddEvent_Grizzle, ...);
@@ -342,7 +414,8 @@ local function HookCombatLog()
         local addMessage = COMBATLOG.AddMessage;
         COMBATLOG.AddMessage = function(self, ...)
             if CombatLogUpdateFrame.refiltering and not addingLiveEvent
-                and IsHiddenMarkerEvent(CombatLogGetCurrentEntry()) then
+                and (IsHiddenMarkerEvent(CombatLogGetCurrentEntry())
+                    or hiddenFarLines.Has(FarLineKey(CombatLogGetCurrentEntry()))) then
                 return;
             end
             return addMessage(self, ...);

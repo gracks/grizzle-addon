@@ -9,30 +9,31 @@ local PREFIX = "GRZ_JOURNAL";
 BINDING_HEADER_GRIZZLE = "Veilmoor";
 BINDING_NAME_GRIZZLE_JOURNAL = "Toggle Journal";
 
--- the tag each entry type shows, by the server's JournalMgr::EntryType: name and color (on the parchment tags are in ink, like the text:
--- no set of colors reads well on it)
+-- the tag each entry type shows, by the server's JournalMgr::EntryType: name, color on the dark window, and color on the
+-- parchment (dark manuscript inks, each with a contrast of about 3.5 or more against the page). Seven tags, each far from
+-- the others in color: Death, Peril, Victory, Treasure, Progression, Discovery, Friend.
 local TAGS = {
-    [1]  = { "Death",      "ff4040" },
-    [2]  = { "Level",      "ffff66" },
-    [3]  = { "Level",      "ffff66" },
-    [4]  = { "Ability",    "71d5ff" },
-    [5]  = { "Close call", "ff8000" },
-    [6]  = { "Loot",       "0070dd" },
-    [7]  = { "Rare",       "c0c0c0" },
-    [8]  = { "Find",       "1eff00" },
-    [9]  = { "Boss",       "a335ee" },
-    [10] = { "Travel",     "d2b48c" },
-    [11] = { "Roamer",     "ff9966" },
-    [12] = { "Roamer",     "ff9966" },
-    [13] = { "Weather",    "66ffff" },
-    [14] = { "Camp",       "ffcc66" },
-    [15] = { "Friend",     "ff99cc" },
-    [16] = { "Friend",     "ff99cc" },
-    [17] = { "Journal",    "999999" },
-    [18] = { "Sickness",   "9acd32" },
-    [19] = { "Invader",    "d2691e" },
+    [1]  = { "Death",       "ff4040", "8a0a28" },   -- death
+    [2]  = { "Progression", "ffff66", "393939" },   -- level gained
+    [3]  = { "Progression", "ffff66", "393939" },   -- level lost
+    [4]  = { "Progression", "ffff66", "393939" },   -- ability
+    [5]  = { "Peril",       "ff8000", "8f4000" },   -- close call
+    [6]  = { "Treasure",    "0070dd", "16348c" },   -- loot
+    [7]  = { "Victory",     "a335ee", "52207c" },   -- rare killed
+    [8]  = { "Treasure",    "0070dd", "16348c" },   -- find
+    [9]  = { "Victory",     "a335ee", "52207c" },   -- boss
+    [10] = { "Discovery",   "1eff00", "1f5a12" },   -- new zone
+    [11] = { "Discovery",   "1eff00", "1f5a12" },   -- roamer sighted
+    [12] = { "Victory",     "a335ee", "52207c" },   -- roamer killed
+    [13] = { "Discovery",   "1eff00", "1f5a12" },   -- weather
+    [14] = { "Discovery",   "1eff00", "1f5a12" },   -- night by a fire
+    [15] = { "Friend",      "ff99cc", "84205a" },   -- grouped with a friend
+    [16] = { "Friend",      "ff99cc", "84205a" },   -- a friend fell
+    [17] = { "Discovery",   "1eff00", "1f5a12" },   -- the first line
+    [18] = { "Peril",       "ff8000", "8f4000" },   -- Rotlung
+    [19] = { "Victory",     "a335ee", "52207c" },   -- warband fighter killed
 };
-local OTHER_TAG = { "Misc", "999999" };
+local OTHER_TAG = { "Misc", "999999", "4a4234" };
 
 local entries = {};      -- by id
 local order = {};        -- ids, newest first
@@ -64,21 +65,22 @@ tinsert(UISpecialFrames, "GrizzleJournalFrame");   -- Escape closes it
 
 -- the page: the quest log's parchment (its UI-QuestDetails textures, as QuestLogDetailFrame shows them), in dark ink.
 -- The four textures (256 + 128 wide, 256 + 256 tall) draw a whole frame; only its parchment is used, texture pixels
--- x 21-322 and y 75-414: the soft left margin, the top edge, the torn right and bottom edges. If the client has no
--- such texture, the dark window stays.
+-- x 48-322 and y 75-414: a soft left margin (the parchment starts at x 21, but its dark band there was too heavy), the
+-- top edge, the torn right and bottom edges. If the client has no such texture, the dark window stays.
 local PAGE_W, PAGE_H = 420 - 23, 480 - 23;                -- inside the dialog border
-local SX, SY = PAGE_W / (322 - 21), PAGE_H / (414 - 75);  -- frame size per texture pixel
+local SX, SY = PAGE_W / (322 - 48), PAGE_H / (414 - 75);  -- frame size per texture pixel
 local PIECES = {                                          -- file, texture pixels used (left, right, top, bottom), file size
-    { "TopLeft",  21, 256, 75, 256, 256 },
+    { "TopLeft",  48, 256, 75, 256, 256 },
     { "TopRight",  0,  66, 75, 256, 128 },
-    { "BotLeft",  21, 256,  0, 158, 256 },
+    { "BotLeft",  48, 256,  0, 158, 256 },
     { "BotRight",  0,  66,  0, 158, 128 },
 };
 local pages = {};
 local parchment = true;
 for i, p in ipairs(PIECES) do
-    local tex = frame:CreateTexture(nil, "BACKGROUND");
-    local x = (i % 2 == 1) and 0 or (256 - 21) * SX;
+    -- BORDER, not BACKGROUND: the backdrop (black at 60%) can draw over BACKGROUND textures and darken the page
+    local tex = frame:CreateTexture(nil, "BORDER");
+    local x = (i % 2 == 1) and 0 or (256 - 48) * SX;
     local y = (i <= 2) and 0 or (256 - 75) * SY;
     tex:SetPoint("TOPLEFT", 11 + x, -12 - y);
     tex:SetSize((p[3] - p[2]) * SX, (p[5] - p[4]) * SY);
@@ -114,15 +116,40 @@ local content = CreateFrame("Frame", nil, scroll);
 content:SetSize(350, 10);
 scroll:SetScrollChild(content);
 
-local text = content:CreateFontString(nil, "OVERLAY", "GameFontHighlight");
-text:SetPoint("TOPLEFT");
-text:SetWidth(350);
-text:SetJustifyH("LEFT");
-text:SetJustifyV("TOP");
-text:SetSpacing(3);
-if parchment then
-    text:SetTextColor(INK[1], INK[2], INK[3]);
-    text:SetShadowOffset(0, 0);
+-- the entries, in blocks one below the other: the client cuts a single font string off at about 8190 characters
+local BLOCK_CHARS = 4000;
+local LINE_GAP = 3;
+local blocks = {};
+local function Block(i)
+    if not blocks[i] then
+        local text = content:CreateFontString(nil, "OVERLAY", "GameFontHighlight");
+        text:SetWidth(350);
+        text:SetJustifyH("LEFT");
+        text:SetJustifyV("TOP");
+        text:SetSpacing(LINE_GAP);
+        if parchment then
+            text:SetTextColor(INK[1], INK[2], INK[3]);
+            text:SetShadowOffset(0, 0);
+        end
+        blocks[i] = text;
+    end
+    return blocks[i];
+end
+
+local function ShowBlocks(texts)
+    local height = 0;
+    for i, t in ipairs(texts) do
+        local block = Block(i);
+        block:SetPoint("TOPLEFT", 0, -height);
+        block:SetText(t);
+        block:Show();
+        height = height + block:GetStringHeight() + LINE_GAP;
+    end
+    for i = #texts + 1, #blocks do
+        blocks[i]:Hide();
+    end
+    content:SetHeight(height + 4);
+    scroll:UpdateScrollChildRect();
 end
 
 local older = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate");
@@ -131,7 +158,9 @@ older:SetPoint("BOTTOM", 0, 18);
 older:SetText("Older entries");
 
 local function Render()
-    local lines = {};
+    local texts = {};   -- full blocks
+    local lines = {};   -- the block being filled
+    local chars = 0;
     local lastDay;
     for _, id in ipairs(order) do
         local e = entries[id];
@@ -144,18 +173,22 @@ local function Render()
             lastDay = day;
         end
         local tag = TAGS[e.type] or OTHER_TAG;
-        if parchment then
-            tinsert(lines, "[" .. tag[1] .. "] " .. e.text);
-        else
-            tinsert(lines, "|cff" .. tag[2] .. "[" .. tag[1] .. "]|r " .. e.text);
+        local line = "|cff" .. (parchment and tag[3] or tag[2]) .. "[" .. tag[1] .. "]|r " .. e.text;
+        tinsert(lines, line);
+        chars = chars + #line;
+        if chars > BLOCK_CHARS then
+            tinsert(texts, table.concat(lines, "\n"));
+            lines = {};
+            chars = 0;
         end
     end
-    if #lines == 0 then
+    if #order == 0 then
         lines[1] = waiting and "..." or "The pages are empty.";
     end
-    text:SetText(table.concat(lines, "\n"));
-    content:SetHeight(text:GetStringHeight() + 4);
-    scroll:UpdateScrollChildRect();
+    if #lines > 0 then
+        tinsert(texts, table.concat(lines, "\n"));
+    end
+    ShowBlocks(texts);
     if more and not waiting then
         older:Enable();
     else
