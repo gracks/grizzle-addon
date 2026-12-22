@@ -5,69 +5,71 @@
 # ================================================================================
 
 ## Invasions
-- **Invaders in Westfall:** now and then a band of Defias or Horde scouts comes into Westfall, makes camp, and looks for players of level 10 and up out in the open. A band has 1 to 4 members and fits your group: about one per player, near your level. When it has more members than you have players, its members are a few levels lower
-- **Brawlers and stalkers:** some bands charge with a war cry as soon as they see you. Others follow you without a sound and strike when you come close, or when a fight has worn you down
-- **Signs:** you can see their campfire, and the town criers in Goldshire and at Sentinel Hill tell where a band has made camp. Some days the bands are busier than on others
-- **They fight like players:** rogues come out of stealth with a stun and kick your casts, healers heal their friends, mages freeze you and blink away, and warriors charge and hamstring. Some of them run away when they are hurt
-- **Caught off guard:** a band you attack first needs a moment to react: each member stands up and turns to you before it acts, and longer when it sits at its fire. Polymorph one of them, and the rest of the band attacks
-- **Coming back:** an invader who runs away while a friend still fights may stop out of sight, heal or drink a potion, and come back
-- **Never in towns:** a band doesn't attack you in a town or an instance, while you are flying, or while you fight something else. Get far enough away and they give up
-- **Who they are:** invaders show <Defias Invader> or <Horde Invader> under their names
-- **Reward:** an invader carries a fat purse (ten times a normal humanoid's) and a piece of gear for your level that its own class would wear, or a ring, necklace, cloak, or trinket (from about level 15 it is sometimes blue). It still drops its loot and gives XP when a wild mob hurt it first. It often has a potion, materials, a recipe, a class item such as poison, or Defias gear. A kill gives three times the usual XP. Lose, and it's a normal death
+- **Bands in Westfall:** bands of 1 to 4 Defias or Long Hunt fighters (level 10-20) now live in Westfall. They camp for a while, move on to another camp, and attack players they meet in the open. Usually 2 to 4 bands are out at a time
+- **The Defias Brotherhood** wants revenge and your purse. They follow you in plain sight, call out, and then attack. You can turn on them first, or shake them off
+- **The Long Hunt** are orc, troll, and tauren trophy seekers. They track you from far away, attack openly, and seldom run
+- **Finding them:** smoke rises over every camp and can be seen from 400 yards. The town criers in Goldshire and at Sentinel Hill also tell where a band has made camp
+- **Whom they attack:** a band goes after players who are about as strong as it is, or somewhat stronger. It leaves much weaker and much stronger players alone unless they come close
+- **They fight like players:** rogues stun you from stealth, mages freeze you and blink away, healers heal their friends, and warriors charge. A hurt one may run, recover, and come back to the fight
+- **Getting away:** they don't attack you in towns, in instances, or while you fly. Get far enough away, and they give up
+- **Revenge:** a band that kills you goes back to its camp and stays there for at least 15 minutes. Follow the blood trail from where you fell, then look for the smoke
+- **Rewards:** each one you kill gives three times the usual XP, about ten times the usual money, and a piece of gear near its level. Many also carry potions, materials, or recipes
 
 ## Classes
-- **Undead see through invisibility:** the Mage's Invisibility and invisibility potions don't hide you from undead mobs. Stealth works on them as before
-- **Priest:** Invisibility versus Undead, from the trainer at level 16. It works like the Mage's Invisibility (you or a party member, out of combat, up to 10 minutes), but only undead can't see you
-- **Mage:** the 3-second fade of Invisibility is now a channel. Damage to you or your target breaks it, and then there is no invisibility. The Priest's spell fades the same way
+- **Undead see through invisibility:** the Mage's Invisibility and invisibility potions no longer hide you from undead. Stealth still does
+- **Priest:** new spell, Invisibility versus Undead, from the trainer at level 16. It hides you or a party member from undead for up to 10 minutes. Everything else still sees you. You can cast it only out of combat
+- **Mage:** Invisibility is now a 3-second channel. If you or your target takes damage during the channel, the spell fails
+- **Mage and Priest:** casting an invisibility spell ends your own invisibility, so hide your friends first and yourself last
 
 ## Dun Morogh
-- **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are
-- **Fog:** Dun Morogh and Coldridge Valley are no longer clear to the horizon. On a clear day you see about 400 yards, and at night about 250
-- **Coldridge Valley:** fewer mobs, they wander more, and about 1 in 5 are 2 or 3 levels higher. The Frostmane troll whelps west of Anvilmar are back in their small groups
-- **Trogg, Frostmane, and leper gnome camps** keep their own kind, as do the caves, Helm's Bed Lake, Gol'Bolar Quarry, Gnomeregan, Ironband's Compound, and Shimmer Ridge, but now and then one of them is 2 or 3 levels higher
+- **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. Elites are unchanged
+- **Camps and caves:** troggs, Frostmane trolls, and leper gnomes still keep to their own kind, but now and then one is 2 or 3 levels higher
+- **Coldridge Valley:** there are fewer mobs, and they wander more. About 1 in 5 are 2 or 3 levels higher. The Frostmane troll whelps west of Anvilmar are back in their small groups
+- **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
 
 ## Loch Modan
-- **Highland Yetis** are much bigger
-- **Large Loch Crocolisk**, the rare, is now **Keelbreaker**
-- **Mobs:** some spawns are a different creature from the same area, and about 1 in 5 are a few levels higher. Elites stay as they are
-- **Trogg and kobold camps** keep their own kind, as do Stonesplinter Valley, Silver Stream Mine, and Mo'grosh Stronghold, but now and then one of them is 2 or 3 levels higher
-
-## Rares
-- Five rares with plain names have their own names now: **Longshanks** (was Strider Clutchmother, Darkshore), **Morgash the Red** (was Dragonmaw Battlemaster, Wetlands), **Stingtail** (was Pridewing Patriarch, Stonetalon), **Nestwarden Krala** (was Razormaw Matriarch, Wetlands), and **Moonbitten** (was Terrowulf Packlord, Ashenvale)
+- **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. Elites are unchanged
+- **Camps and caves:** troggs, kobolds, and ogres still keep to their own kind, but now and then one is 2 or 3 levels higher
 
 ## Mobs
-- **Mobs see farther in bad weather and at night:** rain cuts how far mobs notice you by 15% (was 30%), blowing sand by 20% (was 25%), and night by 10% (was 25%). Snow stays at 20%
-- **Big mobs** notice you from the edge of their body, not from its middle, so a huge roamer sees you before you are almost under it
-- **No mob** notices you from farther than 35 yards (was 45)
+- **Rain, sand, and night** hide you less than before. Rain shortens the distance at which mobs notice you by 15% (was 30%), blowing sand by 20% (was 25%), and night by 10% (was 25%). Snow stays at 20%
+- **Big mobs** notice you from the edge of their body, not from its center, so a huge roamer sees you sooner
+- **Longest range:** no mob notices you from farther than 35 yards (was 45)
 
-## Roamers
-- **Giants:** a Lumbering Hill Giant (level 38-39) walks Darrow Hill in Hillsbrad, and three Weathered Mountain Giants (level 48-49) walk Arathi, by day and at night
-- **Bigger roamers:** 36 roamers grow, most of them a lot, as far as the ground they walk leaves room. The Scouring Dust Devil (Westfall) is almost twice as big
-- **Heavy steps:** the Shaggy Forest Bear makes the ground shake as it walks, and the Thunder Lizard Patriarch's steps thud and shake it hard
+## Roamers and Rares
+- **Giants:** a Lumbering Hill Giant (level 38-39) walks Darrow Hill in Hillsbrad, and two Weathered Mountain Giants (level 48-49) walk Arathi, day and night
+- **Bigger roamers:** about 35 roamers are bigger, many of them by half or more. The Highland Yetis (Loch Modan), the Harvest Colossus, and the Scouring Dust Devil (both Westfall) are almost twice their old size
+- **Heavy steps:** the ground shakes when one of the biggest roamers walks near you. Big bears shake it only a little
+- **Scouring Dust Devil:** it roars like a tornado. Dust devils no longer glow through the haze
+- **New names:** six rares have their own names now. They are **Keelbreaker** (was Large Loch Crocolisk, Loch Modan), **Longshanks** (was Strider Clutchmother, Darkshore), **Morgash the Red** (was Dragonmaw Battlemaster, Wetlands), **Nestwarden Krala** (was Razormaw Matriarch, Wetlands), **Stingtail** (was Pridewing Patriarch, Stonetalon), and **Moonbitten** (was Terrowulf Packlord, Ashenvale)
 
 ## Weather
-- **More winter snow:** Elwynn Forest and Westfall get twice as much snow in winter. Stormwind City, Redridge, Duskwood, Loch Modan, Hillsbrad, Arathi, Silverpine, Tirisfal, Ashenvale, Darkshore, Stonetalon, Mulgore, and Thunder Bluff get more too. It is still light snow there, never deep enough to make you Snowbound
+- **More winter snow:** Elwynn Forest and Westfall get twice as much snow in winter. Stormwind City, Redridge, Duskwood, Loch Modan, Hillsbrad, Arathi, Silverpine, Tirisfal, Ashenvale, Darkshore, Stonetalon, Mulgore, and Thunder Bluff get more too. It is light snow, never deep enough to make you Snowbound
 
 ## Camps and Fire
-- **Fire burns:** every campfire and bonfire in the world burns you while you stand in it, including the campfires players build. Each burn takes a share of your maximum health (more for a bonfire), so fire hurts at every level (it did a small, fixed amount)
+- **Fire burns:** every campfire and bonfire burns you while you stand in its flames, including the ones players build. Sitting beside a fire is safe. Each burn takes a share of your maximum health, and a bonfire takes more (it was a small, fixed amount)
 - **Warming Up** by a campfire takes 30 seconds (was 40)
+- **Basic Campfire:** the fire appears straight in front of you (was off to your left)
 
 ## Death Wounds
-- **Twisted Ankle** (from a fatal fall): you move 10% slower. It no longer slows you when you land from a jump, and falls no longer hurt from a lower height
+- **Twisted Ankle** (from a fatal fall): you move 10% slower. It no longer slows you after a jump or makes short falls hurt
 - **Raw Burns** (from a death by fire): fire deals 15% more damage to you (was 10%)
-
-## Trinkets
-- **Gnawed Bone Fetish:** use it for 15 seconds of lifesteal, once every 10 minutes. Each weapon hit heals you: melee swings, ranged auto attacks, and strikes such as Sinister Strike or Steady Shot. Fast and slow weapons heal about the same each second, two-handers a little more. It used to heal 60 health each time you killed an enemy
-- **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
-
-## Journal
-- **Invaders** are named as people ("Wick, a human rogue of the Defias Brotherhood"), and killing one gets a line, with a note when that invader had killed you before
-- **Rewording:** the lines for seeing a roamer, killing one, and lightning that arcs to you read better
 
 ## Items
 - **Bags:** every bag has 2 more slots. Quivers and ammo pouches keep their size
+- **Potion of Invisibility versus Undead:** a new potion that hides you from undead for up to 5 minutes. It needs level 15, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. Rares, treasure map strongboxes, and invaders can also drop the potion
+- **Gnawed Bone Fetish:** use it, and your weapon hits heal you for 15 seconds. You can use it once every 10 minutes. It used to heal 60 health each time you killed an enemy
+- **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
+
+## Journal
+- **New look:** the journal is written on parchment, and each kind of entry has its own ink color
+- **Long journals** show all their entries. The oldest ones used to be cut off
+- **Invasions:** your journal names the Defias and Long Hunt fighters you meet ("Wick, a human rogue of the Defias Brotherhood"). Defeating one gets a line, and the line says so if that one had killed you before
+- **Better wording** for seeing a roamer, killing one, and being hit by lightning that arcs to you
 
 ## Interface
+- **Surnames:** from level 20, your character can have a surname, shown over your head as a title. Ask the server's owner for the one you want
+- **Combat log:** it shows only what happens within 50 yards of you (was 100)
 - **Party on the compass:** a party member's arrow hides only when they are within 11 yards of you (was 28)
 
 # ================================================================================
