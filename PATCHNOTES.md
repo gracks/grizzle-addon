@@ -27,6 +27,11 @@
 - **Coldridge Valley:** there are fewer mobs, and they wander more. About 1 in 5 are 2 or 3 levels higher. The Frostmane troll whelps west of Anvilmar are back in their small groups
 - **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
 
+## Duskwood
+- **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. There are slightly fewer in the open woods. Elites are unchanged
+- **Graveyards:** the dead of Raven Hill Cemetery and Tranquil Gardens are mixed too, so expect a stronger one among them
+- **Camps and caves:** worgen, Defias, and ogres in their camps still keep to their own kind, but now and then one is 2 or 3 levels higher
+
 ## Loch Modan
 - **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. Elites are unchanged
 - **Camps and caves:** troggs, kobolds, and ogres still keep to their own kind, but now and then one is 2 or 3 levels higher
@@ -48,6 +53,7 @@
 
 ## Camps and Fire
 - **Fire burns:** every campfire and bonfire burns you while you stand in its flames, including the ones players build. Sitting beside a fire is safe. Each burn takes a share of your maximum health, and a bonfire takes more (it was a small, fixed amount)
+- **Rain puts out campfires:** rain that drenches you also puts out any fire a player built, and you can't light one in it. The fire lights again when the rain ends, with the time it had left. Build under a roof or in a cave to keep it burning
 - **Warming Up** by a campfire takes 30 seconds (was 40)
 - **Basic Campfire:** the fire appears straight in front of you (was off to your left)
 
@@ -140,6 +146,8 @@
 - **Recipe: Hot Wolf Ribs** is no longer sold. The dish was removed in v1.5
 
 ## Finds and Quests
+- **Robbing the dead** is twice as risky: they rise 30% of the time (was 15%), and 70% in Duskwood (was 35%). Most who rise are ghouls, and they claw their way out of the ground before they attack
+- **Remains in Duskwood** that rise at night now do it when you are close by, so you can see it happen
 - **Finds** (leads, letters, early finds, and burial leads) can't be shared with your party. When someone turns one in, the object they turned it in at comes back after 3 seconds (was 3 minutes), so a friend with the same find doesn't have to wait
 - **Trade crates** stay in your bags until you hand in their quest (accepting the quest took the crate)
 - **The Defias Brotherhood** quest (Westfall) is removed. The Red Silk Bandanas quest no longer needs it first
