@@ -58,6 +58,7 @@
 ## Items
 - **Bags:** every bag has 2 more slots. Quivers and ammo pouches keep their size
 - **Potion of Invisibility versus Undead:** a new potion that hides you from undead for 15 minutes. Any action or damage ends it, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. Rares, treasure map strongboxes, and invaders can also drop the potion
+- **Invisibility potions:** Lesser Invisibility Potion lasts 5 minutes (was 15 seconds), and Invisibility Potion lasts 15 minutes (was 18 seconds). You can drink one every 2 minutes (was 10), at any level, and you still see creatures while you are invisible. Any action or damage ends the effect
 - **Gnawed Bone Fetish:** use it, and your weapon hits heal you for 15 seconds. You can use it once every 10 minutes. It used to heal 60 health each time you killed an enemy
 - **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
 
