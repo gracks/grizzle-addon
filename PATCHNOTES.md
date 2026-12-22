@@ -52,6 +52,10 @@
 - **Fire burns:** every campfire and bonfire in the world burns you while you stand in it, including the campfires players build. Each burn takes a share of your maximum health (more for a bonfire), so fire hurts at every level (it did a small, fixed amount)
 - **Warming Up** by a campfire takes 30 seconds (was 40)
 
+## Death Wounds
+- **Twisted Ankle** (from a fatal fall): you move 10% slower. It no longer slows you when you land from a jump, and falls no longer hurt from a lower height
+- **Raw Burns** (from a death by fire): fire deals 15% more damage to you (was 10%)
+
 ## Trinkets
 - **Gnawed Bone Fetish:** use it for 15 seconds of lifesteal, once every 10 minutes. Each weapon hit heals you: melee swings, ranged auto attacks, and strikes such as Sinister Strike or Steady Shot. Fast and slow weapons heal about the same each second, two-handers a little more. It used to heal 60 health each time you killed an enemy
 - **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
