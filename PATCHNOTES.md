@@ -4,26 +4,11 @@
 # v1.8 (in progress)
 # ================================================================================
 
-## Dungeons at Their Classic Levels
-- **Eleven more dungeons** have their Classic levels again, as Shadowfang Keep does. The first creatures are about as strong as before, but they get stronger the deeper you go, and the last bosses are 2 to 7 levels higher
-- **The last boss of each:**
-  - The Stockade: 29 (was 25)
-  - Blackfathom Deeps: 28 (was 24)
-  - Razorfen Kraul: 33 (was 27)
-  - Gnomeregan: 34 (was 28)
-  - Scarlet Monastery: Graveyard 34 (was 32), Library 37 (was 35), Armory 40 (was 37), Cathedral 42 (was 40)
-  - Razorfen Downs: 41 (was 37)
-  - Uldaman: 47 (was 40)
-  - Zul'Farrak: 48 (was 46)
-  - Maraudon: 51 (was 48)
-  - Sunken Temple: 55 (was 50)
-  - Blackrock Depths: 59 (was 56)
-- **First clear bonus:** it is now paid until you are 5 levels above the last boss, so you have more time to earn it
-- **Boss damage:** many bosses in these dungeons and Shadowfang Keep now hit about as hard as they did in Classic
-  - **Harder:** most of the last bosses, which used to hit like ordinary creatures. Aku'mai, Amnennar, and Eranikus hit about two and a half times as hard, and Princess Theradras and Emperor Thaurissan about twice as hard
-  - **Softer:** some rares and summoned bosses that hit far too hard, such as Baron Aquanis, Tuten'kash, Shadowpriest Sezz'ziz, and the Dark Keepers
-  - **Blackrock Spire, Scholomance, and Stratholme:** the same for many bosses there. Rattlegore, War Master Voone, Overlord Wyrmthalak, and Baroness Anastari hit about twice as hard, and Grand Crusader Dathrohan more than that. Upper Blackrock Spire didn't change
-  - **Dire Maul:** most bosses hit harder, but many of the ordinary satyrs, treants, and ghosts hit 20 to 40% softer
+## Dungeons Back to Classic
+- **Classic levels:** creatures in eleven more dungeons have the levels they had in Classic again. The last bosses, with their WOTLK levels in parentheses: Blackfathom Deeps 28 (24), The Stockade 29 (25), Razorfen Kraul 33 (27), Gnomeregan 34 (28), Scarlet Monastery 34-42 (32-40), Razorfen Downs 41 (37), Uldaman 47 (40), Zul'Farrak 48 (46), Maraudon 51 (48), Sunken Temple 55 (50), and Blackrock Depths 59 (56)
+- **First clear bonus:** you can earn it up to 5 levels above the last boss, so you now have more time
+- **Classic boss damage:** most last bosses in these dungeons hit harder, often about twice as hard, and a few rares and summoned bosses hit softer. Many bosses also changed in Shadowfang Keep, Lower Blackrock Spire, Scholomance, Stratholme, and Dire Maul
+- **Dire Maul:** many of the ordinary satyrs, treants, and ghosts hit 20 to 40% softer
 
 ## Classes
 - **Priest:** Levitate works like the Levitation Concoction. The target walks on air and water, keeps its height, and sinks only slowly. It lasts 10 minutes (was 2). Damage no longer ends it, but attacking does, and melee hits knock the target back
@@ -103,7 +88,7 @@
 - **Camps and caves:** troggs, trolls, leper gnomes, kobolds, ogres, worgen, and Defias still keep to their own kind, but now and then one is 2 or 3 levels higher
 
 ## Shadowfang Keep
-- **The creatures have their Classic levels again:** 18 to 26 (was 18 to 21). Archmage Arugal is level 26. The first clear bonus is now paid up to level 31 (was 26)
+- **The creatures have their Classic levels again:** 18 to 26 (was 18 to 21). Archmage Arugal is level 26. You can earn the first clear bonus up to level 31 (was 26)
 - **The Sons of Arugal** in Silverpine Forest are level 24-25 again (was 20)
 
 ## Mobs
