@@ -23,10 +23,20 @@
 - **Warlock:** Corruption takes 2 seconds to cast (was instant)
 - **Hunter:** Mend Pet is a 3-second channel with a range of 20 yards (was instant, over 15 seconds, from 45 yards). It heals a little less in all, but much sooner. New Hunters learn Aspect of the Cheetah at level 20 (was 16)
 - **Rogue:** Vanish, Evasion, and Sprint have a 5-minute cooldown (was 3)
-- **Warrior:** Shield Wall, Retaliation, and Recklessness have a 10-minute cooldown (was 5)
-- **Paladin:** Lay on Hands has a 60-minute cooldown (was 20)
+- **Warrior:** Shield Wall, Retaliation, and Recklessness have a 10-minute cooldown (was 5). Revenge does a third of the damage it did, but makes the enemy much angrier at you for its damage
+- **Paladin:** Seals last 30 seconds (was 30 minutes). Judgement still leaves your seal on. Lay on Hands has a 60-minute cooldown (was 20)
 - **Shaman and Druid:** Ghost Wolf is learned at level 20 and Travel Form at level 30 (both were 16). If you already know one, you keep it
 - **Resetting talents** costs 25 silver the first time and 25 silver more each time after that, up to 5 gold (was always 10 silver)
+
+## Resurrection
+- **Being brought back costs 5% of a level** if a friend, a soulstone, or your own Reincarnation brings you back before you release (was free). You leave no tombstone and get no wound. Releasing still costs 20%, and half of that waits in your tombstone
+
+## Profession Perks
+- **Lifeblood, Toughness, Master of Anatomy, and Mixology are gone.** Herbalism, Mining, Skinning, and Alchemy no longer make you stronger in a fight by themselves
+
+## Shadowfang Keep
+- **The creatures have their Classic levels again:** 18 to 26 (was 18 to 21). Archmage Arugal is level 26. The first clear bonus is now paid up to level 31 (was 26)
+- **The Sons of Arugal** in Silverpine Forest are level 24-25 again (was 20)
 
 ## Mail
 - **Items mailed to another player** take 30 minutes to arrive (was 5). Money and letters still arrive at once
