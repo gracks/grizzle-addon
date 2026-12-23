@@ -1,7 +1,7 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
-# v1.7 (not yet released)
+# v1.7 (12/22/2026)
 # ================================================================================
 
 ## Warbands
@@ -16,13 +16,29 @@
 - **Finding them:** smoke rises over every camp and can be seen from 400 yards. The town criers in Goldshire and at Sentinel Hill also tell where a band has made camp
 - **Revenge:** a band that kills you goes back to its camp and stays there for at least 15 minutes, or about an hour if it robbed you. Follow the blood trail from where you fell, then look for the smoke. A thief also whispers to you a few minutes after the robbery, and may let slip where they are camped
 
-## Mana Costs
-- **Most spells that use mana cost more,** closer to what they cost in Classic. The change is biggest at low level: rank 1 Fireball costs 20 mana instead of 8. Lightning Shield is no longer free. Tooltips show the new costs
+## Classes, Closer to Classic
+- **Mana costs:** most spells that use mana cost more, closer to what they cost in Classic. The change is biggest at low level: rank 1 Fireball costs 20 mana instead of 8. Lightning Shield is no longer free. Tooltips show the new costs
+- **Warlock:** Corruption takes 2 seconds to cast (was instant)
+- **Hunter:** Mend Pet is a 3-second channel with a range of 20 yards (was instant, over 15 seconds, from 45 yards). It heals a little less in all, but much sooner. New Hunters learn Aspect of the Cheetah at level 20 (was 16)
+- **Rogue:** Vanish, Evasion, and Sprint have a 5-minute cooldown (was 3)
+- **Warrior:** Shield Wall, Retaliation, and Recklessness have a 10-minute cooldown (was 5). Revenge does a third of the damage it did, but causes extra threat, so it still holds an enemy's attention as well as before
+- **Paladin:** Seals last 30 seconds (was 30 minutes). Judgement still leaves your seal on. Lay on Hands has a 60-minute cooldown (was 20)
+- **Shaman and Druid:** Ghost Wolf is learned at level 20 and Travel Form at level 30 (both were 16). If you already know one, you keep it
+- **Resetting talents** costs 25 silver the first time and 25 silver more each time after that, up to 5 gold (was always 10 silver)
+- **Profession perks:** Lifeblood, Toughness, Master of Anatomy, and Mixology are gone. Herbalism, Mining, Skinning, and Alchemy no longer make you stronger in a fight by themselves
+
+## Death and Remains
+- **Being brought back costs 5% of a level** if a friend, a soulstone, or your own Reincarnation brings you back before you release (was free). You leave no tombstone and get no wound. Releasing still costs 20%, and half of that waits in your tombstone
+- **Robbing the dead** is twice as risky: they rise 30% of the time (was 15%), and 70% in Duskwood (was 35%). Most who rise are ghouls, and they claw their way out of the ground before they attack
+- **The risen dead** can now drop bones, a gray item, or rarely a green. They used to drop nothing
+- **Remains in Duskwood** rise at night more often (20%, was 5%), and they do it when you are close by, so you can see it happen
+- **Twisted Ankle** (from a fatal fall): you move 10% slower. It no longer slows you after a jump or makes short falls hurt
+- **Raw Burns** (from a death by fire): fire deals 15% more damage to you (was 10%)
 
 ## Rest and Rested XP
 - **Rested XP while you are away** builds at the same speed wherever you log out: about 15% of a level per day. That is twice as fast as an inn was, and 8 times as fast as the wild was. You can save up one full level (was three quarters)
 - **Calm rest:** out of combat, you build rested XP a third as fast as before. An hour of it doubles the XP of about 10 kills of your level (was 30). In an inn it starts at once (was after 5 minutes)
-- **Inns:** sit anywhere in an inn for 30 seconds to get Warmth (was Campfire Warmth), the same buff a campfire gives. The buffs from bedrolls, stew pots, and other camp gear still need a campfire
+- **Inns:** sit anywhere in an inn for 30 seconds to get Warmth (was Campfire Warmth), the same buff a campfire gives. An At the Inn icon shows while you stand in an inn without Warmth. The buffs from bedrolls, stew pots, and other camp gear still need a campfire
 - **Bedroll:** it gives 2-5% attack and casting speed and 5-20 Spirit, depending on the bedroll. It no longer gives bonus XP from kills or faster rested XP. By a fire with a bedroll, calm rest still starts at once
 
 ## Campfires
@@ -33,16 +49,23 @@
 
 ## Coldridge Valley
 - **Troggs and trolls** attack on sight, and they notice you from as far away as mobs do elsewhere. Wolves and boars still leave you alone until you attack
-- **New dangers:** Rockjaw Raiders and young snow leopards of level 5 and 6 walk the valley away from Anvilmar, and they attack on sight. The Raiders are bigger than the other troggs
+- **New dangers:** Rockjaw Raiders and big white wolves of level 5 and 6 walk the valley away from Anvilmar, and they attack on sight. The Raiders are bigger than the other troggs
 - **New quest, Wanted: Grik'nir:** from level 4, on a poster below Anvilmar's gate or from Grelin Whitebeard. You can also kill Grik'nir first: he always drops the journal that starts the quest. The reward is one of four new Coldridge weapons
 - **Grik'nir** (was Grik'nir the Cold) is level 6 and tougher, and he carries a stone hammer
-- **Trogg camps:** many of the troggs south of Anvilmar have gathered into two camps, each with a fire, stolen dwarven goods, and a Trogg Hoard
+- **Trogg camps:** many of the troggs south of Anvilmar have gathered into two camps, each with a fire, stolen dwarven goods, and a Trogg Hoard. Wait a little, and one trogg of each group of three walks off by itself
 - **Frostmane trolls:** the whelps west of Anvilmar are back in their small groups. Whelps and novices run when they are badly hurt, and they can bring friends back. The troll cave has fewer trolls, and some of them now walk around
 - **Mobs:** there are fewer, and they wander more. About 1 in 5 are 1 to 3 levels higher, but never above level 5
 
+## Other Starting Valleys
+- **The tougher mobs attack on sight again**, as they did in Classic and The Burning Crusade: Defias, quilboar, Scarlets, Vile Familiars, felstalkers, blood elf scouts, spiders in Teldrassil and Tirisfal, and the wraiths and tenders of Sunstrider Isle. The level 1 and 2 animals still leave you alone
+
 ## Dun Morogh, Loch Modan, and Duskwood
-- **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. That includes the dead in Duskwood's graveyards. Elites are unchanged, and Duskwood's open woods have slightly fewer mobs
+- **Mobs:** you meet a wider mix of the local creatures, and about 1 in 5 are a few levels higher. That includes the dead in Duskwood's graveyards. Elites are unchanged, and Duskwood's open woods have slightly fewer mobs. The tightest packs of wolves and boars near Kharanos and Iceflow Lake are thinner
 - **Camps and caves:** troggs, trolls, leper gnomes, kobolds, ogres, worgen, and Defias still keep to their own kind, but now and then one is 2 or 3 levels higher
+
+## Shadowfang Keep
+- **The creatures have their Classic levels again:** 18 to 26 (was 18 to 21). Archmage Arugal is level 26. The first clear bonus is now paid up to level 31 (was 26)
+- **The Sons of Arugal** in Silverpine Forest are level 24-25 again (was 20)
 
 ## Mobs
 - **Rain, sand, and night** hide you less than before. Rain shortens the distance at which mobs notice you by 15% (was 30%), blowing sand by 20% (was 25%), and night by 10% (was 25%). Snow stays at 20%
@@ -50,6 +73,7 @@
 - **Sitting:** a melee attack makes you stand up again. Before, you stayed seated, and every hit was a critical hit. Gray mobs now leave you alone even while you sit near them
 - **Runners:** more kinds of humanoids and beasts run away when they are badly hurt, such as Mangy Wolves in Elwynn and the Mosshide gnolls of the Wetlands
 - **Chases:** a creature that chases a slow or hurt creature no longer flickers in place. It runs along behind it
+- **Charges:** a boar or another charging mob no longer gives up so easily when you run from it. It charges around things in its way, and up to 40 yards (was 35)
 
 ## Roamers and Rares
 - **Giants:** a Lumbering Hill Giant (level 38-39) walks Darrow Hill in Hillsbrad, and two Weathered Mountain Giants (level 48-49) walk Arathi, day and night
@@ -58,30 +82,13 @@
 - **Scouring Dust Devil:** it roars like a tornado. Dust devils and other whirling air elementals no longer glow through the haze
 - **New names:** six rares have their own names now. They are **Keelbreaker** (was Large Loch Crocolisk, Loch Modan), **Longshanks** (was Strider Clutchmother, Darkshore), **Morgash the Red** (was Dragonmaw Battlemaster, Wetlands), **Nestwarden Krala** (was Razormaw Matriarch, Wetlands), **Stingtail** (was Pridewing Patriarch, Stonetalon), and **Moonbitten** (was Terrowulf Packlord, Ashenvale)
 
-## Death and Remains
-- **Robbing the dead** is twice as risky: they rise 30% of the time (was 15%), and 70% in Duskwood (was 35%). Most who rise are ghouls, and they claw their way out of the ground before they attack
-- **Remains in Duskwood** rise at night more often (20%, was 5%), and they do it when you are close by, so you can see it happen
-- **Twisted Ankle** (from a fatal fall): you move 10% slower. It no longer slows you after a jump or makes short falls hurt
-- **Raw Burns** (from a death by fire): fire deals 15% more damage to you (was 10%)
-
-## Snow and Fog
-- **More winter snow:** Elwynn Forest and Westfall get twice as much snow in winter. Stormwind City, Redridge, Duskwood, Loch Modan, Hillsbrad, Arathi, Silverpine, Tirisfal, Ashenvale, Darkshore, Stonetalon, Mulgore, and Thunder Bluff get more too. It is light snow, never deep enough to make you Snowbound
-- **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
-
-## Invisibility
-- **Undead see through it:** the Mage's Invisibility and the usual invisibility potions no longer hide you from undead. Stealth still does
-- **Priest:** new spell, Invisibility versus Undead, from the trainer at level 16. It hides you or a party member from undead for up to 10 minutes. Everything else still sees you. You can cast it only out of combat
-- **Potion of Invisibility versus Undead:** a new potion that hides you from undead for 15 minutes. Any action or damage ends it, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. It can also drop
-- **Invisibility potions:** Lesser Invisibility Potion lasts 5 minutes (was 15 seconds), and Invisibility Potion lasts 15 minutes (was 18 seconds). You can drink one every 2 minutes (was 10), at any level, and you still see creatures while you are invisible. Any action or damage ends the effect
-- **Mage:** Invisibility is now a 3-second channel. If you or your target takes damage during the channel, the spell fails
-- **Mage and Priest:** casting an invisibility spell ends your own invisibility, so hide your friends first and yourself last
-
-## Items
+## Items and Mail
 - **Bags:** every bag has 2 more slots. Quivers and ammo pouches keep their size
 - **More potions in the world:** creatures that drop healing and mana potions now also have a small chance to drop another potion or elixir, such as Swiftness or Invisibility. Chests have a somewhat better chance, and treasure map strongboxes always hold one. Rares and warband fighters can drop more kinds than before
-- **Levitation Concoction:** a new concoction from level 30 enemies and chests. You levitate over water and fall slowly for 15 minutes, and damage doesn't end it. It has a side effect, like the others. It replaces the Elixir of Levitation, which alchemists can no longer make. Any elixirs you still have work as before
+- **Levitation Concoction:** a new concoction from level 30 enemies and chests. For 15 minutes you float, also over water, and keep your height as you walk off a hill, sinking only slowly. Damage doesn't end it, but attacking does. It has a side effect, like the others. It replaces the Elixir of Levitation, which alchemists can no longer make. Any elixirs you still have work as before
 - **Gnawed Bone Fetish:** use it, and your weapon hits heal you for 15 seconds. You can use it once every 10 minutes. It used to heal 60 health each time you killed an enemy
 - **Spiritbound Totem:** restores 200 mana each time you kill an enemy (was 120, at most once every 10 seconds)
+- **Items mailed to another player** take 30 minutes to arrive (was 5). Money and letters still arrive at once
 
 ## Loot
 - **Gear you can wear when you find it:** gear from rares needs no more than the rare's own level (greens needed up to 5 more), and rares of level 12 and lower drop greens only. Treasure map strongboxes and their guardians give gear that needs about 3 levels less. Some chests, murloc satchels, and Grave-cold Caches also give less gear above your level
@@ -91,6 +98,18 @@
 - **Singe** (Redridge) always drops one of three items for her level. She no longer drops level 60 gear, or the documents for Warlord's Command
 - **Fewer rewards:** Deviate Vipers and Twilight Acolytes no longer drop a quest reward on every kill. Stalvan (Duskwood) no longer drops the Ring or the Crescent of Forlorn Spirits, which his quest still gives
 - **Missing drops:** the Sewer Beast (Stormwind) drops its scales, fangs, and ham again, and Rabid Dire Wolves (Duskwood) drop Mutton Chops again
+
+## Invisibility
+- **Undead see through it:** the Mage's Invisibility and the usual invisibility potions no longer hide you from undead. Stealth still does
+- **Priest:** new spell, Invisibility versus Undead, from the trainer at level 16. It hides you or a party member from undead for up to 10 minutes. Everything else still sees you. You can cast it only out of combat
+- **Potion of Invisibility versus Undead:** a new potion that hides you from undead for 15 minutes. Any action or damage ends it, and you can drink it only out of combat. Alchemy trainers teach the recipe at skill 125. It can also drop
+- **Invisibility potions:** Lesser Invisibility Potion lasts 5 minutes (was 15 seconds), and Invisibility Potion lasts 15 minutes (was 18 seconds). You can drink one every 2 minutes (was 10), at any level, and you still see creatures while you are invisible. Any action or damage ends the effect
+- **Mage:** Invisibility is now a 3-second channel. If you or your target takes damage during the channel, the spell fails
+- **Mage and Priest:** casting an invisibility spell ends your own invisibility, so hide your friends first and yourself last
+
+## Snow and Fog
+- **More winter snow:** Elwynn Forest and Westfall get twice as much snow in winter. Stormwind City, Redridge, Duskwood, Loch Modan, Hillsbrad, Arathi, Silverpine, Tirisfal, Ashenvale, Darkshore, Stonetalon, Mulgore, and Thunder Bluff get more too. It is light snow, never deep enough to make you Snowbound
+- **Fog:** on a clear day you see about 400 yards in Dun Morogh and Coldridge Valley, and at night about 250. You could see to the horizon before
 
 ## Journal and Interface
 - **Surnames:** from level 20, your character can have a surname, shown over your head as a title. Ask the server's owner for the one you want
