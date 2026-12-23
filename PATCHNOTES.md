@@ -1,6 +1,29 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.8 (in progress)
+# ================================================================================
+
+## Dungeons at Their Classic Levels
+- **Eleven more dungeons** have their Classic levels again, as Shadowfang Keep does. The first creatures are about as strong as before, but they get stronger the deeper you go, and the last bosses are 2 to 7 levels higher
+- **The last boss of each:**
+  - The Stockade: 29 (was 25)
+  - Blackfathom Deeps: 28 (was 24)
+  - Razorfen Kraul: 33 (was 27)
+  - Gnomeregan: 34 (was 28)
+  - Scarlet Monastery: Graveyard 34 (was 32), Library 37 (was 35), Armory 40 (was 37), Cathedral 42 (was 40)
+  - Razorfen Downs: 41 (was 37)
+  - Uldaman: 47 (was 40)
+  - Zul'Farrak: 48 (was 46)
+  - Maraudon: 51 (was 48)
+  - Sunken Temple: 55 (was 50)
+  - Blackrock Depths: 59 (was 56)
+- **First clear bonus:** it is now paid until you are 5 levels above the last boss, so you have more time to earn it
+
+## Classes
+- **Priest:** Levitate works like the Levitation Concoction. The target walks on air and water, keeps its height, and sinks only slowly. It lasts 10 minutes (was 2). Damage no longer ends it, but attacking does, and melee hits knock the target back
+
+# ================================================================================
 # v1.7 (12/22/2026)
 # ================================================================================
 
