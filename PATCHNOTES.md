@@ -22,6 +22,8 @@
 - **Boss damage:** many bosses in these dungeons and Shadowfang Keep now hit about as hard as they did in Classic
   - **Harder:** most of the last bosses, which used to hit like ordinary creatures. Aku'mai, Amnennar, and Eranikus hit about two and a half times as hard, and Princess Theradras and Emperor Thaurissan about twice as hard
   - **Softer:** some rares and summoned bosses that hit far too hard, such as Baron Aquanis, Tuten'kash, Shadowpriest Sezz'ziz, and the Dark Keepers
+  - **Blackrock Spire, Scholomance, and Stratholme:** the same for many bosses there. Rattlegore, War Master Voone, Overlord Wyrmthalak, and Baroness Anastari hit about twice as hard, and Grand Crusader Dathrohan more than that. Upper Blackrock Spire didn't change
+  - **Dire Maul:** most bosses hit harder, but many of the ordinary satyrs, treants, and ghosts hit 20 to 40% softer
 
 ## Classes
 - **Priest:** Levitate works like the Levitation Concoction. The target walks on air and water, keeps its height, and sinks only slowly. It lasts 10 minutes (was 2). Damage no longer ends it, but attacking does, and melee hits knock the target back
@@ -29,6 +31,10 @@
 
 ## Dangerous Travelers
 - **Duskwood:** eight wolves, worgen, undead, and an ogre now walk long routes through the woods. Each is 2 or 3 levels above the creatures around it, a bit larger, and attacks on sight. They keep away from Darkshire
+- **Wetlands:** eight more, among them raptors, gnolls, and Dragonmaw orcs. They keep away from Menethil Harbor
+
+## The Wetlands
+- **More variety:** creatures in the open marsh now trade places with others that live nearby, and about 1 in 5 is stronger than its neighbors, as in the other zones. In camps, about 1 in 10 is stronger. Look at the level before you attack
 
 ## Things to Find
 - **Bottles in Elwynn and Duskwood:** Half-Buried Bottles now wash up along the lakes and streams of Elwynn Forest and the riverbanks of Duskwood. Before, you could only fish them up there
