@@ -205,427 +205,558 @@
 # v1.6 (12/20/2026)
 # ================================================================================
 
-## Loot and Items
-- **Lower level requirements:** gear, bags, food, and potions can be used 2 levels earlier than before. Recipes, riding, and items that need a profession skill haven't changed
-- **Cloth:** humanoids drop cloth 40% of the time (was every kill), and only one kind at a time. Vendors pay full price for it again
-- **Meat:** beasts drop meat 40% of the time (was every kill)
-- **Herbs:** about 60% more herbs grow in Eastern Kingdoms and Kalimdor
-- **Food and drink:** each humanoid drops one kind of food and one kind of drink that fit its level. The total amount is the same as before
-- **Featherstitched Cuffs** are made with Light Feather. Ruffled Feather is a gray item again, so sell it
-- **Light Armor Kit** stacks to 20 (was 10)
+## Loot
+- **Level Requirements**
+  - Gear, bags, food, and potions now have a level requirement 2 levels lower than before.
+- **Drops**
+  - Humanoids now drop cloth 40% of the time (was every kill), and only one kind at a time. Vendors pay full price for it again.
+  - Beasts now drop meat 40% of the time (was every kill).
+  - Each humanoid now drops one kind of food and one kind of drink that fit its level. The total amount is the same as before.
+- **Herbs**
+  - About 60% more herbs now grow in Eastern Kingdoms and Kalimdor.
 
 ## Classes
-- **Slip, Juke, Brace, Ward of Light, and Repel can fail.** They always work against gray mobs, and 91% of the time against mobs of your level. Each level the mob has above you takes off 3%. When one fails, the attack hits you as usual and you get no reward for it, such as energy or rage
-- **Rogue:** Sucker Punch can miss, or be dodged, parried, or blocked, as often as other attacks. v1.5 had halved those chances
-- **Stealth:** a harmful spell from a neutral (yellow) mob breaks stealth, as its melee attacks already did
-- **Klaven's Tower (Rogue):** the Malformed Defias Drone drops the tower key even if you don't have the quest, and the key opens the Duskwood Chest. The chest has no trap now, so the Touch of Zanzil quests are gone. The two Defias Tower Sentries have 20% less health, but Backstab and Ambush no longer kill them at once
+- **Slip, Juke, Brace, Ward of Light, and Repel**
+  - These abilities can now fail. They always work against gray creatures, and 91% of the time against creatures of your level. Each level a creature has above you takes off 3%.
+  - When one fails, the attack hits you as usual, and you get no reward for it, such as energy or rage.
+- **Rogue**
+  - Sucker Punch can now miss, or be dodged, parried, or blocked, as often as other attacks. v1.5 had halved those chances.
+  - The Malformed Defias Drone at Klaven's Tower now drops the tower key even if you don't have the quest. The key opens the Duskwood Chest.
+  - The Duskwood Chest no longer has a trap, so the Touch of Zanzil quests are gone.
+  - The two Defias Tower Sentries now have 20% less health, but Backstab and Ambush no longer kill them at once.
+- **Stealth**
+  - Harmful spells from neutral (yellow) creatures now break stealth, as their melee attacks already did.
 
-## Mobs
-- **Rares** are tougher. They have at least 50% more health than a normal mob of their level, and hit about 17% harder. Those that are no higher level than the mobs around them hit about 40% harder
-- **Big attacks you can see coming,** such as a boar's charge, are harder to predict. The first one can come at any time in the first 18 seconds of a fight, or the first 5 seconds in the starting valleys. Before, it always came 2-5 seconds in
-- **Wolves and boars** that run at you from a distance sometimes stop about 10 yards away and open with a leap or charge. A wolf leaps to where you are running, so change direction after it jumps
-- **Fixed** boars getting a sudden burst of speed when they first ran at you
-- **Heavy Swing** hits for 230% of a normal swing (was 300%)
-- **Shaggy Forest Bear** (Elwynn's roamer) is level 22-23 (was 18-19). It rears up and slams the ground, which staggers everyone within 5 yards
-- **Bigger roamers:** the Scouring Dust Devil (Westfall), and the Giant Tarantula and Dire Condor Matriarch (Redridge)
+## Creatures
+- **Rares**
+  - Rares now have at least 50% more health than a normal creature of their level, and hit about 17% harder.
+  - Rares that are no higher level than the creatures around them now hit about 40% harder.
+- **Attacks You Can See Coming**
+  - The first big attack, such as a boar's charge, can now come at any time in the first 18 seconds of a fight, or the first 5 seconds in the starting valleys. Before, it always came 2-5 seconds in.
+  - Wolves and boars that run at you from a distance now sometimes stop about 10 yards away and open with a leap or charge. A wolf leaps to where you are running.
+  - Heavy Swing now hits for 230% of a normal swing (was 300%).
+  - Fixed a bug where boars got a sudden burst of speed when they first ran at you.
+- **Roamers**
+  - The Shaggy Forest Bear in Elwynn is now level 22-23 (was 18-19). It slams the ground, which staggers everyone within 5 yards.
+  - The Scouring Dust Devil in Westfall, and the Giant Tarantula and Dire Condor Matriarch in Redridge, are now bigger.
+- **Redridge**
+  - Redridge now has a wider mix of creatures. About 1 in 5 is a few levels higher than the others, but fewer in gnoll camps and murloc packs.
+  - Open country in Redridge now has about 1 in 10 fewer creatures.
 
-## Concoctions and Curios
-- **Concoctions replace Murky Vials.** Humanoids and treasure chests of level 10 and up drop eleven new brews. Each gives a strong effect, such as walking on water, and a side effect. Both last 10 or 15 minutes. The label tells you only the good part
-- **Learning the side effect:** alchemists can use Assay on a concoction before anyone drinks it. Everyone else finds out by drinking
-- **One at a time:** concoctions have no cooldown, but a new one ends the old one. If you cancel the effect or the side effect, both end
-- **Murky Vials are gone,** also from bags, banks, and mail
-- **Curios that change your form are trinkets now,** such as the Riverpaw Totem Paw, the Grinning Skull, and the Imp in a Jar. Use one, and the form lasts for as long as you wear it
-- **Curios that teach a spell:** some curios, such as the Goblin Skyrocket and the Titan-Lens Spyglass, are used up when you use them, and you learn their spell for good. Find it in the General tab of your spellbook
-- **Drinks:** Bael'dun Fire Stout and Stoppered Tuskarr Tonic are used up when you drink them, and stack to 20
-- **Removed curios:** those that did nothing useful or copied a class's ability are gone, also from bags and banks. Examples are the Siren's Pearl, Rune of the Earthen, and Bottled Storm Spark
-- **Finding curios:** strongboxes hold one about half as often as before. Chests and strongboxes can now hold a Goblin Skyrocket or a Paper Flying Machine Kit
+## Items
+- **Concoctions**
+  - Eleven concoctions now replace Murky Vials. Humanoids and treasure chests of level 10 and up drop them.
+  - Each concoction gives a strong effect, such as walking on water, and a side effect, both for 10 or 15 minutes. The label tells you only the good part.
+  - Alchemists can use Assay to learn the side effect before anyone drinks. Everyone else finds out by drinking.
+  - Concoctions have no cooldown, but a new one ends the old one. If you cancel the effect or the side effect, both end.
+  - Murky Vials are gone, also from bags, banks, and mail.
+- **Curios**
+  - Curios that change your form are now trinkets, such as the Riverpaw Totem Paw, the Grinning Skull, and the Imp in a Jar. Use one, and the form lasts for as long as you wear it.
+  - Some curios now teach you their spell for good and are used up, such as the Goblin Skyrocket and the Titan-Lens Spyglass.
+  - Curios that did nothing useful or copied a class's ability are gone, also from bags and banks. Examples are the Siren's Pearl, Rune of the Earthen, and Bottled Storm Spark.
+  - Strongboxes now hold a curio about half as often as before.
+  - Chests and strongboxes can now hold a Goblin Skyrocket or a Paper Flying Machine Kit.
+- **Other Items**
+  - Bael'dun Fire Stout and Stoppered Tuskarr Tonic now stack to 20, and are used up when you drink them.
+  - Light Armor Kit now stacks to 20 (was 10).
 
 ## Journal
-- **Character journal:** your character now writes a short line about big moments, such as deaths, levels, close calls, rares, bosses, and new zones. Open it with the book button on the character window, with /journal, or with a key you set in Key Bindings
+- New feature: your character now writes a short line about big moments, such as deaths, levels, close calls, rares, bosses, and new zones.
+- Open the journal with the book button on the character window, with /journal, or with a key you set in Key Bindings.
 
-## Camps and Travel
-- **Health regeneration** out of combat is about half as fast, both standing and sitting
-- **Campfires** in caves and buildings now let you rest and dry off
-- **Party on the compass:** an arrow in their class color points to each party member in your zone who is too far away to follow
-- **Campfire kits** give their buff at once to players who already sit by the fire
-- **Hired horses:** the deposit is smaller. It covers 2 hours of riding (was 5), and you still get back what you don't use
-- **Fixed** a party's tombstones all standing on one spot when you died in a dungeon. They now spread out around the entrance
+## Rest and Travel
+- **Recovery**
+  - Health now comes back about half as fast out of combat, both standing and sitting.
+- **Campfires**
+  - Campfires in caves and buildings now let you rest and dry off.
+  - Campfire kits now give their buff at once to players who already sit by the fire.
+- **Hired Horses**
+  - The deposit now covers 2 hours of riding (was 5), so you put down less money. You still get back what you don't use.
+- **Compass**
+  - An arrow in their class color now points to each party member in your zone who is too far away to follow.
 
 ## Weather
-- **Lightning** strikes a quarter as often, but hits you for 30% of your maximum health (was 20%) and everyone within 8 yards of you for 13% (was 10%). It slows you for 7 seconds (was 5). After it hits you, another strike is much less likely for the next 3 minutes
+- **Lightning**
+  - Lightning now strikes a quarter as often. After it hits you, another strike is much less likely for the next 3 minutes.
+  - Lightning now hits you for 30% of your maximum health (was 20%), and everyone within 8 yards of you for 13% (was 10%).
+  - Lightning now slows you for 7 seconds (was 5).
 
-## Redridge
-- **More variety:** you meet a wider mix of creatures, and about 1 in 5 is a few levels higher than the others. In gnoll camps and murloc packs, only a few are higher
-- **Fewer mobs** in open country, by about 1 in 10. Camps, caves, and towers have as many as before
+## Professions
+- **Leatherworking**
+  - New recipe: Waterproofing Kit, from the trainer at skill 60. It oils any cloak so it keeps the rain off. It takes 1 Flask of Oil and 2 Light Leather.
+  - The Oiled Linen Cloak and Greased Leather Cloak recipes are gone. Cloaks you already have still work.
+  - Recipes no longer use Coarse Thread, unless thread is all they need.
+- **Tailoring**
+  - Featherstitched Cuffs are now made with Light Feather. Ruffled Feather is a gray item again, so sell it.
+- **Cooking**
+  - New recipe: Carrion Surprise, from the trainer at skill 125.
+  - Jerky recipes now take 1 Swiftthistle and make 2.
+  - Blood Sausage now makes 1 (was 2).
+- **Trade Skill Window**
+  - The window is now taller and shows up to 16 recipes (was 8). Campfire kits are listed under "Other".
 
-## Professions and Cooking
-- **Waterproofing Kit:** leatherworkers can oil any cloak so it keeps the rain off. The trainer teaches it at skill 60, and it takes 1 Flask of Oil and 2 Light Leather. It replaces the Oiled Linen Cloak and Greased Leather Cloak recipes. Cloaks you already have still work
-- **Leatherworking** recipes no longer use Coarse Thread, unless thread is all they need
-- **Jerky:** each recipe takes 1 Swiftthistle and makes 2
-- **Carrion Surprise:** cooking trainers teach it at skill 125
-- **Blood Sausage:** the recipe makes 1 (was 2)
-- **Trade skill window:** it is taller and shows up to 16 recipes (was 8). Campfire kits are listed under "Other"
-
-## Finds and Quests
-- **Quests from things you find,** such as leads and letters, can't be shared with your party. If a friend has the same one, they can turn it in 3 seconds after you (was 3 minutes)
-- **Trade crates** stay in your bags until you hand in their quest
-- **Removed quests:** The Defias Brotherhood (Westfall), and cooking quests that taught a dish that is no longer in the game. You can take the Red Silk Bandanas quest without The Defias Brotherhood
-- **Fixed** the quest window staying open, as if stuck, when you turned in a quest and there was no next one for you
-- **Riding letters:** you no longer get mail about riding trainers at levels 20 and 40
+## Quests
+- **Quests From Things You Find**
+  - Quests from leads, letters, and similar finds can no longer be shared with your party.
+  - If a friend has the same quest, they can now turn it in 3 seconds after you (was 3 minutes).
+  - Trade crates now stay in your bags until you hand in their quest.
+- **Removed Quests**
+  - "The Defias Brotherhood" (Westfall) is gone. You no longer need it for the Red Silk Bandanas quest.
+  - Cooking quests that taught a dish that is no longer in the game are gone.
+- **Quest Window**
+  - Fixed a bug where the quest window stayed open, as if stuck, when you turned in a quest and there was no next one for you.
 
 ## Odds and Ends
-- **Combat log:** sitting down and standing up by a campfire no longer add lines
-- **Fences** have the title Black Marketeer (was Shady Dealer)
-- **Wandering tutors** don't train anyone during the truce
-- **Ian Drake,** the old promotion NPC in Stormwind, is gone
+- Fixed a bug where a party's tombstones all stood on one spot when you died in a dungeon. They now spread out around the entrance.
+- Sitting down and standing up by a campfire no longer add lines to the combat log.
+- You no longer get mail about riding trainers at levels 20 and 40.
+- Fences now have the title Black Marketeer (was Shady Dealer).
+- Wandering tutors no longer train anyone during the truce.
+- Ian Drake, the old promotion NPC in Stormwind, is gone.
 
 # ================================================================================
 # v1.5 (12/14/2026)
 # ================================================================================
 
-## Mobs
-- **Escaping:** a mob chases you for up to 60 seconds (was 3 minutes). Each hit you land on it adds 5 seconds. A mob that is stunned, feared, or polymorphed doesn't give up
-- **Camp chiefs** have two guards wherever they stop, so you can't fight them alone
-- **Westfall:** you meet a wider mix of creatures, and about 1 in 5 is a few levels higher than the others. Wind is about twice as common
-- **Harvest golems:** Harvester Slam hits everyone within 6 yards (was 5)
-- **Dust Storm** (Westfall) is now called the Scouring Dust Devil, and is bigger
-- **Fixed** haunted camps and other night events starting 8 hours too early. They now start at nightfall
+## Creatures
+- **Escaping**
+  - Creatures now chase you for up to 60 seconds (was 3 minutes). Each hit you land adds 5 seconds.
+  - Creatures that are stunned, feared, or polymorphed no longer give up the chase.
+- **Camps**
+  - Camp chiefs now have two guards wherever they stop, so you can't fight them alone.
+  - Fixed a bug where haunted camps and other night events started 8 hours too early. They now start at nightfall.
+- **Westfall**
+  - Westfall now has a wider mix of creatures. About 1 in 5 is a few levels higher than the others.
+  - The Dust Storm is now called the Scouring Dust Devil, and is bigger.
+  - Harvester Slam from harvest golems now hits everyone within 6 yards (was 5).
+- **Stuns**
+  - Fixed a bug where stunned creatures looked turned to the side. You can now see where their back really is.
 
 ## Classes
-- **Rogue:** Juke replaces Slip. You still dodge every physical attack for 1 second, and the first attack you dodge gives you 25 energy. It has a 30-second cooldown
-- **Rogue:** Sucker Punch has a 15-second cooldown (was 17) and fails half as often. Its button glows while you can use it
-- **Mage:** Invisibility can be on several party members at the same time. You can cast it only on yourself or a party member
-- **Warrior:** you can use Victory Rush for 3 seconds after you parry an attack. Before, you had to kill something first. It has a 25-second cooldown
-- **Warrior:** the first three ranks of Vendetta have a lower limit on bonus damage: 40 (was 60), 70 (was 105), and 155 (was 180)
-- **Fixed** stunned mobs looking turned to the side, so you can see where their back really is
+- **Mage**
+  - Invisibility can now be on several party members at the same time.
+  - Invisibility can now be cast only on yourself or a party member.
+- **Rogue**
+  - Juke now replaces Slip. You dodge every physical attack for 1 second, and the first one gives you 25 energy. It has a 30-second cooldown.
+  - Sucker Punch now has a 15-second cooldown (was 17) and fails half as often. Its button glows while you can use it.
+- **Warrior**
+  - Victory Rush can now be used for 3 seconds after you parry an attack. Before, you had to kill something first. It has a 25-second cooldown.
+  - The first three ranks of Vendetta now have a lower limit on bonus damage: 40 (was 60), 70 (was 105), and 155 (was 180).
 
-## Loot, Money, and Finds
-- **Treasure maps** drop half as often: 1.5% of the time from normal mobs, and 2.5% from elites and bosses. Rares and world chests haven't changed
-- **Strongboxes** hold a blue item 10% of the time (was 20%), and sea-worn ones 25% (was 50%). The lowest tier holds only greens
-- **World chests:** only about half are out at a time. They come back faster when more players are nearby
-- **Bags:** strongboxes and their guardians can drop a bag with 8, 10, or 12 slots. Higher-level ones drop bigger bags
-- **Leads in chests** are half as common
-- **Starting zones:** the first things you find hold 25-75 copper (was 5-25)
+## Loot
+- **Treasure Maps**
+  - Treasure maps now drop half as often: 1.5% of the time from normal creatures, and 2.5% from elites and bosses.
+  - Strongboxes now hold a blue item 10% of the time (was 20%), and sea-worn ones 25% (was 50%). The lowest tier holds only greens.
+  - Strongboxes and their guardians can now drop a bag with 8, 10, or 12 slots. Higher-level ones drop bigger bags.
+- **Chests**
+  - Only about half of all world chests are now out at a time. They come back faster when more players are nearby.
+  - Leads in chests are now half as common.
+- **Starting Zones**
+  - The first things you find now hold 25-75 copper (was 5-25).
 
-## Cooking and Campfires
-- **Longer buffs:** Campfire Warmth, Well Fed, and the other buffs from food and camps last 2 hours (was 1)
-- **Campfire Warmth** (was Cozy Fire) makes your health and mana come back 20% faster. Before, it gave 8 Spirit
-- **Three kinds of meal at each tier:** meat gives Stamina and attack power, fish gives Stamina and spell power, and stew gives more Stamina. No meal gives Spirit
-- **Removed recipes:** many old recipes are gone, even if you had learned them. Dishes in your bags still work
-- **Eating early:** you can eat a meal 5 levels below its own level. A level 25 meal needs level 20
-- **New recipes:** Meat Skewer, Pan-Fried Smallfish, Hunter's Stew, and Frontier Stew. Trainers teach Blood Sausage and Redridge Goulash again
-- **Simpler meat:** the kind of meat a beast drops now depends only on its level. From lowest to highest: Meat Scraps, Lean Meat, Gamey Haunch, Tough Brisket, Choice Cut, and Prime Cut
-- **Spices** are used only for stews and Season. Vendors that sell Mild Spices also sell Hot Spices
-- **Quest dishes,** such as Roast Raptor, no longer give Well Fed
-- **Season** takes 2 seconds to cast (was 1)
+## Food and Campfires
+- **Buffs**
+  - Campfire Warmth, Well Fed, and the other buffs from food and camps now last 2 hours (was 1).
+  - Cozy Fire is now called Campfire Warmth. It makes your health and mana come back 20% faster. Before, it gave 8 Spirit.
+- **Meals**
+  - Each tier now has three kinds of meal. Meat gives Stamina and attack power, fish gives Stamina and spell power, and stew gives more Stamina.
+  - Meals can now be eaten 5 levels below their own level. A level 25 meal needs level 20.
+  - Quest dishes, such as Roast Raptor, no longer give Well Fed.
+- **Recipes**
+  - New recipes: Meat Skewer, Pan-Fried Smallfish, Hunter's Stew, and Frontier Stew. Trainers teach Blood Sausage and Redridge Goulash again.
+  - Many old recipes are gone, even if you had learned them. Dishes in your bags still work.
+- **Ingredients**
+  - The kind of meat a beast drops now depends only on its level. From lowest to highest: Meat Scraps, Lean Meat, Gamey Haunch, Tough Brisket, Choice Cut, and Prime Cut.
+  - Spices are now used only for stews and Season. Vendors that sell Mild Spices also sell Hot Spices.
+  - Season now takes 2 seconds to cast (was 1).
 
 ## Professions
-- **Profession limit:** you can learn at most 2 gathering and 2 crafting professions. Cooking, First Aid, and Fishing don't count
-- **Profession bags:** trainers teach 12-slot bags at skill 75. Tailors make them for herbs and enchanting, and leatherworkers for leatherworking, mining, and engineering
-- **Recipe drops:** mobs can now drop the recipes that vendors sell in limited stock
-- **Salvage** is Bind on Pickup, and so are Rusted Coffers. You can still trade what you make from salvage
-- **Salvage XP:** each piece gives as much XP as killing a mob of your level, up to a top level for each metal: copper 15, bronze 25, iron 35, mithril 45, and thorium 60
+- **Profession Limit**
+  - You can now learn at most 2 gathering and 2 crafting professions. Cooking, First Aid, and Fishing don't count.
+- **Profession Bags**
+  - Trainers now teach 12-slot profession bags at skill 75. Tailors make them for herbs and enchanting, and leatherworkers for leatherworking, mining, and engineering.
+- **Recipes**
+  - Creatures can now drop the recipes that vendors sell in limited stock.
+- **Salvage**
+  - Salvage scrap and Rusted Coffers are now Bind on Pickup. You can still trade what you make from them.
+  - Each piece of salvage now gives as much XP as killing a creature of your level, up to a top level for each metal: copper 15, bronze 25, iron 35, mithril 45, and thorium 60.
 
 ## Death Wounds and Ailments
-- **Grievous Injury** (was Deep Wound): you get one whenever a mob hits you while you sit, unless the mob is gray. Crushing Blows no longer cause it. It lasts 15 minutes (was 30)
-- **Concussed:** you build rage and energy 10% slower
-- **Death wounds:** the debuffs you get from dying now end in "(Death Wound)". It was "(Death Mark)"
-- **Rotlung:** you cough only while you stand still
+- Deep Wound is now called Grievous Injury, and lasts 15 minutes (was 30).
+- Grievous Injury now comes whenever a creature hits you while you sit, unless the creature is gray. Crushing Blows no longer cause it.
+- Concussed now makes you build rage and energy 10% slower.
+- Rotlung now makes you cough only while you stand still.
+- The debuffs you get from dying now end in "(Death Wound)" (was "(Death Mark)").
 
 ## Travel
-- **Hired horses** make you 30%, 40%, or 50% faster (was 40%, 50%, or 60%). They are cheap at low levels and cost more as you level up. The faster horses cost two and three times as much
+- Hired horses now make you 30%, 40%, or 50% faster (was 40%, 50%, or 60%).
+- Hired horses are now cheap at low levels and cost more as you level up. The faster ones cost two and three times as much.
 
 ## Interface and Towns
-- **Danger colors:** creatures 1 or 2 levels below you are now blue. Yellow means your level, or up to 2 above. The quest log and nameplates use the same colors
-- **Combat log:** it shows only what happens within 100 yards of you
-- **Town criers** speak like heralds ("Woe! Ill news from Duskwood..."). If guards did most of the damage to a creature, the crier names the guards, not you
+- **Danger Colors**
+  - Creatures 1 or 2 levels below you are now blue. Yellow means your level, or up to 2 above. The quest log and nameplates use the same colors.
+- **Combat Log**
+  - The combat log now shows only what happens within 100 yards of you.
+- **Town Criers**
+  - Town criers now speak like heralds ("Woe! Ill news from Duskwood...").
+  - Town criers now name the guards, not you, if guards did most of the damage to a creature.
+
+## Weather
+- Wind is now about twice as common in Westfall.
 
 # ================================================================================
 # v1.4 (12/13/2026)
 # ================================================================================
 
 ## Truce
-- **The Horde and Alliance are at peace for now.** Every race starts in Northshire. You can rest at any inn, set your hearthstone with any innkeeper, and revive at any graveyard
+- The Horde and Alliance are at peace for now. Every race starts in Northshire.
+- You can now rest at any inn, set your hearthstone with any innkeeper, and revive at any graveyard.
 
 ## Classes
-- **Warrior:** Brace replaces Slip. For 1 second, you take 80% less damage from physical attacks, and the first one gives you 20 rage
-- **Warrior:** new ability at level 4, Vendetta. Press it once to start the swing, and again at the peak to strike. The more damage you took in the 6 seconds before, the harder it hits. Trainers teach new ranks up to level 70
-- **Rogue:** new ability at level 4, Sucker Punch. After you dodge an attack, you have 2 seconds to use it and stun the attacker
-- **Mage:** Repel replaces Glint. For 1 second, you take 80% less damage from physical attacks, and melee attackers are thrown back 9 yards. It no longer makes a Mana Stone
-- **Mage:** the level 10 class quest teaches Invisibility. It hides you or a friend for up to 10 minutes, and you can cast it only out of combat. Evocation now comes from the trainer at level 16
-- **Slip** has a 20-second cooldown (was 1 minute)
+- **All Classes**
+  - Slip now has a 20-second cooldown (was 1 minute).
+- **Mage**
+  - Repel now replaces Glint. For 1 second, you take 80% less damage from physical attacks, and melee attackers are thrown back 9 yards. It no longer makes a Mana Stone.
+  - New spell: Invisibility, from the level 10 class quest. It hides you or a friend for up to 10 minutes. You can cast it only out of combat.
+  - Evocation now comes from the trainer at level 16.
+- **Rogue**
+  - New ability at level 4: Sucker Punch. After you dodge an attack, you have 2 seconds to use it and stun the attacker.
+- **Warrior**
+  - Brace now replaces Slip. For 1 second, you take 80% less damage from physical attacks, and the first one gives you 20 rage.
+  - New ability at level 4: Vendetta. Press it once to start the swing, and again at the peak to strike. The more damage you took in the 6 seconds before, the harder it hits. Trainers teach new ranks up to level 70.
 
-## Loot and Crafting
-- **Professions:** you can learn four (was 3)
-- **No more profession tools:** you can gather and craft without a Mining Pick, Skinning Knife, Blacksmith Hammer, or any other tool. Enchanting still needs its rods
-- **Recipe drops:** potion, enchanting, bag, and gem recipes that you can't buy or train now drop from mobs of their level
-- **Salvage:** you find metal scrap and gears more often. You find hides, cloth, and sludge less often, but each piece gives more XP and money. More kinds of mobs drop scrap, such as undead, demons, and troggs
-- **What to keep and what to sell:** if a trade good is white, at least one recipe uses it. If it is gray, none does, so sell it
-- **Tooltips** now say "Crafting Material" or "Curio" on those items
-- **Season:** the food it makes is now called rations, from Scant Ration to Lavish Ration
-- **Fixed** Queasy not reducing the mana you get from Season's teas
-- **Cloak of Borrowed Faces:** vendors no longer sell it. Tailors make it from Faceless Gauze, which Twilight Lord Kelris drops in Blackfathom Deeps
+## Professions
+- **Profession Limit**
+  - You can now learn four professions (was 3).
+- **Tools**
+  - You no longer need a Mining Pick, Skinning Knife, Blacksmith Hammer, or any other tool to gather and craft. Enchanting still needs its rods.
+- **Recipes**
+  - Creatures now drop potion, enchanting, bag, and gem recipes that you can't buy or train.
+  - Vendors no longer sell the Cloak of Borrowed Faces. Tailors make it from Faceless Gauze, which Twilight Lord Kelris drops in Blackfathom Deeps.
+- **Salvage**
+  - Metal scrap and gears now drop more often.
+  - Hides, cloth, and sludge now drop less often, but each piece gives more XP and money.
+  - More kinds of creatures now drop scrap, such as undead, demons, and troggs.
+- **Cooking**
+  - The food that Season makes is now called rations, from Scant Ration to Lavish Ration.
+  - Fixed a bug where Queasy didn't reduce the mana you get from Season's teas.
 
-## Mobs
-- **Runners:** a hurt humanoid or beast runs away if it has no allies nearby
-- **Camps in Elwynn:** you meet a wider mix of creatures, and about 1 in 5 is a few levels higher than the others
-- **Haunted camps in Elwynn:** at night, undead take over three camps
-- **Defias rogues** use Smoke Cloud in about a third of fights (was every fight)
-- **Rusty Harvest Golems** hit harder
+## Items
+- **Item Colors**
+  - A white trade good is now always used by at least one recipe. A gray one is used by none, so sell it.
+- **Tooltips**
+  - Tooltips now say "Crafting Material" on items that recipes use, and "Curio" on curios.
+
+## Creatures
+- Hurt humanoids and beasts now run away if they have no allies nearby.
+- Camps in Elwynn now have a wider mix of creatures. About 1 in 5 is a few levels higher than the others.
+- Undead now take over three camps in Elwynn at night.
+- Defias rogues now use Smoke Cloud in about a third of fights (was every fight).
+- Rusty Harvest Golems now hit harder.
 
 ## Odds and Ends
-- **Removed:** 13 more quests, and the Darkmoon Faire
-- **Sitting** shows a buff, so you can see that you recover faster
-- **Death marks:** the debuffs you get from dying end in "(Death Mark)"
+- 13 more quests are gone, and so is the Darkmoon Faire.
+- Sitting now shows a buff, so you can see that you recover faster.
+- The debuffs you get from dying now end in "(Death Mark)".
 
 # ================================================================================
 # v1.3 (11/06/2026)
 # ================================================================================
 
 ## Five More Zones
-- **Redridge, Loch Modan, Dun Morogh, Duskwood, and the Wetlands** now have the same changes as Elwynn and Westfall. That includes treasure maps, shore bottles, chests with leads, and the dead to bury or rob
-- **Elite areas are back:** places that were elite in Classic are elite again, such as Stonewatch Keep, Mo'grosh Stronghold, and Dun Modr. Some have fewer mobs, so you can fight a few at a time
-- **Livelier camps:** creatures walk around in their camps. Wait for the right moment, and you can fight fewer at once
-- **Roamers** walk longer routes. Each zone also has two that come out only at night, such as a Towering Wendigo in Dun Morogh and a Hulking Nightbane Worgen in Duskwood
-- **New mob abilities:** Forest Lurkers web you, Stonesplinter Geomancers cast Flamestrike, leper gnomes infect your wounds, and seven kinds of creature in the Wetlands have a new move
-- **Shady Dealers** are at Lakeshire, Kharanos, and Menethil Harbor. They sell only what the other faction needs
-- **Wandering tutors** are near Lakeshire, Thelsamar, Kharanos, Darkshire, and Menethil Harbor
+- **All Five**
+  - Redridge, Loch Modan, Dun Morogh, Duskwood, and the Wetlands now have the same changes as Elwynn and Westfall. That includes treasure maps, shore bottles, chests with leads, and the dead to bury or rob.
+- **Creatures**
+  - Places that were elite in Classic are elite again, such as Stonewatch Keep, Mo'grosh Stronghold, and Dun Modr. Some have fewer creatures, so you can fight a few at a time.
+  - Creatures in camps now walk around. Wait for the right moment, and you can fight fewer at once.
+  - Roamers now walk longer routes. Each zone also has two that come out only at night, such as a Towering Wendigo in Dun Morogh and a Hulking Nightbane Worgen in Duskwood.
+  - Forest Lurkers now web you, Stonesplinter Geomancers cast Flamestrike, and leper gnomes infect your wounds. Seven kinds of creature in the Wetlands also have a new move.
+- **People**
+  - Shady Dealers are now at Lakeshire, Kharanos, and Menethil Harbor. They sell only what the other faction needs.
+  - Wandering tutors are now near Lakeshire, Thelsamar, Kharanos, Darkshire, and Menethil Harbor.
 
 ## Hidden Levels
-- **You no longer see a creature's level.** A colored ring on its portrait shows the danger instead, from green to red, or a skull. You know when to run, but not by how much
+- You no longer see a creature's level. A colored ring on its portrait shows the danger instead, from green to red, or a skull.
 
 ## Horde and Alliance
-- **Disguise:** Shady Dealers sell the Turncloak for 1 gold. Use it to look like the other faction. You can walk into their towns, trade, train, and take quests, but your own faction's guards will attack you
-- **Guards can see through it:** if you come within a few yards of a guard, he stops you and looks you over for 15 seconds. Get out of his sight or use stealth before he finishes. If you don't, you lose the disguise and every guard nearby attacks
+- **Disguise**
+  - New item: Turncloak, sold by Shady Dealers for 1 gold. Use it to look like the other faction.
+  - While disguised, you can walk into the other faction's towns, trade, train, and take quests. Your own faction's guards will attack you.
+  - Guards stop you if you come within a few yards, and look you over for 15 seconds. Get out of sight or use stealth before they finish, or you lose the disguise and every guard nearby attacks.
 
-## Classes and Death
-- **Slip, Ward of Light, and Glint** last 1 second (was 0.75)
-- **Glint:** only the first spell you cast after the shimmer appears can make a Mana Stone
-- **Finding your corpse:** as a ghost, you see a column of light over it from far away. No one else sees it
-- **Losing a level** when you die has its own sound. Before, it played the level-up sound
+## Classes
+- Slip, Ward of Light, and Glint now last 1 second (was 0.75).
+- Death Knights can no longer be created, because they skip the journey to level 55.
+- Only the first spell you cast after Glint's shimmer appears can now make a Mana Stone.
 
-## Loot and Crafting
-- **Bigger stacks:** salvage scrap and most trade goods stack to 40, and Rusted Coffers to 20
-- **Trade crates** also give you a recipe for your level
-- **Recipes that only drop** are a little easier to find, at least 0.5% from each mob that has them
+## Death
+- A column of light now stands over your corpse while you are a ghost. No one else sees it.
+- Losing a level when you die now has its own sound. Before, it played the level-up sound.
+
+## Loot
+- Salvage scrap and most trade goods now stack to 40, and Rusted Coffers to 20.
+- Trade crates now also give you a recipe for your level.
+- Recipes that only drop are now a little easier to find.
 
 ## Weather
-- **Wind:** open country now has windy weather, with blowing dust, gusts, and dead leaves in the fall. You see and hear it, but it has no other effect
+- Open country now has windy weather, with blowing dust, gusts, and dead leaves in the fall. It has no other effect on you.
 
 ## Odds and Ends
-- **Logging out** takes 10 seconds outside inns and cities (was instant)
-- **No Death Knights:** you can't create one, because they skip the journey to level 55
-- **Hired horses:** mounting takes 10 seconds
-- **Loading screen:** the one for the Eastern Kingdoms shows a street in Lordaeron at dusk
-- **Launcher:** it also works on Mac (with CrossOver) and Linux, and has new banner art
+- Logging out now takes 10 seconds outside inns and cities (was instant).
+- Hired horses now take 10 seconds to mount.
+- The loading screen for the Eastern Kingdoms now shows a street in Lordaeron at dusk.
+- The launcher now also works on Mac (with CrossOver) and Linux, and has new banner art.
 
 # ================================================================================
 # v1.2 (10/30/2026)
 # ================================================================================
 
 ## At a Glance
-- **Fights are harder.** Mobs hit harder, call their friends, and each kind fights in its own way. You can dodge their big attacks with a new ability, Slip
-- **Weather matters.** Rain soaks you, snow slows you, and sandstorms blind you. A day lasts 2 hours, and a year lasts about a month
-- **Recovery takes time.** Sit down, wear Spirit, and rest by a campfire
-- **Every kill is worth looting,** crafted gear is worth making, and rares are worth hunting
-- **Huge roamers** far above the zone's level walk the wilds
-- **Most quests are gone,** about 9 in 10 in the open world. In their place are treasure maps, dig sites, chest finds, salvage, and XP from gathering, crafting, and fishing
-- **The world is big again.** There are no flight paths, no minimap, and fewer portals. You learn to ride at 40, and mounts are half as fast
-- **Death** leaves part of your XP in a tombstone, and gives you a mark from whatever killed you
-- **The Horde and Alliance are enemies again,** unless a friend from the other side vouches for you
+- Fights are harder. Creatures hit harder, call their friends, and each kind fights in its own way. You can dodge their big attacks with a new ability, Slip.
+- Weather matters. Rain soaks you, snow slows you, and sandstorms blind you. A day lasts 2 hours, and a year lasts about a month.
+- Recovery takes time. Sit down, wear Spirit, and rest by a campfire.
+- Every kill is worth looting, crafted gear is worth making, and rares are worth hunting.
+- Huge roamers far above the zone's level walk the wilds.
+- About 9 in 10 open-world quests are gone. In their place are treasure maps, dig sites, chest finds, salvage, and XP from gathering, crafting, and fishing.
+- The world is big again. There are no flight paths, no minimap, and fewer portals. You learn to ride at 40, and mounts are half as fast.
+- Death leaves part of your XP in a tombstone, and gives you a mark from whatever killed you.
+- The Horde and Alliance are enemies again, unless a friend from the other side vouches for you.
 
-## Mobs Hit Harder
-- **Tougher mobs:** normal mobs have 80% more health than in stock WOTLK (was 20%) and deal 15% more damage (was 20%)
-- **Low levels are dangerous:** mobs hit up to about 2.5 times as hard at level 1. This fades until level 15
-- **Less predictable:** the damage of each hit varies a lot more
-- **Critical hits:** mobs have an 8% chance (was 5%). Each level a mob has above you adds 1%, up to 5%
-- **Crushing Blows are back:** mobs have a 4% chance to hit for 175% damage, plus 1% for each level they have above you. One sets your cast back to the start, and can throw you off your mount
-- **Deep Wound:** some Crushing Blows leave one. You have 20% less maximum health for 30 minutes, or until you use a good enough bandage
-- **Mounted:** a hit for 15% of your health or more throws you off and stuns you for 2 seconds
-- **Rotlung:** sickly green mobs, such as plaguehounds, can give you a cough. Your health and mana come back 60% slower for 30 minutes, and it spreads to party members near you. Any disease cure ends it
-- **Hot Wax:** kobolds splash you with burning candle wax. Get wet to put it out
-- **Poisons** from mobs in the open world do twice the damage
-- **Falling** hurts from a lower height, and 40% more
-
-## How Mobs Fight
-- **Each kind has its own trick** (levels 1-40 so far). Wolves howl for the pack, kobolds run for help, spiders web you, ogres stomp, and Defias rogues kick your casts
-- **Attacks you can see coming:** wolves crouch and leap, boars paw the ground and charge, and brutes wind up a Heavy Swing. These never miss, so step aside or use Slip
-- **Slip:** every character has it at level 1, except Paladins and Mages. For 0.75 seconds, you dodge every physical attack. It has a 1-minute cooldown
-- **More enemies join in:** mobs call for help from farther away, and neutral creatures defend their own kind
-- **Longer chases:** mobs give up only after 3 minutes without damage
-- **Gray mobs** leave you alone, unless you sit down near one
-- **Stuns, fears, and roots** from mobs get shorter when you are hit by several in a row
-- **Camps** (Elwynn and Westfall so far): gnolls and murlocs live in camps with a chest, instead of all over the hills
-- **Fewer mobs** where it was crowded: 20 to 30% fewer in Elwynn, Westfall, and Coldridge. In the open world, they take 25% longer to come back
-- **Sneaking at night:** mobs have to be 25% closer to notice you
-- **Safe graveyards:** no hostile mobs live within 30 yards of a spirit healer
+## Creatures
+- **Health and Damage**
+  - Normal creatures now have 80% more health than in stock WOTLK (was 20%), and deal 15% more damage (was 20%).
+  - Creatures now hit up to about 2.5 times as hard at level 1. This fades until level 15.
+  - The damage of each hit now varies a lot more.
+  - Creatures now have an 8% chance of a critical hit (was 5%). Each level a creature has above you adds 1%, up to 5%.
+  - Poisons from creatures in the open world now do twice the damage.
+- **Crushing Blows**
+  - Crushing Blows are back. Creatures have a 4% chance to hit for 175% damage, plus 1% for each level they have above you.
+  - A Crushing Blow sets your cast back to the start, and can throw you off your mount.
+  - Some Crushing Blows leave a Deep Wound. You have 20% less maximum health for 30 minutes, or until you use a good enough bandage.
+- **Attacks You Can See Coming**
+  - Wolves now crouch and leap, boars paw the ground and charge, and brutes wind up a Heavy Swing. These attacks never miss, so step aside or use Slip.
+- **Abilities**
+  - Each kind of creature now has its own trick (levels 1-40 so far). Wolves howl for the pack, kobolds run for help, spiders web you, ogres stomp, and Defias rogues kick your casts.
+  - Kobolds now splash you with burning candle wax. Get wet to put it out.
+  - Sickly green creatures, such as plaguehounds, can now give you Rotlung. Your health and mana come back 60% slower for 30 minutes, and it spreads to party members near you. Any disease cure ends it.
+  - Stuns, fears, and roots from creatures now get shorter when you are hit by several in a row.
+- **Pulling and Escaping**
+  - Creatures now call for help from farther away, and neutral creatures defend their own kind.
+  - Creatures now give up a chase only after 3 minutes without damage.
+  - Gray creatures now leave you alone, unless you sit down near one.
+  - Creatures now have to be 25% closer to notice you at night.
+- **Where They Live**
+  - Gnolls and murlocs in Elwynn and Westfall now live in camps with a chest, instead of all over the hills.
+  - Crowded places in Elwynn, Westfall, and Coldridge now have 20 to 30% fewer creatures. In the open world, creatures take 25% longer to come back.
+  - No hostile creatures now live within 30 yards of a spirit healer.
+- **Other Dangers**
+  - A hit for 15% of your health or more now throws you off your mount and stuns you for 2 seconds.
+  - Falling now hurts from a lower height, and 40% more.
 
 ## Death
-- **XP loss:** you lose 20% of a level (was 25%) when you release. You can now lose a level, but you keep your talents and gear
-- **Getting some back:** part of that XP waits where you died, marked by a faint copy of you. Walk back to claim it
-- **At the graveyard,** you come back with full health and mana, and without resurrection sickness
-- **Death marks:** whatever killed you leaves one of 19 marks on you for an hour, or until you claim your XP. Examples are Raw Burns from fire, Hamstrung from wolves, and Haunted from shadow, which stops your Hearthstone
+- **XP Loss**
+  - Releasing now costs 20% of a level (was 25%). You can lose a level, but you keep your talents and gear.
+  - Part of that XP now waits where you died, marked by a faint copy of you. Walk back to claim it.
+- **At the Graveyard**
+  - You now come back with full health and mana, and without resurrection sickness.
+- **Death Marks**
+  - Whatever killed you now leaves one of 19 marks on you for an hour, or until you claim your XP. Examples are Raw Burns from fire, Hamstrung from wolves, and Haunted from shadow, which stops your Hearthstone.
 
 ## Quests and Finds
-- **Fewer, better quests:** about 3,900 open-world quests are gone, and almost all daily and weekly quests. Each zone keeps its best two storylines for each faction and level range. You can still finish quests in your log
-- **No Dungeon Finder, quest markers, or sparkling quest objects,** and no tracking of herbs, minerals, treasure, or fish
-- **Treasure maps and bottles:** bandits and gnolls drop maps, and bottles wash up on the shore. Solve the riddle to find a buried strongbox
-- **The Legend of Stalvan** (Duskwood): follow Stalvan's own letters and journal
-- **Dig sites:** anyone can dig at eight old excavations
-- **Leads:** chests, and things you find in the starting zones, can hold stolen crates, letters, keys, and maps
-- **Salvage:** mobs drop scrap and locked Rusted Coffers. Work them at an anvil, loom, or tanning rack for XP and loot
-- **Wet letters:** you can fish these up. Dry them by a fire to read where they lead
-- **The dead** (Elwynn, Westfall, and Duskwood): bury remains for XP, or rob them and risk what follows
-- **Curios and trinkets:** toys, disguises, and trinkets from rares, chests, and strongboxes
+- **Quests**
+  - About 3,900 open-world quests are gone, and almost all daily and weekly quests. You can still finish quests in your log.
+  - Each zone keeps its best two storylines for each faction and level range.
+  - The Dungeon Finder, quest markers, and sparkling quest objects are gone. You can no longer track herbs, minerals, treasure, or fish.
+  - The Legend of Stalvan (Duskwood) now has you follow Stalvan's own letters and journal.
+- **Treasure**
+  - Bandits and gnolls now drop treasure maps, and bottles wash up on the shore. Solve the riddle to find a buried strongbox.
+  - Chests, and things you find in the starting zones, can now hold stolen crates, letters, keys, and maps.
+  - Eight old excavations are now dig sites, where anyone can dig.
+  - You can now fish up wet letters. Dry them by a fire to read where they lead.
+  - Rares, chests, and strongboxes now hold curios and trinkets.
+- **Salvage**
+  - Creatures now drop scrap and locked Rusted Coffers. Work them at an anvil, loom, or tanning rack for XP and loot.
+- **The Dead**
+  - Remains now lie in Elwynn, Westfall, and Duskwood. Bury them for XP, or rob them and risk what follows.
 
 ## Travel
-- **No flight paths**
-- **No minimap:** you have a compass at the top of the screen instead. The world map no longer shows where you are
-- **Fewer portals:** most of those between the capitals, Shattrath, and Dalaran are gone. Take the boat, the zeppelin, or the road
-- **Going home:** the Hearthstone and every other way home share one 60-minute cooldown
-- **Mage portals:** you learn those to the capitals at level 30, and to Darnassus and Thunder Bluff at 40
-- **Warlock summoning** works only at a shrine, found in 22 towns, and needs no helpers. Meeting stones no longer summon
-- **Hired horses:** stable masters rent you a horse from level 1
-- **Bindstone** (Jewelcrafting 125): split the stone with a friend. Once an hour, your half takes you to whoever has the other half
-- **Canoe** (Leatherworking 100): paddle on lakes and along coasts, with room for a friend
-- **Riding:** you learn it at 40 and 60. Ground mounts are half as fast, and there are no flying mounts
-- **Town criers** tell the local news, such as storms, wanted goods, and dangerous creatures nearby
+- **Finding Your Way**
+  - Flight paths are gone.
+  - A compass at the top of the screen now replaces the minimap. The world map no longer shows where you are.
+- **Portals and Summoning**
+  - Most portals between the capitals, Shattrath, and Dalaran are gone. Take the boat, the zeppelin, or the road.
+  - The Hearthstone and every other way home now share one 60-minute cooldown.
+  - Mages now learn portals to the capitals at level 30, and to Darnassus and Thunder Bluff at 40.
+  - Warlocks can now summon only at a shrine, found in 22 towns, but need no helpers. Meeting stones no longer summon.
+- **Mounts**
+  - Riding is now learned at 40 and 60. Ground mounts are half as fast, and there are no flying mounts.
+  - Stable masters now rent you a horse from level 1.
+- **New Items**
+  - Bindstone (Jewelcrafting 125): split the stone with a friend. Once an hour, your half takes you to whoever has the other half.
+  - Canoe (Leatherworking 100): paddle on lakes and along coasts, with room for a friend.
+- **Town Criers**
+  - Town criers now tell the local news, such as storms, wanted goods, and dangerous creatures nearby.
 
 ## Rest and Recovery
-- **Sit to recover:** out of combat, health and mana come back at 80% of their old speed while you sit, but only 30% while you stand. At low levels it is slower still
-- **Spirit matters:** Spirit from gear restores 2.5 times as much mana and 60% more health
-- **Rested XP:** after 5 minutes out of combat, you build it anywhere
-- **Campfires:** sit by one for a minute to get Cozy Fire. It gives 8 Spirit for an hour, and rain soaks you more slowly
-- **Camp gear:** professions can add things to a fire that give a buff to everyone who sits there. Examples are a cook's Stew Pot, a smith's Field Anvil, and a tailor's Bedroll
-- **Food:** a cooked meal makes you Well Fed for an hour. Other food heals more slowly and gives no buff. Mages no longer conjure food and water
-- **Class buffs,** such as Fortitude and Mark of the Wild, last twice as long
+- **Health and Mana**
+  - Out of combat, health and mana now come back at 80% of their old speed while you sit, but only 30% while you stand. At low levels it is slower still.
+  - Spirit from gear now restores 2.5 times as much mana and 60% more health.
+- **Campfires**
+  - Sitting by a campfire for a minute now gives you Cozy Fire. It gives 8 Spirit for an hour, and rain soaks you more slowly.
+  - Professions can now add things to a fire that give a buff to everyone who sits there. Examples are a cook's Stew Pot, a smith's Field Anvil, and a tailor's Bedroll.
+- **Food**
+  - Cooked meals now make you Well Fed for an hour. Other food heals more slowly and gives no buff.
+  - Mages no longer conjure food and water.
+- **Rested XP**
+  - Rested XP now builds anywhere after 5 minutes out of combat.
 
 ## Days, Seasons, and Weather
-- **Days and seasons:** a full day and night take 2 hours, and a year lasts about a month. Winter brings snow, and the weather in each zone changes with the season
-- **Weather everywhere:** thunderstorms in jungles and swamps, sandstorms in deserts, snow in the cold north, and thick fog in haunted places
-- **Rain soaks you:** while you are Drenched, fire hurts you 10% less, frost and nature hurt 10% more, and health comes back 35% slower. Dry off at a campfire, or wear an oiled cloak
-- **Thunderstorms:** nature damage hurts more, and lightning can strike you in the open
-- **Heavy snow** slows your movement, attacks, and casting
-- **Sandstorms** make long shots miss, and slow your mana regeneration while you stand
-- **Mobs suffer too:** in bad weather they have to be closer to notice you, so rain is a good time to sneak past
-- **Stronger spells:** spells that fit the weather do 5% more damage, such as frost in snow
-- **Storms are worth it:** kills drop elemental materials, herbs and veins give more, and storm creatures appear
-- **Fishing** changes with the weather and the time of day. Storms wash up wreckage to fish in, and you sometimes catch a Waterlogged Satchel
-- **Gathering:** some herbs give more at night, and beasts skinned in heavy snow give more hides
-- **Looks:** nights in Elwynn and Duskwood are much darker, fireflies come out on some evenings, and frost, rain, and sand show at the edges of your screen
+- **Time**
+  - A full day and night now take 2 hours, and a year lasts about a month. Winter brings snow, and the weather in each zone changes with the season.
+  - Nights in Elwynn and Duskwood are now much darker, and fireflies come out on some evenings.
+- **Weather**
+  - Every zone now has weather that fits it: thunderstorms in jungles and swamps, sandstorms in deserts, snow in the cold north, and thick fog in haunted places.
+  - Rain now soaks you. While you are Drenched, fire hurts you 10% less, frost and nature hurt 10% more, and health comes back 35% slower. Dry off at a campfire, or wear an oiled cloak.
+  - Thunderstorms now make nature damage hurt more, and lightning can strike you in the open.
+  - Heavy snow now slows your movement, attacks, and casting.
+  - Sandstorms now make long shots miss, and slow your mana regeneration while you stand.
+- **Using the Weather**
+  - Creatures in bad weather now have to be closer to notice you, so rain is a good time to sneak past.
+  - Spells that fit the weather now do 5% more damage, such as frost in snow.
+  - Storms now make kills drop elemental materials and herbs and veins give more. They also bring storm creatures.
+- **Fishing and Gathering**
+  - Fishing now changes with the weather and the time of day. Storms wash up wreckage to fish in, and you sometimes catch a Waterlogged Satchel.
+  - Some herbs now give more at night, and beasts skinned in heavy snow give more hides.
 
 ## Loot
-- **Rares** always drop one of three items that fit their theme and level, and twice the money. Each has its own special attack. Most share a place with a normal mob, and 25% of the time you find the rare there
-- **Named mobs,** such as Baron Longshore, always drop a green, a Rusted Coffer, or a trinket, and three times the money. They come back after 30 minutes
-- **Crafting materials** drop from the mobs you would expect. Beasts drop meat, fangs, and hides, humanoids drop cloth, and elementals drop their element. Elites drop more. These materials sell for less, but stack to 20 or 40
-- **Quest rewards without the quest:** elites drop the rewards of the quests that send you after them, and normal mobs can drop theirs too. This includes removed quests
-- **Food:** humanoids drop food and drink twice as often. Beasts drop meat, sea creatures fish, and kodos milk
-- **Wanted lists:** one merchant in each town buys three local goods for three times the price and a little XP. The lists change every three days
-- **Murky Vials:** potions without a label, from humanoids and chests. Most are good, some are odd, and a few are bad. Alchemists can use Assay to find out
-- **Potions** have a 2-minute cooldown that starts when you drink, as in Classic
-- **Ore veins** take 2-3 picks again
-- **World drops** are rarer. Compared with stock WOTLK, greens and epics drop 1.2 times as often, and blues as often (all were 1.5)
+- **Rares and Named Creatures**
+  - Rares now always drop one of three items that fit their theme and level, and twice the money.
+  - Rares now each have their own special attack. Most share a place with a normal creature, and 25% of the time you find the rare there.
+  - Named creatures, such as Baron Longshore, now always drop a green, a Rusted Coffer, or a trinket, and three times the money. They come back after 30 minutes.
+- **Drops**
+  - Crafting materials now drop from the creatures you would expect. Beasts drop meat, fangs, and hides, humanoids drop cloth, and elementals drop their element. Elites drop more.
+  - Those crafting materials now sell for less, but stack to 20 or 40.
+  - Elites now drop the rewards of the quests that send you after them, and normal creatures can drop theirs too. This includes removed quests.
+  - Humanoids now drop food and drink twice as often.
+  - World drops are now rarer. Compared with stock WOTLK, greens and epics drop 1.2 times as often, and blues as often (all were 1.5).
+- **Potions**
+  - Humanoids and chests now drop Murky Vials, potions without a label. Most are good, some are odd, and a few are bad. Alchemists can use Assay to find out.
+  - Potions now have a 2-minute cooldown that starts when you drink, as in Classic.
+- **Wanted Lists**
+  - One merchant in each town now buys three local goods for three times the price and a little XP. The lists change every three days.
+- **Ore Veins**
+  - Ore veins take 2-3 picks again.
 
 ## Crafting
-- **Crafted gear is better:** armor has 15% more stats and armor, and weapons do up to 15% more damage. It is Bind on Equip, so you can make gear for friends
-- **91 new recipes** in Leatherworking, Tailoring, Blacksmithing, Enchanting, Engineering, and Inscription
-- **11 crafted weapons** have special effects now, such as poison, a slow, or an extra attack
-- **Blacksmithing:** Ice Cleats stop snow from slowing you, and Spiked Shield Rims hurt mobs that crit you. Mithril Spurs are gone
-- **Recipes that you can't buy or train** drop from mobs of the right level, and more often from rares, elites, and creatures that fit the recipe
+- **Crafted Gear**
+  - Crafted armor now has 15% more stats and armor, and crafted weapons do up to 15% more damage.
+  - Crafted gear is now Bind on Equip, so you can make it for friends.
+  - 11 crafted weapons now have special effects, such as poison, a slow, or an extra attack.
+- **Recipes**
+  - 91 new recipes: Leatherworking, Tailoring, Blacksmithing, Enchanting, Engineering, and Inscription.
+  - Recipes that you can't buy or train now drop from creatures of the right level, and more often from rares, elites, and creatures that fit the recipe.
+  - New Blacksmithing recipes: Ice Cleats, which stop snow from slowing you, and Spiked Shield Rims, which hurt creatures that crit you. Mithril Spurs are gone.
 
 ## Classes
-- **Mage:** Glint replaces Slip. For 0.75 seconds, you take 80% less damage from physical attacks. If you catch one, your next spell hit makes a Mana Stone
-- **Mage:** the level 10 class quest teaches Evocation. The first spell of each school also comes with a passive: Fireball strengthens Fire Blast, Frostbolt gets stronger the longer you wait, and Arcane Missiles are stronger above half mana
-- **Paladin:** Ward of Light replaces Slip. For 0.75 seconds, you take 80% less damage from physical attacks. If you catch one, it leaves a heal on you, and Holy Light or Flash of Light gives you all of it at once
+- **All Classes**
+  - New ability at level 1: Slip, for everyone except Paladins and Mages. For 0.75 seconds, you dodge every physical attack. It has a 1-minute cooldown.
+  - Class buffs, such as Fortitude and Mark of the Wild, now last twice as long.
+- **Mage**
+  - New ability: Glint, in place of Slip. For 0.75 seconds, you take 80% less damage from physical attacks. If you catch one, your next spell hit makes a Mana Stone.
+  - The level 10 class quest now teaches Evocation.
+  - The first spell of each school now comes with a passive. Fireball strengthens Fire Blast, Frostbolt gets stronger the longer you wait, and Arcane Missiles are stronger above half mana.
+- **Paladin**
+  - New ability: Ward of Light, in place of Slip. For 0.75 seconds, you take 80% less damage from physical attacks. If you catch one, it leaves a heal on you, and Holy Light or Flash of Light gives you all of it at once.
 
 ## Roamers
-- **Huge monsters** far above the zone's level walk set routes through every leveling zone. Spot them before they spot you. Each always drops a green or blue item, a trophy, and good money
-- **Starting zones:** each has one roamer of level 12-13 in its level 5-10 area
+- Huge creatures far above the zone's level now walk set routes through every leveling zone. Each always drops a green or blue item, a trophy, and good money.
+- Each starting zone now has one roamer of level 12-13 in its level 5-10 area.
 
 ## XP
-- **Kills** give 1.8 times the stock XP (was 1.3)
-- **Groups** get more: 1.25 times the XP for 2 players, 1.45 for 3, 1.65 for 4, and 1.85 for 5
-- **Triple XP** for rares, for your first kill of each kind of creature, and for exploring
-- **Other ways to earn XP:** gathering, crafting, fishing, and the first time you clear each dungeon
+- Kills now give 1.8 times the stock XP (was 1.3).
+- Groups now get more XP: 1.25 times as much for 2 players, 1.45 for 3, 1.65 for 4, and 1.85 for 5.
+- Rares, your first kill of each kind of creature, and exploring now give triple XP.
+- Gathering, crafting, fishing, and your first clear of each dungeon now give XP.
 
 ## Horde and Alliance
-- **Enemies again:** the other faction's guards attack on sight. You can still group and chat with their players
-- **Vouched for:** if a party member from the other faction is close by, their people trade with you, train you, and give you quests
-- **Shady Dealers** outside eight towns sell the basics to the other faction and repair gear
-- **Wandering tutors** train Horde classes near Goldshire (levels 1-10) and in Westfall (11-20)
-- **Hearthstones** that you set at the other faction's inns now take you there
-
-## Speech
-- **What happens to you changes how you talk:** you bleat while polymorphed, mumble while silenced, stammer while feared, and wince when you are badly hurt
+- The other faction's guards now attack on sight. You can still group and chat with their players.
+- If a party member from the other faction is close by, their people now trade with you, train you, and give you quests.
+- Shady Dealers outside eight towns now sell the basics to the other faction and repair gear.
+- Wandering tutors now train Horde classes near Goldshire (levels 1-10) and in Westfall (11-20).
+- Hearthstones that you set at the other faction's inns now take you there.
 
 ## Odds and Ends
-- **Holidays** are off, except the Darkmoon Faire and the fishing contests
-- **City bells** ring at dawn, noon, and dusk
-- **Durotar** has softer colors
-- **New characters** start with food and water
-- **Autoloot:** the loot window always shows for a moment
-- **Grizzle addon and launcher:** the addon explains Grizzle's buffs and debuffs. Start WoW with the "Play Grizzle" launcher to keep everything up to date
+- What happens to you now changes how you talk. You bleat while polymorphed, mumble while silenced, stammer while feared, and wince when you are badly hurt.
+- Holidays are off, except the Darkmoon Faire and the fishing contests.
+- City bells now ring at dawn, noon, and dusk.
+- New characters now start with food and water.
+- Durotar now has softer colors.
+- The loot window now always shows for a moment when you autoloot.
+- The Grizzle addon now explains Grizzle's buffs and debuffs. Start WoW with the "Play Grizzle" launcher to keep everything up to date.
 
 # ================================================================================
 # v1.1 (12/20/2025)
 # ================================================================================
 
-## Items
-- **Quest rewards from bosses:** elites and bosses drop the rewards of their quests, and all of the choices, not just one. You no longer need the quests for dungeon bosses, raid bosses, and rares
-- **World drops:** greens, blues, and epics are rarer. They drop 1.5 times as often as in stock WOTLK (was up to 2.5)
+## Loot
+- Elites and bosses now drop the rewards of their quests, and all of the choices, not just one. You no longer need the quests for dungeon bosses, raid bosses, and rares.
+- Greens, blues, and epics are now rarer. They drop 1.5 times as often as in stock WOTLK (was up to 2.5).
 
 ## Horde and Alliance
-- **Most NPCs of the other faction are friendly.** You can use their flight paths, mailboxes, trainers, merchants, and banks. Some dangerous exceptions remain
+- Most NPCs of the other faction are now friendly. Some dangerous exceptions remain.
+- You can now use the other faction's flight paths, mailboxes, trainers, merchants, and banks.
 
 ## Combat and XP
-- **Daze:** creatures that hit you from behind daze you less often (25%, was 40%)
-- **XP** is 1.3 times the stock rate (was 1.2)
-- **Tough enemies:** the bonus XP for killing something above your level can go up to 500% (was 200%)
+- Creatures that hit you from behind now daze you less often (25%, was 40%).
+- XP is now 1.3 times the stock rate (was 1.2).
+- The bonus XP for killing something above your level can now go up to 500% (was 200%).
 
 ## Professions
-- **Profession limit:** you can learn 3 (was 4)
-- **No combat bonuses:** professions no longer give the stat bonuses that were added after Classic
-- **Fishing is slower:** each cast takes as long as in Classic, about twice as long as in WOTLK
-- **Fishing skill matters:** you need the zone's skill to catch anything, and fish often get away until your skill is about 95 points above it. Lures and poles help
-- **Learning Fishing:** Expert comes from a book sold by Old Man Heming in Booty Bay, and Artisan from Nat Pagle's quest in Dustwallow Marsh. You keep any rank you already have
+- **All Professions**
+  - You can now learn 3 professions (was 4).
+  - Professions no longer give the stat bonuses that were added after Classic.
+- **Fishing**
+  - Each cast now takes as long as in Classic, about twice as long as in WOTLK.
+  - You now need the zone's skill to catch anything, and fish often get away until your skill is about 95 points above it. Lures and poles help.
+  - Expert Fishing now comes from a book sold by Old Man Heming in Booty Bay, and Artisan from Nat Pagle's quest in Dustwallow Marsh. You keep any rank you already have.
 
 ## General
-- **Hearthstone** has a 60-minute cooldown (was 30)
-- **Mail** takes 5 minutes to arrive (was 60)
-- **Resetting talents** always costs 10 silver
-- **Guild charters** need 1 signature (was 9)
-- **Turning off XP** costs 10 copper (was 10 gold)
-- **Achievements** are off
+- The Hearthstone now has a 60-minute cooldown (was 30).
+- Mail now takes 5 minutes to arrive (was 60).
+- Resetting talents now always costs 10 silver.
+- Guild charters now need 1 signature (was 9).
+- Turning off XP now costs 10 copper (was 10 gold).
+- Achievements are now off.
 
 # ================================================================================
 # v1.0 (12/14/2025)
 # ================================================================================
 
 ## Horde and Alliance
-- **Play together:** Horde and Alliance characters can group, trade, chat, send mail, and join the same guild
-- **Characters:** you can have both Horde and Alliance characters on one account
+- Horde and Alliance characters can now group, trade, chat, send mail, and join the same guild.
+- You can now have both Horde and Alliance characters on one account.
 
 ## Combat
-- **Tougher mobs:** normal creatures have 20% more health and deal 20% more damage. Elites and bosses haven't changed
-- **Noticing you:** creatures notice you from the same distance whatever your level is. Stealth and similar effects still work
-- **Slower recovery at levels 1-14:** the large health and mana regeneration bonus from patch 3.3 is gone
-- **No Glancing Blows:** your attacks on higher-level enemies no longer lose up to 40% of their damage at random
-- **No Crushing Blows:** enemies 4 or more levels above you no longer land hits for 150% damage
+- Normal creatures now have 20% more health and deal 20% more damage. Elites and bosses haven't changed.
+- Creatures now notice you from the same distance whatever your level is. Stealth and similar effects still work.
+- The large health and mana regeneration bonus for levels 1-14 from patch 3.3 is gone.
+- Your attacks on higher-level enemies no longer lose up to 40% of their damage at random (Glancing Blows).
+- Enemies 4 or more levels above you no longer land hits for 150% damage (Crushing Blows).
 
 ## XP
-- **Death** costs 25% of a level. You can't lose a level this way
-- **XP** is 1.2 times the stock rate
-- **Tough enemies:** you get 30% more XP for each level the enemy is above you, up to 200%
+- Dying now costs 25% of a level. You can't lose a level this way.
+- XP is now 1.2 times the stock rate.
+- Killing an enemy above your level now gives 30% more XP for each level it is above you, up to 200%.
 
 ## Loot, Gold, and Reputation
-- **Items:** normal items drop 1.2 times as often as in stock WOTLK, greens 2 times, and blues and epics 2.5 times
-- **Bosses** can drop 2 of their main items (was 1)
-- **Gold:** you find 1.3 times as much
-- **Reputation:** you gain it 4 times as fast
+- Compared with stock WOTLK, normal items now drop 1.2 times as often, greens 2 times, and blues and epics 2.5 times.
+- Bosses can now drop 2 of their main items (was 1).
+- You now find 1.3 times as much gold.
+- You now gain reputation 4 times as fast.
 
 ## Professions
-- **Profession limit:** you can learn 4 (was 2)
-- **Engineering items** can be used without the Engineering skill
+- You can now learn 4 professions (was 2).
+- Items made by engineers can now be used without the Engineering skill.
 
 ## Odds and Ends
-- **Logging out** is instant
+- Logging out is now instant.

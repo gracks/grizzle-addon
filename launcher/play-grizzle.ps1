@@ -93,7 +93,7 @@ function Install-Download($Zip, $B, $Sha, $When) {
     $P = Join-Path $Root "PATCHNOTES.md"
     if (Test-Path $P) { Copy-Item -Force -Path $P -Destination $Addon }
     Get-ChildItem -Path (Join-Path $Root "launcher") -File -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -match '^(banner.*\.(jpg|png)|title\.png)$' } | Copy-Item -Force -Destination $Addon
+        Where-Object { $_.Name -match '^(banner\.jpg|title\.png)$' } | Copy-Item -Force -Destination $Addon
     # Client patch: WoW loads it on top of its own files. Deleting it puts the client back to stock.
     $Patch = Join-Path $Root "client-patch\$PatchName"
     if (Test-Path $Patch) { Copy-Item -Force -Path $Patch -Destination (Join-Path $WowDir "Data\$PatchName") }
@@ -306,91 +306,19 @@ function Show-Notes($View = $null) {
     $Notes.ScrollToCaret()
 }
 
-# From bytes, not the file: an image loaded from a file keeps it locked, and the next update replaces it
+# An image, or $null if there's none. From bytes, not the file: an image loaded from a file keeps it locked, and the next
+# update replaces it.
 function Read-Image($P) {
     try { [Drawing.Image]::FromStream((New-Object IO.MemoryStream(, [IO.File]::ReadAllBytes($P)))) } catch { $null }
 }
 
-# The banner's pictures: every banner*.jpg or .png from the addon repo's launcher folder, in name order. With more than
-# one, the banner shows each for 10 seconds (BannerTimer), fading from one to the next (Set-BannerIndex). title.png, the
-# realm's name, goes on top of them.
+# Loads the banner's picture (banner.jpg) and the realm's name that goes on top of it (title.png), as installed from the
+# addon repo's launcher folder
 function Show-Banner {
-    $Old = @($script:BannerImages) + @($script:TitleImage)
-    $New = @()
-    $Files = Get-ChildItem -Path $Addon -File -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -match '^banner.*\.(jpg|png)$' } | Sort-Object Name
-    foreach ($F in $Files) {
-        $I = Read-Image $F.FullName
-        if ($I) { $New += $I }
-    }
-    $script:BannerImages = $New
-    $script:BannerIndex = 0
-    $script:BannerFrom = -1
-    $T = Join-Path $Addon "title.png"
-    $script:TitleImage = if (Test-Path $T) { Read-Image $T } else { $null }
-    foreach ($I in $Old) { if ($I) { $I.Dispose() } }
+    foreach ($I in $script:BannerImage, $script:TitleImage) { if ($I) { $I.Dispose() } }
+    $script:BannerImage = Read-Image (Join-Path $Addon "banner.jpg")
+    $script:TitleImage = Read-Image (Join-Path $Addon "title.png")
     $Banner.Invalidate()
-}
-
-# Shows picture $I, fading in over the one before it for a second (FadeTimer repaints until it's done)
-function Set-BannerIndex($I) {
-    $script:BannerFrom = $script:BannerIndex
-    $script:BannerIndex = $I
-    $script:FadeClock = [Diagnostics.Stopwatch]::StartNew()
-    $FadeTimer.Start()
-    $Banner.Invalidate()
-}
-
-# Draws $Img over a $W x $H area, scaled to cover it and centered, at opacity $A (0 to 1)
-function Draw-Cover($G, $Img, $W, $H, $A) {
-    $Scale = [Math]::Max($W / $Img.Width, $H / $Img.Height)
-    $DW = [int][Math]::Ceiling($Img.Width * $Scale)
-    $DH = [int][Math]::Ceiling($Img.Height * $Scale)
-    $Rect = New-Object Drawing.Rectangle([int](($W - $DW) / 2), [int](($H - $DH) / 2), $DW, $DH)
-    if ($A -ge 1) {
-        $G.DrawImage($Img, $Rect)
-        return
-    }
-    $Matrix = New-Object Drawing.Imaging.ColorMatrix
-    $Matrix.Matrix33 = [single]$A
-    $Attr = New-Object Drawing.Imaging.ImageAttributes
-    $Attr.SetColorMatrix($Matrix)
-    $G.DrawImage($Img, $Rect, 0, 0, $Img.Width, $Img.Height, [Drawing.GraphicsUnit]::Pixel, $Attr)
-    $Attr.Dispose()
-}
-
-# Where the banner's controls are, for $N pictures in a $W x $H banner: a dot per picture along the bottom (Dots, with
-# a bigger click area in Hits), and the previous/next arrows at the edges
-function Get-BannerParts($W, $H, $N) {
-    $Size = 10
-    $Gap = 10
-    $X = [int](($W - ($N * $Size + ($N - 1) * $Gap)) / 2)
-    $Y = $H - $Size - 14
-    $Dots = @()
-    $Hits = @()
-    for ($I = 0; $I -lt $N; $I++) {
-        $R = New-Object Drawing.Rectangle(($X + $I * ($Size + $Gap)), $Y, $Size, $Size)
-        $Dots += $R
-        $Hits += New-Object Drawing.Rectangle(($R.X - 5), ($R.Y - 8), ($Size + 10), ($Size + 16))
-    }
-    $A = 40
-    @{
-        Dots = $Dots
-        Hits = $Hits
-        Prev = New-Object Drawing.Rectangle(12, [int](($H - $A) / 2), $A, $A)
-        Next = New-Object Drawing.Rectangle(($W - $A - 12), [int](($H - $A) / 2), $A, $A)
-    }
-}
-
-# Which banner control is at point $P: "prev", "next", a picture's index, or $null
-function Get-BannerHit($P) {
-    $N = $script:BannerImages.Count
-    if ($N -lt 2) { return $null }
-    $Parts = Get-BannerParts $Banner.ClientSize.Width $Banner.ClientSize.Height $N
-    if ($Parts.Prev.Contains($P)) { return "prev" }
-    if ($Parts.Next.Contains($P)) { return "next" }
-    for ($I = 0; $I -lt $N; $I++) { if ($Parts.Hits[$I].Contains($P)) { return $I } }
-    $null
 }
 
 # The realm's address comes from the player's own realmlist (no address in this public script)
@@ -839,13 +767,10 @@ try {
     foreach ($C in $Server, $Realm, $Play) { $Bottom.SetRowSpan($C, 2) }
     $Form.Controls.Add($Bottom)
 
-    # Banner: launcher/banner*.jpg (or .png) from the addon repo, in turn (Show-Banner), 22% of the window's height. The image is scaled to cover
+    # Banner: launcher/banner.jpg from the addon repo (Show-Banner), 22% of the window's height. It's scaled to cover
     # it and centered, its overflow cut off, so any shape works (a 16:9 screenshot loses some top and bottom). The name in
     # big letters until there is one.
-    $script:BannerImages = @()
-    $script:BannerIndex = 0
-    $script:BannerFrom = -1
-    $script:FadeClock = $null
+    $script:BannerImage = $null
     $script:TitleImage = $null
     $Banner = New-Object Windows.Forms.PictureBox
     $Banner.Dock = "Top"
@@ -854,22 +779,15 @@ try {
     $Banner.Margin = New-Object Windows.Forms.Padding(0)
     $Banner.add_Paint({
         param($S, $E)
-        if ($script:BannerImages.Count) {
-            $Count = $script:BannerImages.Count
+        $Img = $script:BannerImage
+        if ($Img) {
             $W = $Banner.ClientSize.Width
             $H = $Banner.ClientSize.Height
             $E.Graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-            # During a fade: the picture before, with the new one over it, more opaque as the second goes by
-            $A = 1
-            if ($script:FadeClock -and $script:BannerFrom -ge 0) {
-                $A = [Math]::Min(1, $script:FadeClock.ElapsedMilliseconds / 1000)
-            }
-            if ($A -lt 1) {
-                # Cheaper scaling while it moves (the pictures are only shrunk a little, so it looks the same)
-                $E.Graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::Bilinear
-                Draw-Cover $E.Graphics $script:BannerImages[$script:BannerFrom % $Count] $W $H 1
-            }
-            Draw-Cover $E.Graphics $script:BannerImages[$script:BannerIndex % $Count] $W $H $A
+            $Scale = [Math]::Max($W / $Img.Width, $H / $Img.Height)
+            $DW = [int][Math]::Ceiling($Img.Width * $Scale)
+            $DH = [int][Math]::Ceiling($Img.Height * $Scale)
+            $E.Graphics.DrawImage($Img, [int](($W - $DW) / 2), [int](($H - $DH) / 2), $DW, $DH)
             # The bottom fades into the panel below. The gradient starts a pixel above what's filled: GDI+ can draw its
             # first line in the end color.
             $FH = [int]($H * 0.2)
@@ -880,43 +798,12 @@ try {
                 $E.Graphics.FillRectangle($Fade, 0, ($H - $FH), $W, $FH)
                 $Fade.Dispose()
             }
-            # The name, top left (where the pictures are sky or fog), 30% of the banner's height
+            # The name, top left (where the picture is sky), 30% of the banner's height
             $T = $script:TitleImage
             if ($T) {
                 $TH = [int]($H * 0.3)
                 $TW = [int]($T.Width * $TH / $T.Height)
                 $E.Graphics.DrawImage($T, [int]($H * 0.08), [int]($H * 0.05), $TW, $TH)
-            }
-            # With more than one picture: dots showing how many and which, and arrows while the mouse is over the banner
-            $N = $script:BannerImages.Count
-            if ($N -gt 1) {
-                $G = $E.Graphics
-                $G.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::AntiAlias
-                $Parts = Get-BannerParts $W $H $N
-                $Shade = New-Object Drawing.SolidBrush([Drawing.Color]::FromArgb(120, 0, 0, 0))
-                $On = New-Object Drawing.SolidBrush($Ink)
-                $Off = New-Object Drawing.SolidBrush([Drawing.Color]::FromArgb(110, $Ink))
-                for ($I = 0; $I -lt $N; $I++) {
-                    $R = $Parts.Dots[$I]
-                    $G.FillEllipse($Shade, ($R.X - 2), ($R.Y - 2), ($R.Width + 4), ($R.Height + 4))
-                    $G.FillEllipse($(if ($I -eq $script:BannerIndex % $N) { $On } else { $Off }), $R)
-                }
-                if ($script:BannerHover) {
-                    $Pen = New-Object Drawing.Pen($Ink, 3)
-                    foreach ($Side in "Prev", "Next") {
-                        $R = $Parts[$Side]
-                        $G.FillEllipse($Shade, $R)
-                        $CX = $R.X + $R.Width / 2
-                        $CY = $R.Y + $R.Height / 2
-                        $D = if ($Side -eq "Prev") { 3 } else { -3 }   # the chevron's point, toward its side
-                        $G.DrawLines($Pen, [Drawing.PointF[]]@(
-                            (New-Object Drawing.PointF(($CX + $D + 0.0), ($CY - 8.0))),
-                            (New-Object Drawing.PointF(($CX - $D - 0.0), $CY)),
-                            (New-Object Drawing.PointF(($CX + $D + 0.0), ($CY + 8.0)))))
-                    }
-                    $Pen.Dispose()
-                }
-                $Shade.Dispose(); $On.Dispose(); $Off.Dispose()
             }
             return
         }
@@ -924,33 +811,6 @@ try {
         $Big = New-Object Drawing.Font("Georgia", 44, [Drawing.FontStyle]::Bold)
         [Windows.Forms.TextRenderer]::DrawText($E.Graphics, "VEILMOOR", $Big, $Banner.ClientRectangle, $Gold, $Flags)
         $Big.Dispose()
-    })
-    # Clicking a dot or an arrow picks the picture and starts its 10 seconds over
-    $script:BannerHover = $false
-    $Banner.add_MouseEnter({ $script:BannerHover = $true; $Banner.Invalidate() })
-    $Banner.add_MouseLeave({ $script:BannerHover = $false; $Banner.Invalidate() })
-    $Banner.add_MouseMove({
-        param($S, $E)
-        try {
-            $Banner.Cursor = if ($null -ne (Get-BannerHit $E.Location)) { [Windows.Forms.Cursors]::Hand }
-                             else { [Windows.Forms.Cursors]::Default }
-        }
-        catch { }
-    })
-    $Banner.add_MouseClick({
-        param($S, $E)
-        try {
-            $Hit = Get-BannerHit $E.Location
-            if ($null -eq $Hit) { return }
-            $N = $script:BannerImages.Count
-            $I = if ($Hit -is [int]) { $Hit }
-                 elseif ($Hit -eq "prev") { ($script:BannerIndex + $N - 1) % $N }
-                 else { ($script:BannerIndex + 1) % $N }
-            if ($I -ne $script:BannerIndex) { Set-BannerIndex $I }
-            $BannerTimer.Stop()
-            $BannerTimer.Start()
-        }
-        catch { }
     })
     $Form.Controls.Add($Banner)
     $Form.add_Resize({
@@ -962,30 +822,6 @@ try {
         catch { }
     })
     Set-Columns
-
-    $BannerTimer = New-Object Windows.Forms.Timer
-    $BannerTimer.Interval = 10000
-    $BannerTimer.add_Tick({
-        try {
-            if ($script:BannerImages.Count -gt 1) {
-                Set-BannerIndex (($script:BannerIndex + 1) % $script:BannerImages.Count)
-            }
-        }
-        catch { }
-    })
-    # Repaints the banner about 30 times a second while a fade is under way
-    $FadeTimer = New-Object Windows.Forms.Timer
-    $FadeTimer.Interval = 33
-    $FadeTimer.add_Tick({
-        try {
-            if (-not $script:FadeClock -or $script:FadeClock.ElapsedMilliseconds -ge 1000) {
-                $FadeTimer.Stop()
-                $script:BannerFrom = -1
-            }
-            $Banner.Invalidate()
-        }
-        catch { $FadeTimer.Stop() }
-    })
 
     $Timer = New-Object Windows.Forms.Timer
     $Timer.Interval = 250
@@ -1014,7 +850,6 @@ try {
     })
     $Form.add_Shown({
         $Timer.Start()
-        $BannerTimer.Start()
         try {
             Start-Update
             Show-Banner
