@@ -19,16 +19,16 @@
 ## Classes, Closer to Classic
 - **Mana costs:** most spells that use mana cost more, closer to what they cost in Classic. The change is biggest at low level: rank 1 Fireball costs 20 mana instead of 8. Lightning Shield is no longer free. Tooltips show the new costs
 - **Warlock:** Corruption takes 2 seconds to cast (was instant)
-- **Hunter:** Mend Pet is a 3-second channel with a range of 20 yards (was instant, over 15 seconds, from 45 yards). It heals a little less in all, but much sooner. New Hunters learn Aspect of the Cheetah at level 20 (was 16)
+- **Hunter:** Mend Pet is a 3-second channel with a range of 20 yards. Before, it was instant, healed over 15 seconds, and reached 45 yards. It heals a little less in all, but much sooner. New Hunters learn Aspect of the Cheetah at level 20 (was 16)
 - **Rogue:** Vanish, Evasion, and Sprint have a 5-minute cooldown (was 3)
 - **Warrior:** Shield Wall, Retaliation, and Recklessness have a 10-minute cooldown (was 5). Revenge does a third of the damage it did, but causes extra threat, so it still holds an enemy's attention as well as before
 - **Paladin:** Seals last 30 seconds (was 30 minutes). Judgement still leaves your seal on. Lay on Hands has a 60-minute cooldown (was 20)
 - **Shaman and Druid:** Ghost Wolf is learned at level 20 and Travel Form at level 30 (both were 16). If you already know one, you keep it
-- **Resetting talents** costs 25 silver the first time and 25 silver more each time after that, up to 5 gold (was always 10 silver)
+- **Resetting talents** costs 25 silver the first time and 25 silver more each time after that, up to 5 gold. Before, every reset cost 10 silver
 - **Profession perks:** Lifeblood, Toughness, Master of Anatomy, and Mixology are gone. Herbalism, Mining, Skinning, and Alchemy no longer make you stronger in a fight by themselves
 
 ## Death and Remains
-- **Being brought back costs 5% of a level** if a friend, a soulstone, or your own Reincarnation brings you back before you release (was free). You leave no tombstone and get no wound. Releasing still costs 20%, and half of that waits in your tombstone
+- **Resurrection costs 5% of a level:** you pay it when a friend, a soulstone, or your own Reincarnation brings you back before you release. You leave no tombstone and get no wound. Releasing still costs 20%, and half of that waits in your tombstone
 - **Robbing the dead** is twice as risky: they rise 30% of the time (was 15%), and 70% in Duskwood (was 35%). Most who rise are ghouls, and they claw their way out of the ground before they attack
 - **The risen dead** can now drop bones, a gray item, or rarely a green. They used to drop nothing
 - **Remains in Duskwood** rise at night more often (20%, was 5%), and they do it when you are close by, so you can see it happen
@@ -37,13 +37,13 @@
 
 ## Rest and Rested XP
 - **Rested XP while you are away** builds at the same speed wherever you log out: about 15% of a level per day. That is twice as fast as an inn was, and 8 times as fast as the wild was. You can save up one full level (was three quarters)
-- **Calm rest:** out of combat, you build rested XP a third as fast as before. An hour of it doubles the XP of about 10 kills of your level (was 30). In an inn it starts at once (was after 5 minutes)
+- **Calm rest:** out of combat, you build rested XP a third as fast as before. An hour of it doubles the XP of about 10 kills of your level (was 30). In an inn it starts at once. Elsewhere you still have to be out of combat for 5 minutes first
 - **Inns:** sit anywhere in an inn for 30 seconds to get Warmth (was Campfire Warmth), the same buff a campfire gives. An At the Inn icon shows while you stand in an inn without Warmth. The buffs from bedrolls, stew pots, and other camp gear still need a campfire
 - **Bedroll:** it gives 2-5% attack and casting speed and 5-20 Spirit, depending on the bedroll. It no longer gives bonus XP from kills or faster rested XP. By a fire with a bedroll, calm rest still starts at once
 
 ## Campfires
 - **Rain puts out campfires:** rain that drenches you also puts out any fire a player built, and you can't light one in it. The fire lights again when the rain ends, with the time it had left. Build under a roof or in a cave to keep it burning
-- **Fire burns:** every campfire and bonfire burns you while you stand in its flames, including the ones players build. Sitting beside a fire is safe. Each burn takes a share of your maximum health, and a bonfire takes more (it was a small, fixed amount)
+- **Fire burns:** every campfire and bonfire burns you while you stand in its flames, including the ones players build. Sitting beside a fire is safe. Each burn takes a share of your maximum health, and a bonfire takes more
 - **Warming Up** by a campfire takes 30 seconds (was 40)
 - **Building one:** the fire appears straight in front of you (was off to your left). Outdoors, a thin white smoke rises from it, much shorter and fainter than the smoke over a warband's camp
 
