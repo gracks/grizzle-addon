@@ -19,9 +19,18 @@
   - Sunken Temple: 55 (was 50)
   - Blackrock Depths: 59 (was 56)
 - **First clear bonus:** it is now paid until you are 5 levels above the last boss, so you have more time to earn it
+- **Boss damage:** many bosses in these dungeons and Shadowfang Keep now hit about as hard as they did in Classic
+  - **Harder:** most of the last bosses, which used to hit like ordinary creatures. Aku'mai, Amnennar, and Eranikus hit about two and a half times as hard, and Princess Theradras and Emperor Thaurissan about twice as hard
+  - **Softer:** some rares and summoned bosses that hit far too hard, such as Baron Aquanis, Tuten'kash, Shadowpriest Sezz'ziz, and the Dark Keepers
 
 ## Classes
 - **Priest:** Levitate works like the Levitation Concoction. The target walks on air and water, keeps its height, and sinks only slowly. It lasts 10 minutes (was 2). Damage no longer ends it, but attacking does, and melee hits knock the target back
+
+## Dangerous Travelers
+- **Duskwood:** eight wolves, worgen, undead, and an ogre now walk long routes through the woods. Each is 2 or 3 levels above the creatures around it, a bit larger, and attacks on sight. They keep away from Darkshire
+
+## Things to Find
+- **Bottles in Elwynn and Duskwood:** Half-Buried Bottles now wash up along the lakes and streams of Elwynn Forest and the riverbanks of Duskwood. Before, you could only fish them up there
 
 # ================================================================================
 # v1.7 (12/22/2026)
@@ -114,6 +123,7 @@
 - **Items mailed to another player** take 30 minutes to arrive (was 5). Money and letters still arrive at once
 
 ## Loot
+- **Salvage in three more zones:** mobs in Redridge, Duskwood, and the Wetlands drop scrap too. Lakeshire, Darkshire, and Menethil Harbor each have a tanning rack, a loom, and an alchemy lab to work it, and Thelsamar has an alchemy lab
 - **Gear you can wear when you find it:** gear from rares needs no more than the rare's own level (greens needed up to 5 more), and rares of level 12 and lower drop greens only. Treasure map strongboxes and their guardians give gear that needs about 3 levels less. Some chests, murloc satchels, and Grave-cold Caches also give less gear above your level
 - **Bosses with quest rewards:** a boss that dropped all the rewards of its old quests on every kill now drops one. The four Scarlet Monastery bosses drop two, a weapon and an off-hand or necklace. In raids, Outland, and Northrend, those with six or more rewards also drop two: one for fighters and one for casters
 - **Old quest rewards:** some enemies whose quests are gone drop those quests' rewards about three times as often, such as the yetis in Hillsbrad and Feralas, the Burning Blade in Durotar, and the ravasaurs in Un'Goro
