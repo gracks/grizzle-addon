@@ -1,6 +1,39 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.8 (in progress)
+# ================================================================================
+
+## Dungeons at Their Classic Levels
+- **Eleven more dungeons** have their Classic levels again, as Shadowfang Keep does. The first creatures are about as strong as before, but they get stronger the deeper you go, and the last bosses are 2 to 7 levels higher
+- **The last boss of each:**
+  - The Stockade: 29 (was 25)
+  - Blackfathom Deeps: 28 (was 24)
+  - Razorfen Kraul: 33 (was 27)
+  - Gnomeregan: 34 (was 28)
+  - Scarlet Monastery: Graveyard 34 (was 32), Library 37 (was 35), Armory 40 (was 37), Cathedral 42 (was 40)
+  - Razorfen Downs: 41 (was 37)
+  - Uldaman: 47 (was 40)
+  - Zul'Farrak: 48 (was 46)
+  - Maraudon: 51 (was 48)
+  - Sunken Temple: 55 (was 50)
+  - Blackrock Depths: 59 (was 56)
+- **First clear bonus:** it is now paid until you are 5 levels above the last boss, so you have more time to earn it
+- **Boss damage:** many bosses in these dungeons and Shadowfang Keep now hit about as hard as they did in Classic
+  - **Harder:** most of the last bosses, which used to hit like ordinary creatures. Aku'mai, Amnennar, and Eranikus hit about two and a half times as hard, and Princess Theradras and Emperor Thaurissan about twice as hard
+  - **Softer:** some rares and summoned bosses that hit far too hard, such as Baron Aquanis, Tuten'kash, Shadowpriest Sezz'ziz, and the Dark Keepers
+
+## Classes
+- **Priest:** Levitate works like the Levitation Concoction. The target walks on air and water, keeps its height, and sinks only slowly. It lasts 10 minutes (was 2). Damage no longer ends it, but attacking does, and melee hits knock the target back
+- **Warlock:** Eye of Kilrogg is learned at level 12 (was 22) and lasts 5 minutes (was 45 seconds). Entering combat ends it, and you can right-click the buff to end it yourself
+
+## Dangerous Travelers
+- **Duskwood:** eight wolves, worgen, undead, and an ogre now walk long routes through the woods. Each is 2 or 3 levels above the creatures around it, a bit larger, and attacks on sight. They keep away from Darkshire
+
+## Things to Find
+- **Bottles in Elwynn and Duskwood:** Half-Buried Bottles now wash up along the lakes and streams of Elwynn Forest and the riverbanks of Duskwood. Before, you could only fish them up there
+
+# ================================================================================
 # v1.7 (12/22/2026)
 # ================================================================================
 
@@ -19,16 +52,16 @@
 ## Classes, Closer to Classic
 - **Mana costs:** most spells that use mana cost more, closer to what they cost in Classic. The change is biggest at low level: rank 1 Fireball costs 20 mana instead of 8. Lightning Shield is no longer free. Tooltips show the new costs
 - **Warlock:** Corruption takes 2 seconds to cast (was instant)
-- **Hunter:** Mend Pet is a 3-second channel with a range of 20 yards (was instant, over 15 seconds, from 45 yards). It heals a little less in all, but much sooner. New Hunters learn Aspect of the Cheetah at level 20 (was 16)
+- **Hunter:** Mend Pet is a 3-second channel with a range of 20 yards. Before, it was instant, healed over 15 seconds, and reached 45 yards. It heals a little less in all, but much sooner. New Hunters learn Aspect of the Cheetah at level 20 (was 16)
 - **Rogue:** Vanish, Evasion, and Sprint have a 5-minute cooldown (was 3)
 - **Warrior:** Shield Wall, Retaliation, and Recklessness have a 10-minute cooldown (was 5). Revenge does a third of the damage it did, but causes extra threat, so it still holds an enemy's attention as well as before
 - **Paladin:** Seals last 30 seconds (was 30 minutes). Judgement still leaves your seal on. Lay on Hands has a 60-minute cooldown (was 20)
 - **Shaman and Druid:** Ghost Wolf is learned at level 20 and Travel Form at level 30 (both were 16). If you already know one, you keep it
-- **Resetting talents** costs 25 silver the first time and 25 silver more each time after that, up to 5 gold (was always 10 silver)
+- **Resetting talents** costs 25 silver the first time and 25 silver more each time after that, up to 5 gold. Before, every reset cost 10 silver
 - **Profession perks:** Lifeblood, Toughness, Master of Anatomy, and Mixology are gone. Herbalism, Mining, Skinning, and Alchemy no longer make you stronger in a fight by themselves
 
 ## Death and Remains
-- **Being brought back costs 5% of a level** if a friend, a soulstone, or your own Reincarnation brings you back before you release (was free). You leave no tombstone and get no wound. Releasing still costs 20%, and half of that waits in your tombstone
+- **Resurrection costs 5% of a level:** you pay it when a friend, a soulstone, or your own Reincarnation brings you back before you release. You leave no tombstone and get no wound. Releasing still costs 20%, and half of that waits in your tombstone
 - **Robbing the dead** is twice as risky: they rise 30% of the time (was 15%), and 70% in Duskwood (was 35%). Most who rise are ghouls, and they claw their way out of the ground before they attack
 - **The risen dead** can now drop bones, a gray item, or rarely a green. They used to drop nothing
 - **Remains in Duskwood** rise at night more often (20%, was 5%), and they do it when you are close by, so you can see it happen
@@ -37,13 +70,13 @@
 
 ## Rest and Rested XP
 - **Rested XP while you are away** builds at the same speed wherever you log out: about 15% of a level per day. That is twice as fast as an inn was, and 8 times as fast as the wild was. You can save up one full level (was three quarters)
-- **Calm rest:** out of combat, you build rested XP a third as fast as before. An hour of it doubles the XP of about 10 kills of your level (was 30). In an inn it starts at once (was after 5 minutes)
+- **Calm rest:** out of combat, you build rested XP a third as fast as before. An hour of it doubles the XP of about 10 kills of your level (was 30). In an inn it starts at once. Elsewhere you still have to be out of combat for 5 minutes first
 - **Inns:** sit anywhere in an inn for 30 seconds to get Warmth (was Campfire Warmth), the same buff a campfire gives. An At the Inn icon shows while you stand in an inn without Warmth. The buffs from bedrolls, stew pots, and other camp gear still need a campfire
 - **Bedroll:** it gives 2-5% attack and casting speed and 5-20 Spirit, depending on the bedroll. It no longer gives bonus XP from kills or faster rested XP. By a fire with a bedroll, calm rest still starts at once
 
 ## Campfires
 - **Rain puts out campfires:** rain that drenches you also puts out any fire a player built, and you can't light one in it. The fire lights again when the rain ends, with the time it had left. Build under a roof or in a cave to keep it burning
-- **Fire burns:** every campfire and bonfire burns you while you stand in its flames, including the ones players build. Sitting beside a fire is safe. Each burn takes a share of your maximum health, and a bonfire takes more (it was a small, fixed amount)
+- **Fire burns:** every campfire and bonfire burns you while you stand in its flames, including the ones players build. Sitting beside a fire is safe. Each burn takes a share of your maximum health, and a bonfire takes more
 - **Warming Up** by a campfire takes 30 seconds (was 40)
 - **Building one:** the fire appears straight in front of you (was off to your left). Outdoors, a thin white smoke rises from it, much shorter and fainter than the smoke over a warband's camp
 
@@ -91,6 +124,7 @@
 - **Items mailed to another player** take 30 minutes to arrive (was 5). Money and letters still arrive at once
 
 ## Loot
+- **Salvage in three more zones:** mobs in Redridge, Duskwood, and the Wetlands drop scrap too. Lakeshire, Darkshire, and Menethil Harbor each have a tanning rack, a loom, and an alchemy lab to work it, and Thelsamar has an alchemy lab
 - **Gear you can wear when you find it:** gear from rares needs no more than the rare's own level (greens needed up to 5 more), and rares of level 12 and lower drop greens only. Treasure map strongboxes and their guardians give gear that needs about 3 levels less. Some chests, murloc satchels, and Grave-cold Caches also give less gear above your level
 - **Bosses with quest rewards:** a boss that dropped all the rewards of its old quests on every kill now drops one. The four Scarlet Monastery bosses drop two, a weapon and an off-hand or necklace. In raids, Outland, and Northrend, those with six or more rewards also drop two: one for fighters and one for casters
 - **Old quest rewards:** some enemies whose quests are gone drop those quests' rewards about three times as often, such as the yetis in Hillsbrad and Feralas, the Burning Blade in Durotar, and the ravasaurs in Un'Goro
