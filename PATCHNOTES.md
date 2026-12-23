@@ -30,6 +30,20 @@
   - Eye of Kilrogg is now learned at level 12 (was 22).
   - Eye of Kilrogg now lasts 5 minutes (was 45 seconds). It ends when you enter combat.
 
+## Items
+- **Crafting Material**
+  - The tooltip of a crafting material now names the professions that use it. Your own professions are blue.
+  - If your profession can't use the material yet, the tooltip shows the skill you need, such as "Alchemy (280)".
+- **Profession Bags**
+  - Herbalist's Pouch, Enchanter's Pouch, Hide Hauler's Pack, Prospector's Sack, and Tinker's Tool Roll are now learned at skill 50 (was 75).
+- **Items to Sell**
+  - Murloc Eye, Crisp Spider Meat, and Buzzard Wing are now gray, because no recipe uses them.
+  - The Certificate of Thievery is now gray and can be sold. It is no longer soulbound or unique.
+
+## Loot
+- Most elementals below level 30 now drop Elemental Air, Earth, or Water less often, because no recipe uses these until much later.
+- Boar Intestines and Spider Ichor now drop only if you are on the quest that needs them.
+
 ## Finds
 - Half-Buried Bottles now wash up on the shores of Elwynn Forest and Duskwood. Before, you could only fish them up there.
 
