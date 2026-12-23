@@ -25,6 +25,7 @@
 
 ## Classes
 - **Priest:** Levitate works like the Levitation Concoction. The target walks on air and water, keeps its height, and sinks only slowly. It lasts 10 minutes (was 2). Damage no longer ends it, but attacking does, and melee hits knock the target back
+- **Warlock:** Eye of Kilrogg is learned at level 12 (was 22) and lasts 5 minutes (was 45 seconds). Entering combat ends it, and you can right-click the buff to end it yourself
 
 ## Dangerous Travelers
 - **Duskwood:** eight wolves, worgen, undead, and an ogre now walk long routes through the woods. Each is 2 or 3 levels above the creatures around it, a bit larger, and attacks on sight. They keep away from Darkshire
