@@ -138,7 +138,7 @@ SHA="" WHEN=""
 latest
 if [ -n "$SHA" ] && [ "$INST_BRANCH" = "$BRANCH" ] && [ "$INST_SHA" = "$SHA" ]; then
     d="$(files_date)"
-    echo "Up to date${d:+: $d}."
+    echo "Up to date.${d:+ Last update: $d.}"
 elif wow_running; then
     fail "WoW is still running. Close it, then start the launcher again to update."
 else
@@ -149,7 +149,7 @@ else
     if update "$ZIP_URL"; then
         installed
         d="$(files_date)"
-        echo "Up to date${d:+: $d}."
+        echo "Up to date.${d:+ Last update: $d.}"
         if [ -n "$RERUN" ]; then
             echo "Launcher updated."
             GRIZZLE_UPDATED=1 exec "$SELF" "$@"
