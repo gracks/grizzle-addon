@@ -261,7 +261,7 @@ function Format-NoteLine([string]$Line) {
         $Mark = 8226
         # A nested bullet ("  - ...") sits further in, with a hollow mark
         if ($Matches[1]) { $Tab = 720; $Mark = 9702 }
-        $Indent = "\li$Tab\fi-220 \u$Mark`?\tab "
+        $Indent = "\li$Tab\fi-220 \u$Mark`?\tab"
     }
     $Body = (ConvertTo-Rtf $Line) -replace '\*\*(.+?)\*\*', '\b $1\b0 '
     "\pard\sa50\tx$Tab\f0\fs20\cf1$Indent " + $Body + "\par`n"
