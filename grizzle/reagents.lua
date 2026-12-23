@@ -192,7 +192,8 @@ GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
             table.insert(own, OWN .. name .. "|r");
         end
     end
+    local label = (#own > 0 and OWN or OTHER) .. "Crafting Material:|r ";
     for _, text in ipairs(other) do table.insert(own, text); end
-    tooltip:AddLine("Crafting Material: " .. table.concat(own, ", "), 0.4, 0.73, 1, 1);
+    tooltip:AddLine(label .. table.concat(own, ", "), 0.62, 0.62, 0.62, 1);
     tooltip:Show();
 end);
