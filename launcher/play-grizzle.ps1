@@ -538,14 +538,14 @@ function Update-Timers {
     }
 }
 
-# The notes' text column: at most 820 px, so lines stay readable, and centered. The box itself runs to the window's
+# The notes' text column: at most 900 px, so lines stay readable, and centered. The box itself runs to the window's
 # right edge, to keep its scroll bar there.
 function Set-Columns {
     $W = $Form.ClientSize.Width
     if ($W -lt 200) { return }   # minimized
-    $Col = [Math]::Min(820, $W - 48)
+    $Col = [Math]::Min(900, $W - 48)
     $Side = [int](($W - $Col) / 2)
-    $Views.Padding = New-Object Windows.Forms.Padding(($Side - 4), 12, $Side, 4)   # 4: a label's own left margin
+    $Views.Padding = New-Object Windows.Forms.Padding(($Side - 4), 8, $Side, 2)   # 4: a label's own left margin
     $Page.Padding = New-Object Windows.Forms.Padding($Side, 0, 0, 0)
     $Notes.RightMargin = $Col
 }
@@ -684,9 +684,9 @@ try {
 
     $Form = New-Object Windows.Forms.Form
     $Form.Text = "Veilmoor"
-    # 1248 x 896, or less on a smaller screen
+    # 1248 x 1040, or less on a smaller screen
     $Work = [Windows.Forms.Screen]::PrimaryScreen.WorkingArea
-    $Form.ClientSize = New-Object Drawing.Size([Math]::Min(1248, $Work.Width - 40), [Math]::Min(896, $Work.Height - 80))
+    $Form.ClientSize = New-Object Drawing.Size([Math]::Min(1248, $Work.Width - 40), [Math]::Min(1040, $Work.Height - 80))
     $Form.MinimumSize = New-Object Drawing.Size(680, 480)
     $Form.StartPosition = "CenterScreen"
     $Form.BackColor = $Back
@@ -714,7 +714,7 @@ try {
     # Above the notes: the shown version's heading, and on the right the dropdown picking it (Read-Notes fills it)
     $Views = New-Object Windows.Forms.TableLayoutPanel
     $Views.Dock = "Top"
-    $Views.Height = 60
+    $Views.Height = 48
     $Views.BackColor = $Panel
     $Views.ColumnCount = 2
     $Views.RowCount = 1
@@ -742,7 +742,7 @@ try {
     # Along the bottom: progress and status on the left; server status, realm and Play on the right
     $Bottom = New-Object Windows.Forms.TableLayoutPanel
     $Bottom.Dock = "Bottom"
-    $Bottom.Height = 84
+    $Bottom.Height = 66
     $Bottom.Padding = New-Object Windows.Forms.Padding(24, 0, 24, 0)
     $Bottom.ColumnCount = 4
     $Bottom.RowCount = 2
@@ -750,13 +750,13 @@ try {
     [void]$Bottom.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle("AutoSize")))
     [void]$Bottom.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle("AutoSize")))
     [void]$Bottom.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle("AutoSize")))
-    [void]$Bottom.RowStyles.Add((New-Object Windows.Forms.RowStyle("Absolute", 26)))
+    [void]$Bottom.RowStyles.Add((New-Object Windows.Forms.RowStyle("Absolute", 18)))
     [void]$Bottom.RowStyles.Add((New-Object Windows.Forms.RowStyle("Percent", 100)))
     $Busy = New-Object Windows.Forms.ProgressBar
     $Busy.Style = "Marquee"
     $Busy.Dock = "Fill"
     $Busy.Height = 6
-    $Busy.Margin = New-Object Windows.Forms.Padding(0, 18, 16, 2)
+    $Busy.Margin = New-Object Windows.Forms.Padding(0, 10, 16, 2)
     $Status = New-Object Windows.Forms.Label
     $Status.Dock = "Fill"
     $Status.ForeColor = $Dim
@@ -774,7 +774,7 @@ try {
     $Play = New-Object Windows.Forms.Button
     $Play.Text = "Play"
     $Play.Font = $FontPlay
-    $Play.Size = New-Object Drawing.Size(170, 52)
+    $Play.Size = New-Object Drawing.Size(170, 46)
     $Play.Anchor = "None"
     $Play.Margin = New-Object Windows.Forms.Padding(0)
     $Play.FlatStyle = "Flat"
@@ -808,7 +808,7 @@ try {
     $Form.Controls.Add($Bottom)
     $Form.AcceptButton = $Play
 
-    # Banner: launcher/banner*.jpg (or .png) from the addon repo, in turn (Show-Banner), 30% of the window's height. The image is scaled to cover
+    # Banner: launcher/banner*.jpg (or .png) from the addon repo, in turn (Show-Banner), 22% of the window's height. The image is scaled to cover
     # it and centered, its overflow cut off, so any shape works (a 16:9 screenshot loses some top and bottom). The name in
     # big letters until there is one.
     $script:BannerImages = @()
@@ -818,7 +818,7 @@ try {
     $script:TitleImage = $null
     $Banner = New-Object Windows.Forms.PictureBox
     $Banner.Dock = "Top"
-    $Banner.Height = [int]($Form.ClientSize.Height * 0.3)
+    $Banner.Height = [int]($Form.ClientSize.Height * 0.22)
     $Banner.BackColor = $Back
     $Banner.Margin = New-Object Windows.Forms.Padding(0)
     $Banner.add_Paint({
@@ -841,7 +841,7 @@ try {
             Draw-Cover $E.Graphics $script:BannerImages[$script:BannerIndex % $Count] $W $H $A
             # The bottom fades into the panel below. The gradient starts a pixel above what's filled: GDI+ can draw its
             # first line in the end color.
-            $FH = [int]($H * 0.3)
+            $FH = [int]($H * 0.2)
             if ($FH -gt 0) {
                 $Fade = New-Object Drawing.Drawing2D.LinearGradientBrush(
                     (New-Object Drawing.Rectangle(0, ($H - $FH - 1), $W, ($FH + 1))),
@@ -849,12 +849,12 @@ try {
                 $E.Graphics.FillRectangle($Fade, 0, ($H - $FH), $W, $FH)
                 $Fade.Dispose()
             }
-            # The name, top left (where the pictures are sky or fog), 24% of the banner's height
+            # The name, top left (where the pictures are sky or fog), 30% of the banner's height
             $T = $script:TitleImage
             if ($T) {
-                $TH = [int]($H * 0.24)
+                $TH = [int]($H * 0.3)
                 $TW = [int]($T.Width * $TH / $T.Height)
-                $E.Graphics.DrawImage($T, [int]($H * 0.06), [int]($H * 0.04), $TW, $TH)
+                $E.Graphics.DrawImage($T, [int]($H * 0.08), [int]($H * 0.05), $TW, $TH)
             }
             # With more than one picture: dots showing how many and which, and arrows while the mouse is over the banner
             $N = $script:BannerImages.Count
@@ -924,7 +924,7 @@ try {
     $Form.Controls.Add($Banner)
     $Form.add_Resize({
         try {
-            $Banner.Height = [int]($Form.ClientSize.Height * 0.3)
+            $Banner.Height = [int]($Form.ClientSize.Height * 0.22)
             $Banner.Invalidate()
             Set-Columns
         }
