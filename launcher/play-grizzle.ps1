@@ -430,8 +430,6 @@ function Set-Play($Mode) {
     $Play.BackColor = if ($Play.Enabled) { $Gold } else { $Field }
     $Play.FlatAppearance.BorderColor = if ($Play.Enabled) { $Gold } else { $Edge }
     $Busy.Visible = $Mode -eq "busy"
-    # Enter then plays, unless the player is selecting text or picking from a dropdown
-    if ($Play.Enabled -and -not ($Notes.SelectionLength -or $Pick.DroppedDown -or $Realm.DroppedDown)) { [void]$Play.Focus() }
 }
 
 # The update didn't happen. Playing with what's installed is fine if it's this realm's; another realm's addon and
@@ -817,6 +815,7 @@ try {
     $Play.BackColor = $Field   # Set-Play makes it gold when it can be pressed
     $Play.ForeColor = $Back
     $Play.Enabled = $false
+    $Play.TabStop = $false   # only a click plays: no form AcceptButton either, so Enter doesn't start WoW
     # Windows picks its own color for a disabled button's text, unreadable on this brown: write it again
     $Play.add_Paint({
         param($S, $E)
@@ -839,7 +838,6 @@ try {
     $Bottom.Controls.Add($Play, 3, 0)
     foreach ($C in $Server, $Realm, $Play) { $Bottom.SetRowSpan($C, 2) }
     $Form.Controls.Add($Bottom)
-    $Form.AcceptButton = $Play
 
     # Banner: launcher/banner*.jpg (or .png) from the addon repo, in turn (Show-Banner), 22% of the window's height. The image is scaled to cover
     # it and centered, its overflow cut off, so any shape works (a 16:9 screenshot loses some top and bottom). The name in
