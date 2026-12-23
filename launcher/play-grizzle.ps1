@@ -255,9 +255,16 @@ function Format-NoteLine([string]$Line) {
         return "\pard\sb200\sa60\f1\fs$Size\b\cf2 " + (ConvertTo-Rtf $Matches[2]) + "\b0\par`n"
     }
     $Indent = ""
-    if ($Line -match '^\s*- (.*)') { $Line = $Matches[1]; $Indent = "\li360\fi-220 \u8226?\tab " }
+    $Tab = 360
+    if ($Line -match '^(\s*)- (.*)') {
+        $Line = $Matches[2]
+        $Mark = 8226
+        # A nested bullet ("  - ...") sits further in, with a hollow mark
+        if ($Matches[1]) { $Tab = 720; $Mark = 9702 }
+        $Indent = "\li$Tab\fi-220 \u$Mark`?\tab "
+    }
     $Body = (ConvertTo-Rtf $Line) -replace '\*\*(.+?)\*\*', '\b $1\b0 '
-    "\pard\sa50\tx360\f0\fs20\cf1$Indent " + $Body + "\par`n"
+    "\pard\sa50\tx$Tab\f0\fs20\cf1$Indent " + $Body + "\par`n"
 }
 
 # A version's heading ("# v1.5 (12/14/2026)"): bigger than a section's, and with $Rule (every version but the first
