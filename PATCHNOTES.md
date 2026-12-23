@@ -6,7 +6,7 @@
 
 ## Dungeons Back to Classic
 - **Classic levels:** creatures in eleven more dungeons have the levels they had in Classic again. The last bosses, with their WOTLK levels in parentheses: Blackfathom Deeps 28 (24), The Stockade 29 (25), Razorfen Kraul 33 (27), Gnomeregan 34 (28), Scarlet Monastery 34-42 (32-40), Razorfen Downs 41 (37), Uldaman 47 (40), Zul'Farrak 48 (46), Maraudon 51 (48), Sunken Temple 55 (50), and Blackrock Depths 59 (56)
-- **First clear bonus:** you get bonus XP the first time you clear a dungeon, unless your level is too high. That limit went up with the bosses, and is 5 levels above the last one. For Uldaman, it is level 52
+- **First clear bonus:** you get bonus XP the first time you clear a dungeon, unless your level is too high. That limit went up with the bosses, and is 5 levels above the last one
 - **Classic boss damage:** most last bosses in these dungeons hit harder, often about twice as hard, and a few rares and summoned bosses hit softer. Many bosses also changed in Shadowfang Keep, Lower Blackrock Spire, Scholomance, Stratholme, and Dire Maul
 - **Dire Maul:** many of the ordinary satyrs, treants, and ghosts hit 20 to 40% softer
 
