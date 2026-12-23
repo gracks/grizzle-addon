@@ -55,10 +55,10 @@ function Get-FilesDate {
     catch { "" }
 }
 
-# "Up to date: Oct 31, 8:41 PM", so a player can tell which files they have
+# "Up to date. Last update: Oct 31, 8:41 PM.", so a player can tell which files they have
 function Get-UpToDate {
     $D = Get-FilesDate
-    "Up to date" + $(if ($D) { ": $D" } else { "" }) + "."
+    "Up to date." + $(if ($D) { " Last update: $D." } else { "" })
 }
 
 # Whether the installed files can play realm $B: they're its own, or from before the launcher recorded that
@@ -212,6 +212,21 @@ if (-not $Hidden) {
 # Patch notes: PATCHNOTES.md from the last download. The dropdown above them picks a version ("# v1.2 ..." headings),
 # newest first, and the window opens on the newest.
 
+# A version heading as the dropdown shows it: "# v1.7 (12/22/2026)" is "v1.7 - Dec 22", with the year if it isn't this
+# year's, and "# v1.8 (in progress)" is "v1.8 - in progress"
+function Get-VersionLabel([string]$Line) {
+    if ($Line -notmatch '^# (v\S+)\s*(?:\((.+)\))?') { return $Line }
+    $V = $Matches[1]
+    $When = $Matches[2]
+    if (-not $When) { return $V }
+    try {
+        $Us = [Globalization.CultureInfo]::InvariantCulture
+        $D = [datetime]::ParseExact($When, "MM/dd/yyyy", $Us)
+        $When = $D.ToString($(if ($D.Year -eq (Get-Date).Year) { "MMM d" } else { "MMM d, yyyy" }), $Us)
+    } catch { }   # not a date: as written
+    "$V - $When"
+}
+
 # Reads the notes into $NoteLines and fills the dropdown with each version. Selecting the first at the end shows it
 # (the dropdown's change event draws the notes).
 function Read-Notes {
@@ -225,7 +240,7 @@ function Read-Notes {
     $Pick.Items.Clear()
     for ($I = 0; $I -lt $NoteLines.Count; $I++) {
         if ($NoteLines[$I].Text -match '^# (v\S+)') {
-            [void]$Pick.Items.Add($Matches[1])
+            [void]$Pick.Items.Add((Get-VersionLabel $NoteLines[$I].Text))
             $script:ViewKeys += $I
         }
     }
@@ -251,19 +266,22 @@ function ConvertTo-Rtf([string]$Text) {
 function Format-NoteLine([string]$Line) {
     if ($Line -match '^(#+) (.*)') {
         $Size = @{ 1 = 30; 2 = 26 }[$Matches[1].Length]; if (-not $Size) { $Size = 23 }
-        return "\pard\sb280\sa80\f1\fs$Size\b\cf2 " + (ConvertTo-Rtf $Matches[2]) + "\b0\par`n"
+        return "\pard\sb280\sa40\f1\fs$Size\b\cf2 " + (ConvertTo-Rtf $Matches[2]) + "\b0\par`n"
     }
     $Indent = ""
     $Tab = 360
+    $Space = "\sa60"
+    # A bullet that's only a bold title ("- **Priest**") heads the nested ones under it: space above it, less between them
+    if ($Line -match '^- \*\*[^*]+\*\*\s*$') { $Space = "\sb120\sa20" }
     if ($Line -match '^(\s*)- (.*)') {
         $Line = $Matches[2]
         $Mark = 8226
         # A nested bullet ("  - ...") sits further in, with a hollow mark
-        if ($Matches[1]) { $Tab = 720; $Mark = 9702 }
+        if ($Matches[1]) { $Tab = 720; $Mark = 9702; $Space = "\sa30" }
         $Indent = "\li$Tab\fi-220 \u$Mark`?\tab"
     }
     $Body = (ConvertTo-Rtf $Line) -replace '\*\*(.+?)\*\*', '\b $1\b0 '
-    "\pard\sa60\sl264\slmult1\tx$Tab\f0\fs22\cf1$Indent " + $Body + "\par`n"
+    "\pard$Space\sl264\slmult1\tx$Tab\f0\fs22\cf1$Indent " + $Body + "\par`n"
 }
 
 # View: the index of a version's heading line in $NoteLines ($null when there are no versions). Built as one RTF
@@ -412,6 +430,8 @@ function Set-Play($Mode) {
     $Play.BackColor = if ($Play.Enabled) { $Gold } else { $Field }
     $Play.FlatAppearance.BorderColor = if ($Play.Enabled) { $Gold } else { $Edge }
     $Busy.Visible = $Mode -eq "busy"
+    # Enter then plays, unless the player is selecting text or picking from a dropdown
+    if ($Play.Enabled -and -not ($Notes.SelectionLength -or $Pick.DroppedDown -or $Realm.DroppedDown)) { [void]$Play.Focus() }
 }
 
 # The update didn't happen. Playing with what's installed is fine if it's this realm's; another realm's addon and
@@ -551,7 +571,7 @@ function Set-Columns {
 }
 
 # What WinForms can't do by itself: a dropdown in the window's colors (the standard one keeps a light button whatever
-# its BackColor), a dark title bar and a dark scroll bar. If it doesn't compile, the window uses the standard ones.
+# its BackColor), notes without a blinking text cursor, a dark title bar and a dark scroll bar. If it doesn't compile, the window uses the standard ones.
 function Add-DarkControls {
     try {
         Add-Type -IgnoreWarnings -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
@@ -582,6 +602,19 @@ namespace GrizzleLauncher
         public static void ScrollBar(IntPtr hWnd)
         {
             SetWindowTheme(hWnd, "DarkMode_Explorer", null);
+        }
+    }
+
+    // Text can be selected and copied, but there's no text cursor. Windows shows it again on focus, clicks and
+    // selecting, so it's hidden after every message (harmless when it's hidden already or another window's).
+    public class NotesBox : RichTextBox
+    {
+        [DllImport("user32.dll")] static extern bool HideCaret(IntPtr hWnd);
+
+        protected override void WndProc(ref Message m)
+        {
+            base.WndProc(ref m);
+            HideCaret(m.HWnd);
         }
     }
 
@@ -696,7 +729,7 @@ try {
     $Form.add_HandleCreated({ try { if ($HasDark) { [GrizzleLauncher.Dark]::TitleBar($Form.Handle, $Back) } } catch { } })
 
     # Docked controls are laid out last-added first, so the notes (Fill) go in first and the banner last.
-    $Notes = New-Object Windows.Forms.RichTextBox
+    $Notes = if ($HasDark) { New-Object GrizzleLauncher.NotesBox } else { New-Object Windows.Forms.RichTextBox }
     $Notes.Dock = "Fill"
     $Notes.ReadOnly = $true
     $Notes.BorderStyle = "None"
@@ -728,7 +761,7 @@ try {
     $Head.UseMnemonic = $false
     $Head.Font = $FontHead
     $Head.ForeColor = $Gold
-    $Pick = New-Dropdown 110
+    $Pick = New-Dropdown 170
     $Pick.Anchor = "None"
     $Pick.Margin = New-Object Windows.Forms.Padding(0)
     $Pick.add_SelectedIndexChanged({
@@ -765,7 +798,7 @@ try {
     $Server = New-Object Windows.Forms.Label
     $Server.AutoSize = $true
     $Server.Anchor = "None"   # centered in its cell
-    $Server.Margin = New-Object Windows.Forms.Padding(0, 0, 12, 0)
+    $Server.Margin = New-Object Windows.Forms.Padding(0, 6, 12, 0)   # its dot makes it taller: level with the realm's text
     $Realm = New-Dropdown 150
     $Realm.Anchor = "None"
     $Realm.Margin = New-Object Windows.Forms.Padding(0, 0, 14, 0)

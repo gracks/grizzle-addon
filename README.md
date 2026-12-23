@@ -15,7 +15,7 @@ the right ones for the realm you pick.
 1. Start the game with that shortcut instead of `Wow.exe`. A window opens with the patch notes, whether the server is
    up, and the realm choice.
 2. Pick **Veilmoor** or **Veilmoor Test**. The launcher remembers your choice.
-3. Wait for "Up to date: <date>" (the date is when the files you have were published). It downloads only when
+3. Wait for "Up to date. Last update: <date>" (the date is when the files you have were published). It downloads only when
    something has changed, so this is usually instant.
 4. Press **Play**.
 
@@ -40,7 +40,7 @@ If the download fails but you already have that realm's files, you can still pre
 - `GRIZZLE_BRANCH=test ./play-grizzle.sh` switches to Veilmoor Test, `GRIZZLE_BRANCH=main ./play-grizzle.sh` back to
   Veilmoor. After a switch, plain `./play-grizzle.sh` keeps playing the new realm.
 
-It prints "Up to date: <date>" and starts WoW. It stops without starting WoW (with a message, and a popup if zenity
+It prints "Up to date. Last update: <date>" and starts WoW. It stops without starting WoW (with a message, and a popup if zenity
 is installed) when:
 - WoW is still running and there's an update: close WoW and run it again.
 - The download failed and what you have belongs to the other realm: check your connection and run it again.
