@@ -232,13 +232,12 @@ function Read-Notes {
     if ($Pick.Items.Count) { $Pick.SelectedIndex = 0 } else { Show-Notes }
 }
 
-# A version's notes, from its heading (line index) to the next version
+# A version's notes, from below its heading (line index; the heading is in the label above) to the next version
 function Add-Version($Rtf, [int]$Start) {
-    for ($I = $Start; $I -lt $NoteLines.Count; $I++) {
+    for ($I = $Start + 1; $I -lt $NoteLines.Count; $I++) {
         $T = $NoteLines[$I].Text
-        if ($I -gt $Start -and $T -match '^# v') { break }
-        if ($I -eq $Start) { [void]$Rtf.Append((Format-VersionHead $T $false)) }
-        elseif ($T.Trim() -and $T -notmatch '^# =+\s*$') { [void]$Rtf.Append((Format-NoteLine $T)) }
+        if ($T -match '^# v') { break }
+        if ($T.Trim() -and $T -notmatch '^# =+\s*$') { [void]$Rtf.Append((Format-NoteLine $T)) }
     }
 }
 
@@ -248,11 +247,11 @@ function ConvertTo-Rtf([string]$Text) {
     [regex]::Replace($Text, '[^\x00-\x7F]', { param($M) $C = [int][char]$M.Value; "\u$(if ($C -gt 32767) { $C - 65536 } else { $C })?" })
 }
 
-# One line of the notes as RTF: headings, bullets, **bold**.
+# One line of the notes as RTF: headings, bullets, **bold**. \sl264 is 1.1 line spacing.
 function Format-NoteLine([string]$Line) {
     if ($Line -match '^(#+) (.*)') {
-        $Size = @{ 1 = 30; 2 = 24 }[$Matches[1].Length]; if (-not $Size) { $Size = 21 }
-        return "\pard\sb200\sa60\f1\fs$Size\b\cf2 " + (ConvertTo-Rtf $Matches[2]) + "\b0\par`n"
+        $Size = @{ 1 = 30; 2 = 26 }[$Matches[1].Length]; if (-not $Size) { $Size = 23 }
+        return "\pard\sb280\sa80\f1\fs$Size\b\cf2 " + (ConvertTo-Rtf $Matches[2]) + "\b0\par`n"
     }
     $Indent = ""
     $Tab = 360
@@ -264,19 +263,7 @@ function Format-NoteLine([string]$Line) {
         $Indent = "\li$Tab\fi-220 \u$Mark`?\tab"
     }
     $Body = (ConvertTo-Rtf $Line) -replace '\*\*(.+?)\*\*', '\b $1\b0 '
-    "\pard\sa50\tx$Tab\f0\fs20\cf1$Indent " + $Body + "\par`n"
-}
-
-# A version's heading ("# v1.5 (12/14/2026)"): bigger than a section's, and with $Rule (every version but the first
-# shown) a short dim line and space above it, so versions stand apart when scrolling. The line is a fixed run of
-# box-drawing characters, short enough to stay on one line in any window size, since RichTextBox doesn't draw RTF
-# paragraph borders on every Windows version.
-function Format-VersionHead([string]$Line, [bool]$Rule) {
-    $Out = ""
-    if ($Rule) {
-        $Out = "\pard\sb480\sa0\f0\fs20\cf3 " + ("\u9472?" * 20) + "\par`n"
-    }
-    $Out + "\pard\sb$(if ($Rule) { 120 } else { 0 })\sa120\f1\fs40\b\cf2 " + (ConvertTo-Rtf ($Line -replace '^# ', '')) + "\b0\par`n"
+    "\pard\sa60\sl264\slmult1\tx$Tab\f0\fs22\cf1$Indent " + $Body + "\par`n"
 }
 
 # View: the index of a version's heading line in $NoteLines ($null when there are no versions). Built as one RTF
@@ -285,8 +272,9 @@ function Show-Notes($View = $null) {
     $Rtf = New-Object Text.StringBuilder
     [void]$Rtf.Append('{\rtf1\ansi\deff0{\fonttbl{\f0 Segoe UI;}{\f1 Georgia;}}')
     [void]$Rtf.Append("{\colortbl;\red$($Ink.R)\green$($Ink.G)\blue$($Ink.B);\red$($Gold.R)\green$($Gold.G)\blue$($Gold.B);\red$($Dim.R)\green$($Dim.G)\blue$($Dim.B);}`n")
+    $Head.Text = if ($null -eq $View) { "Patch notes" } else { $NoteLines[$View].Text -replace '^# ', '' }
     if ($null -eq $View) {
-        [void]$Rtf.Append("\pard\f0\fs20\cf3 No patch notes yet. They come with the next update.\par")
+        [void]$Rtf.Append("\pard\f0\fs22\cf3 No patch notes yet. They come with the next update.\par")
     }
     else {
         Add-Version $Rtf $View
@@ -421,6 +409,8 @@ function Set-Play($Mode) {
     $script:PlayMode = $Mode
     $Play.Text = if ($Mode -eq "retry") { "Retry" } else { "Play" }
     $Play.Enabled = $Mode -ne "busy"
+    $Play.BackColor = if ($Play.Enabled) { $Gold } else { $Field }
+    $Play.FlatAppearance.BorderColor = if ($Play.Enabled) { $Gold } else { $Edge }
     $Busy.Visible = $Mode -eq "busy"
 }
 
@@ -548,35 +538,162 @@ function Update-Timers {
     }
 }
 
+# The notes' text column: at most 820 px, so lines stay readable, and centered. The box itself runs to the window's
+# right edge, to keep its scroll bar there.
+function Set-Columns {
+    $W = $Form.ClientSize.Width
+    if ($W -lt 200) { return }   # minimized
+    $Col = [Math]::Min(820, $W - 48)
+    $Side = [int](($W - $Col) / 2)
+    $Views.Padding = New-Object Windows.Forms.Padding(($Side - 4), 12, $Side, 4)   # 4: a label's own left margin
+    $Page.Padding = New-Object Windows.Forms.Padding($Side, 0, 0, 0)
+    $Notes.RightMargin = $Col
+}
+
+# What WinForms can't do by itself: a dropdown in the window's colors (the standard one keeps a light button whatever
+# its BackColor), a dark title bar and a dark scroll bar. If it doesn't compile, the window uses the standard ones.
+function Add-DarkControls {
+    try {
+        Add-Type -IgnoreWarnings -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+namespace GrizzleLauncher
+{
+    public static class Dark
+    {
+        [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr hWnd, int attr, ref int value, int size);
+        [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)] static extern int SetWindowTheme(IntPtr hWnd, string app, string ids);
+
+        // Dark mode is attribute 20 (19 before Windows 10 2004); 35 is the bar's exact color, Windows 11 only.
+        // Windows versions without them return an error, which changes nothing.
+        public static void TitleBar(IntPtr hWnd, Color c)
+        {
+            int on = 1;
+            if (DwmSetWindowAttribute(hWnd, 20, ref on, 4) != 0)
+                DwmSetWindowAttribute(hWnd, 19, ref on, 4);
+            int color = ColorTranslator.ToWin32(c);
+            DwmSetWindowAttribute(hWnd, 35, ref color, 4);
+        }
+
+        public static void ScrollBar(IntPtr hWnd)
+        {
+            SetWindowTheme(hWnd, "DarkMode_Explorer", null);
+        }
+    }
+
+    public class DarkCombo : ComboBox
+    {
+        public Color Edge = Color.Gray;
+        public Color EdgeHot = Color.White;
+        public Color Selected = Color.DimGray;
+        bool hot;
+
+        public DarkCombo()
+        {
+            DropDownStyle = ComboBoxStyle.DropDownList;
+            DrawMode = DrawMode.OwnerDrawFixed;
+            ItemHeight = 24;
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+        }
+
+        void DrawText(Graphics g, string text, Rectangle r)
+        {
+            TextRenderer.DrawText(g, text, Font, r, ForeColor, TextFormatFlags.Left | TextFormatFlags.VerticalCenter
+                | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.Clear(BackColor);
+            DrawText(g, GetItemText(SelectedItem), new Rectangle(6, 0, Width - 32, Height));
+            using (Pen p = new Pen(hot || Focused || DroppedDown ? EdgeHot : Edge))
+                g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            float x = Width - 16, y = Height / 2f;
+            using (Pen p = new Pen(ForeColor, 1.6f))
+                g.DrawLines(p, new PointF[] { new PointF(x - 4, y - 2), new PointF(x, y + 2), new PointF(x + 4, y - 2) });
+        }
+
+        protected override void OnDrawItem(DrawItemEventArgs e)
+        {
+            // The closed box is OnPaint's
+            if ((e.State & DrawItemState.ComboBoxEdit) != 0) { Invalidate(); return; }
+            if (e.Index < 0) return;
+            using (Brush b = new SolidBrush((e.State & DrawItemState.Selected) != 0 ? Selected : BackColor))
+                e.Graphics.FillRectangle(b, e.Bounds);
+            DrawText(e.Graphics, GetItemText(Items[e.Index]),
+                new Rectangle(e.Bounds.X + 5, e.Bounds.Y, e.Bounds.Width - 5, e.Bounds.Height));
+        }
+
+        protected override void OnMouseEnter(EventArgs e) { hot = true; Invalidate(); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { hot = false; Invalidate(); base.OnMouseLeave(e); }
+        protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
+        protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+        protected override void OnDropDownClosed(EventArgs e) { Invalidate(); base.OnDropDownClosed(e); }
+        protected override void OnSelectedIndexChanged(EventArgs e) { Invalidate(); base.OnSelectedIndexChanged(e); }
+    }
+}
+'@
+        $script:HasDark = $true
+    } catch { $script:HasDark = $false }
+}
+
+# A dropdown in the window's colors, or the standard one if those didn't compile
+function New-Dropdown($Width) {
+    if ($HasDark) {
+        $C = New-Object GrizzleLauncher.DarkCombo
+        $C.BackColor = $Field
+        $C.ForeColor = $Ink
+        $C.Edge = $Edge
+        $C.EdgeHot = $Gold
+        $C.Selected = $Edge
+    }
+    else {
+        $C = New-Object Windows.Forms.ComboBox
+        $C.DropDownStyle = "DropDownList"
+    }
+    $C.Width = $Width
+    $C
+}
+
 try {
     Add-Type -AssemblyName System.Windows.Forms, System.Drawing
     [Windows.Forms.Application]::EnableVisualStyles()
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     New-Item -ItemType Directory -Force -Path $TmpRoot | Out-Null
     Set-ConsoleShown $null   # compiles the console helper now, so hiding the console once the window is up is instant
+    Add-DarkControls
 
     $Back   = [Drawing.Color]::FromArgb(23, 19, 15)
     $Panel   = [Drawing.Color]::FromArgb(33, 27, 21)
     $Ink     = [Drawing.Color]::FromArgb(232, 220, 196)
     $Dim     = [Drawing.Color]::FromArgb(160, 148, 128)
     $Gold    = [Drawing.Color]::FromArgb(217, 164, 65)
+    $Field   = [Drawing.Color]::FromArgb(48, 39, 29)      # dropdowns, and Play while it's off
+    $Edge    = [Drawing.Color]::FromArgb(104, 82, 48)     # their borders
     $Green   = [Drawing.Color]::FromArgb(120, 190, 100)
     $Red     = [Drawing.Color]::FromArgb(215, 95, 80)
     $FontBody = New-Object Drawing.Font("Segoe UI", 10)
-    $FontH2   = New-Object Drawing.Font("Georgia", 12, [Drawing.FontStyle]::Bold)
+    $FontHead = New-Object Drawing.Font("Georgia", 20, [Drawing.FontStyle]::Bold)
+    $FontPlay = New-Object Drawing.Font("Georgia", 14, [Drawing.FontStyle]::Bold)
 
     $Form = New-Object Windows.Forms.Form
     $Form.Text = "Veilmoor"
     # 1248 x 896, or less on a smaller screen
     $Work = [Windows.Forms.Screen]::PrimaryScreen.WorkingArea
     $Form.ClientSize = New-Object Drawing.Size([Math]::Min(1248, $Work.Width - 40), [Math]::Min(896, $Work.Height - 80))
-    $Form.MinimumSize = New-Object Drawing.Size(560, 480)
+    $Form.MinimumSize = New-Object Drawing.Size(680, 480)
     $Form.StartPosition = "CenterScreen"
     $Form.BackColor = $Back
     $Form.ForeColor = $Ink
     $Form.Font = $FontBody
-    $Form.Padding = New-Object Windows.Forms.Padding(16, 0, 16, 12)
     try { $Form.Icon = [Drawing.Icon]::ExtractAssociatedIcon((Join-Path $WowDir "Wow.exe")) } catch { }
+    $Form.add_HandleCreated({ try { if ($HasDark) { [GrizzleLauncher.Dark]::TitleBar($Form.Handle, $Back) } } catch { } })
 
     # Docked controls are laid out last-added first, so the notes (Fill) go in first and the banner last.
     $Notes = New-Object Windows.Forms.RichTextBox
@@ -587,68 +704,101 @@ try {
     $Notes.ForeColor = $Ink
     $Notes.DetectUrls = $false
     $Notes.Font = $FontBody
-    $Form.Controls.Add($Notes)
+    $Notes.add_HandleCreated({ try { if ($HasDark) { [GrizzleLauncher.Dark]::ScrollBar($Notes.Handle) } } catch { } })
+    $Page = New-Object Windows.Forms.Panel   # its left padding places the text column (Set-Columns)
+    $Page.Dock = "Fill"
+    $Page.BackColor = $Panel
+    $Page.Controls.Add($Notes)
+    $Form.Controls.Add($Page)
 
-    # Above the notes, the dropdown picking which version they show (Read-Notes fills it)
-    $Views = New-Object Windows.Forms.FlowLayoutPanel
+    # Above the notes: the shown version's heading, and on the right the dropdown picking it (Read-Notes fills it)
+    $Views = New-Object Windows.Forms.TableLayoutPanel
     $Views.Dock = "Top"
-    $Views.AutoSize = $true
-    $Views.WrapContents = $false
-    $Views.Padding = New-Object Windows.Forms.Padding(0, 12, 0, 8)
-    $NotesLabel = New-Object Windows.Forms.Label
-    $NotesLabel.Text = "Patch notes"
-    $NotesLabel.AutoSize = $true
-    $NotesLabel.Margin = New-Object Windows.Forms.Padding(0, 7, 8, 0)
-    $Pick = New-Object Windows.Forms.ComboBox
-    $Pick.DropDownStyle = "DropDownList"
-    $Pick.Width = 160
+    $Views.Height = 60
+    $Views.BackColor = $Panel
+    $Views.ColumnCount = 2
+    $Views.RowCount = 1
+    [void]$Views.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle("Percent", 100)))
+    [void]$Views.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle("AutoSize")))
+    [void]$Views.RowStyles.Add((New-Object Windows.Forms.RowStyle("Percent", 100)))
+    $Head = New-Object Windows.Forms.Label
+    $Head.Dock = "Fill"
+    $Head.Margin = New-Object Windows.Forms.Padding(0)
+    $Head.TextAlign = "MiddleLeft"
+    $Head.UseMnemonic = $false
+    $Head.Font = $FontHead
+    $Head.ForeColor = $Gold
+    $Pick = New-Dropdown 110
+    $Pick.Anchor = "None"
+    $Pick.Margin = New-Object Windows.Forms.Padding(0)
     $Pick.add_SelectedIndexChanged({
         try { if ($Pick.SelectedIndex -ge 0) { Show-Notes $ViewKeys[$Pick.SelectedIndex] } }
         catch { $Status.Text = $_.Exception.Message }
     })
-    $Views.Controls.Add($NotesLabel)
-    $Views.Controls.Add($Pick)
+    $Views.Controls.Add($Head, 0, 0)
+    $Views.Controls.Add($Pick, 1, 0)
     $Form.Controls.Add($Views)
 
     # Along the bottom: progress and status on the left; server status, realm and Play on the right
     $Bottom = New-Object Windows.Forms.TableLayoutPanel
     $Bottom.Dock = "Bottom"
-    $Bottom.Height = 64
+    $Bottom.Height = 84
+    $Bottom.Padding = New-Object Windows.Forms.Padding(24, 0, 24, 0)
     $Bottom.ColumnCount = 4
     $Bottom.RowCount = 2
     [void]$Bottom.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle("Percent", 100)))
     [void]$Bottom.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle("AutoSize")))
     [void]$Bottom.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle("AutoSize")))
     [void]$Bottom.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle("AutoSize")))
+    [void]$Bottom.RowStyles.Add((New-Object Windows.Forms.RowStyle("Absolute", 26)))
+    [void]$Bottom.RowStyles.Add((New-Object Windows.Forms.RowStyle("Percent", 100)))
     $Busy = New-Object Windows.Forms.ProgressBar
     $Busy.Style = "Marquee"
     $Busy.Dock = "Fill"
     $Busy.Height = 6
-    $Busy.Margin = New-Object Windows.Forms.Padding(0, 14, 16, 0)
+    $Busy.Margin = New-Object Windows.Forms.Padding(0, 18, 16, 2)
     $Status = New-Object Windows.Forms.Label
     $Status.Dock = "Fill"
     $Status.ForeColor = $Dim
     $Status.TextAlign = "TopLeft"
-    $Status.Margin = New-Object Windows.Forms.Padding(0, 4, 16, 0)
+    $Status.Margin = New-Object Windows.Forms.Padding(0, 6, 16, 0)
     $Server = New-Object Windows.Forms.Label
     $Server.AutoSize = $true
-    $Server.Margin = New-Object Windows.Forms.Padding(0, 28, 12, 0)
-    $Realm = New-Object Windows.Forms.ComboBox
-    $Realm.DropDownStyle = "DropDownList"
-    $Realm.Width = 160
-    $Realm.Margin = New-Object Windows.Forms.Padding(0, 25, 12, 0)
+    $Server.Anchor = "None"   # centered in its cell
+    $Server.Margin = New-Object Windows.Forms.Padding(0, 0, 12, 0)
+    $Realm = New-Dropdown 150
+    $Realm.Anchor = "None"
+    $Realm.Margin = New-Object Windows.Forms.Padding(0, 0, 14, 0)
     [void]$Realm.Items.AddRange(@($Realms.main, $Realms.test))
     $Realm.SelectedIndex = $(if ($Branch -eq "test") { 1 } else { 0 })
     $Play = New-Object Windows.Forms.Button
     $Play.Text = "Play"
-    $Play.Font = $FontH2
-    $Play.Size = New-Object Drawing.Size(150, 46)
-    $Play.Margin = New-Object Windows.Forms.Padding(0, 14, 0, 0)
+    $Play.Font = $FontPlay
+    $Play.Size = New-Object Drawing.Size(170, 52)
+    $Play.Anchor = "None"
+    $Play.Margin = New-Object Windows.Forms.Padding(0)
     $Play.FlatStyle = "Flat"
-    $Play.FlatAppearance.BorderColor = $Gold
-    $Play.BackColor = [Drawing.Color]::FromArgb(120, 82, 24)
-    $Play.ForeColor = [Drawing.Color]::White
+    $Play.FlatAppearance.BorderColor = $Edge
+    $Play.FlatAppearance.MouseOverBackColor = [Drawing.Color]::FromArgb(236, 188, 92)
+    $Play.FlatAppearance.MouseDownBackColor = [Drawing.Color]::FromArgb(186, 136, 48)
+    $Play.BackColor = $Field   # Set-Play makes it gold when it can be pressed
+    $Play.ForeColor = $Back
     $Play.Enabled = $false
+    # Windows picks its own color for a disabled button's text, unreadable on this brown: write it again
+    $Play.add_Paint({
+        param($S, $E)
+        if ($Play.Enabled) { return }
+        try {
+            $R = $Play.ClientRectangle
+            $R.Inflate(-3, -3)
+            $Fill = New-Object Drawing.SolidBrush($Field)
+            $E.Graphics.FillRectangle($Fill, $R)
+            $Fill.Dispose()
+            [Windows.Forms.TextRenderer]::DrawText($E.Graphics, $Play.Text, $FontPlay, $R, $Dim,
+                [Windows.Forms.TextFormatFlags]"HorizontalCenter, VerticalCenter")
+        }
+        catch { }
+    })
     $Bottom.Controls.Add($Busy, 0, 0)
     $Bottom.Controls.Add($Status, 0, 1)
     $Bottom.Controls.Add($Server, 1, 0)
@@ -689,6 +839,16 @@ try {
                 Draw-Cover $E.Graphics $script:BannerImages[$script:BannerFrom % $Count] $W $H 1
             }
             Draw-Cover $E.Graphics $script:BannerImages[$script:BannerIndex % $Count] $W $H $A
+            # The bottom fades into the panel below. The gradient starts a pixel above what's filled: GDI+ can draw its
+            # first line in the end color.
+            $FH = [int]($H * 0.3)
+            if ($FH -gt 0) {
+                $Fade = New-Object Drawing.Drawing2D.LinearGradientBrush(
+                    (New-Object Drawing.Rectangle(0, ($H - $FH - 1), $W, ($FH + 1))),
+                    [Drawing.Color]::FromArgb(0, $Panel), $Panel, [Drawing.Drawing2D.LinearGradientMode]::Vertical)
+                $E.Graphics.FillRectangle($Fade, 0, ($H - $FH), $W, $FH)
+                $Fade.Dispose()
+            }
             # The name, top left (where the pictures are sky or fog), 24% of the banner's height
             $T = $script:TitleImage
             if ($T) {
@@ -766,9 +926,11 @@ try {
         try {
             $Banner.Height = [int]($Form.ClientSize.Height * 0.3)
             $Banner.Invalidate()
+            Set-Columns
         }
         catch { }
     })
+    Set-Columns
 
     $BannerTimer = New-Object Windows.Forms.Timer
     $BannerTimer.Interval = 10000
