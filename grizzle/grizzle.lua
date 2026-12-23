@@ -1,9 +1,9 @@
 -- Grizzle Addon
--- Custom tooltip overrides for Basic Campfire and Campfire Warmth
+-- Custom tooltip overrides for Basic Campfire and Warmth
 
 -- Spell IDs (from worldserver.conf)
 local CAMPFIRE_SPELL_ID = 818;    -- Basic Campfire (ColdSystem.CampfireSpellId)
-local WARMTH_SPELL_ID = 7358;     -- Campfire Warmth (once Cozy Fire): the campfire rest buff (CampfireRest.SpellId)
+local WARMTH_SPELL_ID = 7358;     -- Warmth (once Cozy Fire): the campfire and inn rest buff (CampfireRest.SpellId)
 local REST_TEXT = "Health and mana regenerate 20% faster. Rain takes 5 min to drench you, and you dry off in 15 sec.";
 local WET_SPELL_ID = 61870;       -- Drenched (Wet.SpellId)
 
@@ -52,7 +52,7 @@ local function ModifyCampfireTooltip()
     end
 end
 
--- Function to override the Campfire Warmth tooltip (campfire rest buff: adds what it does to Drenched)
+-- Function to override the Warmth tooltip (campfire rest buff: adds what it does to Drenched)
 local function ModifyWarmthTooltip()
     local numLines = GameTooltip:NumLines();
     local foundDescription = false;
@@ -63,7 +63,7 @@ local function ModifyWarmthTooltip()
             local text = leftText:GetText();
             if text and not foundDescription then
                 -- Look for the main description line
-                if string.len(text) > 10 and not string.find(text, "Rank") and not string.find(text, "Requires") and not string.find(text, "Campfire Warmth") then
+                if string.len(text) > 10 and not string.find(text, "Rank") and not string.find(text, "Requires") and not string.find(text, "Warmth") then
                     leftText:SetText(REST_TEXT);
                     foundDescription = true;
                 end
@@ -316,7 +316,7 @@ local MARKER_LOG_EVENTS = { SPELL_AURA_APPLIED = true, SPELL_AURA_REMOVED = true
 -- Sitting down by a campfire and standing up swap Warming Up (the sit's countdown) and By the Fire (the reminder to
 -- sit): a pair of lines each time anyone near sits or stands, so those two stay out of the log for everyone
 -- (Dec 20 2026 playtest). Campfire Warmth and the kits' buffs, what the sit earns, still show.
-local SIT_MARKERS = { [94350] = true, [94351] = true };
+local SIT_MARKERS = { [94350] = true, [94351] = true, [94352] = true };
 
 local function IsHiddenMarkerEvent(...)
     local _, event, _, _, _, _, _, dstFlags, spellId = ...;
