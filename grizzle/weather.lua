@@ -185,6 +185,66 @@ bolt:SetScript("OnUpdate", function(self, elapsed)
     boltTexture:SetAlpha(boltPeak * alpha);
 end);
 
+-- Ringing ears (doc/grizzle/weather.md): just after the thunderclap everything goes quiet, then comes back over a few
+-- seconds. A direct strike also leaves a thin ringing (apps/grizzle/gen_ringing.py, made for these times). The client
+-- can only turn sound down, not muffle it. Your own volumes are kept here and put back at the end, or at logout.
+local HUSH = { struck = 0.2, arc = 0.45 };          -- share of your volume left
+local HUSH_DELAY = 0.6;                             -- s the thunderclap is heard first
+local HUSH_HOLD, HUSH_RETURN = 2, 4.5;              -- s it stays quiet, and s to come back
+local HUSH_SOUND = "Interface\\AddOns\\grizzle\\sounds\\ringing.wav";
+local VOLUMES = { "Sound_SFXVolume", "Sound_AmbienceVolume", "Sound_MusicVolume" };
+
+local hush = CreateFrame("Frame");
+hush:Hide();
+local ownVolume, hushTo, hushAge, hushStep, hushRings = nil, 1, 0, 0, false;
+
+local function SetVolumes(share)
+    for _, name in ipairs(VOLUMES) do
+        SetCVar(name, ownVolume[name] * share);
+    end
+end
+
+local function EndHush()
+    hush:Hide();
+    if ownVolume then
+        SetVolumes(1);
+        ownVolume = nil;
+    end
+end
+
+local function StartHush(how)
+    hushTo, hushAge, hushStep, hushRings = HUSH[how], 0, 0, how == "struck";
+    if not ownVolume then                           -- struck again while still quiet: keep the real volumes
+        ownVolume = {};
+        for _, name in ipairs(VOLUMES) do
+            ownVolume[name] = tonumber(GetCVar(name)) or 1;
+        end
+    end
+    hush:Show();
+end
+
+hush:SetScript("OnUpdate", function(self, elapsed)
+    hushAge = hushAge + elapsed;
+    hushStep = hushStep + elapsed;
+    local t = hushAge - HUSH_DELAY;
+    if t < 0 or hushStep < 0.05 then
+        return;
+    end
+    hushStep = 0;
+    if t >= HUSH_HOLD + HUSH_RETURN then
+        EndHush();
+        return;
+    end
+    local back = math.max(0, (t - HUSH_HOLD) / HUSH_RETURN);
+    SetVolumes(hushTo + (1 - hushTo) * back * back);
+    if hushRings then
+        hushRings = false;
+        PlaySoundFile(HUSH_SOUND);
+    end
+end);
+hush:RegisterEvent("PLAYER_LOGOUT");                -- a /reload too
+hush:SetScript("OnEvent", EndHush);
+
 local boltEvents = CreateFrame("Frame");
 boltEvents:RegisterEvent("CHAT_MSG_ADDON");
 boltEvents:SetScript("OnEvent", function(self, event, prefix, message, channel)
@@ -198,6 +258,9 @@ boltEvents:SetScript("OnEvent", function(self, event, prefix, message, channel)
     boltPeak, boltAge = peak, 0;
     boltTexture:SetAlpha(peak);
     bolt:Show();
+    if HUSH[message] then
+        StartHush(message);
+    end
     if message == "struck" then
         UIErrorsFrame:AddMessage("Struck by lightning!", 0.75, 0.88, 1, 1, 3);
     end

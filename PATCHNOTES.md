@@ -13,6 +13,7 @@
   - Many bosses in Shadowfang Keep, Blackrock Spire, Scholomance, Stratholme, and Dire Maul also have their Classic damage again.
   - Ordinary elites in Upper Blackrock Spire hit much harder, most of them about twice as hard. General Drakkisath and The Beast hit three times as hard.
   - Many ordinary satyrs, treants, and ghosts in Dire Maul now hit 20 to 40% softer.
+  - Some ordinary elites in Maraudon, Sunken Temple, and four other dungeons hit 25 to 65% harder. A few hit softer, such as Aku'mai Snapjaws in Blackfathom Deeps.
 - **First Clear Bonus**
   - The bonus XP for your first clear of a dungeon is now available at higher levels, because the bosses are higher. You can earn it up to 5 levels above the last boss.
 
@@ -38,12 +39,22 @@
   - Hired horses now cost less. The basic horse costs 25% less, the level 20 horse 44% less, and the level 40 horse 50% less.
 - **Canoe**
   - Leatherworkers can now learn to make the Canoe at skill 75 (was 100).
+  - The Canoe now takes 6 Medium Leather (was 8), and 2 Flasks of Oil instead of 2 Blackmouth Oil.
 
 ## Weather
 - **Lightning**
   - Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
   - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 15 minutes.
+  - Your ears now ring after lightning hits you. All sound is quiet for a few seconds and then returns.
   - Your compass now also crackles for 3 seconds when an enemy's lightning spell hits you.
+- **Names in Bad Weather**
+  - In rain, snow, and sandstorms, you can no longer select creatures that the weather hides, or see their names. You always see creatures that are fighting you or your group.
+- **Wet Map**
+  - While you are Drenched, your world map is too wet to read. If the map is open when you get wet, stains spread over it. It is readable again when you are dry.
+  - An oiled cloak keeps the map dry in the rain, but not when you swim.
+- **Leaving the Dark**
+  - When you step out of a dark place into daylight, everything is too bright for a moment.
+  - After 5 minutes without seeing the sky, you lose track of time. The clock fades until you go outside. It stays visible in inns and cities.
 
 ## Campfires
 - **Campfire Kits**
@@ -77,6 +88,9 @@
 - Half-Buried Bottles now wash up on the shores of Elwynn Forest and Duskwood. Before, you could only fish them up there.
 
 ## Interface
+- **Tracking on the Compass**
+  - The compass now shows what you track. The arrows are creatures, and the four-pointed glints are herbs, minerals, treasure, and fish. Nearer ones are bigger and brighter.
+  - This works with Find Herbs, Find Minerals, Find Fish, Find Treasure, Sense Undead, Sense Demons, and all Hunter tracking.
 - **Quest Tracking**
   - New quests no longer appear in the quest tracker when you accept them. Making progress on a quest still tracks it for 5 minutes, and you can Shift-click a quest in your quest log to track it yourself.
   - To track every new quest again, turn on Automatic Quest Tracking in the Interface options, under Objectives.

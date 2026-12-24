@@ -10,6 +10,9 @@ travel.lua
 death.lua
 wanted.lua
 weather.lua
+wetmaps.lua
+wetmap.lua
+daylight.lua
 food.lua
 levels.lua
 launcher.lua

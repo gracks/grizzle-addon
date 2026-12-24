@@ -324,6 +324,95 @@ partyFrame:SetScript("OnUpdate", function(self, elapsed)
     PlaceParty();
 end);
 
+-- What you're tracking (doc/grizzle/travel.md "Tracking on the compass"): creatures are arrowheads like the party's,
+-- in a color by kind; herbs, ore and other things are still, four-pointed glints. Nearer is bigger and brighter. The
+-- server whispers GRZ_TRACK <mark> <mark>..., each mark <kind><id>:<degrees>:<yards>, or nothing when there's nothing.
+local TRACK_PREFIX = "GRZ_TRACK";
+local TRACK_RANGE = 80;                         -- yd, the server's RANGE
+local TRACK_GLIDE = 0.2;                        -- s, time constant of the glide
+local TRACK_FADE = 0.4;                         -- s for a mark to come or go
+local TRACK_ALPHA = { 0.45, 0.95 };             -- farthest, nearest
+local ARROW_SIZE = { 5, 7.5 };
+local GLINT_SIZE = { 5, 7.5 };                  -- never bigger than an arrowhead at the same distance
+local TRACK_ARROWS = {                          -- by creature type
+    c1 = { 1, 0.91, 0.69 },         -- beast
+    c2 = { 1, 0.45, 0.35 },         -- dragonkin
+    c3 = { 0.72, 0.9, 0.25 },       -- demon
+    c4 = { 0.45, 0.75, 1 },         -- elemental
+    c5 = { 0.8, 0.62, 0.45 },       -- giant
+    c6 = { 0.75, 0.55, 1 },         -- undead
+};
+local TRACK_GLINTS = {
+    h = { 0.5, 0.88, 0.42 },        -- herbs
+    m = { 0.95, 0.63, 0.31 },       -- ore
+    t = { 1, 0.85, 0.3 },           -- treasure
+    f = { 0.5, 0.8, 0.95 },         -- schools of fish
+};
+local trackMarks, spareMarks = {}, {};          -- by kind and id; textures to use again
+
+local function Between(range, near)
+    return range[1] + (range[2] - range[1]) * near;
+end
+
+local trackFrame = CreateFrame("Frame");
+trackFrame:Hide();
+trackFrame:SetScript("OnUpdate", function(self, elapsed)
+    local glide = 1 - math.exp(-elapsed / TRACK_GLIDE);
+    for id, m in pairs(trackMarks) do
+        m.shown = math.max(0, math.min(1, m.shown + (m.gone and -elapsed or elapsed) / TRACK_FADE));
+        if m.gone and m.shown == 0 then
+            m.texture:Hide();
+            table.insert(spareMarks, m.texture);
+            trackMarks[id] = nil;               -- clearing the current key is safe in pairs
+        else
+            m.bearing = (m.bearing + ((m.target - m.bearing + 540) % 360 - 180) * glide) % 360;
+            m.near = m.near + (m.nearTarget - m.near) * glide;
+            local delta = (m.bearing - heading + 540) % 360 - 180;
+            local alpha = Between(TRACK_ALPHA, m.near) * m.shown;
+            if math.abs(delta) > 90 then
+                delta = delta > 0 and 90 or -90;
+                alpha = alpha * 0.5;
+            end
+            local size = Between(m.arrow and ARROW_SIZE or GLINT_SIZE, m.near);
+            m.texture:SetSize(size, size);
+            m.texture:SetAlpha(alpha);
+            m.texture:ClearAllPoints();
+            m.texture:SetPoint("TOP", compass, "BOTTOM", delta * COMPASS_WIDTH / 180, -1);
+            m.texture:Show();
+        end
+    end
+    if not next(trackMarks) then
+        self:Hide();
+    end
+end);
+
+local trackEvents = CreateFrame("Frame");
+trackEvents:RegisterEvent("CHAT_MSG_ADDON");
+trackEvents:SetScript("OnEvent", function(self, event, prefix, message, channel)
+    if prefix ~= TRACK_PREFIX or channel ~= "WHISPER" then
+        return;
+    end
+    for _, m in pairs(trackMarks) do
+        m.gone = true;
+    end
+    for id, angle, yards in (message or ""):gmatch("(%w+):(%d+):(%d+)") do
+        local arrow = TRACK_ARROWS[id:match("^c%d+")] or (id:find("^c") and { 1, 1, 1 });
+        local color = arrow or TRACK_GLINTS[id:sub(1, 1)] or TRACK_GLINTS.t;
+        local target = (360 - tonumber(angle)) % 360;
+        local near = math.max(0, 1 - tonumber(yards) / TRACK_RANGE);
+        local m = trackMarks[id];
+        if not m then
+            m = { bearing = target, near = near, shown = 0, arrow = arrow and true or false,
+                texture = table.remove(spareMarks) or dial:CreateTexture(nil, "ARTWORK") };
+            m.texture:SetTexture("Interface\\AddOns\\grizzle\\textures\\" .. (arrow and "compass_marker" or "compass_glint"));
+            m.texture:SetVertexColor(color[1], color[2], color[3]);
+            trackMarks[id] = m;
+        end
+        m.target, m.nearTarget, m.gone = target, near, false;
+    end
+    trackFrame:Show();
+end);
+
 -- Lost Bearings (doc/grizzle/weather.md): for a while after lightning strikes you, a jagged line of static runs where
 -- the letters and markers were. It starts frantic and slows down to a dim, drifting wave. An enemy's lightning spell
 -- that hits you gives a moment of the frantic line, without the debuff.
@@ -331,9 +420,11 @@ local LOST_BEARINGS = 90067;
 local LOST_IN, LOST_OUT = 0.4, 1.4;             -- s for the letters to go, and to come back
 local STRIKE_TIME, CRACKLE_TIME = 2.5, 3;       -- s the line stays frantic after a strike, and after an enemy's spell
 local CALM_TIME = 6;                            -- s it then takes to slow down
-local FAST, SLOW = 1 / 11, 3.5;                 -- s a bend takes to reach its next height, frantic and calm
+local FAST, SLOW = 1 / 11, 1.4;                 -- s a bend takes to reach its next height, frantic and calm
+local SPREAD = 1.2;                             -- how unevenly the calm bends are paced: 0 = all alike
 local CALM_ALPHA = 0.55;
 local BENDS, SWING, TAPER = 37, 6, 30;          -- bends in the line, px they reach up or down, px the ends take to swell
+local EDGE_FADE = 50;                           -- px over which the line fades out at each end, as the letters do
 local LINE_WIDTH = 10;                          -- px the texture is high, glow included
 
 local bends, pieces = {}, {};
@@ -349,6 +440,9 @@ static:Hide();
 for i = 1, BENDS - 1 do
     pieces[i] = static:CreateTexture(nil, "OVERLAY");
     pieces[i]:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_static");
+    local middle = (bends[i].x + bends[i + 1].x) / 2;
+    local edge = math.min(1, middle / EDGE_FADE, (COMPASS_WIDTH - middle) / EDGE_FADE);
+    pieces[i]:SetVertexColor(1, 1, 1, edge * edge * (3 - 2 * edge));
 end
 
 -- Draws a texture as a line between two points measured from the compass's left middle. The client can't turn a texture,
@@ -384,7 +478,7 @@ local function MoveBends(elapsed, calm)
     local period = FAST * (SLOW / FAST) ^ calm;
     local glide = 0.12 + 0.88 * calm;           -- share of the period spent moving
     for _, bend in ipairs(bends) do
-        bend.age = bend.age + elapsed / period * (1 + bend.rate * calm);
+        bend.age = bend.age + elapsed / period * (1 + bend.rate * SPREAD * calm);
         if bend.age >= 1 then
             bend.age = calm < 0.05 and 0 or bend.age % 1;
             bend.from, bend.to = bend.y, bend.swing * (2 * math.random() - 1);
