@@ -12,6 +12,7 @@ wanted.lua
 weather.lua
 wetmaps.lua
 wetmap.lua
+soot.lua
 daylight.lua
 food.lua
 levels.lua

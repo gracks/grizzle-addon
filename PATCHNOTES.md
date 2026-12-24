@@ -15,7 +15,7 @@
 - The road is not completely safe. Creatures can still attack you on the wagon, but they notice you only from half as far, and they soon give up while the wagon moves.
 
 ## Immersion
-- The world now affects what you can see, hear, and know. Weather, water, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
+- The world now affects what you can see, hear, and know. Weather, water, fire, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
 - **Sight**
   - In rain, snow, and sandstorms, you can no longer select creatures that the weather hides, or see their names. You always see creatures that are fighting you or your group.
   - When you step out of a dark place into daylight, everything is too bright for a moment.
@@ -24,6 +24,7 @@
   - An oiled cloak keeps the map dry in the rain, but not when you swim.
   - Water spells, such as Water Bolt, Aqua Jet, and Geyser, now leave you Drenched for 1 minute when they hit you. An oiled cloak does not stop them.
   - The murloc tidecallers in Redridge now throw Water Bolts.
+  - When an enemy's fire hits you for 10% or more of your health, soot covers your world map. Hold the left mouse button and wipe it off, or get Drenched to wash it off.
 - **Compass**
   - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 5 minutes.
   - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
@@ -35,10 +36,17 @@
 ## Warbands
 - Warbands now also hunt players in Redridge and Duskwood. They are level 15-25 in Redridge and 20-30 in Duskwood.
 - Town criers now say more exactly where a warband's camp is, such as "southeast of Stendel's Pond in Westfall".
+- **Defias Bandana**
+  - Defias warbands now leave you alone while you wear the Defias Bandana's disguise. The Long Hunt is not fooled.
+  - If you come near, one of them walks over to look at you. Get out of its sight within 15 seconds, for example behind a building, or it sees through the disguise and they attack. You then can't use the disguise for 3 minutes.
+  - The Defias Bandana now requires level 18 (was 14). It now drops only from Brainwashed Noble and Marisa du'Paige, and from chests in Redridge and Duskwood.
 
 ## Creatures
 - **Damage**
   - Creatures of level 20 and higher now hit harder. The change is about 10% at level 20, 45% at level 30, 65% from level 40 to 60, and 40% above level 60. Elites and dungeon creatures are unchanged.
+- **New Rares**
+  - 47 named creatures from level 10 to 30, whose quests are gone, are now rares. Zzarc' Vul, Old Murk-Eye, Bellygrub, and Lieutenant Fangore are among them.
+  - Like other rares, they are tougher, have a signature ability, and always drop one of 3 items picked for them. Most of them now share their spot with a normal creature, and are there about 1 time in 4.
 - **Splinter Fist Ogres**
   - The Splinter Fist ogres in Duskwood now have 15% more health.
   - Many of them have a new attack: a Stomp, a Fire Nova, or a Heavy Swing that you can step away from.
@@ -89,7 +97,12 @@
   - Lightning that strikes you now slows you by 50% for 5 seconds (was 70% for 7 seconds).
   - A lightning strike now sounds like a crack close by, and then thunder that rolls away.
 
-## Campfires
+## Food and Campfires
+- **Meals**
+  - Meals and stews now give 30 to 40% less Stamina, except the ones for the lowest levels. For example, Big Bear Steak now gives 10 Stamina (was 17), and Redridge Goulash gives 15 (was 25).
+  - Meat dishes now give about 10% more attack power, and fish dishes about 10% more spell power.
+- **Dressing Stations**
+  - Dressing stations now give 5 to 25 Stamina (was 10 to 40).
 - **Campfire Kits**
   - Lean-tos, anvils, cauldrons, bedrolls, and dressing stations are now used up when you place them. They cost much less to make, and stack to 20.
   - After you place any campfire kit, you can't place another for 2 hours (was 5 minutes for each kit).
@@ -99,6 +112,12 @@
   - Camp stews and chowders now take 2 meat or fish (was 4), and stack to 20.
 
 ## Items
+- **Anti-Venom**
+  - Anti-Venom now cures poisons from creatures up to level 25, Strong Anti-Venom up to level 45, and Powerful Anti-Venom up to level 60. If a vial can't cure the poison, you keep the vial.
+  - First Aid trainers now teach Anti-Venom at skill 20 (was 80), and Strong Anti-Venom at skill 130. The manual for Strong Anti-Venom no longer drops.
+- **Venomward Potion**
+  - New potion: poisons last half as long on you for 1 hour. Alchemy trainers teach it at skill 35.
+  - Alchemists can learn at skill 110 to make three Venomward Potions at a time from a Large Venom Sac.
 - **Explosives**
   - Dynamite, bombs, and grenades now have a required level. For example, Coarse Dynamite needs level 10, Heavy Dynamite 20, Solid Dynamite 30, and Dense Dynamite 45.
   - The schematics for EZ-Thro Dynamite no longer drop, because everyone can use ordinary dynamite. You keep the recipe if you know it.

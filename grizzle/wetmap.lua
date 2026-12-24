@@ -229,6 +229,10 @@ end
 local isWet = false;
 local soaked, drawn = 0, 0;
 
+function GrizzleMapIsWet()                      -- soot.lua: a wet map takes no soot
+    return isWet;
+end
+
 driver:SetScript("OnShow", function()
     soaked = isWet and 1 or 0;                  -- opened wet, or dried in your pack
 end);
@@ -294,5 +298,8 @@ events:RegisterEvent("PLAYER_ENTERING_WORLD");
 events:SetScript("OnEvent", function(self, event, unit)
     if event ~= "UNIT_AURA" or unit == "player" then
         isWet = IsDrenched();
+        if isWet then
+            GrizzleWashSoot();
+        end
     end
 end);
