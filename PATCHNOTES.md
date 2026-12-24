@@ -4,14 +4,40 @@
 # v1.8 (in progress)
 # ================================================================================
 
+## Wagons
+- You can now hire a covered wagon between Goldshire and Lakeshire. One waits in each town.
+- The wagon costs 1 silver for up to five riders. One player pays the driver, and friends ride free.
+- The wagon moves twice as fast as you run, and the trip takes about 3.5 minutes.
+- There is no timetable. The wagon leaves 5 seconds after the one who paid is on board.
+- You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits up to 2 minutes for them.
+- The road is not completely safe. Creatures can still attack you on the wagon, but they notice you only from half as far.
+
+## Immersion
+- The world now affects what you can see, hear, and know. Weather, water, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
+- **Sight**
+  - In rain, snow, and sandstorms, you can no longer select creatures that the weather hides, or see their names. You always see creatures that are fighting you or your group.
+  - When you step out of a dark place into daylight, everything is too bright for a moment.
+- **World Map**
+  - While you are Drenched, your world map is too wet to read. If the map is open when you get wet, stains spread over it. It is readable again when you are dry.
+  - An oiled cloak keeps the map dry in the rain, but not when you swim.
+- **Compass**
+  - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 5 minutes.
+  - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
+- **Hearing**
+  - After lightning hits you, all sound is quiet for a few seconds, and you hear your own heartbeat. Then the sound returns.
+- **Sense of Time**
+  - After 5 minutes without seeing the sky, you lose track of time. The clock fades until you go outside. It stays visible in inns and cities.
+
 ## Dungeons and Raids
 - **Classic Levels**
   - Creatures in eleven more dungeons have the levels they had in Classic again.
   - The last bosses, with their WOTLK levels in parentheses: Blackfathom Deeps 28 (24), The Stockade 29 (25), Razorfen Kraul 33 (27), Gnomeregan 34 (28), Scarlet Monastery 34-42 (32-40), Razorfen Downs 41 (37), Uldaman 47 (40), Zul'Farrak 48 (46), Maraudon 51 (48), Sunken Temple 55 (50), and Blackrock Depths 59 (56).
 - **Classic Boss Damage**
   - Most last bosses in these dungeons now hit harder, often about twice as hard. A few rares and summoned bosses hit softer.
-  - Many bosses in Shadowfang Keep, Lower Blackrock Spire, Scholomance, Stratholme, and Dire Maul also have their Classic damage again.
+  - Many bosses in Shadowfang Keep, Blackrock Spire, Scholomance, Stratholme, and Dire Maul also have their Classic damage again.
+  - Ordinary elites in Upper Blackrock Spire hit much harder, most of them about twice as hard. General Drakkisath and The Beast hit three times as hard.
   - Many ordinary satyrs, treants, and ghosts in Dire Maul now hit 20 to 40% softer.
+  - Some ordinary elites in Maraudon, Sunken Temple, and four other dungeons hit 25 to 65% harder. A few hit softer, such as Aku'mai Snapjaws in Blackfathom Deeps.
 - **First Clear Bonus**
   - The bonus XP for your first clear of a dungeon is now available at higher levels, because the bosses are higher. You can earn it up to 5 levels above the last boss.
 
@@ -22,6 +48,8 @@
   - The open marsh now has a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps.
 
 ## Classes
+- **Mage**
+  - New spell at level 12: Shrink. It makes you or a party member half as big for 10 minutes. It changes only how you look.
 - **Priest**
   - Levitate now lasts 10 minutes (was 2).
   - Levitate no longer ends when you take damage. It ends when you attack.
@@ -29,6 +57,30 @@
 - **Warlock**
   - Eye of Kilrogg is now learned at level 12 (was 22).
   - Eye of Kilrogg now lasts 5 minutes (was 45 seconds). It ends when you enter combat.
+
+## Travel
+- **Hired Horses**
+  - Hired horses now cost less. The basic horse costs 25% less, the level 20 horse 44% less, and the level 40 horse 50% less.
+- **Canoe**
+  - Leatherworkers can now learn to make the Canoe at skill 75 (was 100).
+  - The Canoe now takes 6 Medium Leather (was 8), and 2 Flasks of Oil instead of 2 Blackmouth Oil.
+
+## Weather
+- **Lightning**
+  - Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
+  - Lightning now strikes 30% less often.
+  - Players within 8 yards of each other now share the chance of a lightning strike, so a storm is no more dangerous with friends than alone.
+  - Lightning that strikes you now slows you by 50% for 5 seconds (was 70% for 7 seconds).
+  - A lightning strike now sounds like a crack close by, and then thunder that rolls away.
+
+## Campfires
+- **Campfire Kits**
+  - Lean-tos, anvils, cauldrons, bedrolls, and dressing stations are now used up when you place them. They cost much less to make, and stack to 20.
+  - After you place any campfire kit, you can't place another for 2 hours (was 5 minutes for each kit).
+  - Each campfire kit you already own is now a stack of 5.
+- **Stews and Chowders**
+  - Camp stews and chowders are now in the Cooking window instead of your spellbook. You cook one, carry it with you, and use it at a campfire that a player built.
+  - Camp stews and chowders now take 2 meat or fish (was 4), and stack to 20.
 
 ## Items
 - **Crafting Material**
@@ -39,13 +91,26 @@
 - **Items to Sell**
   - Murloc Eye, Crisp Spider Meat, and Buzzard Wing are now gray, because no recipe uses them.
   - The Certificate of Thievery is now gray and can be sold. It is no longer soulbound or unique.
+  - Rabbit's Foot, Ruined Pelt, Discolored Fang, Splintered Tusk, Snapped Spider Limb, and Broken Scorpid Leg now sell for 20 copper (was 5 to 9).
+- **Stack Sizes**
+  - Creature parts that stacked to 5 or 10 now stack to 20, such as Spider Palp, Rabbit's Foot, and Pointy Crocolisk Tooth.
 
 ## Loot
 - Most elementals below level 30 now drop Elemental Air, Earth, or Water less often, because no recipe uses these until much later.
 - Boar Intestines and Spider Ichor now drop only if you are on the quest that needs them.
+- Sharp Canine, Long Tail Hair, Lifeless Stone, and Large Slimy Bone now drop less often from creatures below level 30.
+- Broken Fang, Chipped Claw, Broken Boar Tusk, Cracked Egg Shells, Bug Eye, and Sticky Ichor no longer drop from creatures.
 
 ## Finds
 - Half-Buried Bottles now wash up on the shores of Elwynn Forest and Duskwood. Before, you could only fish them up there.
+
+## Interface
+- **Tracking on the Compass**
+  - The compass now shows what you track. The arrows are creatures, and the four-pointed glints are herbs, minerals, treasure, and fish. Nearer ones are bigger and brighter.
+  - This works with Find Herbs, Find Minerals, Find Fish, Find Treasure, Sense Undead, Sense Demons, and all Hunter tracking.
+- **Quest Tracking**
+  - New quests no longer appear in the quest tracker when you accept them. Making progress on a quest still tracks it for 5 minutes, and you can Shift-click a quest in your quest log to track it yourself.
+  - To track every new quest again, turn on Automatic Quest Tracking in the Interface options, under Objectives.
 
 # ================================================================================
 # v1.7 (12/22/2026)

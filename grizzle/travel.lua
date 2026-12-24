@@ -122,6 +122,10 @@ compass:SetSize(COMPASS_WIDTH, 18);
 compass:SetPoint("TOP", UIParent, "TOP", 0, -6);
 compass:SetAlpha(0.8);
 
+-- everything that tells direction sits on the dial, which Lost Bearings (below) fades out as one
+local dial = CreateFrame("Frame", nil, compass);
+dial:SetAllPoints(compass);
+
 local line = compass:CreateTexture(nil, "BACKGROUND");
 line:SetTexture(0, 0, 0, 0.35);
 line:SetPoint("LEFT");
@@ -137,7 +141,7 @@ local labels = {};
 for bearing, text in pairs(POINTS) do
     -- N/E/S/W yellow at 13, the diagonals white at 9 (the stock font objects are too close in size to tell apart)
     local cardinal = bearing % 90 == 0;
-    local label = compass:CreateFontString(nil, "OVERLAY", "GameFontNormal");
+    local label = dial:CreateFontString(nil, "OVERLAY", "GameFontNormal");
     local font, _, flags = label:GetFont();
     label:SetFont(font, cardinal and 13 or 9, flags);
     label:SetText(text);
@@ -158,7 +162,7 @@ local BIND_GLIDE = 0.15;                        -- s, time constant of the glide
 local bind;                                     -- { bearing (shown), target, step, state }, or nil
 local heading = 0;
 
-local marker = compass:CreateTexture(nil, "ARTWORK");
+local marker = dial:CreateTexture(nil, "ARTWORK");
 marker:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_marker");
 marker:SetVertexColor(0.2, 0.85, 1);
 marker:SetSize(BIND_SIZE, BIND_SIZE);
@@ -255,7 +259,7 @@ local PARTY_SIZE = 7;
 local PARTY_ALPHA = 0.9;
 local partyMarks = {};
 for i = 1, 4 do
-    local m = compass:CreateTexture(nil, "OVERLAY");
+    local m = dial:CreateTexture(nil, "OVERLAY");
     m:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_marker");
     m:SetBlendMode("ADD");
     m:SetSize(PARTY_SIZE, PARTY_SIZE);
@@ -318,4 +322,253 @@ partyFrame:SetScript("OnUpdate", function(self, elapsed)
         return;
     end
     PlaceParty();
+end);
+
+-- What you're tracking (doc/grizzle/travel.md "Tracking on the compass"): creatures are arrowheads like the party's,
+-- in a color by kind; herbs, ore and other things are still, four-pointed glints. Nearer is bigger and brighter. The
+-- server whispers GRZ_TRACK <mark> <mark>..., each mark <kind><id>:<degrees>:<yards>, or nothing when there's nothing.
+local TRACK_PREFIX = "GRZ_TRACK";
+local TRACK_RANGE = 80;                         -- yd, the server's RANGE
+local TRACK_GLIDE = 0.2;                        -- s, time constant of the glide
+local TRACK_FADE = 0.4;                         -- s for a mark to come or go
+local TRACK_ALPHA = { 0.45, 0.95 };             -- farthest, nearest
+local ARROW_SIZE = { 5, 7.5 };
+local GLINT_SIZE = { 6, 9 };                  -- a little larger: so thin a shape looks smaller than it is
+local TRACK_ARROWS = {                          -- by creature type
+    c1 = { 1, 0.91, 0.69 },         -- beast
+    c2 = { 1, 0.45, 0.35 },         -- dragonkin
+    c3 = { 0.72, 0.9, 0.25 },       -- demon
+    c4 = { 0.45, 0.75, 1 },         -- elemental
+    c5 = { 0.8, 0.62, 0.45 },       -- giant
+    c6 = { 0.75, 0.55, 1 },         -- undead
+};
+local TRACK_GLINTS = {
+    h = { 0.5, 0.88, 0.42 },        -- herbs
+    m = { 0.95, 0.63, 0.31 },       -- ore
+    t = { 1, 0.85, 0.3 },           -- treasure
+    f = { 0.5, 0.8, 0.95 },         -- schools of fish
+};
+local trackMarks, spareMarks = {}, {};          -- by kind and id; textures to use again
+
+local function Between(range, near)
+    return range[1] + (range[2] - range[1]) * near;
+end
+
+local trackFrame = CreateFrame("Frame");
+trackFrame:Hide();
+trackFrame:SetScript("OnUpdate", function(self, elapsed)
+    local glide = 1 - math.exp(-elapsed / TRACK_GLIDE);
+    for id, m in pairs(trackMarks) do
+        m.shown = math.max(0, math.min(1, m.shown + (m.gone and -elapsed or elapsed) / TRACK_FADE));
+        if m.gone and m.shown == 0 then
+            m.texture:Hide();
+            table.insert(spareMarks, m.texture);
+            trackMarks[id] = nil;               -- clearing the current key is safe in pairs
+        else
+            m.bearing = (m.bearing + ((m.target - m.bearing + 540) % 360 - 180) * glide) % 360;
+            m.near = m.near + (m.nearTarget - m.near) * glide;
+            local delta = (m.bearing - heading + 540) % 360 - 180;
+            local alpha = Between(TRACK_ALPHA, m.near) * m.shown;
+            if math.abs(delta) > 90 then
+                delta = delta > 0 and 90 or -90;
+                alpha = alpha * 0.5;
+            end
+            local size = Between(m.arrow and ARROW_SIZE or GLINT_SIZE, m.near);
+            m.texture:SetSize(size, size);
+            m.texture:SetAlpha(alpha);
+            m.texture:ClearAllPoints();
+            m.texture:SetPoint("TOP", compass, "BOTTOM", delta * COMPASS_WIDTH / 180, -1);
+            m.texture:Show();
+        end
+    end
+    if not next(trackMarks) then
+        self:Hide();
+    end
+end);
+
+local trackEvents = CreateFrame("Frame");
+trackEvents:RegisterEvent("CHAT_MSG_ADDON");
+trackEvents:SetScript("OnEvent", function(self, event, prefix, message, channel)
+    if prefix ~= TRACK_PREFIX or channel ~= "WHISPER" then
+        return;
+    end
+    for _, m in pairs(trackMarks) do
+        m.gone = true;
+    end
+    for id, angle, yards in (message or ""):gmatch("(%w+):(%d+):(%d+)") do
+        local arrow = TRACK_ARROWS[id:match("^c%d+")] or (id:find("^c") and { 1, 1, 1 });
+        local color = arrow or TRACK_GLINTS[id:sub(1, 1)] or TRACK_GLINTS.t;
+        local target = (360 - tonumber(angle)) % 360;
+        local near = math.max(0, 1 - tonumber(yards) / TRACK_RANGE);
+        local m = trackMarks[id];
+        if not m then
+            m = { bearing = target, near = near, shown = 0, arrow = arrow and true or false,
+                texture = table.remove(spareMarks) or dial:CreateTexture(nil, "ARTWORK") };
+            m.texture:SetTexture("Interface\\AddOns\\grizzle\\textures\\" .. (arrow and "compass_marker" or "compass_glint"));
+            m.texture:SetVertexColor(color[1], color[2], color[3]);
+            trackMarks[id] = m;
+        end
+        m.target, m.nearTarget, m.gone = target, near, false;
+    end
+    trackFrame:Show();
+end);
+
+-- Lost Bearings (doc/grizzle/weather.md): for a while after lightning strikes you, a jagged line of static runs where
+-- the letters and markers were. It starts frantic and slows down to a dim, drifting wave. An enemy's lightning spell
+-- that hits you gives the same for a few seconds, without the debuff.
+local LOST_BEARINGS = 90067;
+local LOST_IN, LOST_OUT = 0.4, 1.4;             -- s for the letters to go, and to come back
+local STRIKE_TIME, CRACKLE_TIME = 5, 3;         -- s the line stays frantic after a strike (as long as the slow,
+                                                -- LightningStrike.SlowDuration), and after an enemy's spell
+local CALM_TIME, CRACKLE_CALM = 6, 3;           -- s it then takes to slow down
+local CRACKLE_LASTS = 10;                       -- s the static stays after an enemy's spell, both of these included
+local CRACKLE_AGAIN = 1;                        -- s it's frantic when another spell hits while it's still there
+local FAST, SLOW = 1 / 11, 1.08;                -- s a bend takes to reach its next height, frantic and calm
+local SPREAD = 1.2;                             -- how unevenly the calm bends are paced: 0 = all alike
+local CALM_ALPHA = 0.55;
+local BENDS, SWING, TAPER = 37, 6, 30;          -- bends in the line, px they reach up or down, px the ends take to swell
+local EDGE_FADE = 50;                           -- px over which the line fades out at each end, as the letters do
+local LINE_WIDTH = 10;                          -- px the texture is high, glow included
+
+local bends, pieces = {}, {};
+for i = 1, BENDS do
+    local x = (i - 1) / (BENDS - 1) * COMPASS_WIDTH;
+    local swing = SWING * math.min(1, x / TAPER, (COMPASS_WIDTH - x) / TAPER);
+    bends[i] = { x = x, swing = swing, from = 0, to = 0, y = 0, age = 1, rate = math.random() - 0.5 };
+end
+
+local static = CreateFrame("Frame", nil, compass);
+static:SetAllPoints(compass);
+static:Hide();
+for i = 1, BENDS - 1 do
+    pieces[i] = static:CreateTexture(nil, "OVERLAY");
+    pieces[i]:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_static");
+    local middle = (bends[i].x + bends[i + 1].x) / 2;
+    local edge = math.min(1, middle / EDGE_FADE, (COMPASS_WIDTH - middle) / EDGE_FADE);
+    pieces[i]:SetVertexColor(1, 1, 1, edge * edge * (3 - 2 * edge));
+end
+
+-- Draws a texture as a line between two points measured from the compass's left middle. The client can't turn a texture,
+-- so its corners' texture coordinates are turned instead, inside a box around the line. x1 < x2.
+local function DrawPiece(texture, x1, y1, x2, y2)
+    local dx, dy = x2 - x1, y2 - y1;
+    local length = math.sqrt(dx * dx + dy * dy);
+    local cos, sin = dx / length, dy / length;
+    length = length * 32 / 30;                  -- the texture's ends are clear: reach the next piece
+    local right = (length * cos + LINE_WIDTH * math.abs(sin)) / 2;
+    local up = (length * math.abs(sin) + LINE_WIDTH * cos) / 2;
+    local function Corner(x, y)
+        return 0.5 + (x * cos + y * sin) / length, 0.5 - (y * cos - x * sin) / LINE_WIDTH;
+    end
+    local ulx, uly = Corner(-right, up);
+    local llx, lly = Corner(-right, -up);
+    local urx, ury = Corner(right, up);
+    local lrx, lry = Corner(right, -up);
+    texture:SetTexCoord(ulx, uly, llx, lly, urx, ury, lrx, lry);
+    local x, y = (x1 + x2) / 2, (y1 + y2) / 2;
+    texture:ClearAllPoints();
+    texture:SetPoint("BOTTOMLEFT", compass, "LEFT", x - right, y - up);
+    texture:SetPoint("TOPRIGHT", compass, "LEFT", x + right, y + up);
+end
+
+local isLost, lostExpires = false, 0;
+local lost = 0;                                 -- 0 = compass as usual, 1 = only static
+local franticUntil, staticUntil = 0, 0;
+local calmTime = CALM_TIME;
+local flickerAge, flicker = 1, 1;
+
+local function MoveBends(elapsed, calm)
+    -- frantic: all bends jump at once. Calm: each glides at its own pace
+    local period = FAST * (SLOW / FAST) ^ calm;
+    local glide = 0.12 + 0.88 * calm;           -- share of the period spent moving
+    for _, bend in ipairs(bends) do
+        bend.age = bend.age + elapsed / period * (1 + bend.rate * SPREAD * calm);
+        if bend.age >= 1 then
+            bend.age = calm < 0.05 and 0 or bend.age % 1;
+            bend.from, bend.to = bend.y, bend.swing * (2 * math.random() - 1);
+        end
+        local t = math.min(1, bend.age / glide);
+        bend.y = bend.from + (bend.to - bend.from) * t * t * (3 - 2 * t);
+    end
+    for i, piece in ipairs(pieces) do
+        DrawPiece(piece, bends[i].x, bends[i].y, bends[i + 1].x, bends[i + 1].y);
+    end
+end
+
+local lostFrame = CreateFrame("Frame");
+lostFrame:Hide();
+lostFrame:SetScript("OnUpdate", function(self, elapsed)
+    local now = GetTime();
+    local on = isLost or now < staticUntil;
+    if on then
+        lost = math.min(1, lost + elapsed / LOST_IN);
+    else
+        lost = math.max(0, lost - elapsed / LOST_OUT);
+    end
+    dial:SetAlpha(1 - lost);
+    if lost == 0 and not on then
+        static:Hide();
+        self:Hide();
+        return;
+    end
+
+    local calm = math.max(0, math.min(1, (now - franticUntil) / calmTime));
+    MoveBends(elapsed, calm);
+    flickerAge = flickerAge + elapsed;
+    if flickerAge >= FAST then
+        flickerAge, flicker = 0, 0.55 + 0.45 * math.random();
+    end
+    static:SetAlpha(lost * (flicker + (CALM_ALPHA - flicker) * calm));
+    static:Show();
+end);
+
+local lostEvents = CreateFrame("Frame");
+lostEvents:RegisterEvent("UNIT_AURA");
+lostEvents:RegisterEvent("PLAYER_ENTERING_WORLD");
+lostEvents:SetScript("OnEvent", function(self, event, unit)
+    if event == "UNIT_AURA" and unit ~= "player" then
+        return;
+    end
+    local wasLost = isLost;
+    isLost = false;
+    for i = 1, 40 do
+        local name, _, _, _, _, _, expires, _, _, _, spellId = UnitDebuff("player", i);
+        if not name then
+            break;
+        end
+        if spellId == LOST_BEARINGS then
+            isLost = true;
+            -- a new strike, or another one on top; not one you log in or cross a loading screen with
+            if event == "UNIT_AURA" and (not wasLost or expires > lostExpires + 1) then
+                franticUntil = math.max(franticUntil, GetTime() + STRIKE_TIME);
+                calmTime = CALM_TIME;
+            elseif event == "PLAYER_ENTERING_WORLD" then
+                franticUntil = GetTime() - CALM_TIME;
+            end
+            lostExpires = expires;
+            break;
+        end
+    end
+    if isLost then
+        lostFrame:Show();
+    end
+end);
+
+-- Enemy lightning: direct hits of spells named for it (Lightning Bolt, Chain Lightning, Forked Lightning...). Not
+-- Lightning Shield, which answers each of your own blows and would keep the static up all fight.
+local crackleEvents = CreateFrame("Frame");
+crackleEvents:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
+crackleEvents:SetScript("OnEvent", function(self, _, _, event, _, _, sourceFlags, destGUID, _, _, _, spellName)
+    if event ~= "SPELL_DAMAGE" or destGUID ~= UnitGUID("player")
+        or bit.band(sourceFlags, COMBATLOG_OBJECT_REACTION_FRIENDLY) ~= 0 then
+        return;
+    end
+    if spellName:find("Lightning", 1, true) and not spellName:find("Shield", 1, true) then
+        local now = GetTime();
+        local again = isLost or now < staticUntil;
+        franticUntil = math.max(franticUntil, now + (again and CRACKLE_AGAIN or CRACKLE_TIME));
+        staticUntil = now + CRACKLE_LASTS;
+        calmTime = CRACKLE_CALM;
+        lostFrame:Show();
+    end
 end);

@@ -151,11 +151,11 @@ events:SetScript("OnEvent", function(self, event, prefix, message, channel)
 end);
 
 -- Lightning (doc/grizzle/weather.md "Lightning strikes"): the server whispers "GRZ_BOLT" <struck|arc|near> to players
--- within 60 yd of a strike, along with the thunderclap. The screen flashes white twice, the way lightning flickers,
--- brightest for the one struck, who also reads what hit them (Greg's playtest, Oct 28 2026: nobody could tell).
+-- within 60 yd of a strike, along with the thunderclap. The screen lights up once, softly (two white flashes were far too
+-- harsh), brightest for the one struck, who also reads what hit them (Greg's playtest, Oct 28 2026: nobody could tell).
 local BOLT_PREFIX = "GRZ_BOLT";
-local BOLT_PEAK = { struck = 0.85, arc = 0.6, near = 0.35 };
-local BOLT_TIME = 0.8;                  -- seconds from the first flash to dark
+local BOLT_PEAK = { struck = 0.3, arc = 0.2, near = 0.12 };
+local BOLT_RISE, BOLT_TIME = 0.08, 0.7; -- s to its brightest, and s until it's gone
 
 local bolt = CreateFrame("Frame", nil, WorldFrame);
 bolt:SetAllPoints(WorldFrame);
@@ -173,17 +173,72 @@ bolt:SetScript("OnUpdate", function(self, elapsed)
         self:Hide();
         return;
     end
-    -- flash, a dip, a second flash, then fading out
-    local alpha;
-    if boltAge < 0.06 then
-        alpha = 1;
-    elseif boltAge < 0.12 then
-        alpha = 0.25;
-    else
-        alpha = 0.8 * (1 - (boltAge - 0.12) / (BOLT_TIME - 0.12)) ^ 2;
-    end
+    local alpha = boltAge < BOLT_RISE and boltAge / BOLT_RISE or (1 - (boltAge - BOLT_RISE) / (BOLT_TIME - BOLT_RISE)) ^ 2;
     boltTexture:SetAlpha(boltPeak * alpha);
 end);
+
+-- Quiet and heartbeat (doc/grizzle/weather.md): just after the thunderclap everything goes quiet, then comes back over a
+-- few seconds. After a direct strike you hear your own heart (apps/grizzle/gen_heartbeat.py, made for these numbers).
+-- The client can only turn sound down, not muffle it. Your own volumes are kept here and put back at the end, or at logout.
+local HUSH = {                                      -- share of your volumes left
+    struck = { Sound_SFXVolume = 0.4, Sound_AmbienceVolume = 0.15, Sound_MusicVolume = 0.15 },  -- the heartbeat is an effect too
+    arc = { Sound_SFXVolume = 0.45, Sound_AmbienceVolume = 0.45, Sound_MusicVolume = 0.45 },
+};
+local HUSH_DELAY = 0.6;                             -- s the thunderclap is heard first
+local HUSH_HOLD, HUSH_RETURN = 2.2, 2.2;            -- s it stays quiet, and s to come back: all over with the slow, 5 s after
+                                                    -- the strike (LightningStrike.SlowDuration)
+local HEARTBEAT = "Interface\\AddOns\\grizzle\\sounds\\heartbeat.wav";
+
+local hush = CreateFrame("Frame");
+hush:Hide();
+local ownVolume, hushTo, hushAge, hushStep, hushBeats = nil, nil, 0, 0, false;
+
+local function SetVolumes(back)                      -- 0 hushed, 1 your own
+    for name, share in pairs(hushTo) do
+        SetCVar(name, ownVolume[name] * (share + (1 - share) * back));
+    end
+end
+
+local function EndHush()
+    hush:Hide();
+    if ownVolume then
+        SetVolumes(1);
+        ownVolume = nil;
+    end
+end
+
+local function StartHush(how)
+    hushTo, hushAge, hushStep, hushBeats = HUSH[how], 0, 0, how == "struck";
+    if not ownVolume then                           -- struck again while still quiet: keep the real volumes
+        ownVolume = {};
+        for name in pairs(hushTo) do
+            ownVolume[name] = tonumber(GetCVar(name)) or 1;
+        end
+    end
+    hush:Show();
+end
+
+hush:SetScript("OnUpdate", function(self, elapsed)
+    hushAge = hushAge + elapsed;
+    hushStep = hushStep + elapsed;
+    local t = hushAge - HUSH_DELAY;
+    if t < 0 or hushStep < 0.05 then
+        return;
+    end
+    hushStep = 0;
+    if t >= HUSH_HOLD + HUSH_RETURN then
+        EndHush();
+        return;
+    end
+    local back = math.max(0, (t - HUSH_HOLD) / HUSH_RETURN);
+    SetVolumes(back * back);
+    if hushBeats then
+        hushBeats = false;
+        PlaySoundFile(HEARTBEAT);
+    end
+end);
+hush:RegisterEvent("PLAYER_LOGOUT");                -- a /reload too
+hush:SetScript("OnEvent", EndHush);
 
 local boltEvents = CreateFrame("Frame");
 boltEvents:RegisterEvent("CHAT_MSG_ADDON");
@@ -196,8 +251,11 @@ boltEvents:SetScript("OnEvent", function(self, event, prefix, message, channel)
         return;
     end
     boltPeak, boltAge = peak, 0;
-    boltTexture:SetAlpha(peak);
+    boltTexture:SetAlpha(0);
     bolt:Show();
+    if HUSH[message] then
+        StartHush(message);
+    end
     if message == "struck" then
         UIErrorsFrame:AddMessage("Struck by lightning!", 0.75, 0.88, 1, 1, 3);
     end

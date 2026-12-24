@@ -32,7 +32,8 @@ The minimap and the zone map (Shift-M) are gone, and the world map shows no arro
 party: you find your way by looking at the world. The day/night and calendar button, the clock,
 the mail indicator and the PvP queue button move to the top right corner. A small compass at the
 top of the screen shows which way you face, and a faint glow on it points toward the other half of
-your Twinned Bindstone (GRZ_BIND from the server). The Dungeon Finder button is hidden (it's off on the
+your Twinned Bindstone (GRZ_BIND from the server). While you have Lost Bearings (90067, after lightning strikes you)
+it shows only static, as it does for 3 s when an enemy's lightning spell hits you. The Dungeon Finder button is hidden (it's off on the
 server).
 
 ### Hidden creature levels (levels.lua)
