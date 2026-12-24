@@ -1,15 +1,18 @@
 -- The wagon driver's map (doc/grizzle/wagon.md): takes the place of his gossip window. Point at a town to see the way,
--- click it to hire the wagon. The towns and prices are his gossip options, "Lakeshire (1 silver)",
+-- click it to choose it (again to take that back), and hire the wagon with the button. The towns and prices are his gossip options, "Lakeshire (1 silver)",
 -- so without this file the same choice is a plain list. The map is from gen_wagon_map.py (wagon_map.lua).
 
 local MAP = GrizzleWagonMap;
 local WIDTH = 820;
 local SCALE = WIDTH / MAP.width;
 local HEIGHT = MAP.height * SCALE;
-local DOT = "Interface\\AddOns\\grizzle\\textures\\level_dot";
-local PEN = "Interface\\AddOns\\grizzle\\textures\\wagon_ink";      -- a soft round spot: a row of them is a smooth line
-local INK = { 0.16, 0.07, 0.02 };
-local HERE, TOWN, CHOSEN = { 0.15, 0.4, 0.12 }, { 0.62, 0.36, 0.05 }, { 0.75, 0.08, 0.04 };
+local TEXTURES = "Interface\\AddOns\\grizzle\\textures\\wagon_";
+local PEN = TEXTURES .. "ink";                  -- a soft round spot: a row of them is a smooth line
+local GLOW = { 1, 0.94, 0.75, 0.09 };           -- under a way; spots overlap, which adds up
+local CHOSEN_INK, HOVER_INK = { 0.6, 0.07, 0.03 }, { 0.35, 0.16, 0.04 };
+local SPACING = 1.5;                            -- between spots
+local RING = 60 * SCALE;                        -- size of a town's mark with its glow (gen_wagon_map.py: RING_SIZE)
+local DRAW_TIME = 0.35;                         -- seconds in which the way to the chosen town is drawn
 
 local frame = CreateFrame("Frame", "GrizzleWagonMapFrame", UIParent);
 frame:SetSize(WIDTH + 28, HEIGHT + 86);
@@ -38,7 +41,7 @@ for half = 1, 2 do
     local picture = page:CreateTexture(nil, "BACKGROUND");
     picture:SetPoint(half == 1 and "TOPLEFT" or "TOPRIGHT");
     picture:SetPoint(half == 1 and "BOTTOMRIGHT" or "BOTTOMLEFT", page, "BOTTOM");
-    picture:SetTexture("Interface\\AddOns\\grizzle\\textures\\wagon_map_" .. half);
+    picture:SetTexture(TEXTURES .. "map_" .. half);
     picture:SetTexCoord(MAP.margin, 1 - MAP.margin, MAP.margin, 1 - MAP.margin);
 end
 
@@ -46,12 +49,12 @@ local info = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlightLarge");
 info:SetPoint("TOP", page, "BOTTOM", 0, -10);
 
 local here;             -- the town he stands in
+local chosen, hovered;  -- towns
 local options = {};     -- by town: the gossip option's number and its price
 local marks = {};
-local spots = {};       -- of the chosen way
 
 local function Color(texture, color)
-    texture:SetVertexColor(color[1], color[2], color[3]);
+    texture:SetVertexColor(color[1], color[2], color[3], color[4] or 1);
 end
 
 local function Spot(layer, size, color)
@@ -62,43 +65,109 @@ local function Spot(layer, size, color)
     return spot;
 end
 
--- Calls place(x, y) for spots about 2 apart from one point on the map to another, without the last
+-- Calls place(x, y) for spots about SPACING apart from one point on the map to another, without the last
 local function Along(x0, y0, x1, y1, place)
-    local steps = math.max(1, math.ceil(math.sqrt((x1 - x0) ^ 2 + (y1 - y0) ^ 2) * SCALE / 2));
+    local steps = math.max(1, math.ceil(math.sqrt((x1 - x0) ^ 2 + (y1 - y0) ^ 2) * SCALE / SPACING));
     for i = 0, steps - 1 do
         place((x0 + (x1 - x0) * i / steps) * SCALE, -(y0 + (y1 - y0) * i / steps) * SCALE);
     end
 end
 
-for i = 1, #MAP.dashes, 4 do
-    Along(MAP.dashes[i], MAP.dashes[i + 1], MAP.dashes[i + 2], MAP.dashes[i + 3], function(x, y)
-        Spot("BORDER", 4, INK):SetPoint("CENTER", page, "TOPLEFT", x, y);
-    end);
+-- A line of ink from here to a town: Set(town, time) draws it within that time, Set(nil) wipes it off
+local function NewWay(ink, size, glowSize)
+    local way = CreateFrame("Frame", nil, page);
+    local spots, drawn, count, elapsed, time = {}, 0, 0, 0, 0;
+
+    local function Draw(_, passed)
+        elapsed = elapsed + passed;
+        local upto = elapsed >= time and count or math.floor(count * elapsed / time);
+        for i = drawn + 1, upto do
+            for _, texture in ipairs(spots[i]) do
+                texture:Show();
+            end
+        end
+        drawn = upto;
+        if drawn == count then
+            way:SetScript("OnUpdate", nil);
+        end
+    end
+
+    local function Place(x, y)
+        count = count + 1;
+        local spot = spots[count];
+        if not spot then
+            -- a quill's line, of uneven width
+            local at = count * SPACING / SCALE;
+            local width = 1 + 0.22 * math.sin(at * 0.11 + 1) * math.sin(at * 0.043) + 0.12 * math.sin(at * 0.31);
+            spot = { Spot("BORDER", glowSize, GLOW), Spot("ARTWORK", size * width, ink) };
+            spots[count] = spot;
+        end
+        for _, texture in ipairs(spot) do
+            texture:SetPoint("CENTER", page, "TOPLEFT", x, y);
+            texture:Hide();
+        end
+    end
+
+    function way:Set(town, drawTime)
+        if town == self.town then
+            return;
+        end
+        self.town = town;
+        for i = 1, drawn do
+            for _, texture in ipairs(spots[i]) do
+                texture:Hide();
+            end
+        end
+        drawn, count, elapsed, time = 0, 0, 0, drawTime or 0;
+        local there = town and MAP.ways[here .. "/" .. town];
+        local back = town and not there and MAP.ways[town .. "/" .. here];
+        if there then
+            for i = 1, #there - 3, 2 do
+                Along(there[i], there[i + 1], there[i + 2], there[i + 3], Place);
+            end
+        elseif back then
+            for i = #back - 1, 3, -2 do
+                Along(back[i], back[i + 1], back[i - 2], back[i - 1], Place);
+            end
+        end
+        self:SetScript("OnUpdate", Draw);
+        Draw(self, 0);
+    end
+    return way;
 end
 
-local function ShowWay(town)
-    local way = town and here and (MAP.ways[here .. "/" .. town] or MAP.ways[town .. "/" .. here]);
-    local count = 0;
-    for i = 1, way and #way - 3 or 0, 2 do
-        Along(way[i], way[i + 1], way[i + 2], way[i + 3], function(x, y)
-            count = count + 1;
-            spots[count] = spots[count] or Spot("ARTWORK", 7, CHOSEN);
-            spots[count]:SetPoint("CENTER", page, "TOPLEFT", x, y);
-            spots[count]:Show();
-        end);
-    end
-    for i = count + 1, #spots do
-        spots[i]:Hide();
-    end
+local hoverWay = NewWay(HOVER_INK, 3.6, 10);
+local chosenWay = NewWay(CHOSEN_INK, 4.5, 12);
+
+local ride = CreateFrame("Button", "GrizzleWagonMapRide", frame, "UIPanelButtonTemplate");
+ride:SetSize(180, 24);
+ride:SetPoint("TOPRIGHT", page, "BOTTOMRIGHT", 0, -8);
+
+local function Refresh()
+    hoverWay:Set(hovered ~= chosen and hovered or nil, 0);
+    chosenWay:Set(chosen, DRAW_TIME);
     for name, mark in pairs(marks) do
-        Color(mark.dot, name == here and HERE or name == town and CHOSEN or TOWN);
+        mark.ring:SetTexture(TEXTURES .. "ring_"
+            .. (name == here and "here" or name == chosen and "chosen" or name == hovered and "hover" or "town"));
     end
+    local town = hovered or chosen;
     if town then
         info:SetText("|cffffd100" .. town .. "|r   " .. options[town].text);
     else
         info:SetText(GetGossipText());
     end
+    if chosen then
+        ride:SetText("Ride to " .. chosen);
+        ride:Show();
+    else
+        ride:Hide();
+    end
 end
+
+ride:SetScript("OnClick", function()
+    PlaySound("igMainMenuOptionCheckBoxOn");
+    SelectGossipOption(options[chosen].index, "", true);        -- true: no question about the price, the map has shown it
+end);
 
 for name, spot in pairs(MAP.towns) do
     local town = name;
@@ -106,25 +175,26 @@ for name, spot in pairs(MAP.towns) do
     mark:SetPoint("TOPLEFT", page, "TOPLEFT", spot[3] * SCALE, -spot[4] * SCALE);
     mark:SetPoint("BOTTOMRIGHT", page, "TOPLEFT", spot[5] * SCALE, -spot[6] * SCALE);
     mark:SetFrameLevel(page:GetFrameLevel() + 2);
-    local rim = mark:CreateTexture(nil, "ARTWORK");
-    rim:SetTexture(DOT);
-    rim:SetSize(18, 18);
-    rim:SetPoint("CENTER", page, "TOPLEFT", spot[1] * SCALE, -spot[2] * SCALE);
-    Color(rim, INK);
-    mark.dot = mark:CreateTexture(nil, "OVERLAY");
-    mark.dot:SetTexture(DOT);
-    mark.dot:SetSize(12, 12);
-    mark.dot:SetPoint("CENTER", rim);
+    mark.ring = mark:CreateTexture(nil, "ARTWORK");
+    mark.ring:SetSize(RING, RING);
+    mark.ring:SetPoint("CENTER", page, "TOPLEFT", spot[1] * SCALE, -spot[2] * SCALE);
     mark:SetScript("OnEnter", function()
         if options[town] then
-            ShowWay(town);
+            hovered = town;
+            Refresh();
         end
     end);
-    mark:SetScript("OnLeave", function() ShowWay(nil); end);
+    mark:SetScript("OnLeave", function()
+        if hovered == town then
+            hovered = nil;
+            Refresh();
+        end
+    end);
     mark:SetScript("OnClick", function()
         if options[town] then
             PlaySound("igMainMenuOptionCheckBoxOn");
-            SelectGossipOption(options[town].index, "", true);      -- true: no question about the price, he has shown it
+            chosen = town ~= chosen and town or nil;
+            Refresh();
         end
     end);
     marks[town] = mark;
@@ -157,8 +227,11 @@ local stock = GossipFrame:GetScript("OnEvent");
 GossipFrame:SetScript("OnEvent", function(self, event, ...)
     if event == "GOSSIP_SHOW" and ReadOptions(GetGossipOptions()) then
         title:SetText(UnitName("npc") or "");
+        chosen, hovered = nil, nil;
+        hoverWay:Set(nil);          -- the ways start in another town now
+        chosenWay:Set(nil);
+        Refresh();
         frame:Show();
-        ShowWay(nil);
         return;
     end
     if event == "GOSSIP_CLOSED" or event == "GOSSIP_SHOW" then

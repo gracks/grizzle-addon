@@ -6,7 +6,7 @@
 
 ## Wagons
 - You can now hire a covered wagon between Stormwind, Goldshire, Lakeshire, Darkshire, and Sentinel Hill. One waits in each town, and Stormwind's waits outside the gate.
-- Right-click the driver to open a map, then click the town you want to go to.
+- Right-click the driver to open a map, then click the town you want to go to and select **Ride**.
 - The price depends on the distance. Goldshire to Lakeshire costs 1 silver for up to five riders. One player pays, and only that player's party can ride.
 - The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 3 minutes.
 - There is no timetable. The wagon leaves 5 seconds after the one who paid is on board. To wait for friends, the one who paid can get off again, for up to a minute.
@@ -48,19 +48,25 @@
 - **New Rares**
   - 47 named creatures from level 10 to 30, whose quests are gone, are now rares. Zzarc' Vul, Old Murk-Eye, Bellygrub, and Lieutenant Fangore are among them.
   - Like other rares, they are tougher, have a signature ability, and always drop one of 3 items picked for them. Most of them now share their spot with a normal creature, and are there about 1 time in 4.
+  - Many rares that spun in place and then hit once have a new attack, Reaping Whirl. It also hits everyone near them during the spin, so step away early.
 - **Splinter Fist Ogres**
   - The Splinter Fist ogres in Duskwood now have 15% more health.
   - Many of them have a new attack: a Stomp, a Fire Nova, or a Heavy Swing that you can step away from.
 - **Wolves**
   - The leap attack of wolves now looks more natural. Dire wolves crouch before they leap, and their feet no longer slide when they run.
   - Wolves and lynxes also circle you more slowly, leap from farther away, and no longer land on top of you.
+  - The leap now goes where you are heading, and reaches farther. To avoid it, change direction as they leap, or use Slip.
 - **Roamers**
-  - Eight new roamers walk long routes through Duskwood, and eight more through the Wetlands. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
+  - Eight new roamers walk long routes through Duskwood, eight through the Wetlands, and eight through Darkshore. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
+  - Many of the huge roamers are now faster. Cats, wolves, bears, raptors, birds, and giants now run at 10 yards per second (was usually 8; you run at 7). Four in high-level zones run at 12. Roamers in the starting zones are unchanged.
+  - Darkshore has four new huge roamers: a Hulking Moonkin, a Weatherworn Behemoth, and at night a Grieving Highborne and a Silvered Moonstalker. Its two Giant Thistle Bears now walk longer routes.
 - **The Wetlands**
   - The open marsh now has a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps.
 - **Darkshore**
   - The coast and forest now have a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps and ruins.
   - Bears, moonstalkers, and moonkin now walk much farther from where they start.
+  - The naga and satyrs around the ruins outside Blackfathom Deeps are elite again, as they were in Classic. Bring a group.
+  - Ten kinds of creature have a new attack. For example, the Blackwood Ursa now has a slow Slam that you can step away from.
 
 ## Dungeons and Raids
 - **Classic Levels**
@@ -77,7 +83,7 @@
 
 ## Classes
 - **Mage**
-  - New spell at level 12: Shrink. It makes you or a party member half as big for 30 minutes. It changes only how you look.
+  - New spell at level 12: Shrink. It makes you or a party member half as big for 30 minutes. Creatures notice you from only half as far away, but you have half as much health.
   - Slow Fall no longer uses a Light Feather.
 - **Priest**
   - Levitate now lasts 20 minutes (was 2). It takes 2 seconds to cast and no longer uses a Light Feather.
@@ -86,7 +92,9 @@
 - **Warlock**
   - Eye of Kilrogg is now learned at level 12 (was 22).
   - Eye of Kilrogg now lasts 5 minutes (was 45 seconds) and takes 3 seconds to cast (was 5). It ends when you enter combat.
-  - The Eye of Kilrogg's hum is now quieter and deeper.
+  - The Eye of Kilrogg now has an ability, Sleep Paralysis. It uses up the Eye to put a creature to sleep for 20 seconds, and doesn't start a fight.
+  - The Eye of Kilrogg now sees stealthed and invisible enemies within 30 yards.
+  - The Eye of Kilrogg's hum is now quieter and deeper, and the spell has a new icon.
 
 ## Travel
 - **Hired Horses**
@@ -108,6 +116,8 @@
   - Meals that make you Well Fed now take 10 seconds to eat (was 18 to 30), and you become Well Fed when you finish.
   - Meals still heal you as fast as before while you eat. They restore less health and mana in total, because they take less time to eat.
   - Meal tooltips are shorter, and show what Well Fed gives you on a separate line.
+- **Cooking Window**
+  - The Cooking window now lists recipes in four sections: Provisions, Meals, Camp Stews, and Other.
   - Meals and stews now give 30 to 40% less Stamina, except the ones for the lowest levels. For example, Big Bear Steak now gives 10 Stamina (was 17), and Redridge Goulash gives 15 (was 25).
   - Meat dishes now give about 10% more attack power, and fish dishes about 10% more spell power.
 - **Dressing Stations**
@@ -150,6 +160,10 @@
 
 ## Finds
 - Half-Buried Bottles now wash up on the shores of Elwynn Forest and Duskwood. Before, you could only fish them up there.
+- **Darkshore**
+  - Darkshore now has six treasure maps, bottles on the shore, new letters to find in chests and satchels, and the dead to bury or rob.
+  - Eight more chests are in Darkshore, for example at the Blackwood Den and the Master's Glaive. Half of them are there at a time.
+  - A Black Marketeer now camps on the beach south of Auberdine, and a wandering tutor camps north of the Grove of the Ancients. They serve the Horde, and the tutor teaches spells from level 10 to 20.
 - **Satchels, Packs, and Stashes**
   - The small finds in the starting valleys, Elwynn Forest, and Dun Morogh now hold a letter, key, or map about 1 time in 3 (was every time, while you had one left to find). The others hold coins and a gray item.
   - They no longer give you letters, keys, or maps for quests that are gray to you.
@@ -181,8 +195,8 @@
   - Highlord Omokk, War Master Voone, and Overlord Wyrmthalak can now drop the rewards of the quest "Warlord's Command".
   - Blacklash and Hematus can now drop the rewards of the quests "Tremors of the Earth" and "Broken Alliances". Boss Tho'grun no longer does.
 - **Salvage**
-  - Creatures in Redridge, Duskwood, and the Wetlands now drop scrap.
-  - Lakeshire, Darkshire, and Menethil Harbor now have a tanning rack, a loom, and an alchemy lab. Thelsamar now has an alchemy lab.
+  - Creatures in Redridge, Duskwood, the Wetlands, and Darkshore now drop scrap.
+  - Lakeshire, Darkshire, Menethil Harbor, and Auberdine now have a tanning rack, a loom, and an alchemy lab. Thelsamar now has an alchemy lab.
 - **Creatures**
   - Singe (Redridge) now always drops one of three items that fit her level. She no longer drops level 60 gear.
   - Stalvan (Duskwood) no longer drops the Ring or the Crescent of Forlorn Spirits. His quest still gives them.
