@@ -10,7 +10,8 @@
   - The last bosses, with their WOTLK levels in parentheses: Blackfathom Deeps 28 (24), The Stockade 29 (25), Razorfen Kraul 33 (27), Gnomeregan 34 (28), Scarlet Monastery 34-42 (32-40), Razorfen Downs 41 (37), Uldaman 47 (40), Zul'Farrak 48 (46), Maraudon 51 (48), Sunken Temple 55 (50), and Blackrock Depths 59 (56).
 - **Classic Boss Damage**
   - Most last bosses in these dungeons now hit harder, often about twice as hard. A few rares and summoned bosses hit softer.
-  - Many bosses in Shadowfang Keep, Lower Blackrock Spire, Scholomance, Stratholme, and Dire Maul also have their Classic damage again.
+  - Many bosses in Shadowfang Keep, Blackrock Spire, Scholomance, Stratholme, and Dire Maul also have their Classic damage again.
+  - Ordinary elites in Upper Blackrock Spire hit much harder, most of them about twice as hard. General Drakkisath and The Beast hit three times as hard.
   - Many ordinary satyrs, treants, and ghosts in Dire Maul now hit 20 to 40% softer.
 - **First Clear Bonus**
   - The bonus XP for your first clear of a dungeon is now available at higher levels, because the bosses are higher. You can earn it up to 5 levels above the last boss.
@@ -22,6 +23,8 @@
   - The open marsh now has a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps.
 
 ## Classes
+- **Mage**
+  - New spell at level 12: Shrink. It makes you or a party member half as big for 10 minutes. It changes only how you look.
 - **Priest**
   - Levitate now lasts 10 minutes (was 2).
   - Levitate no longer ends when you take damage. It ends when you attack.
@@ -33,6 +36,8 @@
 ## Travel
 - **Hired Horses**
   - Hired horses now cost less. The basic horse costs 25% less, the level 20 horse 44% less, and the level 40 horse 50% less.
+- **Canoe**
+  - Leatherworkers can now learn to make the Canoe at skill 75 (was 100).
 
 ## Weather
 - **Lightning**
@@ -58,13 +63,23 @@
 - **Items to Sell**
   - Murloc Eye, Crisp Spider Meat, and Buzzard Wing are now gray, because no recipe uses them.
   - The Certificate of Thievery is now gray and can be sold. It is no longer soulbound or unique.
+  - Rabbit's Foot, Ruined Pelt, Discolored Fang, Splintered Tusk, Snapped Spider Limb, and Broken Scorpid Leg now sell for 20 copper (was 5 to 9).
+- **Stack Sizes**
+  - Creature parts that stacked to 5 or 10 now stack to 20, such as Spider Palp, Rabbit's Foot, and Pointy Crocolisk Tooth.
 
 ## Loot
 - Most elementals below level 30 now drop Elemental Air, Earth, or Water less often, because no recipe uses these until much later.
 - Boar Intestines and Spider Ichor now drop only if you are on the quest that needs them.
+- Sharp Canine, Long Tail Hair, Lifeless Stone, and Large Slimy Bone now drop less often from creatures below level 30.
+- Broken Fang, Chipped Claw, Broken Boar Tusk, Cracked Egg Shells, Bug Eye, and Sticky Ichor no longer drop from creatures.
 
 ## Finds
 - Half-Buried Bottles now wash up on the shores of Elwynn Forest and Duskwood. Before, you could only fish them up there.
+
+## Interface
+- **Quest Tracking**
+  - New quests no longer appear in the quest tracker when you accept them. Making progress on a quest still tracks it for 5 minutes, and you can Shift-click a quest in your quest log to track it yourself.
+  - To track every new quest again, turn on Automatic Quest Tracking in the Interface options, under Objectives.
 
 # ================================================================================
 # v1.7 (12/22/2026)

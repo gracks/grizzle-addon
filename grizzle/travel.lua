@@ -324,28 +324,84 @@ partyFrame:SetScript("OnUpdate", function(self, elapsed)
     PlaceParty();
 end);
 
--- Lost Bearings (doc/grizzle/weather.md): for a while after lightning strikes you, static crackles where the letters
--- and markers were. Textures: apps/grizzle/gen_compass_static.py, eight lines in one file, a row each.
--- An enemy's lightning spell that hits you does the same for a moment, without the debuff.
+-- Lost Bearings (doc/grizzle/weather.md): for a while after lightning strikes you, a jagged line of static runs where
+-- the letters and markers were. It starts frantic and slows down to a dim, drifting wave. An enemy's lightning spell
+-- that hits you gives a moment of the frantic line, without the debuff.
 local LOST_BEARINGS = 90067;
-local STATIC_ROWS = 8;
-local STATIC_RATE = 1 / 11;                     -- s each line stays
 local LOST_IN, LOST_OUT = 0.4, 1.4;             -- s for the letters to go, and to come back
-local CRACKLE_TIME = 3;                         -- s of static after an enemy's lightning spell
+local STRIKE_TIME, CRACKLE_TIME = 2.5, 3;       -- s the line stays frantic after a strike, and after an enemy's spell
+local CALM_TIME = 6;                            -- s it then takes to slow down
+local FAST, SLOW = 1 / 11, 3.5;                 -- s a bend takes to reach its next height, frantic and calm
+local CALM_ALPHA = 0.55;
+local BENDS, SWING, TAPER = 37, 6, 30;          -- bends in the line, px they reach up or down, px the ends take to swell
+local LINE_WIDTH = 10;                          -- px the texture is high, glow included
 
-local static = compass:CreateTexture(nil, "OVERLAY");
-static:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_static");
-static:SetSize(COMPASS_WIDTH, COMPASS_WIDTH / 8);
-static:SetPoint("CENTER", compass, "CENTER", 0, 0);
+local bends, pieces = {}, {};
+for i = 1, BENDS do
+    local x = (i - 1) / (BENDS - 1) * COMPASS_WIDTH;
+    local swing = SWING * math.min(1, x / TAPER, (COMPASS_WIDTH - x) / TAPER);
+    bends[i] = { x = x, swing = swing, from = 0, to = 0, y = 0, age = 1, rate = math.random() - 0.5 };
+end
+
+local static = CreateFrame("Frame", nil, compass);
+static:SetAllPoints(compass);
 static:Hide();
+for i = 1, BENDS - 1 do
+    pieces[i] = static:CreateTexture(nil, "OVERLAY");
+    pieces[i]:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_static");
+end
 
-local isLost, lost, staticAge, staticAlpha = false, 0, STATIC_RATE, 1;      -- lost: 0 = compass as usual, 1 = only static
-local crackleUntil = 0;
+-- Draws a texture as a line between two points measured from the compass's left middle. The client can't turn a texture,
+-- so its corners' texture coordinates are turned instead, inside a box around the line. x1 < x2.
+local function DrawPiece(texture, x1, y1, x2, y2)
+    local dx, dy = x2 - x1, y2 - y1;
+    local length = math.sqrt(dx * dx + dy * dy);
+    local cos, sin = dx / length, dy / length;
+    length = length * 32 / 30;                  -- the texture's ends are clear: reach the next piece
+    local right = (length * cos + LINE_WIDTH * math.abs(sin)) / 2;
+    local up = (length * math.abs(sin) + LINE_WIDTH * cos) / 2;
+    local function Corner(x, y)
+        return 0.5 + (x * cos + y * sin) / length, 0.5 - (y * cos - x * sin) / LINE_WIDTH;
+    end
+    local ulx, uly = Corner(-right, up);
+    local llx, lly = Corner(-right, -up);
+    local urx, ury = Corner(right, up);
+    local lrx, lry = Corner(right, -up);
+    texture:SetTexCoord(ulx, uly, llx, lly, urx, ury, lrx, lry);
+    local x, y = (x1 + x2) / 2, (y1 + y2) / 2;
+    texture:ClearAllPoints();
+    texture:SetPoint("BOTTOMLEFT", compass, "LEFT", x - right, y - up);
+    texture:SetPoint("TOPRIGHT", compass, "LEFT", x + right, y + up);
+end
+
+local isLost, lostExpires = false, 0;
+local lost = 0;                                 -- 0 = compass as usual, 1 = only static
+local franticUntil = 0;
+local flickerAge, flicker = 1, 1;
+
+local function MoveBends(elapsed, calm)
+    -- frantic: all bends jump at once. Calm: each glides at its own pace
+    local period = FAST * (SLOW / FAST) ^ calm;
+    local glide = 0.12 + 0.88 * calm;           -- share of the period spent moving
+    for _, bend in ipairs(bends) do
+        bend.age = bend.age + elapsed / period * (1 + bend.rate * calm);
+        if bend.age >= 1 then
+            bend.age = calm < 0.05 and 0 or bend.age % 1;
+            bend.from, bend.to = bend.y, bend.swing * (2 * math.random() - 1);
+        end
+        local t = math.min(1, bend.age / glide);
+        bend.y = bend.from + (bend.to - bend.from) * t * t * (3 - 2 * t);
+    end
+    for i, piece in ipairs(pieces) do
+        DrawPiece(piece, bends[i].x, bends[i].y, bends[i + 1].x, bends[i + 1].y);
+    end
+end
 
 local lostFrame = CreateFrame("Frame");
 lostFrame:Hide();
 lostFrame:SetScript("OnUpdate", function(self, elapsed)
-    local on = isLost or GetTime() < crackleUntil;
+    local now = GetTime();
+    local on = isLost or now < franticUntil;
     if on then
         lost = math.min(1, lost + elapsed / LOST_IN);
     else
@@ -358,15 +414,13 @@ lostFrame:SetScript("OnUpdate", function(self, elapsed)
         return;
     end
 
-    staticAge = staticAge + elapsed;
-    if staticAge >= STATIC_RATE then
-        staticAge = 0;
-        staticAlpha = 0.55 + 0.45 * math.random();
-        local top = (math.random(STATIC_ROWS) - 1) / STATIC_ROWS;
-        local left = math.random(2) - 1;        -- 1: mirrored
-        static:SetTexCoord(left, 1 - left, top, top + 1 / STATIC_ROWS);
+    local calm = math.max(0, math.min(1, (now - franticUntil) / CALM_TIME));
+    MoveBends(elapsed, calm);
+    flickerAge = flickerAge + elapsed;
+    if flickerAge >= FAST then
+        flickerAge, flicker = 0, 0.55 + 0.45 * math.random();
     end
-    static:SetAlpha(lost * staticAlpha);
+    static:SetAlpha(lost * (flicker + (CALM_ALPHA - flicker) * calm));
     static:Show();
 end);
 
@@ -377,14 +431,22 @@ lostEvents:SetScript("OnEvent", function(self, event, unit)
     if event == "UNIT_AURA" and unit ~= "player" then
         return;
     end
+    local wasLost = isLost;
     isLost = false;
     for i = 1, 40 do
-        local name, _, _, _, _, _, _, _, _, _, spellId = UnitDebuff("player", i);
+        local name, _, _, _, _, _, expires, _, _, _, spellId = UnitDebuff("player", i);
         if not name then
             break;
         end
         if spellId == LOST_BEARINGS then
             isLost = true;
+            -- a new strike, or another one on top; not one you log in or cross a loading screen with
+            if event == "UNIT_AURA" and (not wasLost or expires > lostExpires + 1) then
+                franticUntil = math.max(franticUntil, GetTime() + STRIKE_TIME);
+            elseif event == "PLAYER_ENTERING_WORLD" then
+                franticUntil = GetTime() - CALM_TIME;
+            end
+            lostExpires = expires;
             break;
         end
     end
@@ -403,7 +465,7 @@ crackleEvents:SetScript("OnEvent", function(self, _, _, event, _, _, sourceFlags
         return;
     end
     if spellName:find("Lightning", 1, true) and not spellName:find("Shield", 1, true) then
-        crackleUntil = GetTime() + CRACKLE_TIME;
+        franticUntil = math.max(franticUntil, GetTime() + CRACKLE_TIME);
         lostFrame:Show();
     end
 end);
