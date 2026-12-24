@@ -1,5 +1,5 @@
 -- The wagon driver's map (doc/grizzle/wagon.md): takes the place of his gossip window. Point at a town to see the way,
--- click it to hire the wagon. The towns, prices and times are his gossip options, "Lakeshire (1 silver, about 40 minutes)",
+-- click it to hire the wagon. The towns and prices are his gossip options, "Lakeshire (1 silver)",
 -- so without this file the same choice is a plain list. The map is from gen_wagon_map.py (wagon_map.lua).
 
 local MAP = GrizzleWagonMap;
@@ -34,16 +34,19 @@ close:SetPoint("TOPRIGHT", -5, -5);
 local page = CreateFrame("Frame", nil, frame);
 page:SetSize(WIDTH, HEIGHT);
 page:SetPoint("TOP", 0, -38);
-local picture = page:CreateTexture(nil, "BACKGROUND");
-picture:SetAllPoints();
-picture:SetTexture("Interface\\AddOns\\grizzle\\textures\\wagon_map");
-picture:SetTexCoord(0, MAP.width / MAP.texture, 0, MAP.height / MAP.texture);
+for half = 1, 2 do
+    local picture = page:CreateTexture(nil, "BACKGROUND");
+    picture:SetPoint(half == 1 and "TOPLEFT" or "TOPRIGHT");
+    picture:SetPoint(half == 1 and "BOTTOMRIGHT" or "BOTTOMLEFT", page, "BOTTOM");
+    picture:SetTexture("Interface\\AddOns\\grizzle\\textures\\wagon_map_" .. half);
+    picture:SetTexCoord(MAP.margin, 1 - MAP.margin, MAP.margin, 1 - MAP.margin);
+end
 
 local info = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlightLarge");
 info:SetPoint("TOP", page, "BOTTOM", 0, -10);
 
 local here;             -- the town he stands in
-local options = {};     -- by town: the gossip option's number and its price and time
+local options = {};     -- by town: the gossip option's number and its price
 local marks = {};
 local spots = {};       -- of the chosen way
 
@@ -100,25 +103,18 @@ end
 for name, spot in pairs(MAP.towns) do
     local town = name;
     local mark = CreateFrame("Button", nil, page);
-    mark:SetSize(44, 44);
-    mark:SetPoint("CENTER", page, "TOPLEFT", spot[1] * SCALE, -spot[2] * SCALE);
+    mark:SetPoint("TOPLEFT", page, "TOPLEFT", spot[3] * SCALE, -spot[4] * SCALE);
+    mark:SetPoint("BOTTOMRIGHT", page, "TOPLEFT", spot[5] * SCALE, -spot[6] * SCALE);
     mark:SetFrameLevel(page:GetFrameLevel() + 2);
     local rim = mark:CreateTexture(nil, "ARTWORK");
     rim:SetTexture(DOT);
-    rim:SetSize(26, 26);
-    rim:SetPoint("CENTER");
+    rim:SetSize(18, 18);
+    rim:SetPoint("CENTER", page, "TOPLEFT", spot[1] * SCALE, -spot[2] * SCALE);
     Color(rim, INK);
     mark.dot = mark:CreateTexture(nil, "OVERLAY");
     mark.dot:SetTexture(DOT);
-    mark.dot:SetSize(19, 19);
-    mark.dot:SetPoint("CENTER");
-    local label = mark:CreateFontString(nil, "OVERLAY");
-    label:SetFont("Fonts\\MORPHEUS.TTF", 22);
-    label:SetTextColor(INK[1], INK[2], INK[3]);
-    label:SetShadowColor(0.95, 0.87, 0.7, 0.9);
-    label:SetShadowOffset(1, -1);
-    label:SetPoint("CENTER", page, "TOPLEFT", spot[3] * SCALE, -spot[4] * SCALE);
-    label:SetText(town);
+    mark.dot:SetSize(12, 12);
+    mark.dot:SetPoint("CENTER", rim);
     mark:SetScript("OnEnter", function()
         if options[town] then
             ShowWay(town);

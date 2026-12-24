@@ -8,7 +8,7 @@
 - You can now hire a covered wagon between Stormwind, Goldshire, Lakeshire, Darkshire, and Sentinel Hill. One waits in each town, and Stormwind's waits outside the gate.
 - Right-click the driver to open a map, then click the town you want to go to.
 - The price depends on the distance. Goldshire to Lakeshire costs 1 silver for up to five riders. One player pays, and only that player's party can ride.
-- The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 40 minutes of in-game time, a little over 3 real minutes.
+- The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 3 minutes.
 - There is no timetable. The wagon leaves 5 seconds after the one who paid is on board. To wait for friends, the one who paid can get off again, for up to a minute.
 - You can eat, drink, use bandages, and practice your professions on the wagon. You can't cast other spells or use your Hearthstone.
 - You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits up to 1 minute for them.
@@ -40,6 +40,7 @@
   - Defias warbands now leave you alone while you wear the Defias Bandana's disguise. The Long Hunt is not fooled.
   - If you come near, one of them walks over to look at you. Get out of its sight within 15 seconds, for example behind a building, or it sees through the disguise and they attack. You then can't use the disguise for 3 minutes.
   - The Defias Bandana now requires level 18 (was 14). It now drops only from Brainwashed Noble and Marisa du'Paige, and from chests in Redridge and Duskwood.
+- Each warband fighter now drops a weapon, armor piece, or piece of jewelry 35% of the time (was always).
 
 ## Creatures
 - **Damage**
