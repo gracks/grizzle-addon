@@ -1,7 +1,7 @@
 -- Grizzle daylight (doc/grizzle/weather.md "Under a roof"): what being away from the sky does.
 -- 1. Eyes that adjust: walking out of a dark place into the day, everything is too bright for a moment.
--- 2. Losing track of time: after a few minutes without the sky, the clock and the day/night button fade away until you
---    see it again. Inns and cities (where you rest) don't do either: there are windows, and people to ask.
+-- 2. Losing track of time: after a few minutes without the sky, the clock fades away until you see it again, and the
+--    calendar button says why. Inns and cities (where you rest) don't do either: there are windows, and people to ask.
 
 local GLARE_AFTER = 60;             -- s under a roof before the day dazzles you
 local GLARE_TIME = 2.5;             -- s your eyes take
@@ -42,11 +42,22 @@ end);
 local clockAlpha = 1;
 local function SetClock(alpha)
     clockAlpha = alpha;
-    for _, frame in ipairs({ GameTimeFrame, TimeManagerClockButton }) do
-        frame:SetAlpha(alpha);
-        frame:EnableMouse(alpha > 0.5);     -- its tooltip tells the time too
-    end
+    TimeManagerClockButton:SetAlpha(alpha);
+    TimeManagerClockButton:EnableMouse(alpha > 0.5);    -- its tooltip tells the time too
 end
+
+-- the calendar button stays. The client rebuilds its tooltip every frame, so ours is written over it just after
+GameTimeFrame:HookScript("OnUpdate", function(self)
+    if clockAlpha > 0.5 or not GameTooltip:IsOwned(self) then
+        return;
+    end
+    GameTooltip:ClearLines();
+    GameTooltip:AddLine("You've lost track of time.", 1, 1, 1);
+    GameTooltip:AddLine(" ");
+    GameTooltip:AddLine(GameTimeCalendarInvitesTexture:IsShown() and GAMETIME_TOOLTIP_CALENDAR_INVITES
+        or GAMETIME_TOOLTIP_TOGGLE_CALENDAR);
+    GameTooltip:Show();
+end);
 
 local inside = 0;                           -- s under a roof
 local since = 0;

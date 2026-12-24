@@ -5,11 +5,11 @@
 # ================================================================================
 
 ## Wagons
-- Covered wagons are coming to the roads. Each has two horses, a driver, and room for five riders. The wagon is still being tested, so you can't find one in the world yet.
-- The first road will run from Goldshire to Lakeshire. The trip takes about 3.5 minutes.
-- The wagon travels twice as fast as you run, and slows down uphill and in bends. You don't have to steer.
-- You can hop off at any time, even while the wagon moves. Nobody can get on until it stops.
-- Creatures can attack you on the wagon, but they notice you only from half as far.
+- Coming soon: you and up to four friends can ride together in a covered wagon, while a driver takes you along the road.
+- The first wagon will go from Goldshire to Lakeshire. The wagon moves twice as fast as you run, and the trip takes about 3.5 minutes.
+- There is no timetable. The wagon leaves when one of you pays the driver.
+- You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits for them.
+- The road is not completely safe. Creatures can still attack you on the wagon, but they notice you only from half as far.
 
 ## Immersion
 - The world now affects what you can see, hear, and know. Weather, water, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
