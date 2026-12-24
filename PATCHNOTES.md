@@ -67,6 +67,7 @@
 ## Weather
 - **Lightning**
   - Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
+  - Lightning that strikes you now slows you by 50% for 10 seconds (was 70% for 7 seconds).
   - A lightning strike now sounds like a crack close by, and then thunder that rolls away.
 
 ## Campfires
