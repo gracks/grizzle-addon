@@ -23,3 +23,5 @@ curios.lua
 journal.lua
 tradeskill.lua
 quests.lua
+wagon_map.lua
+wagon.lua

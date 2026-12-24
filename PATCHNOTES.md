@@ -5,12 +5,13 @@
 # ================================================================================
 
 ## Wagons
-- You can now hire a covered wagon between Goldshire and Lakeshire. One waits in each town.
-- The wagon costs 1 silver for up to five riders. One player pays the driver, and friends ride free.
-- The wagon moves twice as fast as you run, and the trip takes about 3.5 minutes.
+- You can now hire a covered wagon between Stormwind, Goldshire, Lakeshire, Darkshire, and Sentinel Hill. One waits in each town, and Stormwind's waits outside the gate.
+- Right-click the driver to open his map, then click the town you want to go to.
+- The price depends on the distance. Goldshire to Lakeshire costs 1 silver for up to five riders. One player pays, and only that player's party can ride.
+- The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 3 minutes.
 - There is no timetable. The wagon leaves 5 seconds after the one who paid is on board.
-- You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits up to 2 minutes for them.
-- The road is not completely safe. Creatures can still attack you on the wagon, but they notice you only from half as far.
+- You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits up to 1 minute for them.
+- The road is not completely safe. Creatures can still attack you on the wagon, but they notice you only from half as far, and they soon give up while the wagon moves.
 
 ## Immersion
 - The world now affects what you can see, hear, and know. Weather, water, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
@@ -20,6 +21,9 @@
 - **World Map**
   - While you are Drenched, your world map is too wet to read. If the map is open when you get wet, stains spread over it. It is readable again when you are dry.
   - An oiled cloak keeps the map dry in the rain, but not when you swim.
+- **Water Spells**
+  - Water spells, such as Water Bolt, Aqua Jet, and Geyser, now leave you Drenched for 1 minute when they hit you. An oiled cloak does not stop them.
+  - The murloc tidecallers in Redridge now throw Water Bolts.
 - **Compass**
   - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 5 minutes.
   - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
@@ -42,6 +46,8 @@
   - The bonus XP for your first clear of a dungeon is now available at higher levels, because the bosses are higher. You can earn it up to 5 levels above the last boss.
 
 ## Creatures
+- **Wolves**
+  - The leap attack of wolves now looks more natural. Dire wolves crouch before they leap, and their feet no longer slide when they run.
 - **Roamers**
   - Eight new roamers walk long routes through Duskwood, and eight more through the Wetlands. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
 - **The Wetlands**
@@ -83,6 +89,9 @@
   - Camp stews and chowders now take 2 meat or fish (was 4), and stack to 20.
 
 ## Items
+- **Explosives**
+  - Dynamite, bombs, and grenades now have a required level. For example, Coarse Dynamite needs level 10, Heavy Dynamite 20, Solid Dynamite 30, and Dense Dynamite 45.
+  - The schematics for EZ-Thro Dynamite no longer drop, because everyone can use ordinary dynamite. You keep the recipe if you know it.
 - **Crafting Material**
   - The tooltip of a crafting material now names the professions that use it. Your own professions are blue.
   - If your profession can't use the material yet, the tooltip shows the skill you need, such as "Alchemy (280)".
@@ -103,6 +112,10 @@
 
 ## Finds
 - Half-Buried Bottles now wash up on the shores of Elwynn Forest and Duskwood. Before, you could only fish them up there.
+- **Satchels, Packs, and Stashes**
+  - The small finds in the starting valleys, Elwynn Forest, and Dun Morogh now hold a letter, key, or map about 1 time in 3 (was every time, while you had one left to find). The others hold coins and a gray item.
+  - They no longer give you letters, keys, or maps for quests that are gray to you.
+  - Most Dropped Satchels in Elwynn Forest now lie away from the road, in twice as many places.
 
 ## Interface
 - **Tracking on the Compass**
@@ -111,6 +124,8 @@
 - **Quest Tracking**
   - New quests no longer appear in the quest tracker when you accept them. Making progress on a quest still tracks it for 5 minutes, and you can Shift-click a quest in your quest log to track it yourself.
   - To track every new quest again, turn on Automatic Quest Tracking in the Interface options, under Objectives.
+- **Talking to People**
+  - Fixed a bug where the conversation window stayed open after someone handed you an item, such as Keryn Sylvius's letter, as if you could take it again.
 
 # ================================================================================
 # v1.7 (12/22/2026)
@@ -136,8 +151,9 @@
   - Fixed a bug where the Sewer Beast (Stormwind) and Rabid Dire Wolves (Duskwood) didn't drop their meat.
 
 ## Warbands
-- **New in Westfall**
-  - Small bands of enemy fighters, level 10-20, now roam Westfall and hunt players. They move from camp to camp in groups of 1 to 4.
+- **New in Westfall, Redridge, and Duskwood**
+  - Small bands of enemy fighters now roam these zones and hunt players. They are level 10-20 in Westfall, 15-25 in Redridge, and 20-30 in Duskwood.
+  - They move from camp to camp in groups of 1 to 4.
   - The Defias Brotherhood want revenge and your money. They follow you in plain sight, call out to you, and then attack.
   - The Long Hunt are orc, troll, and tauren trophy hunters. They track you from far away, attack openly, and seldom run.
 - **Fighting Them**
@@ -151,7 +167,7 @@
   - If a Defias band kills you, one of them steals 30% of your money, and journal pages worth 5% of a level. Kill the thief to get both back.
   - You can also kill a thief who robbed another player. You keep the money, and the pages give you up to half their XP.
 - **Finding Their Camp**
-  - Smoke rises over each camp, and you can see it from 400 yards. The town criers in Goldshire and at Sentinel Hill also know where the camps are.
+  - Smoke rises over each camp, and you can see it from 400 yards. Nearby town criers also know where the camps are.
   - A band that kills you stays at its camp for at least 15 minutes, or about an hour if it robbed you. Follow the blood trail from where you died.
   - A thief whispers to you a few minutes after a robbery, and may give away where the camp is.
 
