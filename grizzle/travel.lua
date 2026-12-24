@@ -333,7 +333,7 @@ local TRACK_GLIDE = 0.2;                        -- s, time constant of the glide
 local TRACK_FADE = 0.4;                         -- s for a mark to come or go
 local TRACK_ALPHA = { 0.45, 0.95 };             -- farthest, nearest
 local ARROW_SIZE = { 5, 7.5 };
-local GLINT_SIZE = { 5, 7.5 };                  -- never bigger than an arrowhead at the same distance
+local GLINT_SIZE = { 6, 9 };                  -- a little larger: so thin a shape looks smaller than it is
 local TRACK_ARROWS = {                          -- by creature type
     c1 = { 1, 0.91, 0.69 },         -- beast
     c2 = { 1, 0.45, 0.35 },         -- dragonkin
@@ -415,12 +415,14 @@ end);
 
 -- Lost Bearings (doc/grizzle/weather.md): for a while after lightning strikes you, a jagged line of static runs where
 -- the letters and markers were. It starts frantic and slows down to a dim, drifting wave. An enemy's lightning spell
--- that hits you gives a moment of the frantic line, without the debuff.
+-- that hits you gives the same for a few seconds, without the debuff.
 local LOST_BEARINGS = 90067;
 local LOST_IN, LOST_OUT = 0.4, 1.4;             -- s for the letters to go, and to come back
 local STRIKE_TIME, CRACKLE_TIME = 2.5, 3;       -- s the line stays frantic after a strike, and after an enemy's spell
-local CALM_TIME = 6;                            -- s it then takes to slow down
-local FAST, SLOW = 1 / 11, 1.4;                 -- s a bend takes to reach its next height, frantic and calm
+local CALM_TIME, CRACKLE_CALM = 6, 3;           -- s it then takes to slow down
+local CRACKLE_LASTS = 10;                       -- s the static stays after an enemy's spell, both of these included
+local CRACKLE_AGAIN = 1;                        -- s it's frantic when another spell hits while it's still there
+local FAST, SLOW = 1 / 11, 1.08;                -- s a bend takes to reach its next height, frantic and calm
 local SPREAD = 1.2;                             -- how unevenly the calm bends are paced: 0 = all alike
 local CALM_ALPHA = 0.55;
 local BENDS, SWING, TAPER = 37, 6, 30;          -- bends in the line, px they reach up or down, px the ends take to swell
@@ -470,7 +472,8 @@ end
 
 local isLost, lostExpires = false, 0;
 local lost = 0;                                 -- 0 = compass as usual, 1 = only static
-local franticUntil = 0;
+local franticUntil, staticUntil = 0, 0;
+local calmTime = CALM_TIME;
 local flickerAge, flicker = 1, 1;
 
 local function MoveBends(elapsed, calm)
@@ -495,7 +498,7 @@ local lostFrame = CreateFrame("Frame");
 lostFrame:Hide();
 lostFrame:SetScript("OnUpdate", function(self, elapsed)
     local now = GetTime();
-    local on = isLost or now < franticUntil;
+    local on = isLost or now < staticUntil;
     if on then
         lost = math.min(1, lost + elapsed / LOST_IN);
     else
@@ -508,7 +511,7 @@ lostFrame:SetScript("OnUpdate", function(self, elapsed)
         return;
     end
 
-    local calm = math.max(0, math.min(1, (now - franticUntil) / CALM_TIME));
+    local calm = math.max(0, math.min(1, (now - franticUntil) / calmTime));
     MoveBends(elapsed, calm);
     flickerAge = flickerAge + elapsed;
     if flickerAge >= FAST then
@@ -537,6 +540,7 @@ lostEvents:SetScript("OnEvent", function(self, event, unit)
             -- a new strike, or another one on top; not one you log in or cross a loading screen with
             if event == "UNIT_AURA" and (not wasLost or expires > lostExpires + 1) then
                 franticUntil = math.max(franticUntil, GetTime() + STRIKE_TIME);
+                calmTime = CALM_TIME;
             elseif event == "PLAYER_ENTERING_WORLD" then
                 franticUntil = GetTime() - CALM_TIME;
             end
@@ -559,7 +563,11 @@ crackleEvents:SetScript("OnEvent", function(self, _, _, event, _, _, sourceFlags
         return;
     end
     if spellName:find("Lightning", 1, true) and not spellName:find("Shield", 1, true) then
-        franticUntil = math.max(franticUntil, GetTime() + CRACKLE_TIME);
+        local now = GetTime();
+        local again = isLost or now < staticUntil;
+        franticUntil = math.max(franticUntil, now + (again and CRACKLE_AGAIN or CRACKLE_TIME));
+        staticUntil = now + CRACKLE_LASTS;
+        calmTime = CRACKLE_CALM;
         lostFrame:Show();
     end
 end);

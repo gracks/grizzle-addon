@@ -243,6 +243,7 @@ driver:SetScript("OnUpdate", function(self, elapsed)
         if drawn ~= 0 then
             drawn = 0;
             sheet:Hide();
+            WorldMapFrameAreaFrame:SetAlpha(1);
         end
         return;
     end
@@ -258,6 +259,8 @@ driver:SetScript("OnUpdate", function(self, elapsed)
     if sheet:GetFrameLevel() ~= WORLDMAP_POI_FRAMELEVEL + 50 then
         sheet:SetFrameLevel(WORLDMAP_POI_FRAMELEVEL + 50);
     end
+    -- the name of the place you point at hangs partly over the dry border
+    WorldMapFrameAreaFrame:SetAlpha(math.max(0, 1 - 2 * soaked));
     -- nothing under it answers the mouse once half the map is gone
     local block = soaked > 0.5;
     if block ~= self.blocks then

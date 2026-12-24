@@ -4,6 +4,22 @@
 # v1.8 (in progress)
 # ================================================================================
 
+## Immersion
+- The world now affects what you can see, hear, and know. Weather, water, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
+- **Sight**
+  - In rain, snow, and sandstorms, you can no longer select creatures that the weather hides, or see their names. You always see creatures that are fighting you or your group.
+  - When you step out of a dark place into daylight, everything is too bright for a moment.
+- **World Map**
+  - While you are Drenched, your world map is too wet to read. If the map is open when you get wet, stains spread over it. It is readable again when you are dry.
+  - An oiled cloak keeps the map dry in the rain, but not when you swim.
+- **Compass**
+  - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 15 minutes.
+  - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
+- **Hearing**
+  - After lightning hits you, all sound is quiet for a few seconds, and you hear your own heartbeat. Then the sound returns.
+- **Sense of Time**
+  - After 5 minutes without seeing the sky, you lose track of time. The clock fades until you go outside. It stays visible in inns and cities.
+
 ## Dungeons and Raids
 - **Classic Levels**
   - Creatures in eleven more dungeons have the levels they had in Classic again.
@@ -44,17 +60,6 @@
 ## Weather
 - **Lightning**
   - Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
-  - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 15 minutes.
-  - Your ears now ring after lightning hits you. All sound is quiet for a few seconds and then returns.
-  - Your compass now also crackles for 3 seconds when an enemy's lightning spell hits you.
-- **Names in Bad Weather**
-  - In rain, snow, and sandstorms, you can no longer select creatures that the weather hides, or see their names. You always see creatures that are fighting you or your group.
-- **Wet Map**
-  - While you are Drenched, your world map is too wet to read. If the map is open when you get wet, stains spread over it. It is readable again when you are dry.
-  - An oiled cloak keeps the map dry in the rain, but not when you swim.
-- **Leaving the Dark**
-  - When you step out of a dark place into daylight, everything is too bright for a moment.
-  - After 5 minutes without seeing the sky, you lose track of time. The clock fades until you go outside. It stays visible in inns and cities.
 
 ## Campfires
 - **Campfire Kits**

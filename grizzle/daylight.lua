@@ -80,3 +80,9 @@ watcher:SetScript("OnUpdate", function(self, elapsed)
         SetClock(math.min(target, clockAlpha + step / CLOCK_IN));
     end
 end);
+
+-- For testing: as if you had been under your roof for five minutes. Under one the clock fades; under the open sky, the
+-- day dazzles you. /run GrizzleSkipIndoors()
+function GrizzleSkipIndoors()
+    inside = LOST_AFTER;
+end
