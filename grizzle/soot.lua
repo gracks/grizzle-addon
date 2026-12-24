@@ -1,4 +1,5 @@
--- The sooty map (doc/grizzle/weather.md "The sooty map"): an enemy's fire that hits you hard covers your world map in soot.
+-- The sooty map (doc/grizzle/weather.md "The sooty map"): an enemy's fire that hits you hard, or a campfire you step
+-- on, covers your world map in soot.
 -- It stays until you wipe it off with the mouse, or get Drenched. Smoke drifts over it at first. The textures come from
 -- apps/grizzle/gen_soot.py. Like the wet map, it's only for show: the server knows nothing of it.
 
@@ -299,13 +300,32 @@ driver:SetScript("OnUpdate", function(self, elapsed)
     WorldMapFrameAreaFrame:SetAlpha(0);         -- the name of the place you point at
 end);
 
--- a hard hit by an enemy's fire: a spell, shot or blow. Burns that tick, campfires and lava don't count.
+-- For testing, without a fire: /run GrizzleTestSoot()
+GrizzleTestSoot = Blacken;
+
+-- a hard hit by an enemy's fire: a spell, shot or blow. Burns that tick and lava don't count.
 local HITS = { SPELL_DAMAGE = 12, RANGE_DAMAGE = 12, SWING_DAMAGE = 9 };    -- where the amount is; the school is 2 after it
+
+-- A campfire's burn counts however small. It burns you again and again while you stand in it: only the first one makes soot,
+-- so you can wipe the map clean there.
+local STEPPED_OUT = 10;                         -- s without a burn before a campfire counts again
+local burnedAt = -STEPPED_OUT;
+
+local function Burned()
+    if GetTime() - burnedAt >= STEPPED_OUT then
+        Blacken();
+    end
+    burnedAt = GetTime();
+end
 
 local events = CreateFrame("Frame");
 events:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
 events:SetScript("OnEvent", function(self, _, ...)
     local _, event, source, _, sourceFlags, target = ...;
+    if event == "ENVIRONMENTAL_DAMAGE" and target == UnitGUID("player") and select(9, ...) == "FIRE" then
+        Burned();
+        return;
+    end
     local at = HITS[event];
     if not at or target ~= UnitGUID("player") or source == target
         or bit.band(sourceFlags, COMBATLOG_OBJECT_REACTION_FRIENDLY) > 0 then

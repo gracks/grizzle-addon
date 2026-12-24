@@ -24,7 +24,7 @@
   - An oiled cloak keeps the map dry in the rain, but not when you swim.
   - Water spells, such as Water Bolt, Aqua Jet, and Geyser, now leave you Drenched for 1 minute when they hit you. An oiled cloak does not stop them.
   - The murloc tidecallers in Redridge now throw Water Bolts.
-  - When an enemy's fire hits you for 10% or more of your health, soot covers your world map. Hold the left mouse button and wipe it off, or get Drenched to wash it off.
+  - When an enemy's fire hits you for 10% or more of your health, soot covers your world map. Stepping on a campfire does this too. Hold the left mouse button and wipe it off, or get Drenched to wash it off.
 - **Compass**
   - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 5 minutes.
   - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
