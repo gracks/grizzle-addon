@@ -6,8 +6,8 @@
 
 ## Wagons
 - Covered wagons are coming to the roads. Each has two horses, a driver, and room for five riders. The wagon is still being tested, so you can't find one in the world yet.
-- The first road will run from Goldshire to Lakeshire.
-- The wagon travels twice as fast as you run, and slows down on hills. You don't have to steer.
+- The first road will run from Goldshire to Lakeshire. The trip takes about 3.5 minutes.
+- The wagon travels twice as fast as you run, and slows down uphill and in bends. You don't have to steer.
 - You can hop off at any time, even while the wagon moves. Nobody can get on until it stops.
 - Creatures can attack you on the wagon, but they notice you only from half as far.
 
@@ -67,6 +67,8 @@
 ## Weather
 - **Lightning**
   - Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
+  - Lightning now strikes 30% less often.
+  - Players within 8 yards of each other now share the chance of a lightning strike, so a storm is no more dangerous with friends than alone.
   - Lightning that strikes you now slows you by 50% for 5 seconds (was 70% for 7 seconds).
   - A lightning strike now sounds like a crack close by, and then thunder that rolls away.
 
