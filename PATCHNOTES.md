@@ -58,6 +58,9 @@
   - Eight new roamers walk long routes through Duskwood, and eight more through the Wetlands. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
 - **The Wetlands**
   - The open marsh now has a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps.
+- **Darkshore**
+  - The coast and forest now have a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps and ruins.
+  - Bears, moonstalkers, and moonkin now walk much farther from where they start.
 
 ## Dungeons and Raids
 - **Classic Levels**
