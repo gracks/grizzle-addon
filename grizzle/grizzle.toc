@@ -12,6 +12,7 @@ wanted.lua
 weather.lua
 wetmaps.lua
 wetmap.lua
+soot.lua
 daylight.lua
 food.lua
 levels.lua
@@ -23,3 +24,5 @@ curios.lua
 journal.lua
 tradeskill.lua
 quests.lua
+wagon_map.lua
+wagon.lua

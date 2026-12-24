@@ -42,6 +42,10 @@ stays: a thin ring round the target's portrait, a dot on nameplates, and the too
 Creatures 10 or more levels above you (or bosses) keep the skull, on the frame, nameplate and tooltip. Players
 and their pets keep their numbers.
 
+### The wagon driver's map (wagon.lua)
+Hiring a wagon opens a map in place of the driver's gossip list: point at a town to see the way, its price and the time,
+click to hire. It also gives the camera a sensible distance for a character's first ride on a vehicle.
+
 ## Installation
 
 1. Copy the `grizzle` folder (containing `grizzle.toc` and `grizzle.lua`) to your World of Warcraft `Interface/AddOns/` directory.

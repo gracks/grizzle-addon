@@ -5,21 +5,26 @@
 # ================================================================================
 
 ## Wagons
-- You can now hire a covered wagon between Goldshire and Lakeshire. One waits in each town.
-- The wagon costs 1 silver for up to five riders. One player pays the driver, and friends ride free.
-- The wagon moves twice as fast as you run, and the trip takes about 3.5 minutes.
-- There is no timetable. The wagon leaves 5 seconds after the one who paid is on board.
-- You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits up to 2 minutes for them.
-- The road is not completely safe. Creatures can still attack you on the wagon, but they notice you only from half as far.
+- You can now hire a covered wagon between Stormwind, Goldshire, Lakeshire, Darkshire, and Sentinel Hill. One waits in each town, and Stormwind's waits outside the gate.
+- Right-click the driver to open a map, then click the town you want to go to.
+- The price depends on the distance. Goldshire to Lakeshire costs 1 silver for up to five riders. One player pays, and only that player's party can ride.
+- The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 3 minutes.
+- There is no timetable. The wagon leaves 5 seconds after the one who paid is on board. To wait for friends, the one who paid can get off again, for up to a minute.
+- You can eat, drink, use bandages, and practice your professions on the wagon. You can't cast other spells or use your Hearthstone.
+- You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits up to 1 minute for them.
+- The road is not completely safe. Creatures can still attack you on the wagon, but they notice you only from half as far, and they soon give up while the wagon moves.
 
 ## Immersion
-- The world now affects what you can see, hear, and know. Weather, water, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
+- The world now affects what you can see, hear, and know. Weather, water, fire, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
 - **Sight**
   - In rain, snow, and sandstorms, you can no longer select creatures that the weather hides, or see their names. You always see creatures that are fighting you or your group.
   - When you step out of a dark place into daylight, everything is too bright for a moment.
 - **World Map**
   - While you are Drenched, your world map is too wet to read. If the map is open when you get wet, stains spread over it. It is readable again when you are dry.
   - An oiled cloak keeps the map dry in the rain, but not when you swim.
+  - Water spells, such as Water Bolt, Aqua Jet, and Geyser, now leave you Drenched for 1 minute when they hit you. An oiled cloak does not stop them.
+  - The murloc tidecallers in Redridge now throw Water Bolts.
+  - When an enemy's fire hits you for 10% or more of your health, soot covers your world map. Hold the left mouse button and wipe it off, or get Drenched to wash it off.
 - **Compass**
   - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 5 minutes.
   - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
@@ -27,6 +32,31 @@
   - After lightning hits you, all sound is quiet for a few seconds, and you hear your own heartbeat. Then the sound returns.
 - **Sense of Time**
   - After 5 minutes without seeing the sky, you lose track of time. The clock fades until you go outside. It stays visible in inns and cities.
+
+## Warbands
+- Warbands now also hunt players in Redridge and Duskwood. They are level 15-25 in Redridge and 20-30 in Duskwood.
+- Town criers now say more exactly where a warband's camp is, such as "southeast of Stendel's Pond in Westfall".
+- **Defias Bandana**
+  - Defias warbands now leave you alone while you wear the Defias Bandana's disguise. The Long Hunt is not fooled.
+  - If you come near, one of them walks over to look at you. Get out of its sight within 15 seconds, for example behind a building, or it sees through the disguise and they attack. You then can't use the disguise for 3 minutes.
+  - The Defias Bandana now requires level 18 (was 14). It now drops only from Brainwashed Noble and Marisa du'Paige, and from chests in Redridge and Duskwood.
+
+## Creatures
+- **Damage**
+  - Creatures of level 20 and higher now hit harder. The change is about 10% at level 20, 45% at level 30, 65% from level 40 to 60, and 40% above level 60. Elites and dungeon creatures are unchanged.
+- **New Rares**
+  - 47 named creatures from level 10 to 30, whose quests are gone, are now rares. Zzarc' Vul, Old Murk-Eye, Bellygrub, and Lieutenant Fangore are among them.
+  - Like other rares, they are tougher, have a signature ability, and always drop one of 3 items picked for them. Most of them now share their spot with a normal creature, and are there about 1 time in 4.
+- **Splinter Fist Ogres**
+  - The Splinter Fist ogres in Duskwood now have 15% more health.
+  - Many of them have a new attack: a Stomp, a Fire Nova, or a Heavy Swing that you can step away from.
+- **Wolves**
+  - The leap attack of wolves now looks more natural. Dire wolves crouch before they leap, and their feet no longer slide when they run.
+  - Wolves and lynxes also circle you more slowly, leap from farther away, and no longer land on top of you.
+- **Roamers**
+  - Eight new roamers walk long routes through Duskwood, and eight more through the Wetlands. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
+- **The Wetlands**
+  - The open marsh now has a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps.
 
 ## Dungeons and Raids
 - **Classic Levels**
@@ -40,12 +70,6 @@
   - Some ordinary elites in Maraudon, Sunken Temple, and four other dungeons hit 25 to 65% harder. A few hit softer, such as Aku'mai Snapjaws in Blackfathom Deeps.
 - **First Clear Bonus**
   - The bonus XP for your first clear of a dungeon is now available at higher levels, because the bosses are higher. You can earn it up to 5 levels above the last boss.
-
-## Creatures
-- **Roamers**
-  - Eight new roamers walk long routes through Duskwood, and eight more through the Wetlands. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
-- **The Wetlands**
-  - The open marsh now has a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps.
 
 ## Classes
 - **Mage**
@@ -73,7 +97,12 @@
   - Lightning that strikes you now slows you by 50% for 5 seconds (was 70% for 7 seconds).
   - A lightning strike now sounds like a crack close by, and then thunder that rolls away.
 
-## Campfires
+## Food and Campfires
+- **Meals**
+  - Meals and stews now give 30 to 40% less Stamina, except the ones for the lowest levels. For example, Big Bear Steak now gives 10 Stamina (was 17), and Redridge Goulash gives 15 (was 25).
+  - Meat dishes now give about 10% more attack power, and fish dishes about 10% more spell power.
+- **Dressing Stations**
+  - Dressing stations now give 5 to 25 Stamina (was 10 to 40).
 - **Campfire Kits**
   - Lean-tos, anvils, cauldrons, bedrolls, and dressing stations are now used up when you place them. They cost much less to make, and stack to 20.
   - After you place any campfire kit, you can't place another for 2 hours (was 5 minutes for each kit).
@@ -83,6 +112,15 @@
   - Camp stews and chowders now take 2 meat or fish (was 4), and stack to 20.
 
 ## Items
+- **Anti-Venom**
+  - Anti-Venom now cures poisons from creatures up to level 25, Strong Anti-Venom up to level 45, and Powerful Anti-Venom up to level 60. If a vial can't cure the poison, you keep the vial.
+  - First Aid trainers now teach Anti-Venom at skill 20 (was 80), and Strong Anti-Venom at skill 130. The manual for Strong Anti-Venom no longer drops.
+- **Venomward Potion**
+  - New potion: poisons last half as long on you for 1 hour. Alchemy trainers teach it at skill 35.
+  - Alchemists can learn at skill 110 to make three Venomward Potions at a time from a Large Venom Sac.
+- **Explosives**
+  - Dynamite, bombs, and grenades now have a required level. For example, Coarse Dynamite needs level 10, Heavy Dynamite 20, Solid Dynamite 30, and Dense Dynamite 45.
+  - The schematics for EZ-Thro Dynamite no longer drop, because everyone can use ordinary dynamite. You keep the recipe if you know it.
 - **Crafting Material**
   - The tooltip of a crafting material now names the professions that use it. Your own professions are blue.
   - If your profession can't use the material yet, the tooltip shows the skill you need, such as "Alchemy (280)".
@@ -103,6 +141,10 @@
 
 ## Finds
 - Half-Buried Bottles now wash up on the shores of Elwynn Forest and Duskwood. Before, you could only fish them up there.
+- **Satchels, Packs, and Stashes**
+  - The small finds in the starting valleys, Elwynn Forest, and Dun Morogh now hold a letter, key, or map about 1 time in 3 (was every time, while you had one left to find). The others hold coins and a gray item.
+  - They no longer give you letters, keys, or maps for quests that are gray to you.
+  - Most Dropped Satchels in Elwynn Forest now lie away from the road, in twice as many places.
 
 ## Interface
 - **Tracking on the Compass**
@@ -111,6 +153,8 @@
 - **Quest Tracking**
   - New quests no longer appear in the quest tracker when you accept them. Making progress on a quest still tracks it for 5 minutes, and you can Shift-click a quest in your quest log to track it yourself.
   - To track every new quest again, turn on Automatic Quest Tracking in the Interface options, under Objectives.
+- **Talking to People**
+  - Fixed a bug where the conversation window stayed open after someone handed you an item, such as Keryn Sylvius's letter, as if you could take it again.
 
 # ================================================================================
 # v1.7 (12/22/2026)
