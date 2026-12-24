@@ -60,6 +60,7 @@
 ## Weather
 - **Lightning**
   - Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
+  - A lightning strike now sounds like a crack close by, and then thunder that rolls away.
 
 ## Campfires
 - **Campfire Kits**
