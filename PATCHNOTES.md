@@ -5,10 +5,11 @@
 # ================================================================================
 
 ## Wagons
-- Coming soon: you and up to four friends can ride together in a covered wagon, while a driver takes you along the road.
-- The first wagon will go from Goldshire to Lakeshire. The wagon moves twice as fast as you run, and the trip takes about 3.5 minutes.
-- There is no timetable. The wagon leaves when one of you pays the driver.
-- You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits for them.
+- You can now hire a covered wagon between Goldshire and Lakeshire. One waits in each town.
+- The wagon costs 1 silver for up to five riders. One player pays the driver, and friends ride free.
+- The wagon moves twice as fast as you run, and the trip takes about 3.5 minutes.
+- There is no timetable. The wagon leaves 5 seconds after the one who paid is on board.
+- You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits up to 2 minutes for them.
 - The road is not completely safe. Creatures can still attack you on the wagon, but they notice you only from half as far.
 
 ## Immersion
