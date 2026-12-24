@@ -122,6 +122,10 @@ compass:SetSize(COMPASS_WIDTH, 18);
 compass:SetPoint("TOP", UIParent, "TOP", 0, -6);
 compass:SetAlpha(0.8);
 
+-- everything that tells direction sits on the dial, which Lost Bearings (below) fades out as one
+local dial = CreateFrame("Frame", nil, compass);
+dial:SetAllPoints(compass);
+
 local line = compass:CreateTexture(nil, "BACKGROUND");
 line:SetTexture(0, 0, 0, 0.35);
 line:SetPoint("LEFT");
@@ -137,7 +141,7 @@ local labels = {};
 for bearing, text in pairs(POINTS) do
     -- N/E/S/W yellow at 13, the diagonals white at 9 (the stock font objects are too close in size to tell apart)
     local cardinal = bearing % 90 == 0;
-    local label = compass:CreateFontString(nil, "OVERLAY", "GameFontNormal");
+    local label = dial:CreateFontString(nil, "OVERLAY", "GameFontNormal");
     local font, _, flags = label:GetFont();
     label:SetFont(font, cardinal and 13 or 9, flags);
     label:SetText(text);
@@ -158,7 +162,7 @@ local BIND_GLIDE = 0.15;                        -- s, time constant of the glide
 local bind;                                     -- { bearing (shown), target, step, state }, or nil
 local heading = 0;
 
-local marker = compass:CreateTexture(nil, "ARTWORK");
+local marker = dial:CreateTexture(nil, "ARTWORK");
 marker:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_marker");
 marker:SetVertexColor(0.2, 0.85, 1);
 marker:SetSize(BIND_SIZE, BIND_SIZE);
@@ -255,7 +259,7 @@ local PARTY_SIZE = 7;
 local PARTY_ALPHA = 0.9;
 local partyMarks = {};
 for i = 1, 4 do
-    local m = compass:CreateTexture(nil, "OVERLAY");
+    local m = dial:CreateTexture(nil, "OVERLAY");
     m:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_marker");
     m:SetBlendMode("ADD");
     m:SetSize(PARTY_SIZE, PARTY_SIZE);
@@ -318,4 +322,88 @@ partyFrame:SetScript("OnUpdate", function(self, elapsed)
         return;
     end
     PlaceParty();
+end);
+
+-- Lost Bearings (doc/grizzle/weather.md): for a while after lightning strikes you, static crackles where the letters
+-- and markers were. Textures: apps/grizzle/gen_compass_static.py, eight lines in one file, a row each.
+-- An enemy's lightning spell that hits you does the same for a moment, without the debuff.
+local LOST_BEARINGS = 90067;
+local STATIC_ROWS = 8;
+local STATIC_RATE = 1 / 11;                     -- s each line stays
+local LOST_IN, LOST_OUT = 0.4, 1.4;             -- s for the letters to go, and to come back
+local CRACKLE_TIME = 3;                         -- s of static after an enemy's lightning spell
+
+local static = compass:CreateTexture(nil, "OVERLAY");
+static:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_static");
+static:SetSize(COMPASS_WIDTH, COMPASS_WIDTH / 8);
+static:SetPoint("CENTER", compass, "CENTER", 0, 0);
+static:Hide();
+
+local isLost, lost, staticAge, staticAlpha = false, 0, STATIC_RATE, 1;      -- lost: 0 = compass as usual, 1 = only static
+local crackleUntil = 0;
+
+local lostFrame = CreateFrame("Frame");
+lostFrame:Hide();
+lostFrame:SetScript("OnUpdate", function(self, elapsed)
+    local on = isLost or GetTime() < crackleUntil;
+    if on then
+        lost = math.min(1, lost + elapsed / LOST_IN);
+    else
+        lost = math.max(0, lost - elapsed / LOST_OUT);
+    end
+    dial:SetAlpha(1 - lost);
+    if lost == 0 and not on then
+        static:Hide();
+        self:Hide();
+        return;
+    end
+
+    staticAge = staticAge + elapsed;
+    if staticAge >= STATIC_RATE then
+        staticAge = 0;
+        staticAlpha = 0.55 + 0.45 * math.random();
+        local top = (math.random(STATIC_ROWS) - 1) / STATIC_ROWS;
+        local left = math.random(2) - 1;        -- 1: mirrored
+        static:SetTexCoord(left, 1 - left, top, top + 1 / STATIC_ROWS);
+    end
+    static:SetAlpha(lost * staticAlpha);
+    static:Show();
+end);
+
+local lostEvents = CreateFrame("Frame");
+lostEvents:RegisterEvent("UNIT_AURA");
+lostEvents:RegisterEvent("PLAYER_ENTERING_WORLD");
+lostEvents:SetScript("OnEvent", function(self, event, unit)
+    if event == "UNIT_AURA" and unit ~= "player" then
+        return;
+    end
+    isLost = false;
+    for i = 1, 40 do
+        local name, _, _, _, _, _, _, _, _, _, spellId = UnitDebuff("player", i);
+        if not name then
+            break;
+        end
+        if spellId == LOST_BEARINGS then
+            isLost = true;
+            break;
+        end
+    end
+    if isLost then
+        lostFrame:Show();
+    end
+end);
+
+-- Enemy lightning: direct hits of spells named for it (Lightning Bolt, Chain Lightning, Forked Lightning...). Not
+-- Lightning Shield, which answers each of your own blows and would keep the static up all fight.
+local crackleEvents = CreateFrame("Frame");
+crackleEvents:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
+crackleEvents:SetScript("OnEvent", function(self, _, _, event, _, _, sourceFlags, destGUID, _, _, _, spellName)
+    if event ~= "SPELL_DAMAGE" or destGUID ~= UnitGUID("player")
+        or bit.band(sourceFlags, COMBATLOG_OBJECT_REACTION_FRIENDLY) ~= 0 then
+        return;
+    end
+    if spellName:find("Lightning", 1, true) and not spellName:find("Shield", 1, true) then
+        crackleUntil = GetTime() + CRACKLE_TIME;
+        lostFrame:Show();
+    end
 end);

@@ -30,6 +30,25 @@
   - Eye of Kilrogg is now learned at level 12 (was 22).
   - Eye of Kilrogg now lasts 5 minutes (was 45 seconds). It ends when you enter combat.
 
+## Travel
+- **Hired Horses**
+  - Hired horses now cost less. The basic horse costs 25% less, the level 20 horse 44% less, and the level 40 horse 50% less.
+
+## Weather
+- **Lightning**
+  - Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
+  - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 15 minutes.
+  - Your compass now also crackles for 3 seconds when an enemy's lightning spell hits you.
+
+## Campfires
+- **Campfire Kits**
+  - Lean-tos, anvils, cauldrons, bedrolls, and dressing stations are now used up when you place them. They cost much less to make, and stack to 20.
+  - After you place any campfire kit, you can't place another for 2 hours (was 5 minutes for each kit).
+  - Each campfire kit you already own is now a stack of 5.
+- **Stews and Chowders**
+  - Camp stews and chowders are now in the Cooking window instead of your spellbook. You cook one, carry it with you, and use it at a campfire that a player built.
+  - Camp stews and chowders now take 2 meat or fish (was 4), and stack to 20.
+
 ## Items
 - **Crafting Material**
   - The tooltip of a crafting material now names the professions that use it. Your own professions are blue.
