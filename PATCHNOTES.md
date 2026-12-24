@@ -118,15 +118,18 @@
   - Meal tooltips are shorter, and show what Well Fed gives you on a separate line.
 - **Cooking Window**
   - The Cooking window now lists recipes in four sections: Provisions, Meals, Camp Stews, and Other.
-  - Meals and stews now give 30 to 40% less Stamina, except the ones for the lowest levels. For example, Big Bear Steak now gives 10 Stamina (was 17), and Redridge Goulash gives 15 (was 25).
+  - Meals now give 30 to 40% less Stamina, except the ones for the lowest levels. For example, Big Bear Steak now gives 10 Stamina (was 17), and Redridge Goulash gives 15 (was 25).
   - Meat dishes now give about 10% more attack power, and fish dishes about 10% more spell power.
 - **Dressing Stations**
-  - Dressing stations now give 5 to 25 Stamina (was 10 to 40).
+  - For 2 hours after you sit by a dressing station, potions and bandages restore 40% more. A better station works with higher-level potions and bandages. For example, a Wool Dressing Station works with potions up to level 29 and bandages up to Heavy Wool.
+  - Dressing stations no longer give Stamina. They still cure diseases.
 - **Campfire Kits**
   - Lean-tos, anvils, cauldrons, bedrolls, and dressing stations are now used up when you place them. They cost much less to make, and stack to 20.
   - After you place any campfire kit, you can't place another for 2 hours (was 5 minutes for each kit).
   - Each campfire kit you already own is now a stack of 5.
 - **Stews and Chowders**
+  - Camp stews and chowders now give 3 to 20 Spirit instead of Stamina, and your health regeneration continues in combat at the normal standing rate.
+  - The buff from a camp stew or chowder no longer replaces Well Fed. You can have both.
   - Camp stews and chowders are now in the Cooking window instead of your spellbook. You cook one, carry it with you, and use it at a campfire that a player built.
   - Camp stews and chowders now take 2 meat or fish (was 4), and stack to 20.
 
@@ -285,7 +288,7 @@
 - **Inns**
   - Sitting in an inn for 30 seconds now gives you Warmth, the same buff a campfire gives.
 - **Bedrolls**
-  - Bedrolls now give 2-5% attack and casting speed and 5-20 Spirit. They no longer give bonus XP.
+  - Bedrolls now give 3-8% attack speed and 5-10% casting speed. They no longer give Spirit or bonus XP.
 
 ## Creatures
 - **Noticing You**
