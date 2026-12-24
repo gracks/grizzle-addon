@@ -19,6 +19,7 @@ levels.lua
 launcher.lua
 realm.lua
 knacks.lua
+shrink.lua
 reagents.lua
 curios.lua
 journal.lua

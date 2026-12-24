@@ -8,7 +8,7 @@
 - You can now hire a covered wagon between Stormwind, Goldshire, Lakeshire, Darkshire, and Sentinel Hill. One waits in each town, and Stormwind's waits outside the gate.
 - Right-click the driver to open a map, then click the town you want to go to.
 - The price depends on the distance. Goldshire to Lakeshire costs 1 silver for up to five riders. One player pays, and only that player's party can ride.
-- The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 3 minutes.
+- The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 40 minutes of in-game time, a little over 3 real minutes.
 - There is no timetable. The wagon leaves 5 seconds after the one who paid is on board. To wait for friends, the one who paid can get off again, for up to a minute.
 - You can eat, drink, use bandages, and practice your professions on the wagon. You can't cast other spells or use your Hearthstone.
 - You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits up to 1 minute for them.
@@ -73,7 +73,7 @@
 
 ## Classes
 - **Mage**
-  - New spell at level 12: Shrink. It makes you or a party member half as big for 10 minutes. It changes only how you look.
+  - New spell at level 12: Shrink. It makes you or a party member half as big for 30 minutes. It changes only how you look.
 - **Priest**
   - Levitate now lasts 10 minutes (was 2).
   - Levitate no longer ends when you take damage. It ends when you attack.

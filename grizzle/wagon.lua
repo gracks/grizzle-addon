@@ -1,5 +1,5 @@
 -- The wagon driver's map (doc/grizzle/wagon.md): takes the place of his gossip window. Point at a town to see the way,
--- click it to hire the wagon. The towns, prices and times are his gossip options, "Lakeshire (1 silver, about 3 minutes)",
+-- click it to hire the wagon. The towns, prices and times are his gossip options, "Lakeshire (1 silver, about 40 minutes)",
 -- so without this file the same choice is a plain list. The map is from gen_wagon_map.py (wagon_map.lua).
 
 local MAP = GrizzleWagonMap;
@@ -7,6 +7,7 @@ local WIDTH = 820;
 local SCALE = WIDTH / MAP.width;
 local HEIGHT = MAP.height * SCALE;
 local DOT = "Interface\\AddOns\\grizzle\\textures\\level_dot";
+local PEN = "Interface\\AddOns\\grizzle\\textures\\wagon_ink";      -- a soft round spot: a row of them is a smooth line
 local INK = { 0.16, 0.07, 0.02 };
 local HERE, TOWN, CHOSEN = { 0.15, 0.4, 0.12 }, { 0.62, 0.36, 0.05 }, { 0.75, 0.08, 0.04 };
 
@@ -44,28 +45,47 @@ info:SetPoint("TOP", page, "BOTTOM", 0, -10);
 local here;             -- the town he stands in
 local options = {};     -- by town: the gossip option's number and its price and time
 local marks = {};
-local dots = {};
+local spots = {};       -- of the chosen way
 
 local function Color(texture, color)
     texture:SetVertexColor(color[1], color[2], color[3]);
 end
 
+local function Spot(layer, size, color)
+    local spot = page:CreateTexture(nil, layer);
+    spot:SetTexture(PEN);
+    spot:SetSize(size, size);
+    Color(spot, color);
+    return spot;
+end
+
+-- Calls place(x, y) for spots about 2 apart from one point on the map to another, without the last
+local function Along(x0, y0, x1, y1, place)
+    local steps = math.max(1, math.ceil(math.sqrt((x1 - x0) ^ 2 + (y1 - y0) ^ 2) * SCALE / 2));
+    for i = 0, steps - 1 do
+        place((x0 + (x1 - x0) * i / steps) * SCALE, -(y0 + (y1 - y0) * i / steps) * SCALE);
+    end
+end
+
+for i = 1, #MAP.dashes, 4 do
+    Along(MAP.dashes[i], MAP.dashes[i + 1], MAP.dashes[i + 2], MAP.dashes[i + 3], function(x, y)
+        Spot("BORDER", 4, INK):SetPoint("CENTER", page, "TOPLEFT", x, y);
+    end);
+end
+
 local function ShowWay(town)
     local way = town and here and (MAP.ways[here .. "/" .. town] or MAP.ways[town .. "/" .. here]);
-    local count = way and #way / 2 or 0;
-    for i = 1, count do
-        local dot = dots[i];
-        if not dot then
-            dot = page:CreateTexture(nil, "ARTWORK");
-            dot:SetTexture(CHOSEN[1], CHOSEN[2], CHOSEN[3]);
-            dot:SetSize(5, 5);
-            dots[i] = dot;
-        end
-        dot:SetPoint("CENTER", page, "TOPLEFT", way[i * 2 - 1] * SCALE, -way[i * 2] * SCALE);
-        dot:Show();
+    local count = 0;
+    for i = 1, way and #way - 3 or 0, 2 do
+        Along(way[i], way[i + 1], way[i + 2], way[i + 3], function(x, y)
+            count = count + 1;
+            spots[count] = spots[count] or Spot("ARTWORK", 7, CHOSEN);
+            spots[count]:SetPoint("CENTER", page, "TOPLEFT", x, y);
+            spots[count]:Show();
+        end);
     end
-    for i = count + 1, #dots do
-        dots[i]:Hide();
+    for i = count + 1, #spots do
+        spots[i]:Hide();
     end
     for name, mark in pairs(marks) do
         Color(mark.dot, name == here and HERE or name == town and CHOSEN or TOWN);
