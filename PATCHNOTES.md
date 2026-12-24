@@ -4,6 +4,13 @@
 # v1.8 (in progress)
 # ================================================================================
 
+## Wagons
+- Covered wagons are coming to the roads. Each has two horses, a driver, and room for five riders. The wagon is still being tested, so you can't find one in the world yet.
+- The first road will run from Goldshire to Lakeshire.
+- The wagon travels twice as fast as you run, and slows down on hills. You don't have to steer.
+- You can hop off at any time, even while the wagon moves. Nobody can get on until it stops.
+- Creatures can attack you on the wagon, but they notice you only from half as far.
+
 ## Immersion
 - The world now affects what you can see, hear, and know. Weather, water, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
 - **Sight**
