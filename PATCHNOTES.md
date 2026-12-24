@@ -74,13 +74,15 @@
 ## Classes
 - **Mage**
   - New spell at level 12: Shrink. It makes you or a party member half as big for 30 minutes. It changes only how you look.
+  - Slow Fall no longer uses a Light Feather.
 - **Priest**
-  - Levitate now lasts 10 minutes (was 2).
+  - Levitate now lasts 20 minutes (was 2). It takes 2 seconds to cast and no longer uses a Light Feather.
   - Levitate no longer ends when you take damage. It ends when you attack.
   - Levitate now lets you walk off a hill and sink slowly. Melee hits knock you back while you float.
 - **Warlock**
   - Eye of Kilrogg is now learned at level 12 (was 22).
-  - Eye of Kilrogg now lasts 5 minutes (was 45 seconds). It ends when you enter combat.
+  - Eye of Kilrogg now lasts 5 minutes (was 45 seconds) and takes 3 seconds to cast (was 5). It ends when you enter combat.
+  - The Eye of Kilrogg's hum is now quieter and deeper.
 
 ## Travel
 - **Hired Horses**
@@ -99,6 +101,9 @@
 
 ## Food and Campfires
 - **Meals**
+  - Meals that make you Well Fed now take 10 seconds to eat (was 18 to 30), and you become Well Fed when you finish.
+  - Meals still heal you as fast as before while you eat. They restore less health and mana in total, because they take less time to eat.
+  - Meal tooltips are shorter, and show what Well Fed gives you on a separate line.
   - Meals and stews now give 30 to 40% less Stamina, except the ones for the lowest levels. For example, Big Bear Steak now gives 10 Stamina (was 17), and Redridge Goulash gives 15 (was 25).
   - Meat dishes now give about 10% more attack power, and fish dishes about 10% more spell power.
 - **Dressing Stations**
