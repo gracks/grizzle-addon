@@ -418,7 +418,8 @@ end);
 -- that hits you gives the same for a few seconds, without the debuff.
 local LOST_BEARINGS = 90067;
 local LOST_IN, LOST_OUT = 0.4, 1.4;             -- s for the letters to go, and to come back
-local STRIKE_TIME, CRACKLE_TIME = 2.5, 3;       -- s the line stays frantic after a strike, and after an enemy's spell
+local STRIKE_TIME, CRACKLE_TIME = 5, 3;         -- s the line stays frantic after a strike (as long as the slow,
+                                                -- LightningStrike.SlowDuration), and after an enemy's spell
 local CALM_TIME, CRACKLE_CALM = 6, 3;           -- s it then takes to slow down
 local CRACKLE_LASTS = 10;                       -- s the static stays after an enemy's spell, both of these included
 local CRACKLE_AGAIN = 1;                        -- s it's frantic when another spell hits while it's still there

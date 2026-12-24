@@ -20,7 +20,7 @@
   - While you are Drenched, your world map is too wet to read. If the map is open when you get wet, stains spread over it. It is readable again when you are dry.
   - An oiled cloak keeps the map dry in the rain, but not when you swim.
 - **Compass**
-  - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 15 minutes.
+  - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 5 minutes.
   - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
 - **Hearing**
   - After lightning hits you, all sound is quiet for a few seconds, and you hear your own heartbeat. Then the sound returns.
@@ -67,7 +67,7 @@
 ## Weather
 - **Lightning**
   - Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
-  - Lightning that strikes you now slows you by 50% for 10 seconds (was 70% for 7 seconds).
+  - Lightning that strikes you now slows you by 50% for 5 seconds (was 70% for 7 seconds).
   - A lightning strike now sounds like a crack close by, and then thunder that rolls away.
 
 ## Campfires

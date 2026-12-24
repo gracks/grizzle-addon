@@ -185,7 +185,8 @@ local HUSH = {                                      -- share of your volumes lef
     arc = { Sound_SFXVolume = 0.45, Sound_AmbienceVolume = 0.45, Sound_MusicVolume = 0.45 },
 };
 local HUSH_DELAY = 0.6;                             -- s the thunderclap is heard first
-local HUSH_HOLD, HUSH_RETURN = 2, 4.5;              -- s it stays quiet, and s to come back
+local HUSH_HOLD, HUSH_RETURN = 2.2, 2.2;            -- s it stays quiet, and s to come back: all over with the slow, 5 s after
+                                                    -- the strike (LightningStrike.SlowDuration)
 local HEARTBEAT = "Interface\\AddOns\\grizzle\\sounds\\heartbeat.wav";
 
 local hush = CreateFrame("Frame");
