@@ -1,7 +1,21 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
-# v1.8 (in progress)
+# v1.9 (in progress)
+# ================================================================================
+
+## Immersion
+- **Sight**
+  - The thick mist at dawn now also hides creatures' names, and you can't select creatures lost in it. This happens in swamps and marshes, and in haunted zones such as Duskwood.
+
+## Classes
+- **Priest**
+  - Fixed a bug where you dipped down for a moment when you stopped moving with Levitate or a Levitation Concoction.
+- **Warlock**
+  - Fixed a bug where the Eye of Kilrogg did not show its ability, Sleep Paralysis.
+
+# ================================================================================
+# v1.8 (12/25/2026)
 # ================================================================================
 
 ## Wagons
