@@ -107,7 +107,7 @@ band where the strike peaks.
 
 ### Shrink's and Arcane Raven's camera (shrink.lua)
 While the Mage's Shrink (doc/grizzle/mage.md) is on you, the camera sits 5 yards closer; while you steer an Arcane Raven
-(doc/grizzle/arcane-raven.md), 4 yards.
+(doc/grizzle/arcane-raven.md), 1.5 yards.
 
 ### Crafting Material tag (reagents.lua)
 Items that a profession recipe uses get a light blue "Crafting Material" line in their tooltip, as in later

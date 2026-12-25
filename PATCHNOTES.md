@@ -25,7 +25,7 @@
   - Water spells, such as Water Bolt, Aqua Jet, and Geyser, now leave you Drenched for 1 minute when they hit you. An oiled cloak does not stop them.
   - The murloc tidecallers in Redridge now throw Water Bolts.
   - When an enemy's fire hits you for 10% or more of your health, soot covers your world map. Stepping on a campfire does this too. Hold the left mouse button and wipe it off, or get Drenched to wash it off.
-  - New item: Lodestone Dust. Use it to show your position on the world map for 2 minutes. It has a 30-minute cooldown. Black Marketeers, who camp just outside some towns, sell it for 2 silver.
+  - New item: Lodestone Dust. Use it to show your position and direction on the world map for 2 minutes. The arrow crumbles as the time runs out. It has a 30-minute cooldown. Mining and Engineering suppliers sell it for 2 silver, and so do the Black Marketeers, who camp just outside some towns.
 - **Compass**
   - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 5 minutes.
   - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
@@ -60,7 +60,7 @@
   - Eight new roamers walk long routes through Duskwood, eight through the Wetlands, and eight through Darkshore. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
   - Many of the huge roamers are now faster. Cats, wolves, bears, raptors, birds, and giants now run at 10 yards per second (was usually 8; you run at 7). Four in high-level zones run at 12. Roamers in the starting zones are unchanged.
   - Fixed a bug where giants and other huge creatures kept stepping with the same foot while they chased you.
-  - The Rearing Stomp of giants and some rares now raises a cloud of dust. The old effect stayed on the ground after the hit.
+  - The Rearing Stomp of giants and some rares looks better. Rocks fly up at their feet before the hit, then the blow sends out a ring of dust and shakes the screen. The old effect stayed on the ground after the hit.
   - Darkshore has four new huge roamers: a Hulking Moonkin, a Weatherworn Behemoth, and at night a Grieving Highborne and a Silvered Moonstalker. Its two Giant Thistle Bears now walk longer routes.
 - **The Wetlands**
   - The open marsh now has a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps.
@@ -99,7 +99,7 @@
   - The Eye of Kilrogg's hum is now quieter and deeper, and the spell has a new icon.
 
 ## Travel
-- Fixed a bug where your Hearthstone looked ready after you logged in, although it was still on cooldown. The other items that take you home had the same bug.
+- Fixed a bug where your Hearthstone looked ready after you logged in, although it was still on cooldown. The other items that take you home had the same bug, and so did Twinned Bindstones, charms, and many other items that are new on this server.
 - **Hired Horses**
   - Hired horses now cost less. The basic horse costs 25% less, the level 20 horse 44% less, and the level 40 horse 50% less.
 - **Canoe**

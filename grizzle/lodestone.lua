@@ -1,22 +1,32 @@
--- Lodestone Dust (doc/grizzle/lodestone.md): while you have its buff, the world map marks the place where you stand: a red
--- point with iron filings round it. It follows you, on any map your place is on, and fades as the buff ends. The texture
--- comes from apps/grizzle/gen_lodestone_mark.py. A wet or sooty map covers it (wetmap.lua, soot.lua).
+-- Lodestone Dust (doc/grizzle/lodestone.md): while you have its buff, the world map marks the place where you stand with an
+-- arrow that points where you face and crumbles into filings as the buff runs out. Its gem is the exact place. It follows
+-- you, on any map your place is on. The textures come from apps/grizzle/gen_lodestone_mark.py. A wet or sooty map covers
+-- it (wetmap.lua, soot.lua).
 
 local DUST = 94950;                             -- the item's spell, its own buff
-local MARK = 19;                                -- px, the whole texture (WIDTH in gen_lodestone_mark.py)
+local MARK = 40;                                -- px, the whole texture (WIDTH in gen_lodestone_mark.py)
+local STAGES = 5;                               -- lodestone_mark1.tga, ... (CRUMBLED in gen_lodestone_mark.py)
 local FADE_IN, FADE_OUT = 0.25, 5;              -- s, as the map opens and at the end of the buff
 
-local expires;                                  -- GetTime() at which the buff ends, or nil
+local expires, duration;                        -- GetTime() at which the buff ends, or nil; how long it lasts in all, s
 local shown = 0;                                -- s the mark has been up
+local stage;                                    -- the texture it has
 
 local driver = CreateFrame("Frame", nil, WorldMapButton);       -- runs while the map is open
 local mark = driver:CreateTexture(nil, "OVERLAY");
-mark:SetTexture("Interface\\AddOns\\grizzle\\textures\\lodestone_mark");
 mark:Hide();
 
 local function HideMark()
     shown = 0;
     mark:Hide();
+end
+
+-- Turns the mark counter-clockwise. The client can't turn a texture, so its corners' texture coordinates are turned; what's
+-- in the texture stays inside a circle, so the corners never cut it.
+local function Turn(angle)
+    local cos, sin = math.cos(angle) / 2, math.sin(angle) / 2;
+    mark:SetTexCoord(0.5 - cos + sin, 0.5 - cos - sin, 0.5 - cos - sin, 0.5 + cos - sin,
+        0.5 + cos + sin, 0.5 - cos + sin, 0.5 + cos - sin, 0.5 + cos + sin);
 end
 
 driver:SetScript("OnHide", HideMark);
@@ -32,6 +42,12 @@ driver:SetScript("OnUpdate", function(self, elapsed)
         self:SetFrameLevel(WorldMapButton:GetFrameLevel() + 6);     -- over the tombstone, under soot and water
     end
     shown = shown + elapsed;
+    local now = math.max(1, math.min(STAGES, math.floor((1 - left / duration) * STAGES) + 1));
+    if now ~= stage then
+        stage = now;
+        mark:SetTexture("Interface\\AddOns\\grizzle\\textures\\lodestone_mark" .. stage);
+    end
+    Turn(GetPlayerFacing() or 0);               -- radians, 0 = north, counter-clockwise
     -- the small map is the big one shrunk: keep the mark's size on the screen
     local size = MARK / (WORLDMAP_SETTINGS and WORLDMAP_SETTINGS.size or 1);
     mark:SetSize(size, size);
@@ -49,12 +65,12 @@ events:SetScript("OnEvent", function(self, event, unit)
     end
     expires = nil;
     for i = 1, 40 do
-        local name, _, _, _, _, _, ends, _, _, _, spellId = UnitBuff("player", i);
+        local name, _, _, _, _, lasts, ends, _, _, _, spellId = UnitBuff("player", i);
         if not name then
             break;
         end
-        if spellId == DUST then
-            expires = ends;
+        if spellId == DUST and lasts > 0 then
+            expires, duration = ends, lasts;
             break;
         end
     end
