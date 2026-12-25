@@ -19,12 +19,23 @@
   - The dwarves of Dun Garok are elite again, as they were in Classic.
   - The spear throwers among the murlocs and naga now also make you bleed. Syndicate Shadow Mages now curse you with Curse of Weakness.
   - The moss spiders of Hillsbrad now poison you earlier in a fight.
+  - Hillsbrad has eight new roamers that walk long routes. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
+  - Hillsbrad also has two new huge roamers: a Scar-eared Mountain Lion, and at night a Hulking Foothills Yeti. The Mossback Broodmother and the Grizzled Gray Bear now walk much longer routes.
 
 ## Classes
 - **Priest**
   - Fixed a bug where you dipped down for a moment when you stopped moving with Levitate or a Levitation Concoction.
 - **Warlock**
   - Fixed a bug where the Eye of Kilrogg did not show its ability, Sleep Paralysis.
+
+## Loot
+- Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
+
+## Finds
+- **Hillsbrad Foothills**
+  - Hillsbrad now has six treasure maps, bottles on the shore, new letters to find in chests and satchels, and the dead to bury or rob.
+  - Hillsbrad has eight more chests, for example on both beaches and at Nethander Stead. Half of them are there at a time.
+  - A wandering tutor for the Alliance now camps west of Southshore, and teaches spells from level 20 to 30.
 
 # ================================================================================
 # v1.8 (12/25/2026)
