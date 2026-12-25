@@ -1,6 +1,31 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.9 (in progress)
+# ================================================================================
+
+## Classes
+- **Mage**
+  - New spell at level 14: Arcane Raven. It summons a raven that you control for up to 1 minute. It can fly over walls and rivers and up to rooftops. It has a 15-minute cooldown.
+  - The raven has one ability, Medivh's Step. It teleports you to the raven and ends the spell. If the raven is high in the air, you fall.
+  - Arcane Raven uses 1.5% of your maximum mana each second. It ends when you run out of mana, or when you or the raven takes damage.
+
+## Death
+- The spirit healer now tells you where your tombstone is half a second after you arrive at the graveyard (was 2 seconds).
+
+## Food and Campfires
+- Camp stews and chowders now look like a bowl of thick stew that hangs between three wooden posts. Their old pot was large, and its contents looked like a potion.
+
+## Items
+- Lodestone Dust now marks the place where you use it. The mark stays there and does not follow you.
+  - The mark lasts 10 minutes, also when you die or log out. Before, an arrow followed you for 2 minutes.
+  - Its cooldown is now 10 minutes (was 30).
+
+## Creatures
+- Creatures that can't climb to you, such as when you stand on a roof, now wait, take no damage, and go home after about 12 seconds. Before, many of them ran back and forth below you, and you could kill them for free.
+- Fixed a bug where some creatures ran up the wall of a building or jumped onto its roof to reach you.
+
+# ================================================================================
 # v1.8 (12/24/2026)
 # ================================================================================
 
@@ -41,6 +66,7 @@
   - If you come near, one of them walks over to look at you. Get out of its sight within 15 seconds, for example behind a building, or it sees through the disguise and they attack. You then can't use the disguise for 3 minutes.
   - The Defias Bandana now requires level 18 (was 14). It now drops only from Brainwashed Noble and Marisa du'Paige, and from chests in Redridge and Duskwood.
 - Fixed a bug where renegades kept following you while you were stealthed or invisible. They now run to where they last saw you, look around for a few seconds, and give up.
+- Fixed a bug where a renegade who walked away could disappear while you were looking at them.
 - Each renegade now drops a weapon, armor piece, or piece of jewelry 35% of the time (was always).
 
 ## Creatures

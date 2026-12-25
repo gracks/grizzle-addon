@@ -19,11 +19,12 @@ frame:SetSize(WIDTH + 28, HEIGHT + 86);
 frame:SetPoint("CENTER", 0, 30);
 frame:SetFrameStrata("DIALOG");
 frame:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    bgFile = "Interface\\Buttons\\WHITE8X8",         -- solid: the usual dialog background lets the chat show through
     edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
     tile = true, tileSize = 32, edgeSize = 32,
     insets = { left = 11, right = 12, top = 12, bottom = 11 },
 });
+frame:SetBackdropColor(0.05, 0.04, 0.03, 1);
 frame:EnableMouse(true);
 frame:Hide();
 tinsert(UISpecialFrames, "GrizzleWagonMapFrame");   -- Escape closes it
@@ -257,5 +258,33 @@ camera:RegisterEvent("PLAYER_LOGIN");
 camera:SetScript("OnEvent", function()
     if (tonumber(GetCVar("cameraSavedVehicleDistance")) or 0) < 0 then
         SetCVar("cameraSavedVehicleDistance", FIRST_DISTANCE);
+    end
+end);
+
+-- First person: the server moves the camera to the rider's eyes, and tells when it does ("1") and when it stops ("0").
+-- 3.3.5 can't read how far out the camera is, so it goes back out to a fixed distance
+local VIEW_PREFIX = "GRZ_WAGONVIEW";
+local VIEW_DELAY = 0.3;                         -- s: the message comes before the camera has moved
+local ALL_THE_WAY = 50;
+local view = CreateFrame("Frame");
+view:Hide();
+view:RegisterEvent("CHAT_MSG_ADDON");
+view:SetScript("OnEvent", function(self, event, prefix, message, channel)
+    if prefix == VIEW_PREFIX and channel == "WHISPER" then
+        self.firstPerson = message == "1";
+        self.left = VIEW_DELAY;
+        self:Show();
+    end
+end);
+view:SetScript("OnUpdate", function(self, elapsed)
+    self.left = self.left - elapsed;
+    if self.left > 0 then
+        return;
+    end
+    self:Hide();
+    if self.firstPerson then
+        CameraZoomIn(ALL_THE_WAY);
+    elseif UnitInVehicle("player") then         -- on foot the client has a distance of its own
+        CameraZoomOut(FIRST_DISTANCE);
     end
 end);
