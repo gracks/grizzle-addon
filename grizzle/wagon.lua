@@ -1,6 +1,8 @@
 -- The wagon driver's map (doc/grizzle/wagon.md): takes the place of his gossip window. Point at a town to see the way,
--- click it to choose it (again to take that back), and hire the wagon with the button. The towns and prices are his gossip options, "Lakeshire (1 silver)",
--- so without this file the same choice is a plain list. The map is from gen_wagon_map.py (wagon_map.lua).
+-- click it to choose it (again to take that back), and hire the wagon with the button. The towns and prices are his gossip
+-- options, "Lakeshire (1 silver)", so without this file the same choice is a plain list. He offers only towns the player
+-- has been to, and the others are faint. The server says which town he stands in just before the menu.
+-- The map is from gen_wagon_map.py (wagon_map.lua).
 
 local MAP = GrizzleWagonMap;
 local WIDTH = 820;
@@ -12,6 +14,7 @@ local GLOW = { 1, 0.94, 0.75, 0.09 };           -- under a way; spots overlap, w
 local CHOSEN_INK, HOVER_INK = { 0.6, 0.07, 0.03 }, { 0.35, 0.16, 0.04 };
 local SPACING = 1.5;                            -- between spots
 local RING = 60 * SCALE;                        -- size of a town's mark with its glow (gen_wagon_map.py: RING_SIZE)
+local UNKNOWN_ALPHA = 0.35;                     -- of the mark of a town the player hasn't been to
 local DRAW_TIME = 0.35;                         -- seconds in which the way to the chosen town is drawn
 
 local frame = CreateFrame("Frame", "GrizzleWagonMapFrame", UIParent);
@@ -51,7 +54,7 @@ info:SetPoint("TOP", page, "BOTTOM", 0, -10);
 
 local here;             -- the town he stands in
 local chosen, hovered;  -- towns
-local options = {};     -- by town: the gossip option's number and its price
+local options = {};     -- by town the player has been to: the gossip option's number and its price
 local marks = {};
 
 local function Color(texture, color)
@@ -145,14 +148,18 @@ ride:SetSize(180, 24);
 ride:SetPoint("TOPRIGHT", page, "BOTTOMRIGHT", 0, -8);
 
 local function Refresh()
-    hoverWay:Set(hovered ~= chosen and hovered or nil, 0);
+    hoverWay:Set(hovered ~= chosen and options[hovered] and hovered or nil, 0);
     chosenWay:Set(chosen, DRAW_TIME);
     for name, mark in pairs(marks) do
         mark.ring:SetTexture(TEXTURES .. "ring_"
-            .. (name == here and "here" or name == chosen and "chosen" or name == hovered and "hover" or "town"));
+            .. (name == here and "here" or name == chosen and "chosen"
+                or name == hovered and options[name] and "hover" or "town"));
+        mark.ring:SetAlpha((name == here or options[name]) and 1 or UNKNOWN_ALPHA);
     end
     local town = hovered or chosen;
-    if town then
+    if town and not options[town] then
+        info:SetText("You haven't been to " .. town .. " yet.");
+    elseif town then
         info:SetText("|cffffd100" .. town .. "|r   " .. options[town].text);
     else
         info:SetText(GetGossipText());
@@ -180,7 +187,7 @@ for name, spot in pairs(MAP.towns) do
     mark.ring:SetSize(RING, RING);
     mark.ring:SetPoint("CENTER", page, "TOPLEFT", spot[1] * SCALE, -spot[2] * SCALE);
     mark:SetScript("OnEnter", function()
-        if options[town] then
+        if town ~= here then
             hovered = town;
             Refresh();
         end
@@ -201,12 +208,22 @@ for name, spot in pairs(MAP.towns) do
     marks[town] = mark;
 end
 
--- Whether the gossip window that opens is a wagon driver's, every option being a town on the map
+local told;                     -- the town the server named, until the next gossip window
+local listener = CreateFrame("Frame");
+listener:RegisterEvent("CHAT_MSG_ADDON");
+listener:SetScript("OnEvent", function(_, _, prefix, message, channel)
+    if prefix == "GRZ_WAGONTOWN" and channel == "WHISPER" then
+        told = message;
+    end
+end);
+
+-- Whether the gossip window that opens is that of a driver for hire, every option being a town on the map. There are none
+-- if the player hasn't been to another town
 local function ReadOptions(...)
     wipe(options);
-    here = nil;
+    here, told = told, nil;
     local count = select("#", ...) / 2;
-    if count == 0 or GetNumGossipAvailableQuests() + GetNumGossipActiveQuests() > 0 then
+    if not here or not MAP.towns[here] or GetNumGossipAvailableQuests() + GetNumGossipActiveQuests() > 0 then
         return false;
     end
     for i = 1, count do
@@ -215,11 +232,6 @@ local function ReadOptions(...)
             return false;
         end
         options[town] = { index = i, text = text };
-    end
-    for town in pairs(MAP.towns) do
-        if not options[town] then
-            here = town;
-        end
     end
     return true;
 end
@@ -262,12 +274,13 @@ camera:RegisterEvent("PLAYER_LOGIN");
 camera:SetScript("OnEvent", ResetDistance);
 
 -- Turns the camera with the wagon. The server gives riders a viewpoint that keeps the wagon in sight when they zoom in, but
--- with it the client leaves the camera at one compass direction. So each frame it's turned by as much as the rider was
-GrizzleWagonTurn = 1;           -- -1 turns it the other way
+-- with it the client leaves the camera at one compass direction. So each frame it's turned by as much as the rider was.
+-- Afterwards the client turns the camera with the rider again and would add these turns to that, so they are taken back
 local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
 local turner = CreateFrame("Frame");
 turner:Hide();
 local facing;                   -- the rider's, in the last frame: radians, counter-clockwise
+local added = 0;                -- degrees the camera was turned in this ride
 
 turner:RegisterEvent("CHAT_MSG_ADDON");
 turner:RegisterEvent("PLAYER_LEAVING_WORLD");
@@ -276,6 +289,10 @@ turner:SetScript("OnEvent", function(self, event, prefix, message, channel)
         return;
     end
     facing = nil;
+    if added ~= 0 then
+        FlipCameraYaw(-((added + 180) % 360 - 180));
+        added = 0;
+    end
     if event == "CHAT_MSG_ADDON" and message == "1" then
         self.resetIn = nil;
         self:Show();
@@ -295,8 +312,9 @@ turner:SetScript("OnUpdate", function(self, elapsed)
     end
     local now = GetPlayerFacing();
     if now and facing and now ~= facing then
-        local turned = (now - facing + math.pi) % (2 * math.pi) - math.pi;
-        FlipCameraYaw(math.deg(turned) * GrizzleWagonTurn);
+        local turned = math.deg((now - facing + math.pi) % (2 * math.pi) - math.pi);
+        FlipCameraYaw(turned);
+        added = added + turned;
     end
     facing = now;
 end);
