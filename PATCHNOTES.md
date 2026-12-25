@@ -1,12 +1,12 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
-# v1.8 (in progress)
+# v1.8 (12/24/2026)
 # ================================================================================
 
 ## Wagons
 - You can now hire a covered wagon between Stormwind, Goldshire, Lakeshire, Darkshire, and Sentinel Hill. One waits in each town, and Stormwind's waits outside the gate.
-- Right-click the driver to open a map, then click the town you want to go to and select **Ride**.
+- Right-click the driver, called a Wagon Master, to open a map, then click the town you want to go to and select **Ride**.
 - The price depends on the distance. Goldshire to Lakeshire costs 1 silver for up to five riders. One player pays, and only that player's party can ride.
 - The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 3 minutes.
 - There is no timetable. The wagon leaves 5 seconds after the one who paid is on board. To wait for friends, the one who paid can get off again, for up to a minute.
@@ -40,11 +40,12 @@
   - Defias bands now leave you alone while you wear the Defias Bandana's disguise. The Long Hunt is not fooled.
   - If you come near, one of them walks over to look at you. Get out of its sight within 15 seconds, for example behind a building, or it sees through the disguise and they attack. You then can't use the disguise for 3 minutes.
   - The Defias Bandana now requires level 18 (was 14). It now drops only from Brainwashed Noble and Marisa du'Paige, and from chests in Redridge and Duskwood.
+- Fixed a bug where renegades kept following you while you were stealthed or invisible. They now run to where they last saw you, look around for a few seconds, and give up.
 - Each renegade now drops a weapon, armor piece, or piece of jewelry 35% of the time (was always).
 
 ## Creatures
 - **Damage**
-  - Creatures of level 20 and higher now hit harder. The change is about 10% at level 20, 45% at level 30, 65% from level 40 to 60, and 40% above level 60. Elites and dungeon creatures are unchanged.
+  - Creatures of level 20 and higher now hit harder. The change is about 5% at level 20, 22% at level 30, 33% from level 40 to 60, and 20% above level 60. Elites and dungeon creatures are unchanged.
 - **New Rares**
   - 47 named creatures from level 10 to 30, whose quests are gone, are now rares. Zzarc' Vul, Old Murk-Eye, Bellygrub, and Lieutenant Fangore are among them.
   - Like other rares, they are tougher, have a signature ability, and always drop one of 3 items picked for them. Most of them now share their spot with a normal creature, and are there about 1 time in 4.
@@ -100,6 +101,7 @@
 
 ## Travel
 - Fixed a bug where your Hearthstone looked ready after you logged in, although it was still on cooldown. The other items that take you home had the same bug, and so did Twinned Bindstones, charms, and many other items that are new on this server.
+- When you use your Hearthstone, a Twinned Bindstone, or another item that takes you home, all of them now show the cooldown that they share.
 - **Hired Horses**
   - Hired horses now cost less. The basic horse costs 25% less, the level 20 horse 44% less, and the level 40 horse 50% less.
 - **Canoe**
@@ -113,6 +115,8 @@
   - Players within 8 yards of each other now share the chance of a lightning strike, so a storm is no more dangerous with friends than alone.
   - Lightning that strikes you now slows you by 50% for 5 seconds (was 70% for 7 seconds).
   - A lightning strike now sounds like a crack close by, and then thunder that rolls away.
+- **Fireflies**
+  - Fireflies are now smaller and sharper, especially the ones close to you.
 
 ## Food and Campfires
 - **Meals**
@@ -124,7 +128,7 @@
   - Meals now give 30 to 40% less Stamina, except the ones for the lowest levels. For example, Big Bear Steak now gives 10 Stamina (was 17), and Redridge Goulash gives 15 (was 25).
   - Meat dishes now give about 10% more attack power, and fish dishes about 10% more spell power.
 - **Dressing Stations**
-  - For 2 hours after you sit by a dressing station, potions and bandages restore 40% more. A better station works with higher-level potions and bandages. For example, a Wool Dressing Station works with potions up to level 29 and bandages up to Heavy Wool.
+  - For 2 hours after you sit by a dressing station, potions and bandages give 40% more health and mana. A better station works with higher-level potions and bandages. For example, a Wool Dressing Station works with potions up to level 29 and bandages up to Heavy Wool.
   - Dressing stations no longer give Stamina. They still cure diseases.
 - **Campfire Kits**
   - Lean-tos, anvils, cauldrons, bedrolls, and dressing stations are now used up when you place them. They cost much less to make, and stack to 20.
@@ -135,6 +139,8 @@
   - The buff from a camp stew or chowder no longer replaces Well Fed. You can have both.
   - Camp stews and chowders are now in the Cooking window instead of your spellbook. You cook one, carry it with you, and use it at a campfire that a player built.
   - Camp stews and chowders now take 2 meat or fish (was 4), and stack to 20.
+- **Bedrolls**
+  - Bedrolls now give 3-8% attack speed (was 2-5%) and 5-10% casting speed (was 2-5%). They no longer give Spirit.
 
 ## Items
 - **Anti-Venom**
@@ -159,6 +165,8 @@
   - Creature parts that stacked to 5 or 10 now stack to 20, such as Spider Palp, Rabbit's Foot, and Pointy Crocolisk Tooth.
 
 ## Loot
+- Creatures in Redridge, Duskwood, the Wetlands, and Darkshore now drop salvage scrap.
+- Lakeshire, Darkshire, Menethil Harbor, and Auberdine now have a tanning rack, a loom, and an alchemy lab where you can work salvage scrap. Thelsamar now has an alchemy lab.
 - Most elementals below level 30 now drop Elemental Air, Earth, or Water less often, because no recipe uses these until much later.
 - Boar Intestines and Spider Ichor now drop only if you are on the quest that needs them.
 - Sharp Canine, Long Tail Hair, Lifeless Stone, and Large Slimy Bone now drop less often from creatures below level 30.
@@ -200,9 +208,6 @@
   - Deviate Vipers and Twilight Acolytes no longer drop a quest reward on every kill.
   - Highlord Omokk, War Master Voone, and Overlord Wyrmthalak can now drop the rewards of the quest "Warlord's Command".
   - Blacklash and Hematus can now drop the rewards of the quests "Tremors of the Earth" and "Broken Alliances". Boss Tho'grun no longer does.
-- **Salvage**
-  - Creatures in Redridge, Duskwood, the Wetlands, and Darkshore now drop scrap.
-  - Lakeshire, Darkshire, Menethil Harbor, and Auberdine now have a tanning rack, a loom, and an alchemy lab. Thelsamar now has an alchemy lab.
 - **Creatures**
   - Singe (Redridge) now always drops one of three items that fit her level. She no longer drops level 60 gear.
   - Stalvan (Duskwood) no longer drops the Ring or the Crescent of Forlorn Spirits. His quest still gives them.
@@ -291,7 +296,7 @@
 - **Inns**
   - Sitting in an inn for 30 seconds now gives you Warmth, the same buff a campfire gives.
 - **Bedrolls**
-  - Bedrolls now give 3-8% attack speed and 5-10% casting speed. They no longer give Spirit or bonus XP.
+  - Bedrolls now give 2-5% attack and casting speed and 5-20 Spirit. They no longer give bonus XP.
 
 ## Creatures
 - **Noticing You**

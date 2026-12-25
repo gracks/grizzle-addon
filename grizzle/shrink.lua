@@ -4,7 +4,7 @@
 
 local ZOOM = {              -- yards, by the buff's spell ID
     [94930] = 5,            -- Shrink
-    [94938] = 1.5,           -- Arcane Raven
+    [94938] = 3.5,          -- Arcane Raven
 };
 local FRESH = 3;            -- s: only a buff this new moves the camera in, not one you log in or /reload with
 local GONE_DELAY = 0.5;     -- s the buff must be missing first: buffs can be missing for a moment around a loading screen
