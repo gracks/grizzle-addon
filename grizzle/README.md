@@ -105,8 +105,9 @@ leftText:SetText("Your custom warning message here.");
 While a Warrior draws Vendetta (doc/grizzle/warrior.md), a cast-bar-style bar fills over the draw, with a gold
 band where the strike peaks.
 
-### Shrink's camera (shrink.lua)
-While the Mage's Shrink (doc/grizzle/mage.md) is on you, the camera sits 5 yards closer.
+### Shrink's and Arcane Raven's camera (shrink.lua)
+While the Mage's Shrink (doc/grizzle/mage.md) is on you, the camera sits 5 yards closer; while you steer an Arcane Raven
+(doc/grizzle/arcane-raven.md), 4 yards.
 
 ### Crafting Material tag (reagents.lua)
 Items that a profession recipe uses get a light blue "Crafting Material" line in their tooltip, as in later

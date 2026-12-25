@@ -25,21 +25,22 @@
   - Water spells, such as Water Bolt, Aqua Jet, and Geyser, now leave you Drenched for 1 minute when they hit you. An oiled cloak does not stop them.
   - The murloc tidecallers in Redridge now throw Water Bolts.
   - When an enemy's fire hits you for 10% or more of your health, soot covers your world map. Stepping on a campfire does this too. Hold the left mouse button and wipe it off, or get Drenched to wash it off.
-  - New item: Lodestone Dust. Use it to show your position on the world map for 2 minutes. It has a 30-minute cooldown. General goods vendors and Black Marketeers sell it for 2 silver.
+  - New item: Lodestone Dust. Use it to show your position on the world map for 2 minutes. It has a 30-minute cooldown. Black Marketeers, who camp just outside some towns, sell it for 2 silver.
 - **Compass**
   - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 5 minutes.
   - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
 - **Hearing**
   - After lightning hits you, all sound is quiet for a few seconds, and you hear your own heartbeat. Then the sound returns.
 
-## Warbands
-- Warbands now also hunt players in Redridge and Duskwood. They are level 15-25 in Redridge and 20-30 in Duskwood.
-- Town criers now say more exactly where a warband's camp is, such as "southeast of Stendel's Pond in Westfall".
+## Renegades
+- Warbands are now called Renegades.
+- Renegades now also hunt players in Redridge and Duskwood. They are level 15-25 in Redridge and 20-30 in Duskwood.
+- Town criers now say more exactly where a renegade band's camp is, such as "southeast of Stendel's Pond in Westfall".
 - **Defias Bandana**
-  - Defias warbands now leave you alone while you wear the Defias Bandana's disguise. The Long Hunt is not fooled.
+  - Defias bands now leave you alone while you wear the Defias Bandana's disguise. The Long Hunt is not fooled.
   - If you come near, one of them walks over to look at you. Get out of its sight within 15 seconds, for example behind a building, or it sees through the disguise and they attack. You then can't use the disguise for 3 minutes.
   - The Defias Bandana now requires level 18 (was 14). It now drops only from Brainwashed Noble and Marisa du'Paige, and from chests in Redridge and Duskwood.
-- Each warband fighter now drops a weapon, armor piece, or piece of jewelry 35% of the time (was always).
+- Each renegade now drops a weapon, armor piece, or piece of jewelry 35% of the time (was always).
 
 ## Creatures
 - **Damage**
@@ -98,6 +99,7 @@
   - The Eye of Kilrogg's hum is now quieter and deeper, and the spell has a new icon.
 
 ## Travel
+- Fixed a bug where your Hearthstone looked ready after you logged in, although it was still on cooldown. The other items that take you home had the same bug.
 - **Hired Horses**
   - Hired horses now cost less. The basic horse costs 25% less, the level 20 horse 44% less, and the level 40 horse 50% less.
 - **Canoe**

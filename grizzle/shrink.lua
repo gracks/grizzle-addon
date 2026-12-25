@@ -1,37 +1,49 @@
--- Shrink, the Mage spell (doc/grizzle/mage.md): the camera moves in as you get small and back out as you grow again.
+-- Mage spells that move the camera in while they last: Shrink (doc/grizzle/mage.md), as you get small, and Arcane Raven
+-- (doc/grizzle/arcane-raven.md), whose bird is smaller than you. It moves back out as they end.
 -- 3.3.5 can't read how far out the camera is, so it moves a fixed distance both ways, as the mouse wheel does.
 
-local SHRINK_SPELL_ID = 94930;
-local ZOOM = 5;             -- yards
+local ZOOM = {              -- yards, by the buff's spell ID
+    [94930] = 5,            -- Shrink
+    [94938] = 4,            -- Arcane Raven
+};
 local FRESH = 3;            -- s: only a buff this new moves the camera in, not one you log in or /reload with
 local GONE_DELAY = 0.5;     -- s the buff must be missing first: buffs can be missing for a moment around a loading screen
 
-local shrunk = false;       -- the camera is moved in
-local gone = 0;
+local active = {};          -- spell ID -> true while the camera counts as moved in for it
+local gone = {};            -- spell ID -> s the buff has been missing
 
-local function FindShrink()
+local function FindBuffs()
+    local found = {};
     for i = 1, 40 do
         local name, _, _, _, _, duration, expires, _, _, _, spellId = UnitBuff("player", i);
         if not name then
-            return nil;
+            break;
         end
-        if spellId == SHRINK_SPELL_ID then
-            return true, (expires or 0) - (duration or 0);
+        if ZOOM[spellId] then
+            found[spellId] = (expires or 0) - (duration or 0);
         end
     end
+    return found;
 end
 
 local waiting = CreateFrame("Frame");
 waiting:Hide();
 waiting:SetScript("OnUpdate", function(self, elapsed)
-    gone = gone + elapsed;
-    if gone < GONE_DELAY then
-        return;
+    local found;
+    for spellId, missing in pairs(gone) do
+        missing = missing + elapsed;
+        gone[spellId] = missing;
+        if missing >= GONE_DELAY then
+            gone[spellId] = nil;
+            found = found or FindBuffs();
+            if not found[spellId] then
+                active[spellId] = nil;
+                CameraZoomOut(ZOOM[spellId]);
+            end
+        end
     end
-    self:Hide();
-    if shrunk and not FindShrink() then
-        shrunk = false;
-        CameraZoomOut(ZOOM);
+    if not next(gone) then
+        self:Hide();
     end
 end);
 
@@ -42,17 +54,19 @@ events:SetScript("OnEvent", function(_, event, unit)
     if event == "UNIT_AURA" and unit ~= "player" then
         return;
     end
-    local found, start = FindShrink();
-    if found then
-        waiting:Hide();
-        if not shrunk then
-            shrunk = true;
-            if GetTime() - start < FRESH then
-                CameraZoomIn(ZOOM);
+    local found = FindBuffs();
+    for spellId, zoom in pairs(ZOOM) do
+        if found[spellId] then
+            gone[spellId] = nil;
+            if not active[spellId] then
+                active[spellId] = true;
+                if GetTime() - found[spellId] < FRESH then
+                    CameraZoomIn(zoom);
+                end
             end
+        elseif active[spellId] and not gone[spellId] then
+            gone[spellId] = 0;
+            waiting:Show();
         end
-    elseif shrunk and not waiting:IsShown() then
-        gone = 0;
-        waiting:Show();
     end
 end);
