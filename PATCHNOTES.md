@@ -4,9 +4,21 @@
 # v1.9 (in progress)
 # ================================================================================
 
+## Wagons
+- Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
+- You can now hire a wagon only to a town you have been to. Towns you have already discovered count. Friends who ride with you don't need to know the town.
+
 ## Immersion
 - **Sight**
   - The thick mist at dawn now also hides creatures' names, and you can't select creatures lost in it. This happens in swamps and marshes, and in haunted zones such as Duskwood.
+
+## Creatures
+- **Hillsbrad Foothills**
+  - The foothills now have a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps, caves, and Durnholde Keep.
+  - Spiders, bears, and mountain lions in Hillsbrad now walk much farther from where they start.
+  - The dwarves of Dun Garok are elite again, as they were in Classic.
+  - The spear throwers among the murlocs and naga now also make you bleed. Syndicate Shadow Mages now curse you with Curse of Weakness.
+  - The moss spiders of Hillsbrad now poison you earlier in a fight.
 
 ## Classes
 - **Priest**
