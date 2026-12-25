@@ -11,6 +11,7 @@
 - The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 3 minutes.
 - The wagon leaves 5 seconds after the player who paid gets on. To wait for friends, that player can get off again for up to 1 minute.
 - You can hop off anywhere along the way. If the player who paid hops off, the wagon stops and waits up to 1 minute for them.
+- You can zoom in to first person on the wagon and look out of its windows.
 - You can eat, drink, use bandages, and practice your professions on the wagon. You can't cast other spells or use your Hearthstone.
 - Creatures can still attack you on the wagon. They notice you only from half as far, and they soon give up while the wagon moves.
 
@@ -70,7 +71,7 @@
   - Darkshore also has four new huge roamers: a Hulking Moonkin, a Weatherworn Behemoth, and at night a Grieving Highborne and a Silvered Moonstalker. Its two Giant Thistle Bears now walk longer routes.
   - Many of the huge roamers are now faster. Cats, wolves, bears, raptors, birds, and giants now run at 10 yards per second (was usually 8; you run at 7). Roamers in the starting zones are unchanged.
 - **Giants and Other Huge Creatures**
-  - Giants and behemoths now hit from about 1 to 2 yards farther away, so their reach fits their size. You can hit them from farther away too.
+  - Most giants and behemoths in the open world now hit from about 1 to 2 yards farther away, so their reach fits their size. They also notice you from farther away, and you can hit them from farther away too.
   - Huge creatures no longer walk on top of you to attack.
   - Fixed a bug where giants and other huge creatures kept stepping with the same foot while they chased you.
   - The Rearing Stomp of giants and some rares now looks better. Rocks fly up at their feet before the hit, then the blow sends out a ring of dust and shakes the screen.

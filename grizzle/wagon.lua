@@ -262,32 +262,12 @@ camera:RegisterEvent("PLAYER_LOGIN");
 camera:SetScript("OnEvent", ResetDistance);
 
 -- Turns the camera with the wagon. The server gives riders a viewpoint that keeps the wagon in sight when they zoom in, but
--- with it the client leaves the camera at one compass direction. An addon can't read or set the camera's direction, only
--- turn it at some speed, so it keeps count of how far the rider was turned and the camera wasn't yet
+-- with it the client leaves the camera at one compass direction. So each frame it's turned by as much as the rider was
 GrizzleWagonTurn = 1;           -- -1 turns it the other way
-local CATCH_UP = 0.05;          -- s in which the camera makes up for a turn: shorter jitters, longer lags
-local STILL = 0.0005;           -- radians not worth turning for
 local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
 local turner = CreateFrame("Frame");
 turner:Hide();
-local facing, behind, speed = nil, 0, 0;    -- radians, radians, radians per second; counter-clockwise is positive
-
-local function Turn(newSpeed)
-    if newSpeed == speed then
-        return;
-    end
-    MoveViewLeftStop();
-    MoveViewRightStop();
-    speed = newSpeed;
-    if speed ~= 0 then
-        local share = math.deg(math.abs(speed)) / (tonumber(GetCVar("cameraYawMoveSpeed")) or 180);
-        if speed * GrizzleWagonTurn > 0 then
-            MoveViewLeftStart(share);
-        else
-            MoveViewRightStart(share);
-        end
-    end
-end
+local facing;                   -- the rider's, in the last frame: radians, counter-clockwise
 
 turner:RegisterEvent("CHAT_MSG_ADDON");
 turner:RegisterEvent("PLAYER_LEAVING_WORLD");
@@ -295,8 +275,7 @@ turner:SetScript("OnEvent", function(self, event, prefix, message, channel)
     if event == "CHAT_MSG_ADDON" and (prefix ~= "GRZ_WAGONVIEW" or channel ~= "WHISPER") then
         return;
     end
-    Turn(0);
-    facing, behind = nil, 0;
+    facing = nil;
     if event == "CHAT_MSG_ADDON" and message == "1" then
         self.resetIn = nil;
         self:Show();
@@ -315,11 +294,9 @@ turner:SetScript("OnUpdate", function(self, elapsed)
         return;
     end
     local now = GetPlayerFacing();
-    if not now then
-        return;
+    if now and facing and now ~= facing then
+        local turned = (now - facing + math.pi) % (2 * math.pi) - math.pi;
+        FlipCameraYaw(math.deg(turned) * GrizzleWagonTurn);
     end
-    local turned = (now - (facing or now) + math.pi) % (2 * math.pi) - math.pi;
     facing = now;
-    behind = behind + turned - speed * elapsed;
-    Turn(math.abs(behind) > STILL and behind / math.max(CATCH_UP, elapsed) or 0);
 end);
