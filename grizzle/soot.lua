@@ -164,6 +164,49 @@ local function DrawSmoke(strength)
     end
 end
 
+-- --- the debuff --------------------------------------------------------------------------------
+
+-- The server knows nothing of the soot, so this icon is only drawn to look like a debuff, after your real ones.
+local debuff = CreateFrame("Button", "GrizzleSootDebuff", BuffFrame, "DebuffButtonTemplate");
+debuff:Hide();
+debuff.symbol:Hide();
+GrizzleSootDebuffIcon:SetTexture("Interface\\Icons\\INV_Misc_Map08");
+GrizzleSootDebuffBorder:SetVertexColor(DebuffTypeColor["none"].r, DebuffTypeColor["none"].g, DebuffTypeColor["none"].b);
+local smudge = debuff:CreateTexture(nil, "ARTWORK");
+smudge:SetTexture(TEXTURES .. "soot_icon");
+smudge:SetAllPoints();
+
+debuff:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT");
+    GameTooltip:SetText("Sooty Map");
+    GameTooltip:AddLine("Fire has covered your world map in soot. Lasts until you wipe it off.", 1, 1, 1, true);
+    GameTooltip:Show();
+end);
+
+-- the same places as DebuffButton_UpdateAnchors (BuffFrame.lua), which finds its buttons by name
+local function PlaceDebuff()
+    if not debuff:IsShown() then
+        return;
+    end
+    local index = DEBUFF_ACTUAL_DISPLAY + 1;
+    debuff:ClearAllPoints();
+    if index == 1 then
+        local buffs = BUFF_ACTUAL_DISPLAY + BuffFrame.numEnchants;
+        if BuffFrame.numConsolidated > 0 then
+            buffs = buffs - BuffFrame.numConsolidated + 1;
+        end
+        local rows, height = math.ceil(buffs / BUFFS_PER_ROW), TempEnchant1:GetHeight();
+        local down = rows < 2 and 2 * BUFF_ROW_SPACING + height or rows * (BUFF_ROW_SPACING + height);
+        debuff:SetPoint("TOPRIGHT", ConsolidatedBuffs, "BOTTOMRIGHT", 0, -down);
+    elseif index % BUFFS_PER_ROW == 1 then
+        debuff:SetPoint("TOP", _G["DebuffButton" .. index - BUFFS_PER_ROW], "BOTTOM", 0, -BUFF_ROW_SPACING);
+    else
+        debuff:SetPoint("RIGHT", _G["DebuffButton" .. index - 1], "LEFT", -5, 0);
+    end
+end
+
+hooksecurefunc("BuffFrame_Update", PlaceDebuff);
+
 -- --- getting sooty and clean ------------------------------------------------------------------
 
 local sooty = false;
@@ -180,6 +223,7 @@ local function Clean()
     end
     Draw();
     sheet:Hide();
+    debuff:Hide();
     WorldMapFrameAreaFrame:SetAlpha(1);
 end
 
@@ -197,6 +241,8 @@ local function Blacken()
         point.soot = spread and 0 or 1;
     end
     Draw();
+    debuff:Show();
+    PlaceDebuff();
 end
 
 function GrizzleWashSoot()                      -- wetmap.lua, while you're Drenched
