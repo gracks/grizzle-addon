@@ -1,7 +1,8 @@
 -- The wagon driver's map (doc/grizzle/wagon.md): takes the place of his gossip window. Point at a town to see the way,
 -- click it to choose it (again to take that back), and hire the wagon with the button. The towns and prices are his gossip
 -- options, "Lakeshire (1 silver)", so without this file the same choice is a plain list. He offers only towns the player
--- has been to, and the others are faint. The server says which town he stands in just before the menu.
+-- has been to, and only those are on the map. The rest of it shows what the player's own world map shows: a place not yet
+-- discovered is blank. The server says which town he stands in just before the menu.
 -- The map is from gen_wagon_map.py (wagon_map.lua).
 
 local MAP = GrizzleWagonMap;
@@ -14,7 +15,6 @@ local GLOW = { 1, 0.94, 0.75, 0.09 };           -- under a way; spots overlap, w
 local CHOSEN_INK, HOVER_INK = { 0.6, 0.07, 0.03 }, { 0.35, 0.16, 0.04 };
 local SPACING = 1.5;                            -- between spots
 local RING = 60 * SCALE;                        -- size of a town's mark with its glow (gen_wagon_map.py: RING_SIZE)
-local UNKNOWN_ALPHA = 0.35;                     -- of the mark of a town the player hasn't been to
 local DRAW_TIME = 0.35;                         -- seconds in which the way to the chosen town is drawn
 
 local frame = CreateFrame("Frame", "GrizzleWagonMapFrame", UIParent);
@@ -41,12 +41,23 @@ close:SetPoint("TOPRIGHT", -5, -5);
 local page = CreateFrame("Frame", nil, frame);
 page:SetSize(WIDTH, HEIGHT);
 page:SetPoint("TOP", 0, -38);
-for half = 1, 2 do
-    local picture = page:CreateTexture(nil, "BACKGROUND");
-    picture:SetPoint(half == 1 and "TOPLEFT" or "TOPRIGHT");
+for half = 1, 2 do          -- in the window itself, so that all of the page lies over them
+    local picture = frame:CreateTexture(nil, "ARTWORK");
+    picture:SetPoint(half == 1 and "TOPLEFT" or "TOPRIGHT", page);
     picture:SetPoint(half == 1 and "BOTTOMRIGHT" or "BOTTOMLEFT", page, "BOTTOM");
     picture:SetTexture(TEXTURES .. "map_" .. half);
     picture:SetTexCoord(MAP.margin, 1 - MAP.margin, MAP.margin, 1 - MAP.margin);
+end
+
+-- What the player has discovered lies over the blank map in pieces, the same ones as on the world map
+for _, piece in ipairs(MAP.pieces) do
+    local left, right, top, bottom, x, y, width, height = unpack(piece);
+    local picture = page:CreateTexture(nil, piece.zone and "BACKGROUND" or "BORDER");   -- names over places
+    picture:SetTexture(TEXTURES .. "places_" .. piece.sheet);
+    picture:SetTexCoord(left, right, top, bottom);
+    picture:SetSize(width * SCALE, height * SCALE);
+    picture:SetPoint("TOPLEFT", x * SCALE, -y * SCALE);
+    piece.picture = picture;
 end
 
 local info = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlightLarge");
@@ -56,6 +67,64 @@ local here;             -- the town he stands in
 local chosen, hovered;  -- towns
 local options = {};     -- by town the player has been to: the gossip option's number and its price
 local marks = {};
+
+-- The pieces the player has discovered, by "zone/name". The client gives only those of the map it shows, so this turns the
+-- world map to each zone and back
+local function Discovered()
+    local found = {};
+    local continent, zone, floor = GetCurrentMapContinent(), GetCurrentMapZone(), GetCurrentMapDungeonLevel();
+    local asked = {};
+    for _, piece in ipairs(MAP.pieces) do
+        if piece.zone and not asked[piece.zone] then
+            asked[piece.zone] = true;
+            SetMapByID(piece.zone);
+            for i = 1, GetNumMapOverlays() do
+                local name = string.match(GetMapOverlayInfo(i) or "", "([^\\]+)$");
+                if name then
+                    found[piece.zone .. "/" .. string.lower(name)] = true;
+                end
+            end
+        end
+    end
+    if WorldMapFrame:IsShown() and continent > 0 then
+        SetMapZoom(continent, zone);
+        if floor and floor > 0 then
+            SetDungeonMapLevel(floor);
+        end
+    else
+        SetMapToCurrentZone();
+    end
+    return found;
+end
+
+-- Lays out the pieces for this player. A town that can be hired to always shows, as one step into its area is enough for the
+-- server and may not be for the client's piece
+local function Uncover()
+    local found = Discovered();
+    local seen = {};            -- towns whose piece is discovered
+    for _, piece in ipairs(MAP.pieces) do
+        if piece.zone then
+            local shown = found[piece.zone .. "/" .. piece.name];
+            if piece.town then
+                seen[piece.town] = shown;
+                shown = shown or options[piece.town];
+            end
+            if shown then piece.picture:Show(); else piece.picture:Hide(); end
+        end
+    end
+    for _, piece in ipairs(MAP.pieces) do
+        if not piece.zone then
+            if options[piece.town] or piece.town == here and seen[here] then
+                piece.picture:Show();
+            else
+                piece.picture:Hide();
+            end
+        end
+    end
+    for town, mark in pairs(marks) do
+        if town == here or options[town] then mark:Show(); else mark:Hide(); end
+    end
+end
 
 local function Color(texture, color)
     texture:SetVertexColor(color[1], color[2], color[3], color[4] or 1);
@@ -148,19 +217,18 @@ ride:SetSize(180, 24);
 ride:SetPoint("TOPRIGHT", page, "BOTTOMRIGHT", 0, -8);
 
 local function Refresh()
-    hoverWay:Set(hovered ~= chosen and options[hovered] and hovered or nil, 0);
+    hoverWay:Set(hovered ~= chosen and hovered or nil, 0);
     chosenWay:Set(chosen, DRAW_TIME);
     for name, mark in pairs(marks) do
         mark.ring:SetTexture(TEXTURES .. "ring_"
             .. (name == here and "here" or name == chosen and "chosen"
-                or name == hovered and options[name] and "hover" or "town"));
-        mark.ring:SetAlpha((name == here or options[name]) and 1 or UNKNOWN_ALPHA);
+                or name == hovered and "hover" or "town"));
     end
     local town = hovered or chosen;
-    if town and not options[town] then
-        info:SetText("You haven't been to " .. town .. " yet.");
-    elseif town then
+    if town then
         info:SetText("|cffffd100" .. town .. "|r   " .. options[town].text);
+    elseif not next(options) then
+        info:SetText("You haven't discovered another town with a wagon yet.");
     else
         info:SetText(GetGossipText());
     end
@@ -199,7 +267,7 @@ for name, spot in pairs(MAP.towns) do
         end
     end);
     mark:SetScript("OnClick", function()
-        if options[town] then
+        if town ~= here then
             PlaySound("igMainMenuOptionCheckBoxOn");
             chosen = town ~= chosen and town or nil;
             Refresh();
@@ -243,6 +311,7 @@ GossipFrame:SetScript("OnEvent", function(self, event, ...)
         chosen, hovered = nil, nil;
         hoverWay:Set(nil);          -- the ways start in another town now
         chosenWay:Set(nil);
+        Uncover();
         Refresh();
         frame:Show();
         return;
