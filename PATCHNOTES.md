@@ -105,6 +105,7 @@
   - Lean-tos, anvils, cauldrons, bedrolls, and dressing stations are now used up when you place them. They cost much less to make, and stack to 20.
   - After you place any campfire kit, you can't place another for 2 hours (was 5 minutes for each kit).
   - Each campfire kit you already own is now a stack of 5.
+  - Fixed a bug where a new stew pot or campfire kit could land on top of the one it replaced.
   - Dressing stations now make potions and bandages give 40% more health and mana for 2 hours after you sit by one. They no longer give Stamina, but still cure diseases.
   - A better dressing station works with higher-level potions and bandages. For example, a Wool Dressing Station works with potions up to level 29 and bandages up to Heavy Wool.
   - Bedrolls now give 3-8% attack speed (was 2-5%) and 5-10% casting speed (was 2-5%). They no longer give Spirit.
