@@ -3,7 +3,7 @@
 ## Notes: Custom tooltip overrides for cold system and campfire
 ## Version: 1.0
 ## SavedVariables: GrizzleSfxMuted
-## SavedVariablesPerCharacter: GrizzleTombstone, GrizzleQuestTrackingSet
+## SavedVariablesPerCharacter: GrizzleTombstone, GrizzleQuestTrackingSet, GrizzleLodestone
 
 grizzle.lua
 travel.lua
@@ -13,12 +13,14 @@ weather.lua
 wetmaps.lua
 wetmap.lua
 soot.lua
+lodestone.lua
 daylight.lua
 food.lua
 levels.lua
 launcher.lua
 realm.lua
 knacks.lua
+shrink.lua
 reagents.lua
 curios.lua
 journal.lua

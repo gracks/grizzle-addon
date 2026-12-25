@@ -1,5 +1,6 @@
 -- Grizzle travel (doc/grizzle/travel.md): no minimap and no map position. The world is found by
--- looking at it: the minimap is hidden, and the world map shows no arrow for you or your party.
+-- looking at it: the minimap is hidden, and the world map shows no arrow for you or your party (Lodestone Dust shows your
+-- place for a while: lodestone.lua).
 -- What the minimap cluster carried that's still wanted (day/night and calendar, clock, mail,
 -- PvP queue) moves to the top right corner, and a small compass sits at the top of the screen.
 -- The Dungeon Finder is off on the server, so its button goes too.

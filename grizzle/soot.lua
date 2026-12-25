@@ -1,4 +1,5 @@
--- The sooty map (doc/grizzle/weather.md "The sooty map"): an enemy's fire that hits you hard covers your world map in soot.
+-- The sooty map (doc/grizzle/weather.md "The sooty map"): an enemy's fire that hits you hard, or a campfire you step
+-- on, covers your world map in soot.
 -- It stays until you wipe it off with the mouse, or get Drenched. Smoke drifts over it at first. The textures come from
 -- apps/grizzle/gen_soot.py. Like the wet map, it's only for show: the server knows nothing of it.
 
@@ -163,6 +164,49 @@ local function DrawSmoke(strength)
     end
 end
 
+-- --- the debuff --------------------------------------------------------------------------------
+
+-- The server knows nothing of the soot, so this icon is only drawn to look like a debuff, after your real ones.
+local debuff = CreateFrame("Button", "GrizzleSootDebuff", BuffFrame, "DebuffButtonTemplate");
+debuff:Hide();
+debuff.symbol:Hide();
+GrizzleSootDebuffIcon:SetTexture("Interface\\Icons\\INV_Misc_Map08");
+GrizzleSootDebuffBorder:SetVertexColor(DebuffTypeColor["none"].r, DebuffTypeColor["none"].g, DebuffTypeColor["none"].b);
+local smudge = debuff:CreateTexture(nil, "ARTWORK");
+smudge:SetTexture(TEXTURES .. "soot_icon");
+smudge:SetAllPoints();
+
+debuff:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT");
+    GameTooltip:SetText("Sooty Map");
+    GameTooltip:AddLine("Fire has covered your world map in soot. Lasts until you wipe it off.", 1, 1, 1, true);
+    GameTooltip:Show();
+end);
+
+-- the same places as DebuffButton_UpdateAnchors (BuffFrame.lua), which finds its buttons by name
+local function PlaceDebuff()
+    if not debuff:IsShown() then
+        return;
+    end
+    local index = DEBUFF_ACTUAL_DISPLAY + 1;
+    debuff:ClearAllPoints();
+    if index == 1 then
+        local buffs = BUFF_ACTUAL_DISPLAY + BuffFrame.numEnchants;
+        if BuffFrame.numConsolidated > 0 then
+            buffs = buffs - BuffFrame.numConsolidated + 1;
+        end
+        local rows, height = math.ceil(buffs / BUFFS_PER_ROW), TempEnchant1:GetHeight();
+        local down = rows < 2 and 2 * BUFF_ROW_SPACING + height or rows * (BUFF_ROW_SPACING + height);
+        debuff:SetPoint("TOPRIGHT", ConsolidatedBuffs, "BOTTOMRIGHT", 0, -down);
+    elseif index % BUFFS_PER_ROW == 1 then
+        debuff:SetPoint("TOP", _G["DebuffButton" .. index - BUFFS_PER_ROW], "BOTTOM", 0, -BUFF_ROW_SPACING);
+    else
+        debuff:SetPoint("RIGHT", _G["DebuffButton" .. index - 1], "LEFT", -5, 0);
+    end
+end
+
+hooksecurefunc("BuffFrame_Update", PlaceDebuff);
+
 -- --- getting sooty and clean ------------------------------------------------------------------
 
 local sooty = false;
@@ -179,6 +223,7 @@ local function Clean()
     end
     Draw();
     sheet:Hide();
+    debuff:Hide();
     WorldMapFrameAreaFrame:SetAlpha(1);
 end
 
@@ -196,6 +241,8 @@ local function Blacken()
         point.soot = spread and 0 or 1;
     end
     Draw();
+    debuff:Show();
+    PlaceDebuff();
 end
 
 function GrizzleWashSoot()                      -- wetmap.lua, while you're Drenched
@@ -299,13 +346,32 @@ driver:SetScript("OnUpdate", function(self, elapsed)
     WorldMapFrameAreaFrame:SetAlpha(0);         -- the name of the place you point at
 end);
 
--- a hard hit by an enemy's fire: a spell, shot or blow. Burns that tick, campfires and lava don't count.
+-- For testing, without a fire: /run GrizzleTestSoot()
+GrizzleTestSoot = Blacken;
+
+-- a hard hit by an enemy's fire: a spell, shot or blow. Burns that tick and lava don't count.
 local HITS = { SPELL_DAMAGE = 12, RANGE_DAMAGE = 12, SWING_DAMAGE = 9 };    -- where the amount is; the school is 2 after it
+
+-- A campfire's burn counts however small. It burns you again and again while you stand in it: only the first one makes soot,
+-- so you can wipe the map clean there.
+local STEPPED_OUT = 10;                         -- s without a burn before a campfire counts again
+local burnedAt = -STEPPED_OUT;
+
+local function Burned()
+    if GetTime() - burnedAt >= STEPPED_OUT then
+        Blacken();
+    end
+    burnedAt = GetTime();
+end
 
 local events = CreateFrame("Frame");
 events:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
 events:SetScript("OnEvent", function(self, _, ...)
     local _, event, source, _, sourceFlags, target = ...;
+    if event == "ENVIRONMENTAL_DAMAGE" and target == UnitGUID("player") and select(9, ...) == "FIRE" then
+        Burned();
+        return;
+    end
     local at = HITS[event];
     if not at or target ~= UnitGUID("player") or source == target
         or bit.band(sourceFlags, COMBATLOG_OBJECT_REACTION_FRIENDLY) > 0 then

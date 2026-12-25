@@ -31,8 +31,8 @@ local TAGS = {
     [16] = { "Friend",      "ff99cc", "84205a" },   -- a friend fell
     [17] = { "Discovery",   "1eff00", "1f5a12" },   -- the first line
     [18] = { "Peril",       "ff8000", "8f4000" },   -- Rotlung
-    [19] = { "Victory",     "a335ee", "52207c" },   -- warband fighter killed
-    [20] = { "Peril",       "ff8000", "8f4000" },   -- robbed by a warband
+    [19] = { "Victory",     "a335ee", "52207c" },   -- renegade killed
+    [20] = { "Peril",       "ff8000", "8f4000" },   -- robbed by a renegade band
     [21] = { "Treasure",    "0070dd", "16348c" },   -- stolen money or pages back
 };
 local OTHER_TAG = { "Misc", "999999", "4a4234" };

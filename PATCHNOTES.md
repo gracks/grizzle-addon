@@ -1,160 +1,215 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
-# v1.8 (in progress)
+# v1.9 (in progress)
+# ================================================================================
+
+## Immersion
+- **Sight**
+  - The thick mist at dawn now also hides creatures' names, and you can't select creatures lost in it. This happens in swamps and marshes, and in haunted zones such as Duskwood.
+
+## Classes
+- **Priest**
+  - Fixed a bug where you dipped down for a moment when you stopped moving with Levitate or a Levitation Concoction.
+- **Warlock**
+  - Fixed a bug where the Eye of Kilrogg did not show its ability, Sleep Paralysis.
+
+# ================================================================================
+# v1.8 (12/25/2026)
 # ================================================================================
 
 ## Wagons
 - You can now hire a covered wagon between Stormwind, Goldshire, Lakeshire, Darkshire, and Sentinel Hill. One waits in each town, and Stormwind's waits outside the gate.
-- Right-click the driver to open a map, then click the town you want to go to.
+- To hire a wagon, right-click its driver, called a Wagon Master. Click a town on the map that opens, then select **Ride**.
 - The price depends on the distance. Goldshire to Lakeshire costs 1 silver for up to five riders. One player pays, and only that player's party can ride.
 - The wagon moves more than twice as fast as you run. Goldshire to Lakeshire takes about 3 minutes.
-- There is no timetable. The wagon leaves 5 seconds after the one who paid is on board. To wait for friends, the one who paid can get off again, for up to a minute.
+- The wagon leaves 5 seconds after the player who paid gets on. To wait for friends, that player can get off again for up to 1 minute.
+- You can hop off anywhere along the way. If the player who paid hops off, the wagon stops and waits up to 1 minute for them.
+- You can zoom in to first person on the wagon and look out of its windows.
 - You can eat, drink, use bandages, and practice your professions on the wagon. You can't cast other spells or use your Hearthstone.
-- You can hop off anywhere along the way. If the one who paid hops off, the wagon stops and waits up to 1 minute for them.
-- The road is not completely safe. Creatures can still attack you on the wagon, but they notice you only from half as far, and they soon give up while the wagon moves.
+- Creatures can still attack you on the wagon. They notice you only from half as far, and they soon give up while the wagon moves.
 
 ## Immersion
-- The world now affects what you can see, hear, and know. Weather, water, fire, darkness, and lightning can take away your map, your compass, your clock, and the names of creatures, until you recover.
+- The world now affects what you can see, hear, and know. Weather, water, fire, darkness, and lightning can take away your map, your compass, and the names of creatures, until you recover.
+- **World Map**
+  - While you are Drenched, your world map is too wet to read. An oiled cloak keeps the map dry in the rain, but not when you swim.
+  - Water spells, such as Water Bolt, Aqua Jet, and Geyser, now leave you Drenched for 1 minute when they hit you. An oiled cloak does not stop them.
+  - Soot covers your world map when an enemy's fire hits you for 10% or more of your health, or when you step on a campfire. To clean the map, hold the left mouse button and wipe the soot off, or get Drenched. Until then, you have a debuff called Sooty Map.
+  - New item: Lodestone Dust. It marks the place where you use it on your world map. The mark stays there for 10 minutes and does not follow you. Lodestone Dust has a 10-minute cooldown.
+  - Mining and Engineering suppliers sell Lodestone Dust for 2 silver, and so do the Black Marketeers, who camp just outside some towns.
 - **Sight**
   - In rain, snow, and sandstorms, you can no longer select creatures that the weather hides, or see their names. You always see creatures that are fighting you or your group.
   - When you step out of a dark place into daylight, everything is too bright for a moment.
-- **World Map**
-  - While you are Drenched, your world map is too wet to read. If the map is open when you get wet, stains spread over it. It is readable again when you are dry.
-  - An oiled cloak keeps the map dry in the rain, but not when you swim.
-  - Water spells, such as Water Bolt, Aqua Jet, and Geyser, now leave you Drenched for 1 minute when they hit you. An oiled cloak does not stop them.
-  - The murloc tidecallers in Redridge now throw Water Bolts.
-  - When an enemy's fire hits you for 10% or more of your health, soot covers your world map. Hold the left mouse button and wipe it off, or get Drenched to wash it off.
 - **Compass**
-  - Lightning that strikes you now also gives you Lost Bearings. Your compass shows only static for 5 minutes.
-  - Your compass now also shows static for 10 seconds when an enemy's lightning spell hits you.
+  - When lightning strikes you, you now also get Lost Bearings. Your compass shows only static for 5 minutes.
+  - When an enemy's lightning spell hits you, your compass now shows static for 10 seconds.
 - **Hearing**
-  - After lightning hits you, all sound is quiet for a few seconds, and you hear your own heartbeat. Then the sound returns.
-- **Sense of Time**
-  - After 5 minutes without seeing the sky, you lose track of time. The clock fades until you go outside. It stays visible in inns and cities.
+  - After lightning strikes you, all sound is now quiet for a few seconds, and you hear your own heartbeat.
 
-## Warbands
-- Warbands now also hunt players in Redridge and Duskwood. They are level 15-25 in Redridge and 20-30 in Duskwood.
-- Town criers now say more exactly where a warband's camp is, such as "southeast of Stendel's Pond in Westfall".
+## Renegades
+- Warbands are now called Renegades.
+- Renegades now also hunt players in Redridge and Duskwood. They are level 15-25 in Redridge and 20-30 in Duskwood.
+- Fixed a bug where renegades kept following you while you were stealthed or invisible. They now run to where they last saw you, look around for a few seconds, and give up.
+- Fixed a bug where a renegade who walked away could disappear while you were looking at them.
+- Each renegade now drops a weapon, armor piece, or piece of jewelry 35% of the time (was always).
+- Town criers now say more exactly where a renegade camp is, such as "southeast of Stendel's Pond in Westfall".
 - **Defias Bandana**
-  - Defias warbands now leave you alone while you wear the Defias Bandana's disguise. The Long Hunt is not fooled.
-  - If you come near, one of them walks over to look at you. Get out of its sight within 15 seconds, for example behind a building, or it sees through the disguise and they attack. You then can't use the disguise for 3 minutes.
+  - Defias renegades now leave you alone while you wear the Defias Bandana's disguise. The Long Hunt is not fooled.
+  - If you come near Defias renegades in disguise, one of them walks over to look at you. Get out of its sight within 15 seconds, for example behind a building. Otherwise, they attack, and you can't use the disguise for 3 minutes.
   - The Defias Bandana now requires level 18 (was 14). It now drops only from Brainwashed Noble and Marisa du'Paige, and from chests in Redridge and Duskwood.
 
 ## Creatures
-- **Damage**
-  - Creatures of level 20 and higher now hit harder. The change is about 10% at level 20, 45% at level 30, 65% from level 40 to 60, and 40% above level 60. Elites and dungeon creatures are unchanged.
-- **New Rares**
+- Creatures of level 20 and higher now hit harder. The change is about 5% at level 20, 22% at level 30, 33% from level 40 to 60, and 20% above level 60. Elites and dungeon creatures are unchanged.
+- Creatures that can't reach you, such as when you stand on a roof, now give up. They wait below, take no damage, and go home after about 12 seconds. Before, many of them ran back and forth below you, and you could kill them for free.
+- Fixed a bug where some creatures ran up the wall of a building or jumped onto its roof to reach you.
+- The open marsh of the Wetlands now has a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps.
+- The murloc tidecallers in Redridge now throw Water Bolts.
+- **Rares**
   - 47 named creatures from level 10 to 30, whose quests are gone, are now rares. Zzarc' Vul, Old Murk-Eye, Bellygrub, and Lieutenant Fangore are among them.
-  - Like other rares, they are tougher, have a signature ability, and always drop one of 3 items picked for them. Most of them now share their spot with a normal creature, and are there about 1 time in 4.
+  - Like other rares, the new ones are tougher, have a signature ability, and always drop one of 3 items picked for them. Most of them now share their spot with a normal creature, and are there about 1 time in 4.
+  - Many rares have a new spinning attack, Reaping Whirl. Before, only the end of the spin hit. Now the whole spin hits everyone near them, so step away early.
+- **Wolves and Lynxes**
+  - Wolves and lynxes now circle you more slowly and leap from farther away. They no longer land on top of you.
+  - Their leap now goes where you are heading. To avoid it, change direction as they leap, or dodge with Slip or Juke.
+  - The leap of wolves now looks more natural. Dire wolves crouch before they leap, and their feet no longer slide when they run.
+- **Darkshore**
+  - The coast and forest now have a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps and ruins.
+  - The naga and satyrs around the ruins outside Blackfathom Deeps are elite again, as they were in Classic. Bring a group.
+  - Ten kinds of creature in Darkshore have a new attack. For example, the Blackwood Ursa now has a slow Slam that you can step away from.
+  - Bears, moonstalkers, and moonkin in Darkshore now walk much farther from where they start.
 - **Splinter Fist Ogres**
   - The Splinter Fist ogres in Duskwood now have 15% more health.
-  - Many of them have a new attack: a Stomp, a Fire Nova, or a Heavy Swing that you can step away from.
-- **Wolves**
-  - The leap attack of wolves now looks more natural. Dire wolves crouch before they leap, and their feet no longer slide when they run.
-  - Wolves and lynxes also circle you more slowly, leap from farther away, and no longer land on top of you.
+  - Many Splinter Fist ogres have a new attack: a Stomp, a Fire Nova, or a Heavy Swing that you can step away from.
 - **Roamers**
-  - Eight new roamers walk long routes through Duskwood, and eight more through the Wetlands. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
-- **The Wetlands**
-  - The open marsh now has a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps.
+  - Duskwood, the Wetlands, and Darkshore each have eight new roamers that walk long routes. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
+  - Darkshore also has four new huge roamers: a Hulking Moonkin, a Weatherworn Behemoth, and at night a Grieving Highborne and a Silvered Moonstalker. Its two Giant Thistle Bears now walk longer routes.
+  - Many of the huge roamers are now faster. Cats, wolves, bears, raptors, birds, and giants now run at 10 yards per second (was usually 8; you run at 7). Roamers in the starting zones are unchanged.
+- **Giants and Other Huge Creatures**
+  - Most giants and behemoths in the open world now hit from about 1 to 2 yards farther away, so their reach fits their size. They also notice you from farther away, and you can hit them from farther away too.
+  - Huge creatures no longer walk on top of you to attack.
+  - Fixed a bug where giants and other huge creatures kept stepping with the same foot while they chased you.
+  - The Rearing Stomp of giants and some rares now looks better. Rocks fly up at their feet before the hit, then the blow sends out a ring of dust and shakes the screen.
+
+## Classes
+- **Mage**
+  - New spell at level 12: Shrink. It makes you or a party member half as big for 30 minutes. Creatures notice you from only half as far away, but you have half as much health.
+  - New spell at level 14: Arcane Raven. It summons a raven that you control for up to 1 minute. The raven can fly over walls and rivers and up to rooftops. The spell has a 15-minute cooldown, and you can't cast it in combat.
+  - The raven has one ability, Medivh's Step. It teleports you to the raven and ends the spell. If the raven is high in the air, you fall.
+  - Arcane Raven uses 1.5% of your maximum mana each second. It ends when you run out of mana, or when you or the raven takes damage.
+  - Slow Fall no longer uses a Light Feather.
+- **Priest**
+  - Levitate now lasts 20 minutes (was 2). It takes 2 seconds to cast and no longer uses a Light Feather.
+  - Levitate no longer ends when you take damage. It ends when you attack.
+  - Levitate now lets you walk off a hill and sink slowly. Melee hits knock you back while you float.
+- **Warlock**
+  - Eye of Kilrogg is now learned at level 12 (was 22).
+  - Eye of Kilrogg now lasts 5 minutes (was 45 seconds) and takes 3 seconds to cast (was 5). It ends when you enter combat.
+  - The Eye of Kilrogg now has an ability, Sleep Paralysis. It uses up the Eye to put a creature to sleep for 20 seconds, and doesn't start a fight.
+  - The Eye of Kilrogg now sees stealthed and invisible enemies within 30 yards.
+  - The Eye of Kilrogg's hum is now quieter and deeper, and the spell has a new icon.
+
+## Food and Campfires
+- The Cooking window now lists recipes in four sections: Provisions, Meals, Camp Stews, and Other.
+- **Meals**
+  - Meals that make you Well Fed now take 10 seconds to eat (was 18 to 30), and you become Well Fed when you finish.
+  - Meals heal you as fast as before while you eat. They restore less health and mana in total, because eating takes less time.
+  - Meals now give 30 to 40% less Stamina, except the ones for the lowest levels. For example, Big Bear Steak now gives 10 Stamina (was 17), and Redridge Goulash gives 15 (was 25).
+  - Meat dishes now give about 10% more attack power, and fish dishes about 10% more spell power.
+  - Meal tooltips are now shorter, and show what Well Fed gives you on a separate line.
+- **Campfire Kits**
+  - Lean-tos, anvils, cauldrons, bedrolls, and dressing stations are now used up when you place them. They cost much less to make, and stack to 20.
+  - After you place any campfire kit, you can't place another for 2 hours (was 5 minutes for each kit).
+  - Each campfire kit you already own is now a stack of 5.
+  - Fixed a bug where a new stew pot or campfire kit could land on top of the one it replaced.
+  - Dressing stations now make potions and bandages give 40% more health and mana for 2 hours after you sit by one. They no longer give Stamina, but still cure diseases.
+  - A better dressing station works with higher-level potions and bandages. For example, a Wool Dressing Station works with potions up to level 29 and bandages up to Heavy Wool.
+  - Bedrolls now give 3-8% attack speed (was 2-5%) and 5-10% casting speed (was 2-5%). They no longer give Spirit.
+- **Stews and Chowders**
+  - You now cook camp stews and chowders in the Cooking window, not from your spellbook. You carry them with you, and use them at a campfire that a player built.
+  - Camp stews and chowders now take 2 meat or fish (was 4), and stack to 20.
+  - Camp stews and chowders now give 3 to 20 Spirit instead of Stamina. They also let you regenerate health in combat, as fast as when you stand out of combat.
+  - The buff from a camp stew or chowder no longer replaces Well Fed. You can have both.
+  - Camp stews and chowders now look like a bowl of thick stew that hangs between three wooden posts. Before, they looked like a large pot of potion.
 
 ## Dungeons and Raids
 - **Classic Levels**
   - Creatures in eleven more dungeons have the levels they had in Classic again.
   - The last bosses, with their WOTLK levels in parentheses: Blackfathom Deeps 28 (24), The Stockade 29 (25), Razorfen Kraul 33 (27), Gnomeregan 34 (28), Scarlet Monastery 34-42 (32-40), Razorfen Downs 41 (37), Uldaman 47 (40), Zul'Farrak 48 (46), Maraudon 51 (48), Sunken Temple 55 (50), and Blackrock Depths 59 (56).
-- **Classic Boss Damage**
-  - Most last bosses in these dungeons now hit harder, often about twice as hard. A few rares and summoned bosses hit softer.
+  - You can now earn the first clear bonus in these dungeons at higher levels, up to 5 levels above the last boss.
+- **Classic Damage**
+  - Most last bosses in the same eleven dungeons now hit harder, often about twice as hard. A few rares and summoned bosses hit softer.
   - Many bosses in Shadowfang Keep, Blackrock Spire, Scholomance, Stratholme, and Dire Maul also have their Classic damage again.
-  - Ordinary elites in Upper Blackrock Spire hit much harder, most of them about twice as hard. General Drakkisath and The Beast hit three times as hard.
+  - Ordinary elites in Upper Blackrock Spire now hit much harder, most of them about twice as hard. General Drakkisath and The Beast hit three times as hard.
+  - Some ordinary elites in Maraudon, Sunken Temple, and four other dungeons now hit 25 to 65% harder. A few hit softer, such as Aku'mai Snapjaws in Blackfathom Deeps.
   - Many ordinary satyrs, treants, and ghosts in Dire Maul now hit 20 to 40% softer.
-  - Some ordinary elites in Maraudon, Sunken Temple, and four other dungeons hit 25 to 65% harder. A few hit softer, such as Aku'mai Snapjaws in Blackfathom Deeps.
-- **First Clear Bonus**
-  - The bonus XP for your first clear of a dungeon is now available at higher levels, because the bosses are higher. You can earn it up to 5 levels above the last boss.
-
-## Classes
-- **Mage**
-  - New spell at level 12: Shrink. It makes you or a party member half as big for 10 minutes. It changes only how you look.
-- **Priest**
-  - Levitate now lasts 10 minutes (was 2).
-  - Levitate no longer ends when you take damage. It ends when you attack.
-  - Levitate now lets you walk off a hill and sink slowly. Melee hits knock you back while you float.
-- **Warlock**
-  - Eye of Kilrogg is now learned at level 12 (was 22).
-  - Eye of Kilrogg now lasts 5 minutes (was 45 seconds). It ends when you enter combat.
-
-## Travel
-- **Hired Horses**
-  - Hired horses now cost less. The basic horse costs 25% less, the level 20 horse 44% less, and the level 40 horse 50% less.
-- **Canoe**
-  - Leatherworkers can now learn to make the Canoe at skill 75 (was 100).
-  - The Canoe now takes 6 Medium Leather (was 8), and 2 Flasks of Oil instead of 2 Blackmouth Oil.
-
-## Weather
-- **Lightning**
-  - Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
-  - Lightning now strikes 30% less often.
-  - Players within 8 yards of each other now share the chance of a lightning strike, so a storm is no more dangerous with friends than alone.
-  - Lightning that strikes you now slows you by 50% for 5 seconds (was 70% for 7 seconds).
-  - A lightning strike now sounds like a crack close by, and then thunder that rolls away.
-
-## Food and Campfires
-- **Meals**
-  - Meals and stews now give 30 to 40% less Stamina, except the ones for the lowest levels. For example, Big Bear Steak now gives 10 Stamina (was 17), and Redridge Goulash gives 15 (was 25).
-  - Meat dishes now give about 10% more attack power, and fish dishes about 10% more spell power.
-- **Dressing Stations**
-  - Dressing stations now give 5 to 25 Stamina (was 10 to 40).
-- **Campfire Kits**
-  - Lean-tos, anvils, cauldrons, bedrolls, and dressing stations are now used up when you place them. They cost much less to make, and stack to 20.
-  - After you place any campfire kit, you can't place another for 2 hours (was 5 minutes for each kit).
-  - Each campfire kit you already own is now a stack of 5.
-- **Stews and Chowders**
-  - Camp stews and chowders are now in the Cooking window instead of your spellbook. You cook one, carry it with you, and use it at a campfire that a player built.
-  - Camp stews and chowders now take 2 meat or fish (was 4), and stack to 20.
 
 ## Items
+- Herbalist's Pouch, Enchanter's Pouch, Hide Hauler's Pack, Prospector's Sack, and Tinker's Tool Roll are now learned at skill 50 (was 75).
+- Creature parts that stacked to 5 or 10 now stack to 20, such as Spider Palp, Rabbit's Foot, and Pointy Crocolisk Tooth.
 - **Anti-Venom**
   - Anti-Venom now cures poisons from creatures up to level 25, Strong Anti-Venom up to level 45, and Powerful Anti-Venom up to level 60. If a vial can't cure the poison, you keep the vial.
   - First Aid trainers now teach Anti-Venom at skill 20 (was 80), and Strong Anti-Venom at skill 130. The manual for Strong Anti-Venom no longer drops.
 - **Venomward Potion**
-  - New potion: poisons last half as long on you for 1 hour. Alchemy trainers teach it at skill 35.
-  - Alchemists can learn at skill 110 to make three Venomward Potions at a time from a Large Venom Sac.
+  - New item: Venomward Potion. For 1 hour, poisons last half as long on you. Alchemy trainers teach it at skill 35.
+  - At skill 110, alchemists can learn to make three Venomward Potions at a time from a Large Venom Sac.
+- **Crafting Materials**
+  - The tooltip of a crafting material now names the professions that use it. Your own professions are blue.
+  - If your profession can't use the material yet, the tooltip shows the skill you need, such as "Alchemy (280)".
 - **Explosives**
   - Dynamite, bombs, and grenades now have a required level. For example, Coarse Dynamite needs level 10, Heavy Dynamite 20, Solid Dynamite 30, and Dense Dynamite 45.
   - The schematics for EZ-Thro Dynamite no longer drop, because everyone can use ordinary dynamite. You keep the recipe if you know it.
-- **Crafting Material**
-  - The tooltip of a crafting material now names the professions that use it. Your own professions are blue.
-  - If your profession can't use the material yet, the tooltip shows the skill you need, such as "Alchemy (280)".
-- **Profession Bags**
-  - Herbalist's Pouch, Enchanter's Pouch, Hide Hauler's Pack, Prospector's Sack, and Tinker's Tool Roll are now learned at skill 50 (was 75).
 - **Items to Sell**
+  - Rabbit's Foot, Ruined Pelt, Discolored Fang, Splintered Tusk, Snapped Spider Limb, and Broken Scorpid Leg now sell for 20 copper (was 5 to 9).
   - Murloc Eye, Crisp Spider Meat, and Buzzard Wing are now gray, because no recipe uses them.
   - The Certificate of Thievery is now gray and can be sold. It is no longer soulbound or unique.
-  - Rabbit's Foot, Ruined Pelt, Discolored Fang, Splintered Tusk, Snapped Spider Limb, and Broken Scorpid Leg now sell for 20 copper (was 5 to 9).
-- **Stack Sizes**
-  - Creature parts that stacked to 5 or 10 now stack to 20, such as Spider Palp, Rabbit's Foot, and Pointy Crocolisk Tooth.
 
 ## Loot
-- Most elementals below level 30 now drop Elemental Air, Earth, or Water less often, because no recipe uses these until much later.
+- Creatures in Redridge, Duskwood, the Wetlands, and Darkshore now drop salvage scrap.
+- Lakeshire, Darkshire, Menethil Harbor, and Auberdine now have a tanning rack, a loom, and an alchemy lab where you can work salvage scrap. Thelsamar now has an alchemy lab.
+- Broken Fang, Chipped Claw, Broken Boar Tusk, Cracked Egg Shells, Bug Eye, and Sticky Ichor no longer drop from creatures.
 - Boar Intestines and Spider Ichor now drop only if you are on the quest that needs them.
 - Sharp Canine, Long Tail Hair, Lifeless Stone, and Large Slimy Bone now drop less often from creatures below level 30.
-- Broken Fang, Chipped Claw, Broken Boar Tusk, Cracked Egg Shells, Bug Eye, and Sticky Ichor no longer drop from creatures.
+- Most elementals below level 30 now drop Elemental Air, Earth, or Water less often, because no recipe uses these until much later.
 
 ## Finds
 - Half-Buried Bottles now wash up on the shores of Elwynn Forest and Duskwood. Before, you could only fish them up there.
+- **Darkshore**
+  - Darkshore now has six treasure maps, bottles on the shore, new letters to find in chests and satchels, and the dead to bury or rob.
+  - Darkshore has eight more chests, for example at the Blackwood Den and the Master's Glaive. Half of them are there at a time.
+  - A Black Marketeer for the Horde now camps on the beach south of Auberdine.
+  - A wandering tutor for the Horde now camps north of the Grove of the Ancients, and teaches spells from level 10 to 20.
 - **Satchels, Packs, and Stashes**
-  - The small finds in the starting valleys, Elwynn Forest, and Dun Morogh now hold a letter, key, or map about 1 time in 3 (was every time, while you had one left to find). The others hold coins and a gray item.
-  - They no longer give you letters, keys, or maps for quests that are gray to you.
+  - The small finds in the starting valleys, Elwynn Forest, and Dun Morogh now hold a letter, key, or map about 1 time in 3 (was every time, until you had found them all). The others hold coins and a gray item.
+  - Small finds no longer give you letters, keys, or maps for quests that are gray to you.
   - Most Dropped Satchels in Elwynn Forest now lie away from the road, in twice as many places.
+
+## Travel
+- Fixed a bug where your Hearthstone, Twinned Bindstones, charms, and many other items looked ready after you logged in, although they were still on cooldown.
+- Your Hearthstone, Twinned Bindstones, and other items that take you home share a cooldown. When you use one, all of them now show it.
+- Hired horses now cost less. The basic horse costs 25% less, the level 20 horse 44% less, and the level 40 horse 50% less.
+- Leatherworkers can now learn to make the Canoe at skill 75 (was 100).
+- The Canoe now takes 6 Medium Leather (was 8), and 2 Flasks of Oil instead of 2 Blackmouth Oil.
+
+## Weather
+- Lightning now hits you for 21% of your maximum health (was 30%), and everyone within 8 yards of you for 9% (was 13%).
+- Lightning now strikes 30% less often.
+- Players within 8 yards of each other now share the chance of a lightning strike, so a storm is no more dangerous with friends than alone.
+- Lightning that strikes you now slows you by 50% for 5 seconds (was 70% for 7 seconds).
+- A lightning strike now sounds like a crack close by, and then thunder that rolls away.
+- Fireflies are now smaller and sharper, especially the ones close to you.
 
 ## Interface
 - **Tracking on the Compass**
-  - The compass now shows what you track. The arrows are creatures, and the four-pointed glints are herbs, minerals, treasure, and fish. Nearer ones are bigger and brighter.
-  - This works with Find Herbs, Find Minerals, Find Fish, Find Treasure, Sense Undead, Sense Demons, and all Hunter tracking.
+  - The compass now shows what you track. Arrows are creatures, and four-pointed glints are herbs, minerals, treasure, and fish. The nearer something is, the bigger and brighter its mark.
+  - Compass tracking works with Find Herbs, Find Minerals, Find Fish, Find Treasure, Sense Undead, Sense Demons, and all Hunter tracking.
 - **Quest Tracking**
   - New quests no longer appear in the quest tracker when you accept them. Making progress on a quest still tracks it for 5 minutes, and you can Shift-click a quest in your quest log to track it yourself.
   - To track every new quest again, turn on Automatic Quest Tracking in the Interface options, under Objectives.
-- **Talking to People**
-  - Fixed a bug where the conversation window stayed open after someone handed you an item, such as Keryn Sylvius's letter, as if you could take it again.
+- **Conversations**
+  - Fixed a bug where the conversation window stayed open after someone handed you an item, such as Keryn Sylvius's letter.
+
+## Death
+- The spirit healer now tells you where your tombstone is half a second after you arrive at the graveyard (was 2 seconds).
 
 # ================================================================================
 # v1.7 (12/22/2026)
@@ -171,9 +226,6 @@
   - Deviate Vipers and Twilight Acolytes no longer drop a quest reward on every kill.
   - Highlord Omokk, War Master Voone, and Overlord Wyrmthalak can now drop the rewards of the quest "Warlord's Command".
   - Blacklash and Hematus can now drop the rewards of the quests "Tremors of the Earth" and "Broken Alliances". Boss Tho'grun no longer does.
-- **Salvage**
-  - Creatures in Redridge, Duskwood, and the Wetlands now drop scrap.
-  - Lakeshire, Darkshire, and Menethil Harbor now have a tanning rack, a loom, and an alchemy lab. Thelsamar now has an alchemy lab.
 - **Creatures**
   - Singe (Redridge) now always drops one of three items that fit her level. She no longer drops level 60 gear.
   - Stalvan (Duskwood) no longer drops the Ring or the Crescent of Forlorn Spirits. His quest still gives them.
