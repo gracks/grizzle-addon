@@ -15,7 +15,7 @@
   - Mages now learn teleports and portals to runestone circles in the wild instead. Portal Trainers teach them to you after you discover the circle.
   - You learn teleports to Westfall, the Barrens, and Darkshore at level 20, to Hillsbrad Foothills and the Wetlands at 30, and to Stranglethorn Vale and Desolace at 40.
   - You learn teleports to Searing Gorge, Feralas, and Tanaris at level 50, and to the Eastern Plaguelands and Winterspring at 60.
-  - A teleport takes only you. The portal to the same place also takes your party or raid, and comes 10 levels later. For the two level 60 places, you learn both at 60.
+  - A teleport takes only you and has a 5-second cast. The portal to the same place has a 6.5-second cast, also takes your party or raid, and comes 10 levels later. For the two level 60 places, you learn both at 60.
   - You hold a portal open for up to 40 seconds. Friends click it and go through one at a time. Click it yourself at any time to go through. It closes behind you.
   - Each teleport or portal costs mana and a Rune of Portals. Each friend who goes through costs you more mana and another rune.
   - You can cast them in combat and in dungeons. They have their own tab in your spellbook.

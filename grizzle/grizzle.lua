@@ -260,7 +260,7 @@ end);
 local MARKER_TEXT = {
     [WET_SPELL_ID] = {   -- Drenched (Wet.SpellId)
         old = "Drenched!",
-        text = "You take 10% less Fire damage and 10% more Frost damage. Health and mana regenerate 35% slower. Your world map is too wet to read. Dry off indoors or by a fire.",
+        text = "Health and mana regenerate 35% slower. Your world map is too wet to read. You take 10% less Fire damage, but 10% more Frost damage. Dry off indoors or by a fire.",
         mobOld = "Drenched!",
         mobText = "Takes 10% less Fire damage and 10% more Frost damage. Shortens how far enemies are noticed.",
     },
