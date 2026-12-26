@@ -4,6 +4,17 @@
 # v1.9 (in progress)
 # ================================================================================
 
+## Classes
+- **All Classes**
+  - Every hit while you cast now takes back a quarter of a second, and harder hits take back more. A hit for 10% of your health takes back another 5% of the cast. Before, only the first two hits set you back, no matter how hard they were.
+  - Channeled spells now lose time by the same rule.
+  - Hits no longer cancel your Hearthstone. They set it back like any other cast.
+  - Kicks and silences now stop a Hearthstone.
+- **Priest**
+  - Fixed a bug where you dipped down for a moment when you stopped moving with Levitate or a Levitation Concoction.
+- **Warlock**
+  - Fixed a bug where the Eye of Kilrogg did not show its ability, Sleep Paralysis.
+
 ## Wagons
 - Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
 - You can now hire a wagon only to a town you have been to. Towns you have already discovered count. Friends who ride with you don't need to know the town.
@@ -23,12 +34,6 @@
   - The moss spiders of Hillsbrad now poison you earlier in a fight.
   - Hillsbrad has eight new roamers that walk long routes. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
   - Hillsbrad also has two new huge roamers: a Scar-eared Mountain Lion, and at night a Hulking Foothills Yeti. The Mossback Broodmother and the Grizzled Gray Bear now walk much longer routes.
-
-## Classes
-- **Priest**
-  - Fixed a bug where you dipped down for a moment when you stopped moving with Levitate or a Levitation Concoction.
-- **Warlock**
-  - Fixed a bug where the Eye of Kilrogg did not show its ability, Sleep Paralysis.
 
 ## Loot
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
