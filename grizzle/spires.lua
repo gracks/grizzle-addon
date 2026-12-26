@@ -23,7 +23,7 @@ local function Pin(i)
         pin.texture:SetAllPoints();
         pin:SetScript("OnEnter", function(self)
             WorldMapTooltip:SetOwner(self, "ANCHOR_RIGHT");
-            WorldMapTooltip:SetText("Runestone Ring", R, G, B);
+            WorldMapTooltip:SetText("Runestone Circle", R, G, B);
             WorldMapTooltip:AddLine(self.place, 1, 1, 1);
             WorldMapTooltip:Show();
         end);
