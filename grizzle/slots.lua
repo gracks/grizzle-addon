@@ -9,22 +9,20 @@
 local PREFIX = "GRZ_SLOTS";
 local MAX_ABILITIES, MAX_BELT, ROW = 24, 8, 12;
 local SIZE, GAP = 36, 6;
-local PORTAL_GROUP = "Teleports and portals";
 
 local on = false;           -- as applied to the buttons
 local abilities = {};       -- slot -> spell ID, false for an empty slot; its length is the number of slots
 local belt = {};            -- slot -> item ID, the same
-local known = {};           -- list of { id, name, portal }
 local needsSlot = {};       -- spell name -> true
 local prepared = {};        -- spell name -> slot
 local incoming = {};        -- the state being received
 local waiting;              -- a state to apply when combat ends
-local window;
-local fighting = false;     -- InCombatLockdown() is still false while PLAYER_REGEN_DISABLED runs
 
 local function Ask(...)
     SendAddonMessage(PREFIX, strjoin("\t", ...), "WHISPER", UnitName("player"));
 end
+
+local LOCKED = "You can't change your bar or belt in combat.";
 
 local function Error(text)
     UIErrorsFrame:AddMessage(text, 1, 0.1, 0.1, 1);
@@ -153,7 +151,11 @@ local function Place(self)
 end
 
 local function Lift(self)
-    if not self.id or InCombatLockdown() or (LOCK_ACTIONBAR == "1" and not IsModifiedClick("PICKUPACTION")) then
+    if InCombatLockdown() then
+        Error(LOCKED);
+        return;
+    end
+    if not self.id or (LOCK_ACTIONBAR == "1" and not IsModifiedClick("PICKUPACTION")) then
         return;
     end
     if self.isBelt then
@@ -179,7 +181,12 @@ local function MakeButton(name, slot, isBelt)
     local back = button:CreateTexture(nil, "BACKGROUND");
     back:SetPoint("TOPLEFT", -2, 2);
     back:SetPoint("BOTTOMRIGHT", 2, -2);
-    back:SetTexture(0.05, 0.045, 0.04, 1);
+    if isBelt then                                 -- brown leather, so it doesn't look like more ability slots
+        back:SetTexture(0.2, 0.11, 0.05, 1);
+        _G[name .. "NormalTexture"]:SetVertexColor(1, 0.7, 0.35);
+    else
+        back:SetTexture(0.05, 0.045, 0.04, 1);
+    end
     _G[name .. "Icon"]:SetDrawLayer("BORDER");
     button:SetScript("PreClick", function(self)
         self.placing = GetCursorInfo() and not InCombatLockdown();
@@ -197,12 +204,19 @@ local function MakeButton(name, slot, isBelt)
     end);
     button:SetScript("OnDragStart", Lift);
     button:SetScript("OnReceiveDrag", function(self)
-        if not InCombatLockdown() then
+        if InCombatLockdown() then
+            Error(LOCKED);
+        else
             Place(self);
         end
     end);
     button:SetScript("OnEnter", function(self)
-        if self.id then
+        if self.isBelt and not self.id then
+            GameTooltip_SetDefaultAnchor(GameTooltip, self);
+            GameTooltip:SetText("Belt");
+            GameTooltip:AddLine("In combat, you can only use items that are on your belt.", 1, 1, 1, 1);
+            GameTooltip:Show();
+        elseif self.id then
             GameTooltip_SetDefaultAnchor(GameTooltip, self);
             GameTooltip:SetHyperlink((self.isBelt and "item:" or "spell:") .. self.id);
             GameTooltip:Show();
@@ -235,20 +249,9 @@ for i = 1, MAX_BELT do
     end
     beltButtons[i] = button;
 end
-
--- opens the window; stands at the end of the belt
-local opener = CreateFrame("Button", "GrizzleSlotsOpener", bar);
-opener:SetSize(26, 26);
-opener:SetNormalTexture("Interface\\Icons\\INV_Misc_Book_11");
-opener:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD");
-opener:SetScript("OnEnter", function(self)
-    GameTooltip:SetOwner(self, "ANCHOR_TOP");
-    GameTooltip:SetText("Prepare abilities");
-    GameTooltip:Show();
-end);
-opener:SetScript("OnLeave", function()
-    GameTooltip:Hide();
-end);
+local beltLabel = bar:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall");
+beltLabel:SetPoint("BOTTOMLEFT", beltButtons[1], "TOPLEFT", 0, 4);
+beltLabel:SetText("Belt");
 
 -- --- keys --------------------------------------------------------------------------------------
 
@@ -347,6 +350,16 @@ local function UpdateStock()
     end
 end
 
+-- The two stock bars under the second row and the belt go away with everything on them, or their other slots would look
+-- like more of ours. They keep their place in the client's layout, and come back when slots are turned off.
+local attic = CreateFrame("Frame", nil, UIParent);
+attic:Hide();
+
+local function HideStockRows(hide)
+    MultiBarBottomLeft:SetParent(hide and attic or UIParent);
+    MultiBarBottomRight:SetParent(hide and attic or UIParent);
+end
+
 -- Without the stock Bottom Left Bar the client puts stances and pets where the second row stands. Its setting is only
 -- safe to change through this function, and takes a reload to show. The client reads its own settings a moment after
 -- login: asked earlier, they look all off, and writing them back would turn the player's other bars off.
@@ -359,146 +372,6 @@ local function CheckStockBars()
         DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Ability slots:|r type /reload once, to make room for the second row.");
     end
 end
-
--- --- the window --------------------------------------------------------------------------------
-
-local COLUMNS, CELL_WIDTH, CELL_HEIGHT = 4, 158, 34;
-local cells, headings = {}, {};
-
-local function CellClick(self)
-    if InCombatLockdown() then
-        Error("You can't change your bar or belt in combat.");
-        return;
-    end
-    local slot = prepared[self.name];
-    if slot then
-        Ask("clear", slot - 1);
-        return;
-    end
-    for _, id in ipairs(abilities) do
-        if not id then
-            Ask("prepare", self.id);
-            return;
-        end
-    end
-    PickUpSpell(self.id);       -- no room: the next click, on a slot, replaces what is there
-end
-
-local function MakeCell(i)
-    local cell = CreateFrame("Button", nil, window);
-    cell:SetSize(CELL_WIDTH, CELL_HEIGHT);
-    cell:RegisterForDrag("LeftButton");
-    cell:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD");
-    cell.icon = cell:CreateTexture(nil, "ARTWORK");
-    cell.icon:SetSize(28, 28);
-    cell.icon:SetPoint("LEFT", 3, 0);
-    cell.label = cell:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall");
-    cell.label:SetPoint("LEFT", cell.icon, "RIGHT", 6, 0);
-    cell.label:SetPoint("RIGHT", -2, 0);
-    cell.label:SetJustifyH("LEFT");
-    cell:SetScript("OnClick", CellClick);
-    cell:SetScript("OnDragStart", function(self)
-        PickUpSpell(self.id);
-    end);
-    cell:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
-        GameTooltip:SetHyperlink("spell:" .. self.id);
-        GameTooltip:Show();
-    end);
-    cell:SetScript("OnLeave", function()
-        GameTooltip:Hide();
-    end);
-    cells[i] = cell;
-    return cell;
-end
-
-local function UpdateWindow()
-    if not window or not window:IsShown() then
-        return;
-    end
-    local groups = { { "Not prepared", {} }, { "Prepared", {} }, { PORTAL_GROUP, {} } };
-    for _, spell in ipairs(known) do
-        tinsert(groups[spell.portal and 3 or prepared[spell.name] and 2 or 1][2], spell);
-    end
-    local used = 0;
-    for _, id in ipairs(abilities) do
-        used = used + (id and 1 or 0);
-    end
-    window.status:SetText(fighting and "In combat: locked" or used .. " of " .. #abilities .. " slots used");
-
-    local n, y = 0, -44;
-    for g, group in ipairs(groups) do
-        local heading, list = headings[g], group[2];
-        if #list == 0 then
-            heading:Hide();
-        else
-            heading:SetText(group[1]);
-            heading:SetPoint("TOPLEFT", 20, y);
-            heading:Show();
-            y = y - 18;
-            for i, spell in ipairs(list) do
-                n = n + 1;
-                local cell = cells[n] or MakeCell(n);
-                cell.id, cell.name = spell.id, spell.name;
-                cell.label:SetText(spell.name);
-                cell.icon:SetTexture((select(3, GetSpellInfo(spell.id))));
-                local ready = prepared[spell.name];
-                cell.icon:SetDesaturated(not ready);
-                cell.icon:SetVertexColor(ready and 1 or 0.6, ready and 1 or 0.6, ready and 1 or 0.6);
-                cell.label:SetTextColor(ready and 1 or 0.6, ready and 1 or 0.6, ready and 1 or 0.6);
-                cell:ClearAllPoints();
-                cell:SetPoint("TOPLEFT", 16 + ((i - 1) % COLUMNS) * CELL_WIDTH, y - math.floor((i - 1) / COLUMNS) * CELL_HEIGHT);
-                cell:Show();
-            end
-            y = y - math.ceil(#list / COLUMNS) * CELL_HEIGHT - 8;
-        end
-    end
-    for i = n + 1, #cells do
-        cells[i]:Hide();
-    end
-    window:SetHeight(-y + 14);
-end
-
-local function Toggle()
-    if not on then
-        return;
-    end
-    if not window then
-        window = CreateFrame("Frame", "GrizzleSlotsWindow", UIParent);
-        window:SetWidth(COLUMNS * CELL_WIDTH + 32);
-        window:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 190);
-        window:SetFrameStrata("MEDIUM");
-        window:SetToplevel(true);
-        window:EnableMouse(true);
-        window:SetMovable(true);
-        window:RegisterForDrag("LeftButton");
-        window:SetScript("OnDragStart", window.StartMoving);
-        window:SetScript("OnDragStop", window.StopMovingOrSizing);
-        window:SetBackdrop({ bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background", edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-                             tile = true, tileSize = 32, edgeSize = 32, insets = { left = 11, right = 12, top = 12, bottom = 11 } });
-        local title = window:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge");
-        title:SetPoint("TOPLEFT", 20, -18);
-        title:SetText("Prepare abilities");
-        window.status = window:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall");
-        window.status:SetPoint("TOPRIGHT", -44, -22);
-        CreateFrame("Button", nil, window, "UIPanelCloseButton"):SetPoint("TOPRIGHT", -6, -6);
-        for g = 1, 3 do
-            headings[g] = window:CreateFontString(nil, "ARTWORK", "GameFontNormal");
-        end
-        window:SetScript("OnShow", UpdateWindow);
-        tinsert(UISpecialFrames, "GrizzleSlotsWindow");     -- Escape closes it
-        window:Hide();
-    end
-    if window:IsShown() then
-        window:Hide();
-    else
-        window:Show();
-    end
-end
-
-opener:SetScript("OnClick", Toggle);
-SLASH_GRIZZLESLOTS1 = "/prepare";
-SlashCmdList["GRIZZLESLOTS"] = Toggle;
 
 -- --- the server's state ------------------------------------------------------------------------
 
@@ -518,23 +391,16 @@ local function Apply(state)
             bar:SetAttribute("state-slots", nil);
             ClearOverrideBindings(bar);
             bar:Hide();
-            if window then
-                window:Hide();
-            end
+            HideStockRows(false);
             UpdateStock();
         end
         return;
     end
 
-    abilities, belt, known, needsSlot, prepared = state.abilities, state.belt, {}, {}, {};
-    for _, entry in ipairs(state.known) do
-        local name = GetSpellInfo(entry.id);
-        if name then
-            tinsert(known, { id = entry.id, name = name, portal = entry.portal });
-            needsSlot[name] = true;
-        end
+    abilities, belt, needsSlot, prepared = state.abilities, state.belt, {}, {};
+    for _, id in ipairs(state.known) do
+        needsSlot[GetSpellInfo(id) or ""] = true;
     end
-    table.sort(known, function(a, b) return a.name < b.name; end);
     for i, button in ipairs(buttons) do
         button.id = abilities[i] or nil;
         if button.id then
@@ -548,18 +414,16 @@ local function Apply(state)
         SetAction(button);
         if i <= #belt then button:Show(); else button:Hide(); end
     end
-    opener:ClearAllPoints();
-    opener:SetPoint("LEFT", beltButtons[math.max(#belt, 1)], "RIGHT", 10, 0);
 
     local first = not on;
     on = true;
     if first then
+        HideStockRows(true);
         RegisterStateDriver(bar, "slots", "[bonusbar:5] hide; [target=vehicle,exists] hide; show");
     end
     UpdateKeys(first);
     UpdateAll();
     UpdateStock();
-    UpdateWindow();
 end
 
 -- "1,0,3" -> { 1, false, 3 }
@@ -584,8 +448,8 @@ local function Receive(message)
     elseif what == "belt" then
         incoming.belt = Numbers(text);
     elseif what == "known" then
-        for portal, id in text:gmatch("(p?)(%d+)") do
-            tinsert(incoming.known, { id = tonumber(id), portal = portal == "p" });
+        for id in text:gmatch("%d+") do
+            tinsert(incoming.known, tonumber(id));
         end
     elseif what == "end" then
         Apply(incoming);
@@ -607,14 +471,11 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
         end
         return;
     elseif event == "PLAYER_LOGIN" then
-        if GrizzleSlots and GrizzleSlots.on then
+        if GrizzleSlots and GrizzleSlots.on and type(GrizzleSlots.known[1]) == "number" then
             Apply(GrizzleSlots);
         end
         Ask("hello");
         return;
-    end
-    if event == "PLAYER_REGEN_ENABLED" or event == "PLAYER_REGEN_DISABLED" then
-        fighting = event == "PLAYER_REGEN_DISABLED";
     end
     if event == "PLAYER_REGEN_ENABLED" and waiting then
         Apply(waiting);
@@ -627,9 +488,8 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
     else
         UpdateAll();
     end
-    if event == "PLAYER_REGEN_ENABLED" or event == "PLAYER_REGEN_DISABLED" then
+    if event == "PLAYER_REGEN_ENABLED" then
         UpdateKeys();
-        UpdateWindow();
     end
 end);
 

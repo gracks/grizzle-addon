@@ -33,6 +33,8 @@
 ## Wagons
 - Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
 - You can now hire a wagon only to a town you have been to. Towns you have already discovered count. Friends who ride with you don't need to know the town.
+- You now discover a town when you arrive there by wagon, even if the wagon stops outside it.
+- Wagons are now a little slower. They move as fast as an epic mount on the ground.
 - The Wagon Master's map now shows only the places you have discovered, like your world map. Towns you haven't discovered are not on it.
 - Fixed a bug where your camera could stay turned to the side after a wagon ride.
 
