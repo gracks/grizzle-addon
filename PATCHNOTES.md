@@ -10,10 +10,25 @@
   - Channeled spells now lose time by the same rule.
   - Hits no longer cancel your Hearthstone. They set it back like any other cast.
   - Kicks and silences now stop a Hearthstone.
+- **Mage**
+  - Mages can no longer teleport or open portals to cities, including Theramore, Stonard, Shattrath, and Dalaran. Mages who already know these spells lose them.
+  - Mages now learn portals to rings of runestones in the wild instead. Portal Trainers teach you the portal to a ring after you discover it.
+  - You learn portals to Westfall, the Barrens, and Darkshore at level 20, to Hillsbrad Foothills and the Wetlands at 30, and to Stranglethorn Vale and Desolace at 40.
+  - You learn portals to Searing Gorge, Feralas, and Tanaris at level 50, and to the Eastern Plaguelands and Winterspring at 60.
+  - Rank 1 of a portal takes only you. Rank 2 also takes your party or raid, and comes 5 levels later. For the level 60 portals, you learn both ranks at 60.
+  - With Rank 2, you hold the portal open for up to 40 seconds. Friends click it and go through one at a time. Click it yourself to go last, because the portal closes behind you.
+  - Each portal costs mana and a Rune of Portals. Each friend who goes through costs you more mana and another rune.
+  - You can open these portals in combat and in dungeons.
 - **Priest**
   - Fixed a bug where you dipped down for a moment when you stopped moving with Levitate or a Levitation Concoction.
 - **Warlock**
   - Fixed a bug where the Eye of Kilrogg did not show its ability, Sleep Paralysis.
+
+## Runestones
+- Twelve rings of tall old runestones now stand in wild places across the Eastern Kingdoms and Kalimdor. Mages can open portals to them.
+- To discover a ring, walk in between its stones, or arrive there through a Mage's portal. Every class can discover rings.
+- Your world map now marks each ring you have discovered, and the crystals in its stones stay lit for you.
+- A ring lights up while a Mage holds a portal to it open, and when someone arrives. Everyone nearby can see and hear it.
 
 ## Wagons
 - Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
