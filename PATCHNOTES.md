@@ -43,6 +43,7 @@
   - The thick mist at dawn now also hides creatures' names, and you can't select creatures lost in it. This happens in swamps and marshes, and in haunted zones such as Duskwood.
 
 ## Creatures
+- Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do. While they are Drenched, frost hurts them 10% more, fire hurts them 10% less, and creatures notice you from less far away.
 - **Hillsbrad Foothills**
   - The foothills now have a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps, caves, and Durnholde Keep.
   - Spiders, bears, and mountain lions in Hillsbrad now walk much farther from where they start.
@@ -56,6 +57,9 @@
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
 
 ## Finds
+- While you have a treasure map, your world map now shows a hand-drawn circle around the area where the treasure is. The treasure is somewhere inside the circle, but not at its center.
+- Point at the circle to read the treasure map's riddle.
+- Notes, letters, and keys that lead to something buried or to a locked strongbox also get a circle.
 - **Hillsbrad Foothills**
   - Hillsbrad now has six treasure maps, bottles on the shore, new letters to find in chests and satchels, and the dead to bury or rob.
   - Hillsbrad has eight more chests, for example on both beaches and at Nethander Stead. Half of them are there at a time.

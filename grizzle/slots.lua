@@ -249,9 +249,6 @@ for i = 1, MAX_BELT do
     end
     beltButtons[i] = button;
 end
-local beltLabel = bar:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall");
-beltLabel:SetPoint("BOTTOMLEFT", beltButtons[1], "TOPLEFT", 0, 4);
-beltLabel:SetText("Belt");
 
 -- --- keys --------------------------------------------------------------------------------------
 
@@ -350,6 +347,38 @@ local function UpdateStock()
     end
 end
 
+-- The spellbook: an ability on the bar shows its key, and one that isn't looks dark. This only reads and recolors: calling
+-- the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
+local function MarkSpell(self)
+    local name = self:GetName();
+    local icon = _G[name .. "IconTexture"];
+    if not self.slotKey then
+        self.slotKey = self:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall");
+        self.slotKey:SetPoint("TOPRIGHT", -1, -2);
+    end
+    self.slotKey:SetText("");
+    if not on or SpellBookFrame.bookType == BOOKTYPE_PET or not icon:IsShown() then
+        return;
+    end
+    local spell = GetSpellName(SpellBook_GetSpellID(self:GetID()), BOOKTYPE_SPELL);
+    if spell and prepared[spell] then
+        self.slotKey:SetText(_G["GrizzleSlotsButton" .. prepared[spell] .. "HotKey"]:GetText() or "");
+    elseif spell and needsSlot[spell] then
+        icon:SetVertexColor(0.55, 0.55, 0.55);
+    end
+end
+hooksecurefunc("SpellButton_UpdateButton", MarkSpell);
+
+local function UpdateSpellbook()
+    for i = 1, SPELLS_PER_PAGE do
+        local button = _G["SpellButton" .. i];
+        if button:IsVisible() then
+            _G["SpellButton" .. i .. "IconTexture"]:SetVertexColor(1, 1, 1);
+            MarkSpell(button);
+        end
+    end
+end
+
 -- The two stock bars under the second row and the belt go away with everything on them, or their other slots would look
 -- like more of ours. They keep their place in the client's layout, and come back when slots are turned off.
 local attic = CreateFrame("Frame", nil, UIParent);
@@ -393,6 +422,7 @@ local function Apply(state)
             bar:Hide();
             HideStockRows(false);
             UpdateStock();
+            UpdateSpellbook();
         end
         return;
     end
@@ -424,6 +454,7 @@ local function Apply(state)
     UpdateKeys(first);
     UpdateAll();
     UpdateStock();
+    UpdateSpellbook();
 end
 
 -- "1,0,3" -> { 1, false, 3 }
@@ -485,6 +516,7 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
     end
     if event == "UPDATE_BINDINGS" then
         UpdateKeys();
+        UpdateSpellbook();
     else
         UpdateAll();
     end
