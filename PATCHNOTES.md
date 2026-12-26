@@ -12,13 +12,13 @@
   - Kicks and silences now stop a Hearthstone.
 - **Mage**
   - Mages can no longer teleport or open portals to cities, including Theramore, Stonard, Shattrath, and Dalaran. Mages who already know these spells lose them.
-  - Mages now learn portals to runestone circles in the wild instead. Portal Trainers teach you the portal to a circle after you discover it.
-  - You learn portals to Westfall, the Barrens, and Darkshore at level 20, to Hillsbrad Foothills and the Wetlands at 30, and to Stranglethorn Vale and Desolace at 40.
-  - You learn portals to Searing Gorge, Feralas, and Tanaris at level 50, and to the Eastern Plaguelands and Winterspring at 60.
-  - Rank 1 of a portal takes only you. Rank 2 also takes your party or raid, and comes 10 levels later. For the level 60 portals, you learn both ranks at 60.
-  - With Rank 2, you hold the portal open for up to 40 seconds. Friends click it and go through one at a time. Click it yourself to go last, because the portal closes behind you.
-  - Each portal costs mana and a Rune of Portals. Each friend who goes through costs you more mana and another rune.
-  - You can open these portals in combat and in dungeons.
+  - Mages now learn teleports and portals to runestone circles in the wild instead. Portal Trainers teach them to you after you discover the circle.
+  - You learn teleports to Westfall, the Barrens, and Darkshore at level 20, to Hillsbrad Foothills and the Wetlands at 30, and to Stranglethorn Vale and Desolace at 40.
+  - You learn teleports to Searing Gorge, Feralas, and Tanaris at level 50, and to the Eastern Plaguelands and Winterspring at 60.
+  - A teleport takes only you. The portal to the same place also takes your party or raid, and comes 10 levels later. For the two level 60 places, you learn both at 60.
+  - You hold a portal open for up to 40 seconds. Friends click it and go through one at a time. Click it yourself at any time to go through. It closes behind you.
+  - Each teleport or portal costs mana and a Rune of Portals. Each friend who goes through costs you more mana and another rune.
+  - You can cast them in combat and in dungeons. They have their own tab in your spellbook.
 - **Priest**
   - Fixed a bug where you dipped down for a moment when you stopped moving with Levitate or a Levitation Concoction.
 - **Warlock**
