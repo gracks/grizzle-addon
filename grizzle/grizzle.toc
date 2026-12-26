@@ -20,6 +20,7 @@ food.lua
 levels.lua
 launcher.lua
 realm.lua
+getpos.lua
 knacks.lua
 shrink.lua
 reagents.lua
