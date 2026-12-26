@@ -1,10 +1,13 @@
 -- Grizzle Mage spires (doc/grizzle/spires.md): a mark on the world map at each ring of runestones the character has found, on
 -- the zone's map and on the continent's. The server sends the list in addon whispers "GRZ_SPIRE", after login and when it
 -- changes: an empty one starts it, then one for each ring, <zone>\t<x>\t<y>\t<continent>\t<x>\t<y>\t<place> (x, y 0-100).
--- Kept per character for /reload. The texture comes from apps/grizzle/gen_spire_pins.py.
+-- Kept per character for /reload. The textures come from apps/grizzle/gen_spire_pins.py:
+-- one drawn like the map for a zone's, and one that stands out for a continent's, which is busier.
 
 local PREFIX = "GRZ_SPIRE";
-local ZONE_SIZE, CONTINENT_SIZE = 26, 18;
+local ZONE_SIZE, CONTINENT_SIZE = 26, 22;
+local ZONE_TEXTURE = "Interface\\AddOns\\grizzle\\textures\\spire_pin_zone";
+local CONTINENT_TEXTURE = "Interface\\AddOns\\grizzle\\textures\\spire_pin_continent";
 local R, G, B = 0.80, 0.68, 1.0;
 
 GrizzleSpires = GrizzleSpires or {};          -- list of { zone, x, y, continent, cx, cy, place } (SavedVariablesPerCharacter)
@@ -16,9 +19,8 @@ local function Pin(i)
         local pin = CreateFrame("Frame", "GrizzleSpirePin" .. i, WorldMapButton);
         pin:SetFrameLevel(WorldMapButton:GetFrameLevel() + 4);
         pin:EnableMouse(true);
-        local texture = pin:CreateTexture(nil, "OVERLAY");
-        texture:SetAllPoints();
-        texture:SetTexture("Interface\\AddOns\\grizzle\\textures\\spire_pin");
+        pin.texture = pin:CreateTexture(nil, "OVERLAY");
+        pin.texture:SetAllPoints();
         pin:SetScript("OnEnter", function(self)
             WorldMapTooltip:SetOwner(self, "ANCHOR_RIGHT");
             WorldMapTooltip:SetText("Runestones", R, G, B);
@@ -48,6 +50,7 @@ local function UpdatePins()
             used = used + 1;
             local pin = Pin(used);
             pin.place = ring.place;
+            pin.texture:SetTexture(zoneName and ZONE_TEXTURE or CONTINENT_TEXTURE);
             pin:SetSize(size, size);
             pin:ClearAllPoints();
             pin:SetPoint("CENTER", WorldMapButton, "TOPLEFT",
