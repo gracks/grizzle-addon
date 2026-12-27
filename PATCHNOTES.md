@@ -4,102 +4,94 @@
 # v1.9 (in progress)
 # ================================================================================
 
+## Ability Slots
+- You can now use only the abilities that are on your ability bar. You start with 10 slots, and get 2 more at levels 15, 20, 25, 30, and 35.
+- Your ability bar starts with the abilities from your old action bars, as many as fit. Check it before you fight, because abilities that you use only in macros may be missing.
+- Drag an ability from your spellbook to the bar to use it. In the spellbook, abilities that need a slot but are not on your bar are dark.
+- A new ability goes onto your bar by itself if there is an empty slot. New ranks never need a new slot.
+- Next to the ability bar is your belt, which holds 4 items. In combat, you can only use items that are on your belt. Quest items always work.
+- You can't change your bar or your belt in combat.
+- Passive abilities, stances, forms, Stealth, buffs that last 10 minutes or longer, Shaman weapon enchants, racial abilities, professions, and mounts don't need a slot. They have a thin blue-green border in your spellbook. Keep them on the bars on the right side of your screen.
+- The treasure map Sapper's Plan in Loch Modan now also gives Sapper's Bandolier. While you wear it, your belt holds 1 more item.
+
 ## Classes
 - **All Classes**
-  - Every hit while you cast now takes back a quarter of a second, and harder hits take back more. A hit for 10% of your health takes back another 5% of the cast. Before, only the first two hits set you back, no matter how hard they were.
-  - Channeled spells now lose time by the same rule.
+  - Every hit you take while casting now sets your cast back a little, and harder hits set it back more. Before, only the first two hits counted, no matter how hard they were. Channeled spells follow the same rule.
   - Hits no longer cancel your Hearthstone. They set it back like any other cast.
   - Kicks and silences now stop a Hearthstone.
   - A tutor for the Alliance now camps west of Southshore in Hillsbrad Foothills, and teaches every class its spells from level 20 to 30.
 - **Mage**
-  - Mages can no longer teleport or open portals to cities, including Theramore, Stonard, Shattrath, and Dalaran. Mages who already know these spells lose them.
-  - Mages now learn teleports and portals to runestone circles in the wild instead. Portal Trainers teach them to you. You can learn one before you discover its circle, but it works only after you discover it. The teleport's tooltip tells you where to look for the circle.
-  - You learn teleports to Westfall, the Barrens, and Darkshore at level 20, to Hillsbrad Foothills, the Wetlands, and Ashenvale at 30, and to Stranglethorn Vale and Desolace at 40.
-  - You learn teleports to Searing Gorge, Feralas, and Tanaris at level 50, and to the Eastern Plaguelands and Winterspring at 60.
-  - A teleport takes only you and has a 5-second cast. The portal to the same place has a 6.5-second cast, also takes your party or raid, and comes 10 levels later. For the two level 60 places, you learn both at 60.
-  - A portal shows a picture of the place it leads to.
-  - You hold a portal open for up to 40 seconds. Friends click it and go through one at a time. Click it yourself at any time to go through. It closes behind you.
-  - Each teleport or portal costs mana and a Rune of Portals. Each friend who goes through costs you more mana and another rune.
-  - You can cast them in combat and in dungeons. They have their own tab in your spellbook.
+  - Mages can no longer teleport or open portals to cities. Mages who already know these spells lose them.
+  - Mages now learn teleports and portals to runestone circles in the wild instead (see Runestones). Portal Trainers teach them, starting at level 20 with Westfall, the Barrens, and Darkshore.
+  - You can learn a teleport or portal before you discover its circle, but it works only after you discover it. The teleport's tooltip hints at where to look.
+  - A teleport takes only you. A portal also takes your party or raid, and most portals come 10 levels after the teleport to the same place.
+  - While you hold a portal open, friends click it to go through one at a time. Click it yourself when you want to follow. It closes behind you.
+  - Each teleport or portal uses a Rune of Portals. Each friend who goes through costs you another rune and more mana.
+  - You can cast these teleports and portals in combat and in dungeons.
 - **Priest**
   - Fixed a bug where you dipped down for a moment when you stopped moving with Levitate or a Levitation Concoction.
 - **Warlock**
   - Fixed a bug where the Eye of Kilrogg did not show its ability, Sleep Paralysis.
 - **Warrior**
   - Vendetta now also heals you for 60% of the damage it deals. It has a 20-second cooldown (was 18).
-  - Vendetta's tooltip now shows its range and cooldown.
-  - You can now use Victory Rush for 3 seconds after Brace catches an attack. Before, you had to parry an attack. It no longer has a cooldown.
+  - You can now use Victory Rush for 3 seconds after Brace catches an attack, instead of after a parry. It no longer has a cooldown.
   - When you can use Overpower, Victory Rush, or Revenge, its button now glows and its icon appears next to your character. The gold edge around the icon shows how much time you have left.
 
 ## Runestones
-- Thirteen circles of tall old runestones now stand in wild places across the Eastern Kingdoms and Kalimdor. Mages can open portals to them.
+- Thirteen circles of tall, ancient runestones now stand in the wilds of the Eastern Kingdoms and Kalimdor. Mages can open portals to them.
 - To discover a circle, walk in between its stones, or arrive there through a Mage's portal. Every class can discover circles.
-- Your world map now marks each circle you have discovered, and the crystals in its stones stay lit for you. Your journal records the discovery.
-- A circle lights up while a Mage holds a portal to it open, and when someone arrives. Rays from its stones meet in a star above it, and a beam falls from the star to the middle of the circle when people arrive. Everyone nearby can see and hear it.
+- Your world map and journal now record each circle you discover, and the crystals in its stones stay lit for you.
+- A circle lights up when someone arrives by teleport or portal. Everyone nearby can see and hear it.
 
 ## Creatures
 - **Rare Creatures**
-  - Seventeen rare creatures no longer wait at one place: Gruff Swiftbite, Slark, Rathorian, Master Digger, Sergeant Brashclaw, Yowler, Serena Bloodfeather, Magosh, Ma'ruk Wyrmscale, Branch Snapper, Lieutenant Fangore, Akkrilus, Arnak Grimtotem, Fenros, Commander Felstrom, Ripscale, and Lo'Grosh. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
+  - Seventeen rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
   - Killing other creatures no longer brings these rares out.
-  - Each of them always drops one of two items of its own. The usual one is stronger than most blues of its level, and the other is special.
-  - Sergeant Brashclaw drops Brashclaw's Chopper, which is now a much stronger blue axe, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
-  - For the others, the special item is a trinket. Seven of these trinkets are disguises that now have stats (see Loot).
+  - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other is harder to get, and special.
+  - Sergeant Brashclaw drops Brashclaw's Chopper, which is now much stronger, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
   - Commander Felstrom now heals himself to full health once, when he is almost dead. You can interrupt it.
-- Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do. While they are Drenched, frost hurts them 10% more, fire hurts them 10% less, and creatures notice you from less far away.
+- Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do.
 - **Hillsbrad Foothills**
-  - The foothills now have a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps, caves, and Durnholde Keep.
+  - Hillsbrad now has a wider mix of creatures. Some of them are higher level than the others around them.
+  - New roamers now walk long routes through Hillsbrad and attack on sight. Two of them are huge: a Scar-eared Mountain Lion, and at night a Hulking Foothills Yeti.
   - Spiders, bears, and mountain lions in Hillsbrad now walk much farther from where they start.
   - The dwarves of Dun Garok are elite again, as they were in Classic.
   - The spear throwers among the murlocs and naga now also make you bleed. Syndicate Shadow Mages now curse you with Curse of Weakness.
-  - The moss spiders of Hillsbrad now poison you earlier in a fight.
-  - Hillsbrad has eight new roamers that walk long routes. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
-  - Hillsbrad also has two new huge roamers: a Scar-eared Mountain Lion, and at night a Hulking Foothills Yeti. The Mossback Broodmother and the Grizzled Gray Bear now walk much longer routes.
 
 ## Loot
-- Trinkets such as the Dented War Horn no longer drop at random from rare creatures and quest targets. Each of these 12 trinkets now comes from one rare creature or one dungeon boss.
-- These trinkets now bind to you when you pick them up, except the Ember Shard. You can carry only one of each.
+- Trinkets such as the Dented War Horn no longer drop at random from rare creatures and quest targets. Each of them now comes from one rare creature or one dungeon boss.
+- Most of these trinkets now bind to you when you pick them up. You can carry only one of each.
 - Fixed a bug where nobody could loot an item if everyone near it already had one and could carry only one.
 - In free-for-all loot, you now see when an item is still being rolled for.
 - The Spiritbound Totem now needs level 29 (was 32) and restores 185 mana when you kill an enemy (was 200).
 - Gnarled Ash Staff and Swampwalker Boots are now stronger, but each drops only from one rare creature.
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
 - **Disguises**
-  - Seven trinkets that turn you into a creature now also have strong stats. You get the stats while you wear the trinket, even when you are not transformed.
-  - Each of the seven drops only from one rare creature, binds when you equip it, and has a level requirement. You can carry only one of each.
-  - Tunneler's Candle Stub (kobold): 7 Stamina. In kobold form, your candle lights the dark around you.
-  - Bundle of Harpy Down (harpy): 6 Intellect and 3 Spirit. In harpy form, falls don't hurt you.
-  - Stonesplinter Idol (trogg): 7 Stamina and 3 Strength.
-  - Riverpaw Totem Paw (gnoll): 8 Agility and 4 Stamina.
-  - Imp in a Jar (imp): 4 Intellect and 9 spell power.
-  - Grinning Skull (skeleton): 10 Stamina and 5 Spirit. In skeleton form, you don't need to breathe.
-  - Stitched Ogre Hide (ogre): 12 Strength and 6 Stamina.
+  - Seven trinkets that turn you into a creature now also have strong stats: Tunneler's Candle Stub (kobold), Bundle of Harpy Down (harpy), Stonesplinter Idol (trogg), Riverpaw Totem Paw (gnoll), Imp in a Jar (imp), Grinning Skull (skeleton), and Stitched Ogre Hide (ogre). You get the stats while you wear the trinket, even when you are not transformed.
+  - Each of the seven now drops only from one rare creature, and binds when you equip it. You can carry only one of each.
+  - In kobold form, your candle now lights the dark around you. In harpy form, falls no longer hurt you. In skeleton form, you no longer need to breathe.
   - You can now use your own spells and items as an imp, a worg, or a gorilla.
   - Packlord's Pelt (worg) and Silverback Knuckle Wraps (gorilla) no longer give bonuses for being transformed. They keep their stats.
   - What you type now sounds like an ogre in ogre form, and like a troll in troll form.
   - Fixed a bug where you could be in two forms at the same time.
 
 ## Finds
-- While you have a treasure map, your world map now shows a hand-drawn circle around the area where the treasure is. The treasure is somewhere inside the circle, but not at its center.
-- Point at the circle to read the treasure map's riddle.
+- While you have a treasure map, your world map now shows a hand-drawn circle around the area where the treasure is. Point at the circle to read the map's riddle.
 - Notes, letters, and keys that lead to something buried or to a locked strongbox also get a circle.
-- Creatures, chests, and wounded strangers no longer give you treasure maps, letters, or keys for quests that are gray to you. Bodies you bury no longer give you gray quests.
-- **Hillsbrad Foothills**
-  - Hillsbrad now has six treasure maps, bottles on the shore, new letters to find in chests and satchels, and the dead to bury or rob.
-  - Hillsbrad has eight more chests, for example on both beaches and at Nethander Stead. Half of them are there at a time.
+- Creatures, chests, wounded strangers, and bodies you bury no longer give you treasure maps, letters, or keys for quests that are gray to you.
+- Hillsbrad Foothills now has treasure maps, bottles on the shore, more chests, new letters to find, and the dead to bury or rob.
 
 ## Wagons
 - Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
-- You can now hire a wagon between Kharanos and Thelsamar. A ram pulls it, and it has no roof. The trip takes about 4 and a half minutes and costs 1 silver 40 copper.
-- That road goes through two narrow tunnels. If a wagon comes the other way, yours can wait a few seconds outside.
-- You can now hire a wagon only to a town you have been to. Towns you have already discovered count. Friends who ride with you don't need to know the town.
-- You now discover a town when you arrive there by wagon, even if the wagon stops outside it.
-- Wagons are now a little slower. They move as fast as an epic mount on the ground.
-- The Wagon Master's map now shows only the places you have discovered, like your world map. Towns you haven't discovered are not on it.
+- You can now hire an open wagon, pulled by a ram, between Kharanos and Thelsamar.
+- You can now hire a wagon only to a town you have already discovered. Friends who ride with you don't need to know the town, and discover it when they arrive.
+- The Wagon Master's map now shows only the places you have discovered, like your world map.
+- Wagons are now a little slower.
+- Your camera on a wagon is now calmer. It turns only in real bends, and never while you hold a mouse button to look around.
 - Fixed a bug where your camera could stay turned to the side after a wagon ride.
-- On a wagon, your camera no longer follows every small turn of the road. It follows only real bends, and slowly. It does not turn by itself while you hold a mouse button to look around.
 
 ## Interface
-- Party members who are too far away for your spells, about 40 yards, now have a faded party frame.
+- Party members who are too far away for your spells now have a faded party frame.
 - A small map on a party member's portrait now shows that they are in another zone. Point at their party frame to see which one.
 
 ## Immersion

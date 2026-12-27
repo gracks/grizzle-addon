@@ -1,4 +1,4 @@
--- Ability slots, a prototype (doc/grizzle/ability-slots.md). The server keeps a character's slots and belt and refuses
+-- Ability slots (doc/grizzle/ability-slots.md). The server keeps a character's slots and belt and refuses
 -- everything else; this draws them and asks for changes. Nothing here shows until the server says slots are on.
 --
 -- The bar is made of our own secure buttons over the stock main bar: the client lets an addon's button cast only from
