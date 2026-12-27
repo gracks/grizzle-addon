@@ -352,7 +352,24 @@ hooksecurefunc("ActionButton_UpdateUsable", function(self)
     end
 end);
 
+-- the two bars on the right side get the same short key names as ours; the stock text comes back when slots are off
+local function LabelStock(self)
+    local command = self.buttonType;
+    if command ~= "MULTIACTIONBAR3BUTTON" and command ~= "MULTIACTIONBAR4BUTTON" then
+        return;
+    end
+    local key = GetBindingKey(command .. self:GetID()) or GetBindingKey("CLICK " .. self:GetName() .. ":LeftButton");
+    if key then
+        _G[self:GetName() .. "HotKey"]:SetText(on and ShortKey(key) or GetBindingText(key, "KEY_", 1));
+    end
+end
+hooksecurefunc("ActionButton_UpdateHotkeys", LabelStock);
+
 local function UpdateStock()
+    for i = 1, ROW do
+        LabelStock(_G["MultiBarRightButton" .. i]);
+        LabelStock(_G["MultiBarLeftButton" .. i]);
+    end
     for _, name in ipairs(STOCK) do
         for i = 1, ROW do
             local button = _G[name .. i];
