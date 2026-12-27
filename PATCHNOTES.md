@@ -12,8 +12,8 @@
   - Kicks and silences now stop a Hearthstone.
 - **Mage**
   - Mages can no longer teleport or open portals to cities, including Theramore, Stonard, Shattrath, and Dalaran. Mages who already know these spells lose them.
-  - Mages now learn teleports and portals to runestone circles in the wild instead. Portal Trainers teach them to you. You can learn one at any time, but it works only after you discover its circle.
-  - You learn teleports to Westfall, the Barrens, and Darkshore at level 20, to Hillsbrad Foothills and the Wetlands at 30, and to Stranglethorn Vale and Desolace at 40.
+  - Mages now learn teleports and portals to runestone circles in the wild instead. Portal Trainers teach them to you. You can learn one before you discover its circle, but it works only after you discover it.
+  - You learn teleports to Westfall, the Barrens, and Darkshore at level 20, to Hillsbrad Foothills, the Wetlands, and Ashenvale at 30, and to Stranglethorn Vale and Desolace at 40.
   - You learn teleports to Searing Gorge, Feralas, and Tanaris at level 50, and to the Eastern Plaguelands and Winterspring at 60.
   - A teleport takes only you and has a 5-second cast. The portal to the same place has a 6.5-second cast, also takes your party or raid, and comes 10 levels later. For the two level 60 places, you learn both at 60.
   - You hold a portal open for up to 40 seconds. Friends click it and go through one at a time. Click it yourself at any time to go through. It closes behind you.
@@ -28,7 +28,7 @@
 - Thirteen circles of tall old runestones now stand in wild places across the Eastern Kingdoms and Kalimdor. Mages can open portals to them.
 - To discover a circle, walk in between its stones, or arrive there through a Mage's portal. Every class can discover circles.
 - Your world map now marks each circle you have discovered, and the crystals in its stones stay lit for you.
-- A circle lights up while a Mage holds a portal to it open, and when someone arrives. Everyone nearby can see and hear it.
+- A circle lights up while a Mage holds a portal to it open, and when someone arrives. Rays from its stones meet in a star above it, and a beam falls from the star on each person who arrives. Everyone nearby can see and hear it.
 
 ## Finds
 - While you have a treasure map, your world map now shows a hand-drawn circle around the area where the treasure is. The treasure is somewhere inside the circle, but not at its center.
