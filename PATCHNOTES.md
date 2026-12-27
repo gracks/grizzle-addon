@@ -32,7 +32,7 @@
 ## Runestones
 - Thirteen circles of tall old runestones now stand in wild places across the Eastern Kingdoms and Kalimdor. Mages can open portals to them.
 - To discover a circle, walk in between its stones, or arrive there through a Mage's portal. Every class can discover circles.
-- Your world map now marks each circle you have discovered, and the crystals in its stones stay lit for you.
+- Your world map now marks each circle you have discovered, and the crystals in its stones stay lit for you. Your journal records the discovery.
 - A circle lights up while a Mage holds a portal to it open, and when someone arrives. Rays from its stones meet in a star above it, and a beam falls from the star to the middle of the circle when people arrive. Everyone nearby can see and hear it.
 
 ## Finds
@@ -46,10 +46,12 @@
   - A wandering tutor for the Alliance now camps west of Southshore, and teaches spells from level 20 to 30.
 
 ## Creatures
-- **Sergeant Brashclaw**
-  - This rare gnoll no longer waits at one camp. He now appears at one of eight gnoll camps across Westfall, and stays until someone kills him. Then he is gone for a day or more.
-  - Killing other gnolls no longer brings him out.
-  - He always drops one of two items: Brashclaw's Chopper, which is now a much stronger blue axe, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
+- **Rare Creatures**
+  - Ten rare creatures no longer wait at one place: Gruff Swiftbite, Slark, Rathorian, Sergeant Brashclaw, Yowler, Ma'ruk Wyrmscale, Branch Snapper, Arnak Grimtotem, Fenros, and Ripscale. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
+  - Killing other creatures no longer brings these rares out.
+  - Each of them always drops one of two items of its own. The usual one is stronger than most blues of its level, and the other is special.
+  - Sergeant Brashclaw drops Brashclaw's Chopper, which is now a much stronger blue axe, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
+  - For the other nine, the special item is a trinket.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do. While they are Drenched, frost hurts them 10% more, fire hurts them 10% less, and creatures notice you from less far away.
 - **Hillsbrad Foothills**
   - The foothills now have a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps, caves, and Durnholde Keep.
@@ -67,8 +69,13 @@
 - Wagons are now a little slower. They move as fast as an epic mount on the ground.
 - The Wagon Master's map now shows only the places you have discovered, like your world map. Towns you haven't discovered are not on it.
 - Fixed a bug where your camera could stay turned to the side after a wagon ride.
+- On a wagon, your camera no longer follows every small turn of the road. It follows only real bends, and slowly. It does not turn by itself while you hold a mouse button to look around.
 
 ## Loot
+- Trinkets such as the Dented War Horn no longer drop at random from rare creatures and quest targets. Each of these 12 trinkets now comes from one rare creature or one dungeon boss.
+- These trinkets now bind to you when you pick them up, and you can carry only one of each.
+- The Spiritbound Totem now needs level 29 (was 32) and restores 185 mana when you kill an enemy (was 200).
+- Gnarled Ash Staff and Swampwalker Boots are now stronger, but each drops only from one rare creature.
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
 
 ## Immersion

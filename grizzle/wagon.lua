@@ -343,12 +343,19 @@ camera:RegisterEvent("PLAYER_LOGIN");
 camera:SetScript("OnEvent", ResetDistance);
 
 -- Turns the camera with the wagon. The server gives riders a viewpoint that keeps the wagon in sight when they zoom in, but
--- with it the client leaves the camera at one compass direction. So each frame it's turned by as much as the rider was.
+-- with it the client leaves the camera at one compass direction. So it's turned after the rider here, but calmly: a road's
+-- small swings to and fro stay within the slack and don't move it, and it eases into real bends. It never turns while the
+-- player holds a mouse button to look around, and then stays where they left it until the next bend.
 -- Afterwards the client turns the camera with the rider again and would add these turns to that, so they are taken back
+GrizzleWagonCamera = {          -- global, to try other numbers in game with /run
+    slack = 20,                 -- degrees the rider may turn before the camera follows
+    ease = 2,                   -- s in which it makes up about two thirds of the rest
+};
 local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
 local turner = CreateFrame("Frame");
 turner:Hide();
 local facing;                   -- the rider's, in the last frame: radians, counter-clockwise
+local behind = 0;               -- degrees the rider has turned and the camera hasn't
 local added = 0;                -- degrees the camera was turned in this ride
 
 turner:RegisterEvent("CHAT_MSG_ADDON");
@@ -358,6 +365,7 @@ turner:SetScript("OnEvent", function(self, event, prefix, message, channel)
         return;
     end
     facing = nil;
+    behind = 0;
     if added ~= 0 then
         FlipCameraYaw(-((added + 180) % 360 - 180));
         added = 0;
@@ -381,9 +389,19 @@ turner:SetScript("OnUpdate", function(self, elapsed)
     end
     local now = GetPlayerFacing();
     if now and facing and now ~= facing then
-        local turned = math.deg((now - facing + math.pi) % (2 * math.pi) - math.pi);
-        FlipCameraYaw(turned);
-        added = added + turned;
+        behind = behind + math.deg((now - facing + math.pi) % (2 * math.pi) - math.pi);
     end
     facing = now;
+    if IsMouselooking() or IsMouseButtonDown("LeftButton") or IsMouseButtonDown("RightButton") then
+        behind = 0;
+        return;
+    end
+    local slack, ease = GrizzleWagonCamera.slack, GrizzleWagonCamera.ease;
+    local over = behind > slack and behind - slack or behind < -slack and behind + slack or 0;
+    if over ~= 0 then
+        local turn = ease > 0 and over * (1 - math.exp(-elapsed / ease)) or over;
+        FlipCameraYaw(turn);
+        behind = behind - turn;
+        added = added + turn;
+    end
 end);
