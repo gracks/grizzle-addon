@@ -335,6 +335,29 @@ local function UpdateKeys(force)
     bar:SetAttribute("keys", #list);
 end
 
+-- --- the frame ---------------------------------------------------------------------------------
+
+-- A bronze frame means "this needs no slot": on such abilities and passives in the spellbook, and on everything but items
+-- and class abilities that need a slot on the two bars on the right side. It is wide enough to cover the stock border.
+local FRAME_SIZE, FRAME_X, FRAME_Y = 100.3, 21.9, -21.9;      -- the visible part is 47 wide and off center in its file
+
+local function SetFramed(button, alpha)
+    local frame = button.noSlotFrame;
+    if alpha and not frame then
+        frame = button:CreateTexture(nil, "OVERLAY");
+        frame:SetTexture("Interface\\AchievementFrame\\UI-Achievement-IconFrame");
+        frame:SetSize(FRAME_SIZE, FRAME_SIZE);
+        frame:SetPoint("CENTER", FRAME_X, FRAME_Y);
+        button.noSlotFrame = frame;
+    end
+    if alpha then
+        frame:SetAlpha(alpha);
+        frame:Show();
+    elseif frame then
+        frame:Hide();
+    end
+end
+
 -- --- the stock bars ----------------------------------------------------------------------------
 
 local STOCK = { "ActionButton", "BonusActionButton", "MultiBarBottomLeftButton", "MultiBarBottomRightButton",
@@ -352,12 +375,44 @@ hooksecurefunc("ActionButton_UpdateUsable", function(self)
     end
 end);
 
--- the two bars on the right side get the same short key names as ours; the stock text comes back when slots are off
-local function LabelStock(self)
-    local command = self.buttonType;
-    if command ~= "MULTIACTIONBAR3BUTTON" and command ~= "MULTIACTIONBAR4BUTTON" then
+local function IsOnSideBar(self)
+    return self.buttonType == "MULTIACTIONBAR3BUTTON" or self.buttonType == "MULTIACTIONBAR4BUTTON";
+end
+
+-- an empty slot has a faint frame, in place of the stock slot
+local function FrameStock(self)
+    if not self.action or not IsOnSideBar(self) then
         return;
     end
+    local kind, bookSlot, _, id = GetActionInfo(self.action);
+    local filled = HasAction(self.action);
+    local alpha;
+    if on and not filled then
+        alpha = 0.55;
+    elseif on and kind == "spell" then
+        alpha = not needsSlot[id and GetSpellInfo(id) or GetSpellName(bookSlot, BOOKTYPE_SPELL) or ""] and 1 or nil;
+    elseif on and kind ~= "item" then              -- a macro, a mount, an equipment set
+        alpha = 1;
+    end
+    SetFramed(self, alpha);
+    local slot = _G[self:GetName() .. "NormalTexture"];
+    if on and not filled then
+        slot:SetVertexColor(1, 1, 1, 0);
+        self.slotHidden = true;
+    elseif self.slotHidden then
+        slot:SetVertexColor(1, 1, 1, filled and 1 or 0.5);
+        self.slotHidden = nil;
+    end
+end
+hooksecurefunc("ActionButton_Update", FrameStock);
+hooksecurefunc("ActionButton_ShowGrid", FrameStock);
+
+-- the two bars on the right side get the same short key names as ours; the stock text comes back when slots are off
+local function LabelStock(self)
+    if not IsOnSideBar(self) then
+        return;
+    end
+    local command = self.buttonType;
     local key = GetBindingKey(command .. self:GetID()) or GetBindingKey("CLICK " .. self:GetName() .. ":LeftButton");
     if key then
         _G[self:GetName() .. "HotKey"]:SetText(on and ShortKey(key) or GetBindingText(key, "KEY_", 1));
@@ -369,6 +424,8 @@ local function UpdateStock()
     for i = 1, ROW do
         LabelStock(_G["MultiBarRightButton" .. i]);
         LabelStock(_G["MultiBarLeftButton" .. i]);
+        FrameStock(_G["MultiBarRightButton" .. i]);
+        FrameStock(_G["MultiBarLeftButton" .. i]);
     end
     for _, name in ipairs(STOCK) do
         for i = 1, ROW do
@@ -380,9 +437,9 @@ local function UpdateStock()
     end
 end
 
--- The spellbook: an ability on the bar shows its key, and one that isn't has a dark icon and a faded name
--- (a dark icon alone hardly shows on one that is gray anyway, like Revenge). This only reads and recolors: calling
--- the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
+-- The spellbook: an ability on the bar shows its key, one that isn't has a dark icon and a faded name (a dark icon alone
+-- hardly shows on one that is gray anyway, like Revenge), and one that needs no slot has the frame. This only reads and
+-- recolors: calling the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
 local function MarkSpell(self)
     local name = self:GetName();
     local icon, title, rank = _G[name .. "IconTexture"], _G[name .. "SpellName"], _G[name .. "SubSpellName"];
@@ -394,6 +451,7 @@ local function MarkSpell(self)
     self.slotKey:SetText("");
     title:SetAlpha(1);
     rank:SetAlpha(1);
+    SetFramed(self, nil);
     if not on or SpellBookFrame.bookType == BOOKTYPE_PET or not icon:IsShown() then
         return;
     end
@@ -404,6 +462,8 @@ local function MarkSpell(self)
         icon:SetVertexColor(0.35, 0.35, 0.35);
         title:SetAlpha(0.5);
         rank:SetAlpha(0.5);
+    elseif spell then
+        SetFramed(self, 1);
     end
 end
 hooksecurefunc("SpellButton_UpdateButton", MarkSpell);
