@@ -27,7 +27,7 @@
   - Vendetta now also heals you for 60% of the damage it deals. It has a 20-second cooldown (was 18).
   - Vendetta's tooltip now shows its range and cooldown.
   - You can now use Victory Rush for 3 seconds after Brace catches an attack. Before, you had to parry an attack. It no longer has a cooldown.
-  - When you can use Overpower or Revenge, its button now glows and its icon appears next to your character. The gold edge around the icon shows how much time you have left.
+  - When you can use Overpower, Victory Rush, or Revenge, its button now glows and its icon appears next to your character. The gold edge around the icon shows how much time you have left.
 
 ## Runestones
 - Thirteen circles of tall old runestones now stand in wild places across the Eastern Kingdoms and Kalimdor. Mages can open portals to them.

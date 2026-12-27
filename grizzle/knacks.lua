@@ -166,19 +166,20 @@ GameTooltip:HookScript("OnTooltipCleared", function()
     extra:Hide();
 end);
 
--- Reactive abilities glow: Sucker Punch, the Rogue knack (doc/grizzle/rogue.md), and the Warrior's Overpower and Revenge
--- (doc/grizzle/warrior.md, "Overpower's and Revenge's cue"). While one can be used and is off cooldown, every button of
+-- Reactive abilities glow: Sucker Punch, the Rogue knack (doc/grizzle/rogue.md), and the Warrior's Overpower, Victory Rush and Revenge
+-- (doc/grizzle/warrior.md, "The reaction cue"). While one can be used and is off cooldown, every button of
 -- it on the action bars glows and pulses. 3.3.5 has no spell-alert glow of its own, so this draws one: the equipped-item
 -- border in gold, over the button. Whether it is open comes from the client (IsUsableSpell): Sucker Punch needs its
--- hidden Opening aura, Overpower a dodge by the target or Taste for Blood, Revenge a dodge, parry or block.
--- The Warrior's two also show their icon beside the character, where the eyes are in a fight: a gold edge around it runs
+-- hidden Opening aura, Overpower a dodge by the target or Taste for Blood, Revenge a dodge, parry or block, Victory Rush a
+-- catch by Brace. The Warrior's three also show their icon beside the character, where the eyes are in a fight: a gold edge around it runs
 -- out with the time left. The icon stays still and the button pulses, so only one thing moves.
 
 local SUCKER_PUNCH = GetSpellInfo(94880) or "Sucker Punch";
 local OVERPOWER = GetSpellInfo(7384);
 local REVENGE = GetSpellInfo(6572);
 local TASTE_FOR_BLOOD = GetSpellInfo(60503);
-local REACTIVES = { SUCKER_PUNCH, OVERPOWER, REVENGE };
+local VICTORY_RUSH = GetSpellInfo(34428);
+local REACTIVES = { SUCKER_PUNCH, VICTORY_RUSH, OVERPOWER, REVENGE };
 
 local BARS = { ActionButton = 12, BonusActionButton = 12, MultiBarBottomLeftButton = 12, MultiBarBottomRightButton = 12,
                MultiBarRightButton = 12, MultiBarLeftButton = 12, GrizzleSlotsButton = 24 };
@@ -232,7 +233,8 @@ end
 local CUE_ICON, CUE_EDGE = 48, 5;   -- the icon's size and its edge's width
 local REACTION_TIME = 5;            -- seconds a dodge, parry or block keeps them open (the server's REACTIVE_TIMER_START)
 
-local ICONS = { [OVERPOWER] = 7384, [REVENGE] = 6572 };   -- the spell whose icon it shows
+local VICTORY_TIME = 3;             -- seconds Brace's catch keeps Victory Rush open (Victorious, 32216)
+local ICONS = { [OVERPOWER] = 7384, [VICTORY_RUSH] = 34428, [REVENGE] = 6572 };   -- the spell whose icon it shows
 local cue = CreateFrame("Frame", "GrizzleReactionCue", UIParent);
 cue:SetSize(CUE_ICON + 2 * CUE_EDGE, CUE_ICON + 2 * CUE_EDGE);
 cue:SetPoint("LEFT", UIParent, "CENTER", 120, -10);
@@ -266,6 +268,9 @@ local function Window(name)
         end
     end
     local now, last = GetTime(), lastReaction[name];
+    if name == VICTORY_RUSH then
+        return now, VICTORY_TIME;     -- it opens at most once per Brace, so it always starts as the icon shows
+    end
     return last and now - last < REACTION_TIME and last or now, REACTION_TIME;
 end
 
@@ -306,7 +311,8 @@ watch:SetScript("OnUpdate", function(_, elapsed)
             open[name] = IsOpen(name);
             anyOpen = anyOpen or open[name];
         end
-        local wanted = open[OVERPOWER] and OVERPOWER or open[REVENGE] and REVENGE or nil;
+        -- one icon at a time: Victory Rush first, as it closes soonest
+        local wanted = open[VICTORY_RUSH] and VICTORY_RUSH or open[OVERPOWER] and OVERPOWER or open[REVENGE] and REVENGE or nil;
         if wanted ~= shown then
             if wanted then
                 StartCue(wanted);
