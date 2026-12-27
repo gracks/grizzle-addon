@@ -101,28 +101,106 @@ events:SetScript("OnEvent", function(_, event, unit)
     end
 end);
 
--- Sucker Punch, the Rogue knack (doc/grizzle/rogue.md): while its window is open (the hidden Opening aura, the spell's
--- CasterAuraSpell, SuckerPunch.Window long) and it's off cooldown, every Sucker Punch button on the stock action bars
--- glows and pulses. 3.3.5 has no spell-alert glow of its own, so this draws one: the equipped-item border in gold, over
--- the button. The window shows as the spell being usable (IsUsableSpell is false without its CasterAuraSpell).
+-- Vendetta's tooltip leaves out two things the client would show for a stock strike: "Melee Range" (it targets the
+-- Warrior) and the cooldown (the second press uses the same button, so the server starts it, not the spell's data).
+-- Two texts of our own stand where the client would put them, right of the rage cost and of the "Next melee" line.
+-- Keep COOLDOWN in step with Vendetta.Cooldown.
+local VENDETTA = "Vendetta";
+local COOLDOWN = 20;           -- seconds
 
-local SUCKER_PUNCH = "Sucker Punch";
-local BARS = { "ActionButton", "BonusActionButton", "MultiBarBottomLeftButton", "MultiBarBottomRightButton",
-               "MultiBarRightButton", "MultiBarLeftButton" };
+local rangeText, cooldownText;
+local extra = CreateFrame("Frame", nil, GameTooltip);
+extra:Hide();
+
+local function RightText()
+    local text = GameTooltip:CreateFontString(nil, "ARTWORK", "GameTooltipText");
+    text:SetTextColor(1, 1, 1);
+    text:Hide();
+    return text;
+end
+
+-- the right edge of `text` at the tooltip's right margin, on the line `left`; the tooltip gets its width only once shown
+local function Align(text, left)
+    text:ClearAllPoints();
+    text:SetPoint("TOPRIGHT", left, "TOPLEFT", GameTooltip:GetWidth() - 20, 0);
+end
+
+local costLine, swingLine;
+extra:SetScript("OnUpdate", function()
+    Align(rangeText, costLine);
+    Align(cooldownText, swingLine);
+end);
+
+GameTooltip:HookScript("OnTooltipSetSpell", function(self)
+    if self:GetSpell() ~= VENDETTA then
+        return;
+    end
+    costLine, swingLine = nil, nil;
+    for i = 2, self:NumLines() do
+        local line = _G["GameTooltipTextLeft" .. i];
+        if line and line:GetText() == SPELL_ON_NEXT_SWING then
+            costLine, swingLine = _G["GameTooltipTextLeft" .. (i - 1)], line;
+            break;
+        end
+    end
+    if not swingLine then
+        return;
+    end
+    if not rangeText then
+        rangeText, cooldownText = RightText(), RightText();
+        rangeText:SetText(MELEE_RANGE);
+        cooldownText:SetFormattedText(SPELL_RECAST_TIME_SEC, COOLDOWN);
+    end
+    Align(rangeText, costLine);
+    Align(cooldownText, swingLine);
+    rangeText:Show();
+    cooldownText:Show();
+    extra:Show();
+end);
+
+GameTooltip:HookScript("OnTooltipCleared", function()
+    if rangeText then
+        rangeText:Hide();
+        cooldownText:Hide();
+    end
+    extra:Hide();
+end);
+
+-- Reactive abilities glow: Sucker Punch, the Rogue knack (doc/grizzle/rogue.md), and the Warrior's Overpower and Revenge
+-- (doc/grizzle/warrior.md, "Overpower's and Revenge's cue"). While one can be used and is off cooldown, every button of
+-- it on the action bars glows and pulses. 3.3.5 has no spell-alert glow of its own, so this draws one: the equipped-item
+-- border in gold, over the button. Whether it is open comes from the client (IsUsableSpell): Sucker Punch needs its
+-- hidden Opening aura, Overpower a dodge by the target or Taste for Blood, Revenge a dodge, parry or block.
+-- The Warrior's two also show their icon beside the character, where the eyes are in a fight: a gold edge around it runs
+-- out with the time left. The icon stays still and the button pulses, so only one thing moves.
+
+local SUCKER_PUNCH = GetSpellInfo(94880) or "Sucker Punch";
+local OVERPOWER = GetSpellInfo(7384);
+local REVENGE = GetSpellInfo(6572);
+local TASTE_FOR_BLOOD = GetSpellInfo(60503);
+local REACTIVES = { SUCKER_PUNCH, OVERPOWER, REVENGE };
+
+local BARS = { ActionButton = 12, BonusActionButton = 12, MultiBarBottomLeftButton = 12, MultiBarBottomRightButton = 12,
+               MultiBarRightButton = 12, MultiBarLeftButton = 12, GrizzleSlotsButton = 24 };
 
 local glows = {};   -- button -> its glow texture, made on first use
 
-local function IsSuckerPunch(button)
+-- the reactive ability on this button, or nil
+local function Reactive(button)
     local slot = button.action or (ActionButton_GetPagedID and ActionButton_GetPagedID(button));
     if not slot or not HasAction(slot) then
-        return false;
+        return nil;
     end
     local kind, id, _, spellId = GetActionInfo(slot);
     if kind ~= "spell" then
-        return false;
+        return nil;
     end
     local name = spellId and GetSpellInfo(spellId) or GetSpellName(id, BOOKTYPE_SPELL);
-    return name == SUCKER_PUNCH;
+    for _, reactive in ipairs(REACTIVES) do
+        if name == reactive then
+            return reactive;
+        end
+    end
 end
 
 local function Glow(button)
@@ -139,18 +217,69 @@ local function Glow(button)
     return glow;
 end
 
--- the window is open and the punch is off cooldown (the global cooldown doesn't count)
-local function IsOpen()
-    local usable, noMana = IsUsableSpell(SUCKER_PUNCH);
-    if not usable and not noMana then
+-- it can be used now and is off cooldown (the global cooldown doesn't count). Sucker Punch also counts as open when only
+-- the energy is short; the Warrior's need their 5 rage, as an empty rage bar would otherwise light them
+local function IsOpen(name)
+    local usable, noPower = IsUsableSpell(name);
+    if not usable and not (noPower and name == SUCKER_PUNCH) then
         return false;
     end
-    local start, duration = GetSpellCooldown(SUCKER_PUNCH);
+    local start, duration = GetSpellCooldown(name);
     return not start or start == 0 or duration <= 1.5;
 end
 
-local pulse = CreateFrame("Frame");
-pulse:Hide();
+-- the icon beside the character
+local CUE_ICON, CUE_EDGE = 48, 5;   -- the icon's size and its edge's width
+local REACTION_TIME = 5;            -- seconds a dodge, parry or block keeps them open (the server's REACTIVE_TIMER_START)
+
+local ICONS = { [OVERPOWER] = 7384, [REVENGE] = 6572 };   -- the spell whose icon it shows
+local cue = CreateFrame("Frame", "GrizzleReactionCue", UIParent);
+cue:SetSize(CUE_ICON + 2 * CUE_EDGE, CUE_ICON + 2 * CUE_EDGE);
+cue:SetPoint("LEFT", UIParent, "CENTER", 120, -10);
+cue:Hide();
+
+local edge = cue:CreateTexture(nil, "BACKGROUND");
+edge:SetAllPoints(cue);
+edge:SetTexture(1, 0.81, 0.23);
+
+-- the time gone, as a cooldown's dark sweep in reverse, over the edge only: the icon stands on top of it
+local sweep = CreateFrame("Cooldown", nil, cue, "CooldownFrameTemplate");
+sweep:SetAllPoints(cue);
+sweep:SetReverse(true);
+
+local front = CreateFrame("Frame", nil, cue);
+front:SetPoint("CENTER", cue, "CENTER", 0, 0);
+front:SetSize(CUE_ICON, CUE_ICON);
+front:SetFrameLevel(sweep:GetFrameLevel() + 2);
+local icon = front:CreateTexture(nil, "ARTWORK");
+icon:SetAllPoints(front);
+
+local shown;            -- the ability the icon shows, or nil
+local lastReaction = {};   -- ability -> when its last dodge, parry or block was
+
+-- when the time left started, and how long it is
+local function Window(name)
+    if name == OVERPOWER then
+        local _, _, _, _, _, duration, expires = UnitAura("player", TASTE_FOR_BLOOD or "", nil, "HELPFUL");
+        if expires and duration and duration > 0 then
+            return expires - duration, duration;
+        end
+    end
+    local now, last = GetTime(), lastReaction[name];
+    return last and now - last < REACTION_TIME and last or now, REACTION_TIME;
+end
+
+local function StartCue(name)
+    shown = name;
+    icon:SetTexture((select(3, GetSpellInfo(ICONS[name]))));
+    sweep:SetCooldown(Window(name));
+    cue:Show();
+end
+
+local function StopCue()
+    shown = nil;
+    cue:Hide();
+end
 
 local function HideGlows()
     for _, glow in pairs(glows) do
@@ -158,19 +287,47 @@ local function HideGlows()
     end
 end
 
--- while open: find the buttons again each frame (bar pages change with stealth and paging), and pulse
-pulse:SetScript("OnUpdate", function(self)
-    if not IsOpen() then
-        self:Hide();
-        HideGlows();
+local watch = CreateFrame("Frame");
+local _, class = UnitClass("player");
+if class ~= "WARRIOR" and class ~= "ROGUE" then
+    watch:Hide();
+end
+
+-- look ten times a second for what is open; while something is, find its buttons again each frame (bar pages change
+-- with stances, stealth and paging) and pulse them
+local open, anyOpen, sinceLook = {}, false, 0;
+watch:SetScript("OnUpdate", function(_, elapsed)
+    sinceLook = sinceLook + elapsed;
+    if sinceLook >= 0.1 then
+        sinceLook = 0;
+        local was = anyOpen;
+        anyOpen = false;
+        for _, name in ipairs(REACTIVES) do
+            open[name] = IsOpen(name);
+            anyOpen = anyOpen or open[name];
+        end
+        local wanted = open[OVERPOWER] and OVERPOWER or open[REVENGE] and REVENGE or nil;
+        if wanted ~= shown then
+            if wanted then
+                StartCue(wanted);
+            else
+                StopCue();
+            end
+        end
+        if was and not anyOpen then
+            HideGlows();
+        end
+    end
+    if not anyOpen then
         return;
     end
     local alpha = 0.6 + 0.4 * math.sin(GetTime() * 12);
-    for _, bar in ipairs(BARS) do
-        for i = 1, 12 do
+    for bar, count in pairs(BARS) do
+        for i = 1, count do
             local button = _G[bar .. i];
             if button then
-                if button:IsVisible() and IsSuckerPunch(button) then
+                local name = button:IsVisible() and Reactive(button);
+                if name and open[name] then
                     local glow = Glow(button);
                     glow:SetAlpha(alpha);
                     glow:Show();
@@ -182,15 +339,35 @@ pulse:SetScript("OnUpdate", function(self)
     end
 end);
 
-local opening = CreateFrame("Frame");
-opening:RegisterEvent("SPELL_UPDATE_USABLE");
-opening:RegisterEvent("SPELL_UPDATE_COOLDOWN");
-opening:RegisterEvent("UNIT_AURA");
-opening:SetScript("OnEvent", function(_, event, unit)
-    if event == "UNIT_AURA" and unit ~= "player" then
-        return;
-    end
-    if IsOpen() then
-        pulse:Show();
-    end
-end);
+-- a new dodge, parry or block starts the time over; the client only says that the ability is still open
+local AVOIDED = { DODGE = true, PARRY = true, BLOCK = true };
+if class == "WARRIOR" then
+    local fight = CreateFrame("Frame");
+    fight:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
+    fight:SetScript("OnEvent", function(_, _, _, event, source, _, _, dest, _, _, ...)
+        local miss, blocked;
+        if event == "SWING_MISSED" then
+            miss = ...;
+        elseif event == "SPELL_MISSED" then
+            miss = select(4, ...);
+        elseif event == "SWING_DAMAGE" then
+            blocked = select(5, ...);
+        elseif event == "SPELL_DAMAGE" then
+            blocked = select(8, ...);
+        else
+            return;
+        end
+        local me, name = UnitGUID("player"), nil;
+        if source == me and miss == "DODGE" then
+            name = OVERPOWER;
+        elseif dest == me and (AVOIDED[miss] or (blocked and blocked > 0)) then
+            name = REVENGE;
+        end
+        if name then
+            lastReaction[name] = GetTime();
+            if shown == name then
+                sweep:SetCooldown(Window(name));
+            end
+        end
+    end);
+end
