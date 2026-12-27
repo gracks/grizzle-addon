@@ -89,7 +89,7 @@ end);
 
 -- A Mage may own a teleport or portal to a ring still to be found: a red line above the description says what is missing, in the
 -- spell's tooltip and in the trainer's window, until the ring is found
-local TELEPORT, PORTAL, RINGS = 94970, 94985, 12;       -- the first spell IDs, + the ring's number (apps/grizzle/spire_portals.py)
+local TELEPORT, PORTAL, RINGS = 94970, 94985, 13;       -- the first spell IDs, + the ring's number (apps/grizzle/spire_portals.py)
 local MISSING = "|cffff2020Requires Runestone Circle discovery|r\n";
 
 local function IsMissing(ring)

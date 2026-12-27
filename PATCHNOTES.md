@@ -25,7 +25,7 @@
   - Fixed a bug where the Eye of Kilrogg did not show its ability, Sleep Paralysis.
 
 ## Runestones
-- Twelve circles of tall old runestones now stand in wild places across the Eastern Kingdoms and Kalimdor. Mages can open portals to them.
+- Thirteen circles of tall old runestones now stand in wild places across the Eastern Kingdoms and Kalimdor. Mages can open portals to them.
 - To discover a circle, walk in between its stones, or arrive there through a Mage's portal. Every class can discover circles.
 - Your world map now marks each circle you have discovered, and the crystals in its stones stay lit for you.
 - A circle lights up while a Mage holds a portal to it open, and when someone arrives. Everyone nearby can see and hear it.
