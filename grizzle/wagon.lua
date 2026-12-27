@@ -3,14 +3,13 @@
 -- options, "Lakeshire (1 silver)", so without this file the same choice is a plain list. He offers only towns the player
 -- has been to, and only those are on the map. The rest of it shows what the player's own world map shows: a place not yet
 -- discovered is blank. The server says which town he stands in just before the menu.
--- The map is from gen_wagon_map.py (wagon_map.lua).
+-- There is a map for each network of roads, and the window shows the one with his town on it. They are from
+-- gen_wagon_map.py (wagon_map.lua).
 
-local MAP = GrizzleWagonMap;
 local WIDTH = 820;
-local SCALE = WIDTH / MAP.width;
-local HEIGHT = MAP.height * SCALE;
-local TEXTURES = "Interface\\AddOns\\grizzle\\textures\\wagon_";
-local PEN = TEXTURES .. "ink";                  -- a soft round spot: a row of them is a smooth line
+local SCALE = WIDTH / GrizzleWagonMaps[1].width;    -- all are equally wide
+local TEXTURES = "Interface\\AddOns\\grizzle\\textures\\";
+local PEN = TEXTURES .. "wagon_ink";                  -- a soft round spot: a row of them is a smooth line
 local GLOW = { 1, 0.94, 0.75, 0.09 };           -- under a way; spots overlap, which adds up
 local CHOSEN_INK, HOVER_INK = { 0.6, 0.07, 0.03 }, { 0.35, 0.16, 0.04 };
 local SPACING = 1.5;                            -- between spots
@@ -18,7 +17,6 @@ local RING = 60 * SCALE;                        -- size of a town's mark with it
 local DRAW_TIME = 0.35;                         -- seconds in which the way to the chosen town is drawn
 
 local frame = CreateFrame("Frame", "GrizzleWagonMapFrame", UIParent);
-frame:SetSize(WIDTH + 28, HEIGHT + 86);
 frame:SetPoint("CENTER", 0, 30);
 frame:SetFrameStrata("DIALOG");
 frame:SetBackdrop({
@@ -38,35 +36,46 @@ title:SetPoint("TOP", 0, -16);
 local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton");
 close:SetPoint("TOPRIGHT", -5, -5);
 
-local page = CreateFrame("Frame", nil, frame);
-page:SetSize(WIDTH, HEIGHT);
-page:SetPoint("TOP", 0, -38);
-for half = 1, 2 do          -- in the window itself, so that all of the page lies over them
-    local picture = frame:CreateTexture(nil, "ARTWORK");
-    picture:SetPoint(half == 1 and "TOPLEFT" or "TOPRIGHT", page);
-    picture:SetPoint(half == 1 and "BOTTOMRIGHT" or "BOTTOMLEFT", page, "BOTTOM");
-    picture:SetTexture(TEXTURES .. "map_" .. half);
-    picture:SetTexCoord(MAP.margin, 1 - MAP.margin, MAP.margin, 1 - MAP.margin);
+-- The maps' pages, of which one shows. A page's data is that of its map: towns, ways and pieces
+local pages = {};
+for _, map in ipairs(GrizzleWagonMaps) do
+    local page = CreateFrame("Frame", nil, frame);
+    page:SetSize(WIDTH, map.height * SCALE);
+    page:SetPoint("TOP", 0, -38);
+    page:Hide();
+    page.map = map;
+    page.marks = {};
+    -- its two halves, on a frame of their own so that all of the page lies over them
+    local under = CreateFrame("Frame", nil, page);
+    under:SetAllPoints(page);
+    under:SetFrameLevel(math.max(page:GetFrameLevel() - 1, 0));
+    for half = 1, 2 do
+        local picture = under:CreateTexture(nil, "ARTWORK");
+        picture:SetPoint(half == 1 and "TOPLEFT" or "TOPRIGHT", page);
+        picture:SetPoint(half == 1 and "BOTTOMRIGHT" or "BOTTOMLEFT", page, "BOTTOM");
+        picture:SetTexture(TEXTURES .. map.textures .. "map_" .. half);
+        picture:SetTexCoord(map.margin, 1 - map.margin, map.margin, 1 - map.margin);
+    end
+    -- What the player has discovered lies over the blank map in pieces, the same ones as on the world map
+    for _, piece in ipairs(map.pieces) do
+        local left, right, top, bottom, x, y, width, height = unpack(piece);
+        local picture = page:CreateTexture(nil, piece.zone and "BACKGROUND" or "BORDER");   -- names over places
+        picture:SetTexture(TEXTURES .. map.textures .. "places_" .. piece.sheet);
+        picture:SetTexCoord(left, right, top, bottom);
+        picture:SetSize(width * SCALE, height * SCALE);
+        picture:SetPoint("TOPLEFT", x * SCALE, -y * SCALE);
+        piece.picture = picture;
+    end
+    tinsert(pages, page);
 end
-
--- What the player has discovered lies over the blank map in pieces, the same ones as on the world map
-for _, piece in ipairs(MAP.pieces) do
-    local left, right, top, bottom, x, y, width, height = unpack(piece);
-    local picture = page:CreateTexture(nil, piece.zone and "BACKGROUND" or "BORDER");   -- names over places
-    picture:SetTexture(TEXTURES .. "places_" .. piece.sheet);
-    picture:SetTexCoord(left, right, top, bottom);
-    picture:SetSize(width * SCALE, height * SCALE);
-    picture:SetPoint("TOPLEFT", x * SCALE, -y * SCALE);
-    piece.picture = picture;
-end
+local page = pages[1];          -- the one that shows
 
 local info = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlightLarge");
-info:SetPoint("TOP", page, "BOTTOM", 0, -10);
+info:SetPoint("BOTTOM", 0, 24);
 
 local here;             -- the town he stands in
 local chosen, hovered;  -- towns
 local options = {};     -- by town the player has been to: the gossip option's number and its price
-local marks = {};
 
 -- The pieces the player has discovered, by "zone/name". The client gives only those of the map it shows, so this turns the
 -- world map to each zone and back
@@ -74,7 +83,7 @@ local function Discovered()
     local found = {};
     local continent, zone, floor = GetCurrentMapContinent(), GetCurrentMapZone(), GetCurrentMapDungeonLevel();
     local asked = {};
-    for _, piece in ipairs(MAP.pieces) do
+    for _, piece in ipairs(page.map.pieces) do
         if piece.zone and not asked[piece.zone] then
             asked[piece.zone] = true;
             SetMapByID(piece.zone);
@@ -102,7 +111,7 @@ end
 local function Uncover()
     local found = Discovered();
     local seen = {};            -- towns whose piece is discovered
-    for _, piece in ipairs(MAP.pieces) do
+    for _, piece in ipairs(page.map.pieces) do
         if piece.zone then
             local shown = found[piece.zone .. "/" .. piece.name];
             if piece.town then
@@ -112,7 +121,7 @@ local function Uncover()
             if shown then piece.picture:Show(); else piece.picture:Hide(); end
         end
     end
-    for _, piece in ipairs(MAP.pieces) do
+    for _, piece in ipairs(page.map.pieces) do
         if not piece.zone then
             if options[piece.town] or piece.town == here and seen[here] then
                 piece.picture:Show();
@@ -121,7 +130,7 @@ local function Uncover()
             end
         end
     end
-    for town, mark in pairs(marks) do
+    for town, mark in pairs(page.marks) do
         if town == here or options[town] then mark:Show(); else mark:Hide(); end
     end
 end
@@ -130,8 +139,8 @@ local function Color(texture, color)
     texture:SetVertexColor(color[1], color[2], color[3], color[4] or 1);
 end
 
-local function Spot(layer, size, color)
-    local spot = page:CreateTexture(nil, layer);
+local function Spot(parent, layer, size, color)
+    local spot = parent:CreateTexture(nil, layer);
     spot:SetTexture(PEN);
     spot:SetSize(size, size);
     Color(spot, color);
@@ -147,7 +156,7 @@ local function Along(x0, y0, x1, y1, place)
 end
 
 -- A line of ink from here to a town: Set(town, time) draws it within that time, Set(nil) wipes it off
-local function NewWay(ink, size, glowSize)
+local function NewWay(page, ink, size, glowSize)
     local way = CreateFrame("Frame", nil, page);
     local spots, drawn, count, elapsed, time = {}, 0, 0, 0, 0;
 
@@ -172,7 +181,7 @@ local function NewWay(ink, size, glowSize)
             -- a quill's line, of uneven width
             local at = count * SPACING / SCALE;
             local width = 1 + 0.22 * math.sin(at * 0.11 + 1) * math.sin(at * 0.043) + 0.12 * math.sin(at * 0.31);
-            spot = { Spot("BORDER", glowSize, GLOW), Spot("ARTWORK", size * width, ink) };
+            spot = { Spot(page, "BORDER", glowSize, GLOW), Spot(page, "ARTWORK", size * width, ink) };
             spots[count] = spot;
         end
         for _, texture in ipairs(spot) do
@@ -192,8 +201,8 @@ local function NewWay(ink, size, glowSize)
             end
         end
         drawn, count, elapsed, time = 0, 0, 0, drawTime or 0;
-        local there = town and MAP.ways[here .. "/" .. town];
-        local back = town and not there and MAP.ways[town .. "/" .. here];
+        local there = town and page.map.ways[here .. "/" .. town];
+        local back = town and not there and page.map.ways[town .. "/" .. here];
         if there then
             for i = 1, #there - 3, 2 do
                 Along(there[i], there[i + 1], there[i + 2], there[i + 3], Place);
@@ -209,18 +218,20 @@ local function NewWay(ink, size, glowSize)
     return way;
 end
 
-local hoverWay = NewWay(HOVER_INK, 3.6, 10);
-local chosenWay = NewWay(CHOSEN_INK, 4.5, 12);
+for _, page in ipairs(pages) do
+    page.hoverWay = NewWay(page, HOVER_INK, 3.6, 10);
+    page.chosenWay = NewWay(page, CHOSEN_INK, 4.5, 12);
+end
 
 local ride = CreateFrame("Button", "GrizzleWagonMapRide", frame, "UIPanelButtonTemplate");
 ride:SetSize(180, 24);
-ride:SetPoint("TOPRIGHT", page, "BOTTOMRIGHT", 0, -8);
+ride:SetPoint("BOTTOMRIGHT", -14, 16);
 
 local function Refresh()
-    hoverWay:Set(hovered ~= chosen and hovered or nil, 0);
-    chosenWay:Set(chosen, DRAW_TIME);
-    for name, mark in pairs(marks) do
-        mark.ring:SetTexture(TEXTURES .. "ring_"
+    page.hoverWay:Set(hovered ~= chosen and hovered or nil, 0);
+    page.chosenWay:Set(chosen, DRAW_TIME);
+    for name, mark in pairs(page.marks) do
+        mark.ring:SetTexture(TEXTURES .. "wagon_ring_"
             .. (name == here and "here" or name == chosen and "chosen"
                 or name == hovered and "hover" or "town"));
     end
@@ -245,35 +256,40 @@ ride:SetScript("OnClick", function()
     SelectGossipOption(options[chosen].index, "", true);        -- true: no question about the price, the map has shown it
 end);
 
-for name, spot in pairs(MAP.towns) do
-    local town = name;
-    local mark = CreateFrame("Button", nil, page);
-    mark:SetPoint("TOPLEFT", page, "TOPLEFT", spot[3] * SCALE, -spot[4] * SCALE);
-    mark:SetPoint("BOTTOMRIGHT", page, "TOPLEFT", spot[5] * SCALE, -spot[6] * SCALE);
-    mark:SetFrameLevel(page:GetFrameLevel() + 2);
-    mark.ring = mark:CreateTexture(nil, "ARTWORK");
-    mark.ring:SetSize(RING, RING);
-    mark.ring:SetPoint("CENTER", page, "TOPLEFT", spot[1] * SCALE, -spot[2] * SCALE);
-    mark:SetScript("OnEnter", function()
-        if town ~= here then
-            hovered = town;
-            Refresh();
-        end
-    end);
-    mark:SetScript("OnLeave", function()
-        if hovered == town then
-            hovered = nil;
-            Refresh();
-        end
-    end);
-    mark:SetScript("OnClick", function()
-        if town ~= here then
-            PlaySound("igMainMenuOptionCheckBoxOn");
-            chosen = town ~= chosen and town or nil;
-            Refresh();
-        end
-    end);
-    marks[town] = mark;
+local function AddMarks(page)
+    for name, spot in pairs(page.map.towns) do
+        local town = name;
+        local mark = CreateFrame("Button", nil, page);
+        mark:SetPoint("TOPLEFT", page, "TOPLEFT", spot[3] * SCALE, -spot[4] * SCALE);
+        mark:SetPoint("BOTTOMRIGHT", page, "TOPLEFT", spot[5] * SCALE, -spot[6] * SCALE);
+        mark:SetFrameLevel(page:GetFrameLevel() + 2);
+        mark.ring = mark:CreateTexture(nil, "ARTWORK");
+        mark.ring:SetSize(RING, RING);
+        mark.ring:SetPoint("CENTER", page, "TOPLEFT", spot[1] * SCALE, -spot[2] * SCALE);
+        mark:SetScript("OnEnter", function()
+            if town ~= here then
+                hovered = town;
+                Refresh();
+            end
+        end);
+        mark:SetScript("OnLeave", function()
+            if hovered == town then
+                hovered = nil;
+                Refresh();
+            end
+        end);
+        mark:SetScript("OnClick", function()
+            if town ~= here then
+                PlaySound("igMainMenuOptionCheckBoxOn");
+                chosen = town ~= chosen and town or nil;
+                Refresh();
+            end
+        end);
+        page.marks[town] = mark;
+    end
+end
+for _, page in ipairs(pages) do
+    AddMarks(page);
 end
 
 local told;                     -- the town the server named, until the next gossip window
@@ -291,16 +307,24 @@ local function ReadOptions(...)
     wipe(options);
     here, told = told, nil;
     local count = select("#", ...) / 2;
-    if not here or not MAP.towns[here] or GetNumGossipAvailableQuests() + GetNumGossipActiveQuests() > 0 then
+    local found;
+    for _, other in ipairs(pages) do
+        if here and other.map.towns[here] then found = other; end
+    end
+    if not found or GetNumGossipAvailableQuests() + GetNumGossipActiveQuests() > 0 then
         return false;
     end
     for i = 1, count do
         local town, text = string.match((select(i * 2 - 1, ...)), "^(.-) %((%d.+)%)$");
-        if not town or not MAP.towns[town] then
+        if not town or not found.map.towns[town] then
             return false;
         end
         options[town] = { index = i, text = text };
     end
+    page:Hide();
+    page = found;
+    frame:SetSize(WIDTH + 28, page.map.height * SCALE + 86);
+    page:Show();
     return true;
 end
 
@@ -309,8 +333,8 @@ GossipFrame:SetScript("OnEvent", function(self, event, ...)
     if event == "GOSSIP_SHOW" and ReadOptions(GetGossipOptions()) then
         title:SetText(UnitName("npc") or "");
         chosen, hovered = nil, nil;
-        hoverWay:Set(nil);          -- the ways start in another town now
-        chosenWay:Set(nil);
+        page.hoverWay:Set(nil);          -- the ways start in another town now
+        page.chosenWay:Set(nil);
         Uncover();
         Refresh();
         frame:Show();

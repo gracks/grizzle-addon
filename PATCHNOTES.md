@@ -51,7 +51,7 @@
   - Killing other creatures no longer brings these rares out.
   - Each of them always drops one of two items of its own. The usual one is stronger than most blues of its level, and the other is special.
   - Sergeant Brashclaw drops Brashclaw's Chopper, which is now a much stronger blue axe, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
-  - For the others, the special item is a trinket. Seven of these trinkets are disguises with new powers (see Loot).
+  - For the others, the special item is a trinket. Seven of these trinkets are disguises that now have stats (see Loot).
   - Commander Felstrom now heals himself to full health once, when he is almost dead. You can interrupt it.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do. While they are Drenched, frost hurts them 10% more, fire hurts them 10% less, and creatures notice you from less far away.
 - **Hillsbrad Foothills**
@@ -65,6 +65,8 @@
 
 ## Wagons
 - Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
+- You can now hire a wagon between Kharanos and Thelsamar. A ram pulls it, and it has no roof. The trip takes about 4 and a half minutes and costs 1 silver 40 copper.
+- That road goes through two narrow tunnels. If a wagon comes the other way, yours can wait a few seconds outside.
 - You can now hire a wagon only to a town you have been to. Towns you have already discovered count. Friends who ride with you don't need to know the town.
 - You now discover a town when you arrive there by wagon, even if the wagon stops outside it.
 - Wagons are now a little slower. They move as fast as an epic mount on the ground.
@@ -81,14 +83,17 @@
 - Gnarled Ash Staff and Swampwalker Boots are now stronger, but each drops only from one rare creature.
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
 - **Disguises**
-  - Seven trinkets that turn you into a creature now also give you a power. Each drops only from one rare creature, you can carry only one of each, and they now have a level requirement.
-  - Tunneler's Candle Stub (kobold): your candle lights the dark around you. When a hit leaves you below 30% health, you run 40% faster for 6 seconds.
-  - Bundle of Harpy Down (harpy): you cast spells 8% faster, and falls don't hurt you.
-  - Stonesplinter Idol (trogg): you have 20% more armor, and stuns on you last half as long.
-  - Riverpaw Totem Paw (gnoll): after you kill an enemy, you attack 20% faster for 10 seconds.
-  - Imp in a Jar (imp): your attacks and spells sometimes also throw a Firebolt, and enemies that strike you sometimes burn. You can now use your own spells and items as an imp.
-  - Grinning Skull (skeleton): you can't be feared, charmed, or put to sleep, and you don't need to breathe.
-  - Stitched Ogre Hide (ogre): each of your melee swings also hits a second enemy for half the damage.
+  - Seven trinkets that turn you into a creature now also have strong stats. You get the stats while you wear the trinket, even when you are not transformed.
+  - Each of the seven drops only from one rare creature, binds when you equip it, and has a level requirement. You can carry only one of each.
+  - Tunneler's Candle Stub (kobold): 7 Stamina. In kobold form, your candle lights the dark around you.
+  - Bundle of Harpy Down (harpy): 6 Intellect and 3 Spirit. In harpy form, falls don't hurt you.
+  - Stonesplinter Idol (trogg): 7 Stamina and 3 Strength.
+  - Riverpaw Totem Paw (gnoll): 8 Agility and 4 Stamina.
+  - Imp in a Jar (imp): 4 Intellect and 9 spell power.
+  - Grinning Skull (skeleton): 10 Stamina and 5 Spirit. In skeleton form, you don't need to breathe.
+  - Stitched Ogre Hide (ogre): 12 Strength and 6 Stamina.
+  - You can now use your own spells and items as an imp, a worg, or a gorilla.
+  - Packlord's Pelt (worg) and Silverback Knuckle Wraps (gorilla) no longer give bonuses for being transformed. They keep their stats.
   - What you type now sounds like an ogre in ogre form, and like a troll in troll form.
   - Fixed a bug where you could be in two forms at the same time.
 
