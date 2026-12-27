@@ -266,6 +266,22 @@ bar:SetAttribute("_onstate-slots", [[
 
 local lastKeys;
 
+-- The client writes most special keys out in full ("Left Arrow", "Middle Mouse"), too long for a button.
+local SHORT = { LEFT = "Lt", RIGHT = "Rt", UP = "Up", DOWN = "Dn", SPACE = "Spc", BACKSPACE = "Bsp", ENTER = "Ent", ESCAPE = "Esc",
+                CAPSLOCK = "Cap", INSERT = "Ins", DELETE = "Del", HOME = "Hm", PAGEUP = "PgU", PAGEDOWN = "PgD", NUMLOCK = "NL",
+                MOUSEWHEELUP = "WU", MOUSEWHEELDOWN = "WD", NUMPADDIVIDE = "N/", NUMPADMULTIPLY = "N*", NUMPADMINUS = "N-",
+                NUMPADPLUS = "N+", NUMPADDECIMAL = "N." };
+
+local function ShortKey(binding)
+    local modifiers, key = binding:match("^(.*%-)(.+)$");  -- "SHIFT--" is Shift with the minus key
+    if not key then
+        modifiers, key = "", binding;
+    end
+    modifiers = modifiers:gsub("CTRL", "c"):gsub("SHIFT", "s"):gsub("ALT", "a");
+    local pad, mouse = key:match("^NUMPAD(%d)$"), key:match("^BUTTON(%d+)$");
+    return modifiers .. (SHORT[key] or pad and "N" .. pad or mouse and "M" .. mouse or GetBindingText(key, "KEY_", 1));
+end
+
 -- a slot's own keys, or else a modifier with the first key of the main bar's button in the same place
 local function AddKeys(list, button, command, i, modifier)
     local keys = { GetBindingKey(command .. i) };
@@ -279,7 +295,7 @@ local function AddKeys(list, button, command, i, modifier)
         tinsert(list, { key, button:GetName() });
     end
     local hotkey = _G[button:GetName() .. "HotKey"];
-    hotkey:SetText(keys[1] and GetBindingText(keys[1], "KEY_", 1) or "");
+    hotkey:SetText(keys[1] and ShortKey(keys[1]) or "");
 end
 
 -- setting an override binding fires UPDATE_BINDINGS again, so this does nothing when the keys are the same
@@ -347,16 +363,20 @@ local function UpdateStock()
     end
 end
 
--- The spellbook: an ability on the bar shows its key, and one that isn't looks dark. This only reads and recolors: calling
+-- The spellbook: an ability on the bar shows its key, and one that isn't has a dark icon and a faded name
+-- (a dark icon alone hardly shows on one that is gray anyway, like Revenge). This only reads and recolors: calling
 -- the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
 local function MarkSpell(self)
     local name = self:GetName();
-    local icon = _G[name .. "IconTexture"];
+    local icon, title, rank = _G[name .. "IconTexture"], _G[name .. "SpellName"], _G[name .. "SubSpellName"];
     if not self.slotKey then
         self.slotKey = self:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall");
+        self.slotKey:SetFont(NumberFontNormalSmall:GetFont(), 12, "OUTLINE");      -- the stock one has jagged edges
         self.slotKey:SetPoint("TOPRIGHT", -1, -2);
     end
     self.slotKey:SetText("");
+    title:SetAlpha(1);
+    rank:SetAlpha(1);
     if not on or SpellBookFrame.bookType == BOOKTYPE_PET or not icon:IsShown() then
         return;
     end
@@ -364,7 +384,9 @@ local function MarkSpell(self)
     if spell and prepared[spell] then
         self.slotKey:SetText(_G["GrizzleSlotsButton" .. prepared[spell] .. "HotKey"]:GetText() or "");
     elseif spell and needsSlot[spell] then
-        icon:SetVertexColor(0.55, 0.55, 0.55);
+        icon:SetVertexColor(0.35, 0.35, 0.35);
+        title:SetAlpha(0.5);
+        rank:SetAlpha(0.5);
     end
 end
 hooksecurefunc("SpellButton_UpdateButton", MarkSpell);
