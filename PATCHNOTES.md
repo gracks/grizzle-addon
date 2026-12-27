@@ -12,7 +12,7 @@
   - Kicks and silences now stop a Hearthstone.
 - **Mage**
   - Mages can no longer teleport or open portals to cities, including Theramore, Stonard, Shattrath, and Dalaran. Mages who already know these spells lose them.
-  - Mages now learn teleports and portals to runestone circles in the wild instead. Portal Trainers teach them to you. You can learn one before you discover its circle, but it works only after you discover it.
+  - Mages now learn teleports and portals to runestone circles in the wild instead. Portal Trainers teach them to you. You can learn one before you discover its circle, but it works only after you discover it. The teleport's tooltip tells you where to look for the circle.
   - You learn teleports to Westfall, the Barrens, and Darkshore at level 20, to Hillsbrad Foothills, the Wetlands, and Ashenvale at 30, and to Stranglethorn Vale and Desolace at 40.
   - You learn teleports to Searing Gorge, Feralas, and Tanaris at level 50, and to the Eastern Plaguelands and Winterspring at 60.
   - A teleport takes only you and has a 5-second cast. The portal to the same place has a 6.5-second cast, also takes your party or raid, and comes 10 levels later. For the two level 60 places, you learn both at 60.
@@ -47,11 +47,12 @@
 
 ## Creatures
 - **Rare Creatures**
-  - Ten rare creatures no longer wait at one place: Gruff Swiftbite, Slark, Rathorian, Sergeant Brashclaw, Yowler, Ma'ruk Wyrmscale, Branch Snapper, Arnak Grimtotem, Fenros, and Ripscale. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
+  - Seventeen rare creatures no longer wait at one place: Gruff Swiftbite, Slark, Rathorian, Master Digger, Sergeant Brashclaw, Yowler, Serena Bloodfeather, Magosh, Ma'ruk Wyrmscale, Branch Snapper, Lieutenant Fangore, Akkrilus, Arnak Grimtotem, Fenros, Commander Felstrom, Ripscale, and Lo'Grosh. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
   - Killing other creatures no longer brings these rares out.
   - Each of them always drops one of two items of its own. The usual one is stronger than most blues of its level, and the other is special.
   - Sergeant Brashclaw drops Brashclaw's Chopper, which is now a much stronger blue axe, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
-  - For the other nine, the special item is a trinket.
+  - For the others, the special item is a trinket. Seven of these trinkets are disguises with new powers (see Loot).
+  - Commander Felstrom now heals himself to full health once, when he is almost dead. You can interrupt it.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do. While they are Drenched, frost hurts them 10% more, fire hurts them 10% less, and creatures notice you from less far away.
 - **Hillsbrad Foothills**
   - The foothills now have a wider mix of creatures. About 1 in 5 is higher level than the others, or about 1 in 10 in camps, caves, and Durnholde Keep.
@@ -73,14 +74,31 @@
 
 ## Loot
 - Trinkets such as the Dented War Horn no longer drop at random from rare creatures and quest targets. Each of these 12 trinkets now comes from one rare creature or one dungeon boss.
-- These trinkets now bind to you when you pick them up, and you can carry only one of each.
+- These trinkets now bind to you when you pick them up, except the Ember Shard. You can carry only one of each.
+- Fixed a bug where nobody could loot an item if everyone near it already had one and could carry only one.
+- In free-for-all loot, you now see when an item is still being rolled for.
 - The Spiritbound Totem now needs level 29 (was 32) and restores 185 mana when you kill an enemy (was 200).
 - Gnarled Ash Staff and Swampwalker Boots are now stronger, but each drops only from one rare creature.
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
+- **Disguises**
+  - Seven trinkets that turn you into a creature now also give you a power. Each drops only from one rare creature, you can carry only one of each, and they now have a level requirement.
+  - Tunneler's Candle Stub (kobold): your candle lights the dark around you. When a hit leaves you below 30% health, you run 40% faster for 6 seconds.
+  - Bundle of Harpy Down (harpy): you cast spells 8% faster, and falls don't hurt you.
+  - Stonesplinter Idol (trogg): you have 20% more armor, and stuns on you last half as long.
+  - Riverpaw Totem Paw (gnoll): after you kill an enemy, you attack 20% faster for 10 seconds.
+  - Imp in a Jar (imp): your attacks and spells sometimes also throw a Firebolt, and enemies that strike you sometimes burn. You can now use your own spells and items as an imp.
+  - Grinning Skull (skeleton): you can't be feared, charmed, or put to sleep, and you don't need to breathe.
+  - Stitched Ogre Hide (ogre): each of your melee swings also hits a second enemy for half the damage.
+  - What you type now sounds like an ogre in ogre form, and like a troll in troll form.
+  - Fixed a bug where you could be in two forms at the same time.
 
 ## Immersion
 - **Sight**
   - The thick mist at dawn now also hides creatures' names, and you can't select creatures lost in it. This happens in swamps and marshes, and in haunted zones such as Duskwood.
+
+## Interface
+- Party members who are too far away for your spells, about 40 yards, now have a faded party frame.
+- A small map on a party member's portrait now shows that they are in another zone. Point at their party frame to see which one.
 
 # ================================================================================
 # v1.8 (12/25/2026)

@@ -19,6 +19,7 @@ lodestone.lua
 daylight.lua
 food.lua
 levels.lua
+party.lua
 launcher.lua
 realm.lua
 getpos.lua
