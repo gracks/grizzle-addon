@@ -10,6 +10,7 @@
   - Channeled spells now lose time by the same rule.
   - Hits no longer cancel your Hearthstone. They set it back like any other cast.
   - Kicks and silences now stop a Hearthstone.
+  - A tutor for the Alliance now camps west of Southshore in Hillsbrad Foothills, and teaches every class its spells from level 20 to 30.
 - **Mage**
   - Mages can no longer teleport or open portals to cities, including Theramore, Stonard, Shattrath, and Dalaran. Mages who already know these spells lose them.
   - Mages now learn teleports and portals to runestone circles in the wild instead. Portal Trainers teach them to you. You can learn one before you discover its circle, but it works only after you discover it. The teleport's tooltip tells you where to look for the circle.
@@ -36,16 +37,6 @@
 - Your world map now marks each circle you have discovered, and the crystals in its stones stay lit for you. Your journal records the discovery.
 - A circle lights up while a Mage holds a portal to it open, and when someone arrives. Rays from its stones meet in a star above it, and a beam falls from the star to the middle of the circle when people arrive. Everyone nearby can see and hear it.
 
-## Finds
-- While you have a treasure map, your world map now shows a hand-drawn circle around the area where the treasure is. The treasure is somewhere inside the circle, but not at its center.
-- Point at the circle to read the treasure map's riddle.
-- Notes, letters, and keys that lead to something buried or to a locked strongbox also get a circle.
-- Creatures, chests, and wounded strangers no longer give you treasure maps, letters, or keys for quests that are gray to you. Bodies you bury no longer give you gray quests.
-- **Hillsbrad Foothills**
-  - Hillsbrad now has six treasure maps, bottles on the shore, new letters to find in chests and satchels, and the dead to bury or rob.
-  - Hillsbrad has eight more chests, for example on both beaches and at Nethander Stead. Half of them are there at a time.
-  - A wandering tutor for the Alliance now camps west of Southshore, and teaches spells from level 20 to 30.
-
 ## Creatures
 - **Rare Creatures**
   - Seventeen rare creatures no longer wait at one place: Gruff Swiftbite, Slark, Rathorian, Master Digger, Sergeant Brashclaw, Yowler, Serena Bloodfeather, Magosh, Ma'ruk Wyrmscale, Branch Snapper, Lieutenant Fangore, Akkrilus, Arnak Grimtotem, Fenros, Commander Felstrom, Ripscale, and Lo'Grosh. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
@@ -63,17 +54,6 @@
   - The moss spiders of Hillsbrad now poison you earlier in a fight.
   - Hillsbrad has eight new roamers that walk long routes. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
   - Hillsbrad also has two new huge roamers: a Scar-eared Mountain Lion, and at night a Hulking Foothills Yeti. The Mossback Broodmother and the Grizzled Gray Bear now walk much longer routes.
-
-## Wagons
-- Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
-- You can now hire a wagon between Kharanos and Thelsamar. A ram pulls it, and it has no roof. The trip takes about 4 and a half minutes and costs 1 silver 40 copper.
-- That road goes through two narrow tunnels. If a wagon comes the other way, yours can wait a few seconds outside.
-- You can now hire a wagon only to a town you have been to. Towns you have already discovered count. Friends who ride with you don't need to know the town.
-- You now discover a town when you arrive there by wagon, even if the wagon stops outside it.
-- Wagons are now a little slower. They move as fast as an epic mount on the ground.
-- The Wagon Master's map now shows only the places you have discovered, like your world map. Towns you haven't discovered are not on it.
-- Fixed a bug where your camera could stay turned to the side after a wagon ride.
-- On a wagon, your camera no longer follows every small turn of the road. It follows only real bends, and slowly. It does not turn by itself while you hold a mouse button to look around.
 
 ## Loot
 - Trinkets such as the Dented War Horn no longer drop at random from rare creatures and quest targets. Each of these 12 trinkets now comes from one rare creature or one dungeon boss.
@@ -98,13 +78,33 @@
   - What you type now sounds like an ogre in ogre form, and like a troll in troll form.
   - Fixed a bug where you could be in two forms at the same time.
 
-## Immersion
-- **Sight**
-  - The thick mist at dawn now also hides creatures' names, and you can't select creatures lost in it. This happens in swamps and marshes, and in haunted zones such as Duskwood.
+## Finds
+- While you have a treasure map, your world map now shows a hand-drawn circle around the area where the treasure is. The treasure is somewhere inside the circle, but not at its center.
+- Point at the circle to read the treasure map's riddle.
+- Notes, letters, and keys that lead to something buried or to a locked strongbox also get a circle.
+- Creatures, chests, and wounded strangers no longer give you treasure maps, letters, or keys for quests that are gray to you. Bodies you bury no longer give you gray quests.
+- **Hillsbrad Foothills**
+  - Hillsbrad now has six treasure maps, bottles on the shore, new letters to find in chests and satchels, and the dead to bury or rob.
+  - Hillsbrad has eight more chests, for example on both beaches and at Nethander Stead. Half of them are there at a time.
+
+## Wagons
+- Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
+- You can now hire a wagon between Kharanos and Thelsamar. A ram pulls it, and it has no roof. The trip takes about 4 and a half minutes and costs 1 silver 40 copper.
+- That road goes through two narrow tunnels. If a wagon comes the other way, yours can wait a few seconds outside.
+- You can now hire a wagon only to a town you have been to. Towns you have already discovered count. Friends who ride with you don't need to know the town.
+- You now discover a town when you arrive there by wagon, even if the wagon stops outside it.
+- Wagons are now a little slower. They move as fast as an epic mount on the ground.
+- The Wagon Master's map now shows only the places you have discovered, like your world map. Towns you haven't discovered are not on it.
+- Fixed a bug where your camera could stay turned to the side after a wagon ride.
+- On a wagon, your camera no longer follows every small turn of the road. It follows only real bends, and slowly. It does not turn by itself while you hold a mouse button to look around.
 
 ## Interface
 - Party members who are too far away for your spells, about 40 yards, now have a faded party frame.
 - A small map on a party member's portrait now shows that they are in another zone. Point at their party frame to see which one.
+
+## Immersion
+- **Sight**
+  - The thick mist at dawn now also hides creatures' names, and you can't select creatures lost in it. This happens in swamps and marshes, and in haunted zones such as Duskwood.
 
 # ================================================================================
 # v1.8 (12/25/2026)
