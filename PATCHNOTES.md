@@ -8,7 +8,7 @@
 - You can now use only the abilities that are on your ability bar. You start with 10 slots, and get 2 more at levels 15, 20, 25, 30, and 35.
 - Your ability bar starts with the abilities from your old action bars, as many as fit. Check it before you fight, because abilities that you use only in macros may be missing.
 - Drag an ability from your spellbook to the bar to use it. In the spellbook, abilities that need a slot but are not on your bar are dark.
-- A new ability goes onto your bar by itself if there is an empty slot. New ranks never need a new slot.
+- A new ability goes onto your bar by itself if there is an empty slot. A new rank takes the place of the old one, and you can't use the lower ranks.
 - Next to the ability bar is your belt, which holds 4 items. In combat, you can only use items that are on your belt. Quest items always work.
 - You can't change your bar or your belt in combat.
 - Passive abilities, stances, forms, Stealth, buffs that last 10 minutes or longer, Shaman weapon enchants, racial abilities, professions, and mounts don't need a slot. They have a thin blue-green border in your spellbook. Keep them on the bars on the right side of your screen.

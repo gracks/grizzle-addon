@@ -418,7 +418,7 @@ local function SetLine(button, shown)
     _G[button:GetName() .. "Background"]:SetAlpha(shown and 0 or 1);
 end
 
--- The spellbook: an ability on the bar shows its key, one that isn't has a dark icon and a faded name (a dark icon alone
+-- The spellbook: an ability on the bar shows its key (only the best rank, the one the bar casts), one that isn't has a dark icon and a faded name (a dark icon alone
 -- hardly shows on one that is gray anyway, like Revenge), and one that needs no slot has a thin line. This only reads and
 -- recolors: calling the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
 local function MarkSpell(self)
@@ -436,9 +436,10 @@ local function MarkSpell(self)
     if not on or SpellBookFrame.bookType == BOOKTYPE_PET or not icon:IsShown() then
         return;
     end
-    local spell = GetSpellName(SpellBook_GetSpellID(self:GetID()), BOOKTYPE_SPELL);
-    if spell and prepared[spell] then
-        self.slotKey:SetText(_G["GrizzleSlotsButton" .. prepared[spell] .. "HotKey"]:GetText() or "");
+    local spell, spellRank = GetSpellName(SpellBook_GetSpellID(self:GetID()), BOOKTYPE_SPELL);
+    local slot = spell and prepared[spell];
+    if slot and (select(2, GetSpellInfo(abilities[slot])) or "") == (spellRank or "") then
+        self.slotKey:SetText(_G["GrizzleSlotsButton" .. slot .. "HotKey"]:GetText() or "");
     elseif spell and needsSlot[spell] then
         icon:SetVertexColor(0.35, 0.35, 0.35);
         title:SetAlpha(0.5);
