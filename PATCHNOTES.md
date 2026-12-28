@@ -30,7 +30,7 @@
   - A teleport takes only you. A portal also takes your party or raid, and most portals come 10 levels after the teleport to the same place.
   - While you hold a portal open, friends click it to go through one at a time. Click it yourself when you want to follow. It closes behind you.
   - Each teleport or portal uses a Rune of Portals. Each friend who goes through costs you another rune and more mana.
-  - You can cast these teleports and portals in combat and in dungeons.
+  - You can cast these teleports and portals in combat and in dungeons, but not while you are Haunted.
 - **Priest**
   - Fixed a bug where you dipped down for a moment when you stopped moving with Levitate or a Levitation Concoction.
 - **Warlock**
@@ -48,12 +48,12 @@
 
 ## Creatures
 - **Rare Creatures**
-  - Twenty-six rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
+  - More than twenty rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
   - Killing other creatures no longer brings these rares out.
   - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other is harder to get, and special.
   - Sergeant Brashclaw drops Brashclaw's Chopper, which is now much stronger, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
   - Some rare creatures now use their special item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. Take the axe from him, and it does the same for you.
-  - The Blazing Emblem, the Cold Basilisk Eye, and the Ankh of Life are much stronger. Each now drops from only one rare creature: the Shadowforge Commander, Scale Belly, or Jin'Zallah the Sandbringer.
+  - Witherheart the Stalker, a troll in the Hinterlands, can carry a new dagger that makes hits from behind much more dangerous. If he has it, don't turn your back on him.
   - Rare humans, dwarves, orcs, and other people are no longer much larger than normal.
   - Commander Felstrom now heals himself to full health once, when he is almost dead. You can interrupt it.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do.
@@ -70,7 +70,8 @@
 - Fixed a bug where nobody could loot an item if everyone near it already had one and could carry only one.
 - In free-for-all loot, you now see when an item is still being rolled for.
 - The Spiritbound Totem now needs level 29 (was 32) and restores 185 mana when you kill an enemy (was 200).
-- Some items that many creatures could drop, such as the Gnarled Ash Staff, Swampwalker Boots, and Noble's Robe, are now stronger, but each drops only from one rare creature.
+- About twenty items, such as Brashclaw's Chopper, Noble's Robe, and Swampwalker Boots, are now stronger, but each drops only from one rare creature. Most of them also need a higher level, and some have different stats. If you already own one, it changes too.
+- The Blazing Emblem, the Cold Basilisk Eye, and the Ankh of Life are now much stronger, and their effects have changed. They drop only from the Shadowforge Commander, Scale Belly, and Jin'Zallah the Sandbringer.
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
 - **Disguises**
   - Seven trinkets that turn you into a creature now also have strong stats: Tunneler's Candle Stub (kobold), Bundle of Harpy Down (harpy), Stonesplinter Idol (trogg), Riverpaw Totem Paw (gnoll), Imp in a Jar (imp), Grinning Skull (skeleton), and Stitched Ogre Hide (ogre). You get the stats while you wear the trinket, even when you are not transformed.
@@ -95,7 +96,6 @@
 - You can now hire an open wagon, pulled by a ram, between Kharanos, Thelsamar, and Menethil Harbor.
 - You can now hire a wagon only to a town you have already discovered. Friends who ride with you don't need to know the town, and discover it when they arrive.
 - The Wagon Master's map now shows only the places you have discovered, like your world map.
-- Wagons are now a little slower uphill and in bends, but still go at full speed on open road.
 - Wagons now drive straighter, without the many small turns.
 - When you hire a wagon in a party, it now waits until you say that everyone is ready. A window shows who isn't aboard yet. Click **Begin Journey** or press Enter to go.
 - Your camera on a wagon is now calmer. It stays at the angle you choose and ignores the small swings of the road.
