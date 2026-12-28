@@ -49,7 +49,7 @@ local FOOD = {
     [96851] = 1, [96852] = 1, [96853] = 1,
 };
 
-GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
+local function AddKind(tooltip)
     local _, link = tooltip:GetItem();
     local id = link and tonumber(link:match("item:(%d+)"));
     local kind = id and FOOD[id];
@@ -57,4 +57,6 @@ GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
         tooltip:AddLine(KINDS[kind], 1, 0.82, 0);
         tooltip:Show();
     end
-end);
+end
+GameTooltip:HookScript("OnTooltipSetItem", AddKind);
+ItemRefTooltip:HookScript("OnTooltipSetItem", AddKind);    -- an item link clicked in chat

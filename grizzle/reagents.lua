@@ -15,7 +15,7 @@ local REAGENT = {
     [2593] = "185:1", [2594] = "185:100", [2596] = "185:100", [2604] = "202:310 165:350 197:40", [2605] = "164:150 202:335 165:180 197:70", [2672] = "185:20",
     [2673] = "185:16", [2674] = "185:28", [2675] = "185:18", [2677] = "185:31", [2678] = "185:1", [2692] = "185:125",
     [2770] = "186:1", [2771] = "186:65", [2772] = "333:145 186:125", [2775] = "186:75", [2776] = "186:155", [2835] = "164:1 202:1 755:5",
-    [2836] = "164:65 202:75 755:50", [2838] = "164:125 202:125 755:110", [2840] = "164:1 202:5 755:1 165:50 186:65", [2841] = "164:95 202:85 755:50", [2842] = "164:100 202:90 755:50", [2859] = "197:120",
+    [2836] = "164:65 202:75 755:50", [2838] = "164:125 202:125 755:110", [2840] = "164:1 202:5 755:1 165:285 186:65", [2841] = "164:95 202:85 755:50", [2842] = "164:100 202:90 755:50", [2859] = "197:120",
     [2876] = "165:35", [2880] = "164:15 202:50", [2886] = "185:10", [2924] = "185:16", [2928] = "333:215", [2934] = "165:1",
     [2940] = "773:125", [2996] = "197:1", [2997] = "165:105 197:75", [3164] = "171:50", [3170] = "164:100", [3173] = "185:1",
     [3175] = "197:150", [3180] = "164:125", [3182] = "202:150 165:135 197:125", [3301] = "164:175 165:225", [3355] = "171:110", [3356] = "171:135 333:145 165:135",
@@ -175,7 +175,7 @@ frame:SetScript("OnEvent", function(_, event)
     if event == "PLAYER_ENTERING_WORLD" or GetTime() > readAt + 1 then changed = true; end
 end);
 
-GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
+local function AddUses(tooltip)
     local _, link = tooltip:GetItem();
     local id = link and tonumber(link:match("item:(%d+)"));
     local uses = id and REAGENT[id];
@@ -196,4 +196,6 @@ GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
     for _, text in ipairs(other) do table.insert(own, text); end
     tooltip:AddLine(label .. table.concat(own, ", "), 0.62, 0.62, 0.62, 1);
     tooltip:Show();
-end);
+end
+GameTooltip:HookScript("OnTooltipSetItem", AddUses);
+ItemRefTooltip:HookScript("OnTooltipSetItem", AddUses);    -- an item link clicked in chat

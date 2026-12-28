@@ -75,3 +75,69 @@ hooksecurefunc("WorldMap_OpenToQuest", function(questID, log)
         back:Show();
     end
 end);
+
+-- Gray quests leave the log after some hours of play (doc/grizzle/gray-quests.md). When quests turn gray the server sends one
+-- "GRZ_GRAYQ" "quest\t<id>\t<title>" for each, then "ask\t<hours>". Not Yet needs no answer: the hours already run.
+
+local GRAY = "GRZ_GRAYQ";
+local incoming, asked = {}, {};     -- { id, title } of each quest: still arriving; in the open prompt
+
+StaticPopupDialogs["GRIZZLE_GRAY_QUESTS"] = {
+    text = "%s",
+    button1 = "Abandon",
+    button2 = "Not Yet",
+    timeout = 0,
+    whileDead = 1,
+    hideOnEscape = 1,
+    OnAccept = function()
+        local message = "abandon";
+        for _, quest in ipairs(asked) do
+            message = message .. "\t" .. quest.id;
+        end
+        SendAddonMessage(GRAY, message, "WHISPER", UnitName("player"));
+    end,
+    OnHide = function()
+        asked = {};
+    end,
+};
+
+local function Ask(hours)
+    -- quests of a prompt that is still open join the new one
+    local quests = {};
+    for _, quest in ipairs(asked) do
+        table.insert(quests, quest);
+    end
+    for _, quest in ipairs(incoming) do
+        table.insert(quests, quest);
+    end
+    incoming = {};
+    if #quests == 0 then
+        return;
+    end
+
+    local many = #quests > 1;
+    local text = (many and "These quests are" or "This quest is") .. " far below you now, and will leave your quest log after "
+        .. (hours == 1 and "1 more hour" or hours .. " more hours") .. " of play.|n";
+    for _, quest in ipairs(quests) do
+        text = text .. "|n|cffffd200" .. quest.title .. "|r";
+    end
+    StaticPopup_Hide("GRIZZLE_GRAY_QUESTS");
+    StaticPopupDialogs["GRIZZLE_GRAY_QUESTS"].button1 = many and "Abandon All" or "Abandon";
+    if StaticPopup_Show("GRIZZLE_GRAY_QUESTS", text) then
+        asked = quests;
+    end
+end
+
+local gray = CreateFrame("Frame");
+gray:RegisterEvent("CHAT_MSG_ADDON");
+gray:SetScript("OnEvent", function(_, _, prefix, message, channel)
+    if prefix ~= GRAY or channel ~= "WHISPER" then
+        return;
+    end
+    local kind, first, title = strsplit("\t", message);
+    if kind == "quest" then
+        table.insert(incoming, { id = first, title = title });
+    elseif kind == "ask" then
+        Ask(tonumber(first) or 3);
+    end
+end);

@@ -16,7 +16,6 @@ wetmaps.lua
 wetmap.lua
 soot.lua
 lodestone.lua
-daylight.lua
 food.lua
 levels.lua
 party.lua

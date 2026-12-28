@@ -14,6 +14,7 @@ local on = false;           -- as applied to the buttons
 local abilities = {};       -- slot -> spell ID, false for an empty slot; its length is the number of slots
 local belt = {};            -- slot -> item ID, the same
 local needsSlot = {};       -- spell name -> true
+local needsStealth = {};    -- spell name -> true: it can share a slot with an ability that doesn't
 local prepared = {};        -- spell name and rank -> slot
 local incoming = {};        -- the state being received
 local waiting;              -- a state to apply when combat ends
@@ -71,6 +72,16 @@ cover:SetTexture(0.05, 0.045, 0.04, 1);
 
 local buttons, beltButtons = {}, {};
 
+-- A slot can hold two abilities: its main one, and an opener that works only in Stealth. The key casts by a macro, since the
+-- client checks [stealth] as the key goes down, in combat too. What the button shows follows a moment later. A Rogue's Shadow
+-- Dance (the third stance) lets openers work as Stealth does.
+local isRogue = select(2, UnitClass("player")) == "ROGUE";
+local STEALTH = isRogue and "[stealth][stance:3]" or "[stealth]";
+
+local function InStealth()
+    return IsStealthed() or (isRogue and GetShapeshiftForm() == 3);
+end
+
 local function UpdateButton(self)
     local name = self:GetName();
     local icon, count, hotkey = _G[name .. "Icon"], _G[name .. "Count"], _G[name .. "HotKey"];
@@ -103,6 +114,9 @@ local function UpdateButton(self)
         end
     end
     icon:Show();
+    if self.other then
+        self.otherIcon.texture:SetTexture((select(3, GetSpellInfo(self.other))));
+    end
     if usable then
         icon:SetVertexColor(1, 1, 1);
     elseif noMana then
@@ -115,8 +129,20 @@ local function UpdateButton(self)
     end
 end
 
+-- what the button shows and gives to the cursor: the opener in Stealth, the main ability out of it
+local function ShowHalf(self)
+    if self.isBelt then
+        return;
+    end
+    local hidden = self.opener and InStealth();
+    self.id = hidden and self.opener or self.main;
+    self.other = self.opener and (hidden and self.main or self.opener);
+    if self.other then self.otherIcon:Show(); else self.otherIcon:Hide(); end
+end
+
 local function UpdateAll()
     for _, button in ipairs(buttons) do
+        ShowHalf(button);
         UpdateButton(button);
     end
     for _, button in ipairs(beltButtons) do
@@ -136,7 +162,7 @@ end
 -- puts what the cursor holds in this slot; what was there goes to the cursor, as on the stock bars
 local function Place(self)
     local kind, id, book = GetCursorInfo();
-    local new;
+    local new, old = nil, self.id;
     if kind == "spell" then
         local name = GetSpellName(id, book);
         if not needsSlot[name or ""] then
@@ -147,6 +173,11 @@ local function Place(self)
             return;
         end
         new = tonumber(GetSpellLink(id, book):match("spell:(%d+)"));
+        -- an ability takes the place of one of its own kind; the server works out the same (SetAbility)
+        old = self.main;
+        if old and needsStealth[name] ~= needsStealth[GetSpellInfo(old)] then
+            old = needsStealth[name] and self.opener or nil;
+        end
     elseif kind == "macro" or kind == "companion" then
         SendToUtility(kind == "macro" and "Macros go" or "Mounts and companions go");
         return;
@@ -156,7 +187,6 @@ local function Place(self)
         Error(self.isBelt and "Only items go on your belt." or "Items go on your belt or your utility bar.");
         return;
     end
-    local old = self.id;
     ClearCursor();
     Ask(self.isBelt and "beltset" or "set", self.slot, new);
     if old and old ~= new then
@@ -181,13 +211,25 @@ local function Lift(self)
     else
         PickUpSpell(self.id);
     end
-    Ask(self.isBelt and "beltclear" or "clear", self.slot);
+    if self.isBelt then
+        Ask("beltclear", self.slot);
+    else
+        Ask("clear", self.slot, self.opener and self.id == self.opener and 1 or 0);
+    end
 end
 
 local function SetAction(self)
-    self:SetAttribute("type", self.id and (self.isBelt and "item" or "spell") or nil);
-    self:SetAttribute("spell", not self.isBelt and self.id or nil);
-    self:SetAttribute("item", self.isBelt and self.id and "item:" .. self.id or nil);
+    if self.isBelt then
+        self:SetAttribute("type", self.id and "item" or nil);
+        self:SetAttribute("item", self.id and "item:" .. self.id or nil);
+        return;
+    end
+    self:SetAttribute("type", self.main and (self.opener and "macro" or "spell") or nil);
+    self:SetAttribute("spell", self.main or nil);
+    if self.main and self.opener then              -- button:2: a right click casts on yourself, as on the other buttons
+        local main = FullName(self.main);
+        self:SetAttribute("macrotext", "/cast " .. STEALTH .. " " .. FullName(self.opener) .. "; [button:2,target=player] " .. main .. "; " .. main);
+    end
 end
 
 local function MakeButton(name, slot, isBelt)
@@ -206,6 +248,21 @@ local function MakeButton(name, slot, isBelt)
         back:SetTexture(0.05, 0.045, 0.04, 1);
     end
     _G[name .. "Icon"]:SetDrawLayer("BORDER");
+    if not isBelt then                             -- the ability that shares the slot, small in the corner
+        local other = CreateFrame("Frame", nil, button);
+        other:SetSize(15, 15);
+        other:SetPoint("BOTTOMLEFT", 1, 1);
+        other:SetFrameLevel(button:GetFrameLevel() + 2);
+        local edge = other:CreateTexture(nil, "BACKGROUND");
+        edge:SetAllPoints(other);
+        edge:SetTexture(0, 0, 0, 1);
+        other.texture = other:CreateTexture(nil, "ARTWORK");
+        other.texture:SetPoint("TOPLEFT", 1, -1);
+        other.texture:SetPoint("BOTTOMRIGHT", -1, 1);
+        other.texture:SetTexCoord(0.08, 0.92, 0.08, 0.92);
+        other:Hide();
+        button.otherIcon = other;
+    end
     button:SetScript("PreClick", function(self)
         self.placing = GetCursorInfo() and not InCombatLockdown();
         if self.placing then
@@ -307,39 +364,70 @@ local function IsUtilityKey(key)
     return (GetBindingAction(key) or ""):find("^MULTIACTIONBAR[34]BUTTON") ~= nil;
 end
 
--- A slot's own keys, or else a modifier with the first key of the main bar's button in the same place. A key the player gave to a
--- utility bar stays there; the key with a modifier stays here.
-local function AddKeys(list, button, command, i, modifier)
-    local keys = { GetBindingKey(command .. i) };
-    if #keys == 0 and modifier then
-        local base = IsUtilityKey(DEFAULT_KEYS[i]) and DEFAULT_KEYS[i] or GetBindingKey("ACTIONBUTTON" .. i);
-        if base and (base == "-" or not base:find("-")) and not IsUtilityKey(modifier .. "-" .. base) then
-            keys[1] = modifier .. "-" .. base;
+-- a key that a button of the game already has: an action bar's, a stance's, a pet's, or one with a spell, item, or macro of its own
+local function IsButtonKey(key)
+    local action = GetBindingAction(key) or "";
+    return action:find("ACTIONBUTTON") ~= nil or action:find("^MULTIACTIONBAR") ~= nil or action:find("^SHAPESHIFTBUTTON") ~= nil
+        or action:find("^CLICK ") ~= nil or action:find("^SPELL ") ~= nil or action:find("^ITEM ") ~= nil or action:find("^MACRO ") ~= nil;
+end
+
+-- A slot without a key of its own gets a modifier with the first key of the main bar's button in the same place: the first of
+-- the modifiers that gives a free key. A key the player gave to another button stays there.
+local function SpareKey(i, modifiers, taken)
+    local base = IsUtilityKey(DEFAULT_KEYS[i]) and DEFAULT_KEYS[i] or GetBindingKey("ACTIONBUTTON" .. i);
+    if not base or (base ~= "-" and base:find("-")) then
+        return nil;
+    end
+    for _, modifier in ipairs(modifiers) do
+        local key = modifier .. "-" .. base;
+        if not taken[key] and not IsButtonKey(key) then
+            return key;
         end
     end
-    for _, key in ipairs(keys) do
-        tinsert(list, { key, button:GetName() });
-    end
-    local hotkey = _G[button:GetName() .. "HotKey"];
-    hotkey:SetText(keys[1] and ShortKey(keys[1]) or "");
 end
+
+local spareKeys = {};       -- the game's name for a slot's key -> the key it has without being bound, for the Key Bindings window
 
 -- setting an override binding fires UPDATE_BINDINGS again, so this does nothing when the keys are the same
 local function UpdateKeys(force)
     if not on or InCombatLockdown() then
         return;
     end
-    local list = {};
+    local list, taken, without = {}, {}, {};
+    local function Add(button, key)
+        tinsert(list, { key, button:GetName() });
+        taken[key] = true;
+    end
+    local function AddOwn(button, command, i, modifiers)
+        local keys = { GetBindingKey(command .. i) };
+        for _, key in ipairs(keys) do
+            Add(button, key);
+        end
+        _G[button:GetName() .. "HotKey"]:SetText(keys[1] and ShortKey(keys[1]) or "");
+        if #keys == 0 and modifiers then
+            tinsert(without, { button, command .. i, i, modifiers });
+        end
+    end
     for i, button in ipairs(buttons) do
         if i <= ROW then
-            AddKeys(list, button, "ACTIONBUTTON", i);
+            AddOwn(button, "ACTIONBUTTON", i);
         elseif i <= #abilities then
-            AddKeys(list, button, "MULTIACTIONBAR1BUTTON", i - ROW, "SHIFT");
+            AddOwn(button, "MULTIACTIONBAR1BUTTON", i - ROW, { "SHIFT", "ALT" });
         end
     end
     for i, button in ipairs(beltButtons) do
         if i <= #belt then
-            AddKeys(list, button, "MULTIACTIONBAR2BUTTON", i, "ALT");
+            AddOwn(button, "MULTIACTIONBAR2BUTTON", i, { "ALT", "SHIFT" });
+        end
+    end
+    wipe(spareKeys);
+    for _, slot in ipairs(without) do           -- after every slot has its own keys
+        local button, command, i, modifiers = unpack(slot);
+        local key = SpareKey(i, modifiers, taken);
+        if key then
+            Add(button, key);
+            spareKeys[command] = key;
+            _G[button:GetName() .. "HotKey"]:SetText(ShortKey(key));
         end
     end
     local all = "";
@@ -360,6 +448,35 @@ local function UpdateKeys(force)
     end
     bar:SetAttribute("keys", #list);
 end
+
+-- The game's Key Bindings window calls these bars BottomLeft and BottomRight, and shows no key for a slot that has a spare one.
+local function MarkBindings()
+    if not on or not KEY_BINDINGS_DISPLAYED then       -- the window loads when first opened
+        return;
+    end
+    for i = 1, KEY_BINDINGS_DISPLAYED do
+        local button = _G["KeyBindingFrameBinding" .. i .. "Key1Button"];
+        local command = button and button:IsVisible() and button.commandName or "";
+        local row, slot = command:match("^MULTIACTIONBAR([12])BUTTON(%d+)$");
+        if row then
+            _G["KeyBindingFrameBinding" .. i .. "Description"]:SetText(row == "1" and "Ability Bar Slot " .. slot + ROW or "Belt Slot " .. slot);
+            if not GetBindingKey(command) then
+                local spare = spareKeys[command];
+                button:SetText((spare and GRAY_FONT_COLOR_CODE .. GetBindingText(spare, "KEY_") or NORMAL_FONT_COLOR_CODE .. NOT_BOUND)
+                    .. FONT_COLOR_CODE_CLOSE);
+            end
+        end
+    end
+end
+
+local bindingEvents = CreateFrame("Frame");
+bindingEvents:RegisterEvent("ADDON_LOADED");
+bindingEvents:SetScript("OnEvent", function(self)
+    if KeyBindingFrame_Update then
+        self:UnregisterAllEvents();
+        hooksecurefunc("KeyBindingFrame_Update", MarkBindings);
+    end
+end);
 
 -- --- the stock bars ----------------------------------------------------------------------------
 
@@ -628,14 +745,19 @@ local function Apply(state)
         return;
     end
 
-    abilities, belt, needsSlot, prepared = state.abilities, state.belt, {}, {};
+    abilities, belt, needsSlot, needsStealth, prepared = state.abilities, state.belt, {}, {}, {};
     for _, id in ipairs(state.known) do
         needsSlot[GetSpellInfo(id) or ""] = true;
     end
+    for _, id in ipairs(state.stealthy or {}) do   -- none in a state saved before Dec 28 2026
+        needsStealth[GetSpellInfo(id) or ""] = true;
+    end
     for i, button in ipairs(buttons) do
-        button.id = abilities[i] or nil;
-        if button.id then
-            prepared[FullName(button.id) or ""] = i;
+        button.main = abilities[i] or nil;
+        button.opener = button.main and state.openers and state.openers[i] or nil;
+        ShowHalf(button);
+        for _, id in ipairs({ button.main, button.opener }) do
+            prepared[FullName(id) or ""] = i;
         end
         SetAction(button);
         if i <= #abilities then button:Show(); else button:Hide(); end
@@ -674,14 +796,19 @@ local function Receive(message)
         incoming = {};
         Apply({ on = false });
     elseif what == "abilities" then
-        incoming = { on = true, known = {}, belt = {}, abilities = Numbers(text) };
+        incoming = { on = true, known = {}, stealthy = {}, openers = {}, belt = {}, abilities = Numbers(text) };
     elseif not incoming.on then
         return;
+    elseif what == "openers" then
+        incoming.openers = Numbers(text);
     elseif what == "belt" then
         incoming.belt = Numbers(text);
     elseif what == "known" then
-        for id in text:gmatch("%d+") do
+        for id, stealthy in text:gmatch("(%d+)(s?)") do
             tinsert(incoming.known, tonumber(id));
+            if stealthy == "s" then
+                tinsert(incoming.stealthy, tonumber(id));
+            end
         end
     elseif what == "end" then
         Apply(incoming);
@@ -692,7 +819,7 @@ end
 local events = CreateFrame("Frame");
 for _, event in ipairs({ "CHAT_MSG_ADDON", "PLAYER_LOGIN", "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "UPDATE_BINDINGS",
                          "SPELL_UPDATE_COOLDOWN", "SPELL_UPDATE_USABLE", "CURRENT_SPELL_CAST_CHANGED", "BAG_UPDATE", "BAG_UPDATE_COOLDOWN",
-                         "UNIT_INVENTORY_CHANGED", "UPDATE_SHAPESHIFT_FORM", "PLAYER_TARGET_CHANGED", "START_AUTOREPEAT_SPELL",
+                         "UNIT_INVENTORY_CHANGED", "UPDATE_SHAPESHIFT_FORM", "UPDATE_STEALTH", "PLAYER_TARGET_CHANGED", "START_AUTOREPEAT_SPELL",
                          "STOP_AUTOREPEAT_SPELL" }) do
     events:RegisterEvent(event);
 end
@@ -718,6 +845,7 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
     if event == "UPDATE_BINDINGS" then
         UpdateKeys();
         UpdateSpellbook();
+        MarkBindings();
     else
         UpdateAll();
     end

@@ -328,8 +328,8 @@ local function IsHiddenMarkerEvent(...)
 end
 
 -- Far fights: the server sends spell damage and heals only within CombatLog.Range, but the client writes the cast and
--- aura lines itself, from the packets that draw the spells, out to view distance. Those lines show only for the player's
--- side (own, group, their pets), the target or focus, and units known to be near: a hit or heal line named them in the
+-- aura lines itself, from the packets that draw the spells, out to view distance. Those lines show only for the player and
+-- their pet, group members in range, the target or focus, and units known to be near: a hit or heal line named them in the
 -- last minute or two, and no far swing since. Dodged, parried and missed spells follow the same rule and are no proof
 -- of being near: the client may make them from the cast packet.
 -- Swings come from view distance too, for their animation. The server marks the far ones with an impossible overkill
@@ -344,8 +344,8 @@ local NEAR_LOG_EVENTS = {
 local FAR_SPELL_EVENTS = {
     SPELL_CAST_START = true, SPELL_CAST_SUCCESS = true, SPELL_MISSED = true, RANGE_MISSED = true,
 };
-local ALWAYS_LOGGED_UNITS = bit.bor(COMBATLOG_OBJECT_AFFILIATION_MINE, COMBATLOG_OBJECT_AFFILIATION_PARTY,
-    COMBATLOG_OBJECT_AFFILIATION_RAID, COMBATLOG_OBJECT_TARGET, COMBATLOG_OBJECT_FOCUS);
+local GROUP_UNITS = bit.bor(COMBATLOG_OBJECT_AFFILIATION_PARTY, COMBATLOG_OBJECT_AFFILIATION_RAID);
+local WATCHED_UNITS = bit.bor(COMBATLOG_OBJECT_TARGET, COMBATLOG_OBJECT_FOCUS);
 
 -- A set that forgets: keys last between one and two periods (seconds)
 local function NewFadingSet(period)
@@ -366,6 +366,36 @@ end
 local nearUnits = NewFadingSet(60);
 local hiddenFarLines = NewFadingSet(600); -- a redraw repeats the choice made when the line came in
 
+-- A group member's distance is known, so it decides: the client's own check, 40 yd. A pet counts as where its owner is.
+-- nil for a unit that is no member or pet of the group (a friend's totem).
+local function IsGroupUnitNear(guid)
+    local group, count = "raid", GetNumRaidMembers();
+    if count == 0 then
+        group, count = "party", GetNumPartyMembers();
+    end
+    for i = 1, count do
+        if UnitGUID(group .. i) == guid or UnitGUID(group .. "pet" .. i) == guid then
+            return UnitInRange(group .. i) and true or false;
+        end
+    end
+end
+
+-- does a line that may come from far away show for this side of it?
+local function ShowsFarLine(guid, flags, isSwing)
+    if not guid or not flags then
+        return false;
+    elseif bit.band(flags, COMBATLOG_OBJECT_AFFILIATION_MINE) ~= 0 then
+        return true;
+    end
+    if bit.band(flags, GROUP_UNITS) ~= 0 then
+        local near = IsGroupUnitNear(guid);
+        if near ~= nil then
+            return near;
+        end
+    end
+    return (not isSwing and bit.band(flags, WATCHED_UNITS) ~= 0) or nearUnits.Has(guid);
+end
+
 -- arg9 is the spell, or a swing's damage or kind of miss
 local function FarLineKey(timestamp, event, srcGUID, _, _, dstGUID, _, _, arg9)
     return strjoin(":", tostring(timestamp), tostring(event), tostring(srcGUID), tostring(dstGUID), tostring(arg9));
@@ -385,14 +415,11 @@ local function IsFarFightEvent(...)
         if dstGUID and tonumber(dstGUID) ~= 0 then nearUnits.Add(dstGUID); end
         return false;
     end
-    local alwaysLogged = ALWAYS_LOGGED_UNITS;
-    if event == "SWING_MISSED" then
-        alwaysLogged = COMBATLOG_OBJECT_AFFILIATION_MINE;
-    elseif not FAR_SPELL_EVENTS[event] and not strfind(event or "", "^SPELL_AURA_") then
+    local isSwing = event == "SWING_MISSED";
+    if not isSwing and not FAR_SPELL_EVENTS[event] and not strfind(event or "", "^SPELL_AURA_") then
         return false;
     end
-    if bit.band(bit.bor(srcFlags or 0, dstFlags or 0), alwaysLogged) ~= 0
-        or (srcGUID and nearUnits.Has(srcGUID)) or (dstGUID and nearUnits.Has(dstGUID)) then
+    if ShowsFarLine(srcGUID, srcFlags, isSwing) or ShowsFarLine(dstGUID, dstFlags, isSwing) then
         return false;
     end
     hiddenFarLines.Add(FarLineKey(...));

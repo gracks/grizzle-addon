@@ -7,11 +7,13 @@ local CURIO = {
     [95028] = true, [95029] = true, [95030] = true, [95033] = true, [95034] = true, [95035] = true, [95036] = true,
 };
 
-GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
+local function AddTag(tooltip)
     local _, link = tooltip:GetItem();
     local id = link and tonumber(link:match("item:(%d+)"));
     if id and CURIO[id] then
         tooltip:AddLine("Curio", 1, 0.82, 0);
         tooltip:Show();
     end
-end);
+end
+GameTooltip:HookScript("OnTooltipSetItem", AddTag);
+ItemRefTooltip:HookScript("OnTooltipSetItem", AddTag);    -- an item link clicked in chat

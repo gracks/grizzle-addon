@@ -1,6 +1,76 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.10 (in progress)
+# ================================================================================
+
+## Interface
+- Fixed a bug where weapon skills and other skills were missing from the Skills tab of your character window. Your skills were never lost.
+- The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
+- Fixed a bug where your belt took over Alt keys that you had set for other buttons.
+- The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
+- When something you track first appears on the compass, its mark now flashes once.
+- When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
+
+## Classes
+- **Druid**
+  - On your ability bar, Ravage or Pounce can now share a slot with an ability that does not need Prowl.
+- **Rogue**
+  - Two abilities can now share a slot on your ability bar if one of them needs Stealth, such as Backstab and Ambush. Drag one onto the other. The key uses Ambush in Stealth and Backstab outside of it.
+  - Pick Lock no longer needs a slot on your ability bar.
+  - After you dodge an attack, you can now use Sucker Punch on any enemy, not only on the one you dodged.
+  - Fixed a bug where Keryn Sylvius in Goldshire offered you the letter for The Manor, Ravenholdt when you already had that quest.
+
+## Creatures
+- Fixed a bug where a creature on patrol could hit you once, walk on with its back to you, and then go home while nothing could hurt it. It now stops and fights you.
+- Fixed a bug where a creature could keep hitting you while none of your attacks could hurt it.
+- Fixed a bug where your character looked ready to attack but never swung, after you attacked a creature that was evading.
+- A creature that swings at you while you are in Stealth now ends your Stealth, even if it misses.
+- Vultros in Westfall is now faster, and he dives at you and knocks you down. Dodge the dive, or interrupt his scream. He is also smaller, so he no longer flies over your head.
+- Hayoc, a rare wind serpent in Dustwallow Marsh, now flies much faster, has twice as much health, and has two items of its own.
+- The Scouring Dust Devils in Westfall now fight like a storm. Blowing sand makes you miss more from far away, and they pull you in and throw you into the air. You can dodge or interrupt both moves.
+
+## Quests
+- When a quest turns gray, you are now asked whether to abandon it. If you keep it, it leaves your quest log after 3 more hours of play. Progress on the quest starts the 3 hours again.
+- Finished quests, class, profession, dungeon, and raid quests never leave by themselves. Neither does a quest that was already gray when you took it.
+
+## Weather
+- The covered wagon now keeps you out of the weather. Rain, snow, sand, and lightning do not affect you, and you dry off as you do indoors.
+- A waterproof cloak no longer gives you the Rain-slicked buff in the rain. It still keeps you from getting Drenched, and you still take 10% less Fire damage.
+
+## Travel
+- Fixed a bug where the wagon and its horses stood and drove a little above the road.
+- At Sentinel Hill, the empty wagon now turns around and leaves by the road. It no longer drives off over the open grass.
+
+## Dungeons
+- **The Deadmines**
+  - There are now about a quarter fewer mobs, so a pull brings fewer of their friends. Bosses and patrols are all still there.
+  - Mobs now drop scrap, as they do outside. You can work metal scrap and gears at the anvils in the Goblin Foundry.
+  - Each mob now drops only one kind of cloth, food, and drink, so your bags hold fewer small stacks. Red Defias Masks are much rarer.
+  - Goblin Craftsmen now drop Metalworking Gloves less often. They can also drop Burnished Gloves and a Stout Battlehammer.
+
+## Items
+- Paper Flying Machine: you can now throw it to a friend up to 80 yards away (was 40). It takes longer to get there, and flies three loops on the way.
+- New polearms with Strength: the Blackrock Pike from Blackrock Trackers and Hunters in Redridge, Dextren's Glaive from Dextren Ward in the Stockade, and the Lakeshire Halberd as a third reward for the quest Tharil'zun.
+- Food Crates in zones for levels 10 to 20 now always hold 3 to 6 pieces of food or drink, of kinds that creatures there also drop.
+- A letter that you dry by a fire now leads to a strongbox of the letter's own level. It was one tier higher, with far too much money and with gear you could not wear yet.
+- Rockslicer, from Rhahk'Zor in the Deadmines, now deals more damage and has 14 Strength (was 11).
+- Cloak of Vultros: you now sink three times as fast while you stand still, so you can get down. When the effect ends in the air, you now fall and take falling damage.
+- Vultros no longer drops the Cloak of Vultros. If you have one, it still works.
+- New item: Windscale Cloak, from Hayoc. Use it to walk on air for 2 minutes.
+- New item: Hayoc's Fang, a dagger for casters, from Hayoc.
+- New item: Carrion Feather, a necklace from Vultros. You deal 10% more damage to enemies below 35% health.
+
+## Professions
+- The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
+- The Hide Hauler's Pack and other leatherworking bags now hold every Leatherworking material.
+- The Waterproofing Kit now has its own icon, a jug of oil.
+- New Blacksmithing recipe: Iron Halberd, a two-handed polearm. Blacksmithing trainers teach it at skill 170.
+
+## Immersion
+- The screen no longer turns white for a moment when you walk outdoors by day.
+
+# ================================================================================
 # v1.9 (12/27/2026)
 # ================================================================================
 
@@ -18,7 +88,6 @@
 - **All Classes**
   - Every hit you take while casting now sets your cast back a little, and harder hits set it back more. Before, only the first two hits counted, no matter how hard they were. Channeled spells follow the same rule.
   - Hits no longer cancel your Hearthstone. They set it back like any other cast. Kicks and silences now stop it.
-  - A tutor for the Alliance now camps west of Southshore in Hillsbrad Foothills, and teaches every class its spells from level 20 to 30.
 - **Druid**
   - New ability at level 20: Lead the Herd. You lead your party as a herd of stags, and party members near you run 30% faster. In combat and indoors, you all take your own shapes, and become stags again afterward. Druid trainers teach it.
   - Druids can fly out of Moonglade again. Southwest of Nighthaven, Silva Fil'naveth sends Alliance Druids to Rut'theran Village, and Bunthen Plainswind sends Horde Druids to Thunder Bluff.
@@ -39,16 +108,17 @@
 
 ## Runestones
 - Thirteen circles of tall, ancient runestones now stand in the wilds of the Eastern Kingdoms and Kalimdor. Mages can open portals to them.
-- To discover a circle, walk in between its stones, or arrive there through a Mage's portal. Every class can discover circles.
-- Your world map and journal now record each circle you discover, and the crystals in its stones stay lit for you.
+- A Mage discovers a circle by walking in between its stones, or by arriving there through another Mage's portal. Friends can go through a portal without having discovered its circle.
+- When a Mage discovers a circle, its stones light up, and their crystals stay lit for that Mage.
+- Your world map and journal now record each circle you find, whatever your class.
 - A circle lights up when someone arrives by teleport or portal. Everyone nearby can see and hear it.
 
 ## Creatures
 - **Rare Creatures**
-  - More than thirty rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
+  - More than thirty rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a while, and can come back at a different place.
   - Killing other creatures no longer brings these rares out.
-  - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other is harder to get, and special.
-  - Some of these rares use their special item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. If Witherheart the Stalker has his dagger, don't turn your back on him.
+  - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other drops less often, and is usually a trinket or a piece of gear with an effect.
+  - Some of these rares use their own item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. If Witherheart the Stalker has his dagger, don't turn your back on him.
   - Rare humans, dwarves, orcs, and other people are no longer much larger than normal.
 - Fixed a bug where a hurt creature that ran away through water swam as fast as you, so you could not catch it.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do.
