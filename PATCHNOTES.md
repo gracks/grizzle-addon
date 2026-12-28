@@ -103,8 +103,11 @@
 - Wagons now drive straighter, without the many small turns.
 - When you hire a wagon in a party, it now waits until you say that everyone is ready. A window shows who isn't aboard yet. Click **Begin Journey** or press Enter to go.
 - Your camera on a wagon is now calmer. It stays at the angle you choose and ignores the small swings of the road.
+- You can now hear a wagon's wheels rumble and creak, and its horses or ram are easier to hear.
+- You can no longer log out on a wagon. If you lose your connection, you return to your seat when you come back, as long as the wagon is still driving.
 - Fixed a bug where signposts had no signs while you were on a wagon.
 - Fixed a bug where your camera could stay turned to the side after a wagon ride.
+- Fixed a bug where you could fall through the world if you left the game on a wagon.
 
 ## Interface
 - Party members who are too far away for your spells now have a faded party frame.

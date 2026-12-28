@@ -365,11 +365,11 @@ local camera = CreateFrame("Frame");
 camera:RegisterEvent("PLAYER_LOGIN");
 camera:SetScript("OnEvent", ResetDistance);
 
--- Turns the camera with the covered wagon; on the open one the client does that itself. The server gives riders of the covered
--- wagon a viewpoint that keeps the wagon in sight when they zoom in, but with it the client leaves the camera at one compass
--- direction. So it's turned here, as the server says: by the road's direction, averaged so that its small swings don't show.
--- It turns under the player's hand too, or the angle to the wagon that they set with the mouse wouldn't stay the same.
--- Afterwards the client turns the camera with the rider again and would add these turns to that, so they are taken back
+-- Turns the camera with the wagon, as the client leaves it at one compass direction: by the road's direction, which the server
+-- sends averaged, so that its small swings don't show. It turns under the player's hand too, or the angle to the wagon that
+-- they set with the mouse wouldn't stay the same.
+-- FlipCameraYaw also moves what the client takes for "behind the character". So its own Camera Following Style is off
+-- meanwhile, or every turn would count twice, and the turns are taken back afterwards
 local EASE = 0.4;               -- s in which the camera makes up about two thirds of what it is behind
 local FORESEE = 1;              -- s that the last message is good for
 local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
@@ -378,6 +378,12 @@ turner:Hide();
 local direction, turning, age;  -- the last message: degrees, degrees per second, s since
 local first, added;             -- degrees: the direction at the start, and what the camera was turned in this ride
 
+local style;                    -- the player's own Camera Following Style, during a ride
+local function SetStyle(new)
+    style = style or GetCVar("cameraSmoothStyle");
+    SetCVar("cameraSmoothStyle", new);
+end
+
 local function Take(message)
     local now, rate = strsplit(" ", message);
     direction, turning, age = tonumber(now), tonumber(rate), 0;
@@ -385,6 +391,7 @@ local function Take(message)
         direction = nil;
     elseif not first then
         first, added = direction, 0;
+        SetStyle("0");          -- "Never adjust camera"
         turner.resetIn = nil;
         turner:Show();
     end
@@ -394,6 +401,10 @@ local function EndRide()
     if first then
         FlipCameraYaw(-((added + 180) % 360 - 180));
         first, direction = nil, nil;
+    end
+    if style then
+        SetCVar("cameraSmoothStyle", style);
+        style = nil;
     end
     turner.resetIn = RESET_DELAY;
     turner:Show();
@@ -405,7 +416,9 @@ turner:SetScript("OnEvent", function(_, event, prefix, message, channel)
     if event == "PLAYER_LEAVING_WORLD" then
         EndRide();
     elseif prefix == "GRZ_WAGONVIEW" and channel == "WHISPER" then
-        if message and message ~= "" then
+        if message == "behind" then
+            SetStyle("2");      -- "Always adjust camera": swings it behind the rider, until the turning begins (Take)
+        elseif message and message ~= "" then
             Take(message);
         else
             EndRide();
