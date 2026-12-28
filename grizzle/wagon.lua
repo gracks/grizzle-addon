@@ -366,38 +366,50 @@ camera:RegisterEvent("PLAYER_LOGIN");
 camera:SetScript("OnEvent", ResetDistance);
 
 -- Turns the camera with the wagon. The server gives riders a viewpoint that keeps the wagon in sight when they zoom in, but
--- with it the client leaves the camera at one compass direction. So it's turned after the rider here, but calmly: a road's
--- small swings to and fro stay within the slack and don't move it, and it eases into real bends. It never turns while the
--- player holds a mouse button to look around, and then stays where they left it until the next bend.
+-- with it the client leaves the camera at one compass direction. So it's turned here, as the server says: by the road's
+-- direction, averaged so that its small swings don't show. It turns under the player's hand too, or the angle to the wagon
+-- that they set with the mouse wouldn't stay the same.
 -- Afterwards the client turns the camera with the rider again and would add these turns to that, so they are taken back
-GrizzleWagonCamera = {          -- global, to try other numbers in game with /run
-    slack = 20,                 -- degrees the rider may turn before the camera follows
-    ease = 2,                   -- s in which it makes up about two thirds of the rest
-};
+local EASE = 0.4;               -- s in which the camera makes up about two thirds of what it is behind
+local FORESEE = 1;              -- s that the last message is good for
 local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
 local turner = CreateFrame("Frame");
 turner:Hide();
-local facing;                   -- the rider's, in the last frame: radians, counter-clockwise
-local behind = 0;               -- degrees the rider has turned and the camera hasn't
-local added = 0;                -- degrees the camera was turned in this ride
+local direction, turning, age;  -- the last message: degrees, degrees per second, s since
+local first, added;             -- degrees: the direction at the start, and what the camera was turned in this ride
+
+local function Take(message)
+    local now, rate = strsplit(" ", message);
+    direction, turning, age = tonumber(now), tonumber(rate), 0;
+    if not (direction and turning) then
+        direction = nil;
+    elseif not first then
+        first, added = direction, 0;
+        turner.resetIn = nil;
+        turner:Show();
+    end
+end
+
+local function EndRide()
+    if not first then
+        return;
+    end
+    FlipCameraYaw(-((added + 180) % 360 - 180));
+    first, direction = nil, nil;
+    turner.resetIn = RESET_DELAY;
+end
 
 turner:RegisterEvent("CHAT_MSG_ADDON");
 turner:RegisterEvent("PLAYER_LEAVING_WORLD");
-turner:SetScript("OnEvent", function(self, event, prefix, message, channel)
-    if event == "CHAT_MSG_ADDON" and (prefix ~= "GRZ_WAGONVIEW" or channel ~= "WHISPER") then
-        return;
-    end
-    facing = nil;
-    behind = 0;
-    if added ~= 0 then
-        FlipCameraYaw(-((added + 180) % 360 - 180));
-        added = 0;
-    end
-    if event == "CHAT_MSG_ADDON" and message == "1" then
-        self.resetIn = nil;
-        self:Show();
-    elseif self:IsShown() then
-        self.resetIn = RESET_DELAY;
+turner:SetScript("OnEvent", function(_, event, prefix, message, channel)
+    if event == "PLAYER_LEAVING_WORLD" then
+        EndRide();
+    elseif prefix == "GRZ_WAGONVIEW" and channel == "WHISPER" then
+        if message and message ~= "" then
+            Take(message);
+        else
+            EndRide();
+        end
     end
 end);
 turner:SetScript("OnUpdate", function(self, elapsed)
@@ -410,21 +422,90 @@ turner:SetScript("OnUpdate", function(self, elapsed)
         end
         return;
     end
-    local now = GetPlayerFacing();
-    if now and facing and now ~= facing then
-        behind = behind + math.deg((now - facing + math.pi) % (2 * math.pi) - math.pi);
-    end
-    facing = now;
-    if IsMouselooking() or IsMouseButtonDown("LeftButton") or IsMouseButtonDown("RightButton") then
-        behind = 0;
+    if not direction then
         return;
     end
-    local slack, ease = GrizzleWagonCamera.slack, GrizzleWagonCamera.ease;
-    local over = behind > slack and behind - slack or behind < -slack and behind + slack or 0;
-    if over ~= 0 then
-        local turn = ease > 0 and over * (1 - math.exp(-elapsed / ease)) or over;
+    age = age + elapsed;
+    local behind = direction + turning * math.min(age, FORESEE) - first - added;
+    local turn = behind * (1 - math.exp(-elapsed / EASE));
+    if math.abs(turn) > 0.0001 then
         FlipCameraYaw(turn);
-        behind = behind - turn;
         added = added + turn;
+    end
+end);
+
+-- In a party, the server asks whoever paid whether all are ready, once they are aboard. Enter answers too, but not in combat,
+-- when the client allows no new key bindings
+local READY = "GRZ_WAGONREADY";
+local keys = CreateFrame("Frame");
+keys:RegisterEvent("CHAT_MSG_ADDON");
+keys:RegisterEvent("PLAYER_REGEN_DISABLED");
+keys:RegisterEvent("PLAYER_REGEN_ENABLED");
+
+local function BindEnter()
+    local dialog = StaticPopup_Visible("GRIZZLE_WAGON_READY");
+    if not InCombatLockdown() then
+        ClearOverrideBindings(keys);
+        if dialog then
+            SetOverrideBindingClick(keys, true, "ENTER", dialog .. "Button1");
+        end
+    end
+end
+
+local function WhoIsMissing()
+    local missing = {};
+    for i = 1, GetNumPartyMembers() do
+        local unit = "party" .. i;
+        if UnitIsConnected(unit) and not UnitInVehicle(unit) then
+            table.insert(missing, (UnitName(unit)));
+        end
+    end
+    return #missing > 0 and "Not aboard: " .. table.concat(missing, ", ") or "Your party is aboard.";
+end
+
+local function ShowMissing(self)
+    local town = self.data;
+    local text = "Ready to leave for " .. (town or "") .. "?|n|n" .. WhoIsMissing();
+    if text ~= self.wagonText then
+        self.wagonText = text;
+        _G[self:GetName() .. "Text"]:SetText(text);
+        StaticPopup_Resize(self, "GRIZZLE_WAGON_READY");
+    end
+end
+
+StaticPopupDialogs["GRIZZLE_WAGON_READY"] = {
+    text = "Ready to leave?",
+    button1 = "Leave",
+    timeout = 0,
+    whileDead = 1,
+    OnShow = function(self)
+        self.wagonText = nil;
+    end,
+    OnUpdate = ShowMissing,
+    OnAccept = function()
+        SendAddonMessage(READY, "1", "WHISPER", UnitName("player"));
+    end,
+    OnHide = function()
+        if not InCombatLockdown() then
+            ClearOverrideBindings(keys);
+        end
+    end,
+};
+
+keys:SetScript("OnEvent", function(_, event, prefix, message, channel)
+    if event == "PLAYER_REGEN_DISABLED" then
+        ClearOverrideBindings(keys);        -- the last moment to do it: Enter must open the chat once the question is gone
+    elseif event == "PLAYER_REGEN_ENABLED" then
+        BindEnter();
+    elseif prefix == READY and channel == "WHISPER" then
+        if message and message ~= "" then
+            local dialog = StaticPopup_Show("GRIZZLE_WAGON_READY");
+            if dialog then
+                dialog.data = message;
+                BindEnter();
+            end
+        else
+            StaticPopup_Hide("GRIZZLE_WAGON_READY");
+        end
     end
 end);

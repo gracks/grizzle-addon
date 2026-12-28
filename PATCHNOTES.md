@@ -45,10 +45,12 @@
 
 ## Creatures
 - **Rare Creatures**
-  - Seventeen rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
+  - Twenty-three rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
   - Killing other creatures no longer brings these rares out.
   - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other is harder to get, and special.
   - Sergeant Brashclaw drops Brashclaw's Chopper, which is now much stronger, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
+  - Some rare creatures now use their special item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. Take the axe from him, and it does the same for you.
+  - Rare humans, dwarves, orcs, and other people are no longer much larger than normal.
   - Commander Felstrom now heals himself to full health once, when he is almost dead. You can interrupt it.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do.
 - **Hillsbrad Foothills**
@@ -64,7 +66,7 @@
 - Fixed a bug where nobody could loot an item if everyone near it already had one and could carry only one.
 - In free-for-all loot, you now see when an item is still being rolled for.
 - The Spiritbound Totem now needs level 29 (was 32) and restores 185 mana when you kill an enemy (was 200).
-- Gnarled Ash Staff and Swampwalker Boots are now stronger, but each drops only from one rare creature.
+- Some items that many creatures could drop, such as the Gnarled Ash Staff, Swampwalker Boots, and Noble's Robe, are now stronger, but each drops only from one rare creature.
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
 - **Disguises**
   - Seven trinkets that turn you into a creature now also have strong stats: Tunneler's Candle Stub (kobold), Bundle of Harpy Down (harpy), Stonesplinter Idol (trogg), Riverpaw Totem Paw (gnoll), Imp in a Jar (imp), Grinning Skull (skeleton), and Stitched Ogre Hide (ogre). You get the stats while you wear the trinket, even when you are not transformed.
@@ -87,7 +89,9 @@
 - You can now hire a wagon only to a town you have already discovered. Friends who ride with you don't need to know the town, and discover it when they arrive.
 - The Wagon Master's map now shows only the places you have discovered, like your world map.
 - Wagons are now a little slower.
-- Your camera on a wagon is now calmer. It turns only in real bends, and never while you hold a mouse button to look around.
+- When you hire a wagon in a party, it now waits until you say that everyone is ready. A window shows who isn't aboard yet. Click **Leave** or press Enter to go.
+- Your camera on a wagon is now calmer. It stays at the angle you choose and ignores the small swings of the road.
+- Fixed a bug where signposts had no signs while you were on a wagon.
 - Fixed a bug where your camera could stay turned to the side after a wagon ride.
 
 ## Interface
