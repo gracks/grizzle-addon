@@ -51,12 +51,13 @@
 
 ## Creatures
 - **Rare Creatures**
-  - More than twenty rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
+  - More than thirty rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
   - Killing other creatures no longer brings these rares out.
   - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other is harder to get, and special.
   - Sergeant Brashclaw drops Brashclaw's Chopper, which is now much stronger, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
   - Some rare creatures now use their special item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. Take the axe from him, and it does the same for you.
   - Witherheart the Stalker, a troll in the Hinterlands, can carry a new dagger that makes hits from behind much more dangerous. If he has it, don't turn your back on him.
+  - Seven of these rares can carry an item with an unusual power. Look for Vultros in Westfall, Thule Ravenclaw in Silverpine Forest, Hagg Taurenbane in the Barrens, Kazon in the Redridge Mountains, Garneg Charskull in the Wetlands, Gravis Slipknot in the Alterac Mountains, and Nimar the Slayer in the Arathi Highlands. One of them raises the dead, and one throws his spear.
   - Rare humans, dwarves, orcs, and other people are no longer much larger than normal.
   - Commander Felstrom now heals himself to full health once, when he is almost dead. You can interrupt it.
 - Fixed a bug where a hurt creature that ran away through water swam as fast as you, so you could not catch it.
@@ -74,7 +75,7 @@
 - Fixed a bug where nobody could loot an item if everyone near it already had one and could carry only one.
 - In free-for-all loot, you now see when an item is still being rolled for.
 - The Spiritbound Totem now needs level 29 (was 32) and restores 185 mana when you kill an enemy (was 200).
-- About twenty items, such as Brashclaw's Chopper, Noble's Robe, and Swampwalker Boots, are now stronger, but each drops only from one rare creature. Most of them also need a higher level, and some have different stats. If you already own one, it changes too.
+- More than twenty items, such as Brashclaw's Chopper, Noble's Robe, and Swampwalker Boots, are now stronger, but each drops only from one rare creature. Most of them also need a higher level, and some have different stats. If you already own one, it changes too.
 - The Blazing Emblem, the Cold Basilisk Eye, and the Ankh of Life are now much stronger, and their effects have changed. They drop only from the Shadowforge Commander, Scale Belly, and Jin'Zallah the Sandbringer.
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
 - **Disguises**
@@ -105,9 +106,9 @@
 - Your camera on a wagon is now calmer. It starts behind the wagon, stays still on small bends, and glides back behind the wagon after bigger ones. If you turn it with the mouse, it keeps your angle.
 - You can now hear a wagon's wheels rumble and creak, and its horses or ram are easier to hear.
 - You can no longer log out on a wagon. If you lose your connection, you return to your seat when you come back, as long as the wagon is still driving.
+- Fixed a bug where you could fall through the world if you left the game on a wagon.
 - Fixed a bug where signposts had no signs while you were on a wagon.
 - Fixed a bug where your camera could stay turned to the side after a wagon ride.
-- Fixed a bug where you could fall through the world if you left the game on a wagon.
 
 ## Interface
 - Party members who are too far away for your spells now have a faded party frame.

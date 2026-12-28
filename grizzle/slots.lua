@@ -127,9 +127,9 @@ end
 -- something for the utility bars (the two stock bars on the right side) was dropped on a slot
 local function SendToUtility(what)
     if MultiBarRight:IsShown() then
-        Error(what .. " on a utility bar, on the right side of your screen.");
+        Error(what .. " on your utility bar.");
     else
-        Error(what .. " on a utility bar. Turn on the right action bar in the Interface options.");
+        Error(what .. " on your utility bar. Turn on the right action bar in the Interface options.");
     end
 end
 
@@ -153,7 +153,7 @@ local function Place(self)
     elseif kind == "item" and self.isBelt then
         new = id;
     else
-        Error(self.isBelt and "Only items go on your belt." or "Items go on your belt or on a utility bar.");
+        Error(self.isBelt and "Only items go on your belt." or "Items go on your belt or your utility bar.");
         return;
     end
     local old = self.id;

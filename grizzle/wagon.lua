@@ -422,6 +422,11 @@ local function Take(message)
     if start then
         TakeBackTurns();
         StylesOff();
+        -- The client glides to a view, but jumps to the one it is already in, as it is after an earlier ride. So it leaves that
+        -- first, which doesn't show: the glide starts from where the camera is
+        if GetCVar("cameraView") == tostring(VIEW) then
+            SetView(VIEW - 1);
+        end
         ResetView(VIEW);
         SetView(VIEW);
         local aside = (now - math.deg(GetPlayerFacing()) + 180) % 360 - 180;
