@@ -365,10 +365,10 @@ local camera = CreateFrame("Frame");
 camera:RegisterEvent("PLAYER_LOGIN");
 camera:SetScript("OnEvent", ResetDistance);
 
--- Turns the camera with the wagon. The server gives riders a viewpoint that keeps the wagon in sight when they zoom in, but
--- with it the client leaves the camera at one compass direction. So it's turned here, as the server says: by the road's
--- direction, averaged so that its small swings don't show. It turns under the player's hand too, or the angle to the wagon
--- that they set with the mouse wouldn't stay the same.
+-- Turns the camera with the covered wagon; on the open one the client does that itself. The server gives riders of the covered
+-- wagon a viewpoint that keeps the wagon in sight when they zoom in, but with it the client leaves the camera at one compass
+-- direction. So it's turned here, as the server says: by the road's direction, averaged so that its small swings don't show.
+-- It turns under the player's hand too, or the angle to the wagon that they set with the mouse wouldn't stay the same.
 -- Afterwards the client turns the camera with the rider again and would add these turns to that, so they are taken back
 local EASE = 0.4;               -- s in which the camera makes up about two thirds of what it is behind
 local FORESEE = 1;              -- s that the last message is good for
@@ -391,12 +391,12 @@ local function Take(message)
 end
 
 local function EndRide()
-    if not first then
-        return;
+    if first then
+        FlipCameraYaw(-((added + 180) % 360 - 180));
+        first, direction = nil, nil;
     end
-    FlipCameraYaw(-((added + 180) % 360 - 180));
-    first, direction = nil, nil;
     turner.resetIn = RESET_DELAY;
+    turner:Show();
 end
 
 turner:RegisterEvent("CHAT_MSG_ADDON");
