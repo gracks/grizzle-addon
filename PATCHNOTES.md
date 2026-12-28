@@ -11,6 +11,7 @@
 - Your bar starts with the abilities from your old action bars. Check it before your first fight, because an ability may be missing if there was no room for it or if you used it only in a macro.
 - Passive abilities, stances, forms, Stealth, long buffs such as Arcane Intellect, racial abilities, professions, and mounts don't need a slot. They have a thin blue-green border in your spellbook, and go on your utility bars, the action bars on the right side of your screen. To give one a key, choose a key for its button in Key Bindings.
 - When you drag an ability or an item, the places where it belongs light up, and the others go dark. An ability that needs a slot can't go on a utility bar.
+- New characters start with all action bars on. For a character you already have, turn on Right Bar and Right Bar 2 in the Interface options, under ActionBars.
 - A new ability goes into an empty slot by itself, and a higher rank replaces the one on your bar. You can also put a lower rank on your bar, but each rank needs its own slot.
 - Macros still work, but they can use only abilities that are on your bar or don't need a slot.
 - Next to your ability bar is your belt, which holds 4 items. In combat, you can use only potions, bandages, trinkets, and other items that are on your belt. Quest items always work. You can't change your belt in combat.
@@ -78,6 +79,7 @@
 - More than twenty items, such as Brashclaw's Chopper, Noble's Robe, and Swampwalker Boots, are now stronger, but each drops only from one rare creature. Most of them also need a higher level, and some have different stats. If you already own one, it changes too.
 - The Blazing Emblem, the Cold Basilisk Eye, and the Ankh of Life are now much stronger, and their effects have changed. They drop only from the Shadowforge Commander, Scale Belly, and Jin'Zallah the Sandbringer.
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
+- Murlocs in Redridge and Ashenvale now sometimes drop Grime-encrusted Scales, as well as Brilliant Scales.
 - **Disguises**
   - Seven trinkets that turn you into a creature now also have strong stats: Tunneler's Candle Stub (kobold), Bundle of Harpy Down (harpy), Stonesplinter Idol (trogg), Riverpaw Totem Paw (gnoll), Imp in a Jar (imp), Grinning Skull (skeleton), and Stitched Ogre Hide (ogre). You get the stats while you wear the trinket, even when you are not transformed.
   - Each of the seven now drops only from one rare creature, and binds when you equip it. You can carry only one of each.
