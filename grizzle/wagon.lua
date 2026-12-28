@@ -6,8 +6,7 @@
 -- There is a map for each network of roads, and the window shows the one with his town on it. They are from
 -- gen_wagon_map.py (wagon_map.lua).
 
-local WIDTH = 820;
-local SCALE = WIDTH / GrizzleWagonMaps[1].width;    -- all are equally wide
+local SCALE = 820 / GrizzleWagonMaps[1].width;
 local TEXTURES = "Interface\\AddOns\\grizzle\\textures\\";
 local PEN = TEXTURES .. "wagon_ink";                  -- a soft round spot: a row of them is a smooth line
 local GLOW = { 1, 0.94, 0.75, 0.09 };           -- under a way; spots overlap, which adds up
@@ -40,7 +39,7 @@ close:SetPoint("TOPRIGHT", -5, -5);
 local pages = {};
 for _, map in ipairs(GrizzleWagonMaps) do
     local page = CreateFrame("Frame", nil, frame);
-    page:SetSize(WIDTH, map.height * SCALE);
+    page:SetSize(map.width * SCALE, map.height * SCALE);
     page:SetPoint("TOP", 0, -38);
     page:Hide();
     page.map = map;
@@ -323,7 +322,7 @@ local function ReadOptions(...)
     end
     page:Hide();
     page = found;
-    frame:SetSize(WIDTH + 28, page.map.height * SCALE + 86);
+    frame:SetSize(page.map.width * SCALE + 28, page.map.height * SCALE + 86);
     page:Show();
     return true;
 end

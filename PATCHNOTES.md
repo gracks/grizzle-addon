@@ -83,7 +83,7 @@
 
 ## Wagons
 - Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
-- You can now hire an open wagon, pulled by a ram, between Kharanos and Thelsamar.
+- You can now hire an open wagon, pulled by a ram, between Kharanos, Thelsamar, and Menethil Harbor.
 - You can now hire a wagon only to a town you have already discovered. Friends who ride with you don't need to know the town, and discover it when they arrive.
 - The Wagon Master's map now shows only the places you have discovered, like your world map.
 - Wagons are now a little slower.
