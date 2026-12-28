@@ -71,6 +71,34 @@ cover:SetTexture(0.05, 0.045, 0.04, 1);
 
 local buttons, beltButtons = {}, {};
 
+-- A thin verdigris line means "this takes a place on the ability bar": around the abilities in the spellbook that need one, and around
+-- the bar's places. Old bronze gone green: a bright color would mean something else (equipped, rare, a quest), and brown is the belt's.
+local function MakeLine(button)
+    local line = CreateFrame("Frame", nil, button);
+    line:SetPoint("TOPLEFT", -2, 2);
+    line:SetPoint("BOTTOMRIGHT", 2, -2);
+    -- from the outside in: a dark edge, the line, a dark edge
+    for _, ring in ipairs({ { 0, 1, 0, 0, 0, 1 }, { 1, 2, 0.30, 0.50, 0.46, 1 }, { 3, 1, 0, 0, 0, 0.6 } }) do
+        local inset, width, red, green, blue, alpha = unpack(ring);
+        for _, side in ipairs({ "TOP", "BOTTOM", "LEFT", "RIGHT" }) do
+            local edge = line:CreateTexture(nil, "OVERLAY");
+            edge:SetTexture(red, green, blue, alpha);
+            if side == "TOP" or side == "BOTTOM" then
+                local y = side == "TOP" and -inset or inset;
+                edge:SetPoint(side .. "LEFT", inset, y);
+                edge:SetPoint(side .. "RIGHT", -inset, y);
+                edge:SetHeight(width);
+            else                                   -- between the other two, so the corners aren't drawn twice
+                local x = side == "LEFT" and inset or -inset;
+                edge:SetPoint("TOP" .. side, x, -inset - width);
+                edge:SetPoint("BOTTOM" .. side, x, inset + width);
+                edge:SetWidth(width);
+            end
+        end
+    end
+    return line;
+end
+
 -- A Rogue's and a Druid's slots have a Stealth side: the same as the normal bar, but for the places the player changed while in
 -- Stealth. The key of such a place casts by a macro, since the client checks [stealth] as the key goes down, in combat too. What
 -- the button shows follows a moment later. A Rogue's Shadow Dance (the third stance) counts as Stealth.
@@ -241,6 +269,8 @@ local function MakeButton(name, slot, isBelt)
         _G[name .. "NormalTexture"]:SetVertexColor(1, 0.7, 0.35);
     else
         back:SetTexture(0.05, 0.045, 0.04, 1);
+        _G[name .. "NormalTexture"]:SetAlpha(0);
+        MakeLine(button);
     end
     _G[name .. "Icon"]:SetDrawLayer("BORDER");
     button:SetScript("PreClick", function(self)
@@ -274,7 +304,7 @@ local function MakeButton(name, slot, isBelt)
             GameTooltip:AddLine("In combat, you can only use items that are on your belt.", 1, 1, 1, 1);
         else
             GameTooltip:SetText("Ability Bar");
-            GameTooltip:AddLine("Most class abilities work only while they are on this bar. You can't change it in combat.", 1, 1, 1, 1);
+            GameTooltip:AddLine("Abilities that have a blue-green border in your spellbook work only while they are on this bar. You can't change it in combat.", 1, 1, 1, 1);
         end
         GameTooltip:Show();
     end);
@@ -497,7 +527,7 @@ hooksecurefunc("ActionButton_SetTooltip", function(self)
     if on and IsUtility(self) and not HasAction(self.action) then
         GameTooltip_SetDefaultAnchor(GameTooltip, self);        -- the stock tooltip found nothing to show, and closed
         GameTooltip:SetText("Utility Bar");
-        GameTooltip:AddLine("For long buffs, mounts, professions, macros, and all other abilities that have a blue-green border in your spellbook. "
+        GameTooltip:AddLine("For long buffs, mounts, professions, macros, and all other abilities that have no blue-green border in your spellbook. "
             .. "They don't need a place on your ability bar.", 1, 1, 1, 1);
         GameTooltip:Show();
     end
@@ -518,72 +548,108 @@ local function UpdateStock()
     end
 end
 
--- A thin verdigris line around the icon, in place of the stock slot, means "this needs no slot". Old bronze gone green: a
--- bright color would mean something else (equipped, rare, a quest), and brown is the belt's.
-local function MakeLine(button)
-    local line = CreateFrame("Frame", nil, button);
-    line:SetPoint("TOPLEFT", -2, 2);
-    line:SetPoint("BOTTOMRIGHT", 2, -2);
-    -- from the outside in: a dark edge, the line, a dark edge
-    for _, ring in ipairs({ { 0, 1, 0, 0, 0, 1 }, { 1, 2, 0.30, 0.50, 0.46, 1 }, { 3, 1, 0, 0, 0, 0.6 } }) do
-        local inset, width, red, green, blue, alpha = unpack(ring);
-        for _, side in ipairs({ "TOP", "BOTTOM", "LEFT", "RIGHT" }) do
-            local edge = line:CreateTexture(nil, "OVERLAY");
-            edge:SetTexture(red, green, blue, alpha);
-            if side == "TOP" or side == "BOTTOM" then
-                local y = side == "TOP" and -inset or inset;
-                edge:SetPoint(side .. "LEFT", inset, y);
-                edge:SetPoint(side .. "RIGHT", -inset, y);
-                edge:SetHeight(width);
-            else                                   -- between the other two, so the corners aren't drawn twice
-                local x = side == "LEFT" and inset or -inset;
-                edge:SetPoint("TOP" .. side, x, -inset - width);
-                edge:SetPoint("BOTTOM" .. side, x, inset + width);
-                edge:SetWidth(width);
+local function SetLine(button, shown)
+    if shown and not button.slotLine then
+        button.slotLine = MakeLine(button);
+    end
+    if button.slotLine then
+        if shown then button.slotLine:Show(); else button.slotLine:Hide(); end
+    end
+end
+
+-- you use these by a click on an enemy or a thing in the world, so they are never missing from a bar
+local CLICKED = {};
+for _, id in ipairs({ 6603, 2366, 2575, 8613 }) do     -- Auto Attack, Herb Gathering, Mining, Skinning
+    CLICKED[GetSpellInfo(id) or ""] = true;
+end
+
+-- Is this utility ability on a utility bar that shows, by itself or in a macro, or on the bar of stances and forms? Also its key.
+local function OnUtilityBar(spell)
+    for _, name in ipairs({ "MultiBarRight", "MultiBarLeft" }) do
+        for i = 1, _G[name]:IsShown() and ROW or 0 do
+            local button = _G[name .. "Button" .. i];
+            local kind, bookSlot, _, id;
+            if button.action then
+                kind, bookSlot, _, id = GetActionInfo(button.action);
+            end
+            local held;
+            if kind == "spell" then
+                held = id and GetSpellInfo(id) or GetSpellName(bookSlot, BOOKTYPE_SPELL);
+            elseif kind == "macro" then
+                held = GetMacroSpell(bookSlot);
+            end
+            if held == spell then
+                return true, GetBindingKey(button.buttonType .. i);
             end
         end
     end
-    return line;
+    for i = 1, GetNumShapeshiftForms() do
+        if select(2, GetShapeshiftFormInfo(i)) == spell then
+            return true, GetBindingKey("SHAPESHIFTBUTTON" .. i);
+        end
+    end
+    return false;
 end
 
-local function SetLine(button, shown)
-    if shown and not button.freeLine then
-        button.freeLine = MakeLine(button);
-    end
-    if button.freeLine then
-        if shown then button.freeLine:Show(); else button.freeLine:Hide(); end
-    end
-    _G[button:GetName() .. "Background"]:SetAlpha(shown and 0 or 1);
-end
-
--- The spellbook: an ability on the bar shows its key (only the rank that is on the bar), one that isn't has a dark icon and a faded name (a dark icon alone
--- hardly shows on one that is gray anyway, like Revenge), and one that needs no slot has a thin line. This only reads and
+-- The spellbook answers two questions at a glance. What is it: the line for an ability that needs a slot, plain for a utility ability, and
+-- round for a passive. Is it on a bar: its key on the icon, or "Not on a bar" in place of the rank. A lower rank keeps its rank:
+-- nobody misses it. Icons stay bright, since the ones on no bar are those you compare. This only reads and
 -- recolors: calling the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
+local NOT_ON_BAR = "Not on a bar";
+local rankColor;                -- the stock color of the line under the name
+
 local function MarkSpell(self)
     local name = self:GetName();
     local icon, title, rank = _G[name .. "IconTexture"], _G[name .. "SpellName"], _G[name .. "SubSpellName"];
+    local background, edge = _G[name .. "Background"], _G[name .. "NormalTexture"];
     if not self.slotKey then
         self.slotKey = self:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall");
         self.slotKey:SetFont(NumberFontNormalSmall:GetFont(), 12, "OUTLINE");      -- the stock one has jagged edges
         self.slotKey:SetPoint("TOPRIGHT", -1, -2);
+        rankColor = rankColor or { rank:GetTextColor() };
     end
     self.slotKey:SetText("");
-    title:SetAlpha(1);
-    rank:SetAlpha(1);
+    rank:SetTextColor(unpack(rankColor));
+    background:SetAlpha(1);
+    edge:SetAlpha(1);
     SetLine(self, false);
-    if not on or SpellBookFrame.bookType == BOOKTYPE_PET or not icon:IsShown() then
+    if SpellBookFrame.bookType == BOOKTYPE_PET or not icon:IsShown() then
         return;
     end
-    local spell, spellRank = GetSpellName(SpellBook_GetSpellID(self:GetID()), BOOKTYPE_SPELL);
-    local slot = spell and prepared[WithRank(spell, spellRank)];
-    if slot then
-        self.slotKey:SetText(_G["GrizzleSlotsButton" .. slot .. "HotKey"]:GetText() or "");
-    elseif spell and needsSlot[spell] then
-        icon:SetVertexColor(0.35, 0.35, 0.35);
-        title:SetAlpha(0.5);
-        rank:SetAlpha(0.5);
-    elseif spell then
+    local id = SpellBook_GetSpellID(self:GetID());
+    local spell, spellRank = GetSpellName(id, BOOKTYPE_SPELL);
+    if not spell then
+        return;
+    end
+    icon:SetTexture(GetSpellTexture(id, BOOKTYPE_SPELL));       -- square and with its rank again, when slots were turned off
+    rank:SetText(spellRank);
+    if not on then
+        return;
+    end
+
+    if IsPassiveSpell(id, BOOKTYPE_SPELL) then
+        background:SetAlpha(0);
+        edge:SetAlpha(0);
+        pcall(SetPortraitToTexture, icon, GetSpellTexture(id, BOOKTYPE_SPELL));    -- cuts it round; an icon of another size stays square
+        title:SetTextColor(NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b);
+        return;
+    end
+
+    local placed, key;
+    if needsSlot[spell] then
+        background:SetAlpha(0);
         SetLine(self, true);
+        local slot = prepared[WithRank(spell, spellRank)];
+        placed, key = slot, slot and _G["GrizzleSlotsButton" .. slot .. "HotKey"]:GetText();
+    else
+        placed, key = OnUtilityBar(spell);
+        key = key and ShortKey(key);
+    end
+    if placed then
+        self.slotKey:SetText(key or "");
+    elseif not CLICKED[spell] and GetSpellName(id + 1, BOOKTYPE_SPELL) ~= spell then
+        rank:SetText(NOT_ON_BAR);
+        rank:SetTextColor(0.54, 0.07, 0);
     end
 end
 hooksecurefunc("SpellButton_UpdateButton", MarkSpell);
@@ -592,16 +658,15 @@ local function UpdateSpellbook()
     for i = 1, SPELLS_PER_PAGE do
         local button = _G["SpellButton" .. i];
         if button:IsVisible() then
-            _G["SpellButton" .. i .. "IconTexture"]:SetVertexColor(1, 1, 1);
             MarkSpell(button);
         end
     end
 end
 
--- While you drag something, the places it belongs glow and the others go dark. Each glows in its own color: the client's blue for
--- the ability bar, leather for the belt, and for the utility bars the verdigris of the line around their abilities in the spellbook.
+-- While you drag something, the places it belongs glow and the others go dark. Each glows in its own color: the
+-- verdigris of its line for the ability bar, leather for the belt, and the client's blue for the utility bars.
 -- A dark utility button also takes the drop itself and says where the ability goes.
-local GLOW = { ability = { 0.6, 0.8, 1 }, belt = { 1, 0.65, 0.3 }, utility = { 0.45, 1, 0.85 } };
+local GLOW = { ability = { 0.45, 1, 0.85 }, belt = { 1, 0.65, 0.3 }, utility = { 0.6, 0.8, 1 } };
 
 local function RefuseDrop()
     local kind, id, book = GetCursorInfo();
@@ -794,7 +859,7 @@ local events = CreateFrame("Frame");
 for _, event in ipairs({ "CHAT_MSG_ADDON", "PLAYER_LOGIN", "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "UPDATE_BINDINGS",
                          "SPELL_UPDATE_COOLDOWN", "SPELL_UPDATE_USABLE", "CURRENT_SPELL_CAST_CHANGED", "BAG_UPDATE", "BAG_UPDATE_COOLDOWN",
                          "UNIT_INVENTORY_CHANGED", "UPDATE_SHAPESHIFT_FORM", "UPDATE_STEALTH", "PLAYER_TARGET_CHANGED", "START_AUTOREPEAT_SPELL",
-                         "STOP_AUTOREPEAT_SPELL" }) do
+                         "STOP_AUTOREPEAT_SPELL", "ACTIONBAR_SLOT_CHANGED", "UPDATE_MACROS" }) do
     events:RegisterEvent(event);
 end
 events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
@@ -820,6 +885,8 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
         UpdateKeys();
         UpdateSpellbook();
         MarkBindings();
+    elseif event == "ACTIONBAR_SLOT_CHANGED" or event == "UPDATE_MACROS" then
+        UpdateSpellbook();      -- the utility bars changed
     else
         UpdateAll();
     end

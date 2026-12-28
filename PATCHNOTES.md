@@ -24,14 +24,14 @@
   - Rockslicer, from Rhahk'Zor, now deals more damage and has 14 Strength (was 11).
 
 ## Items
-- Eleven new polearms with Strength now fill the gap between levels 20 and 55. Most drop from creatures that already carry such a weapon, such as the Blackrock Pike from orcs in Redridge and the Scarlet Halberd from guardsmen in the Scarlet Monastery. The quests Tharil'zun and The Hidden Chamber each offer one as a new reward choice.
+- Thirteen new polearms with Strength now fill the gap between levels 20 and 55. Most drop from creatures that already carry such a weapon, such as the Blackrock Pike from orcs in Redridge and the Scarlet Halberd from guardsmen in the Scarlet Monastery. Two also have Intellect: the Blackfathom Trident from Blackfathom Myrmidons, and Wyrmak's Dreamspear from Lord Captain Wyrmak in the Swamp of Sorrows. The quests Tharil'zun and The Hidden Chamber each offer one as a new reward choice.
 - The Windscale Cloak, from Hayoc, replaces the Cloak of Vultros. Use it to walk on air for 2 minutes. If you already have a Cloak of Vultros, you keep it, and it still works.
 - With either cloak, you now sink faster while you stand still, so you can get down. If the effect ends in the air, you now fall and take falling damage.
 - New item: Hayoc's Fang, a dagger for casters, from Hayoc.
 - New item: Carrion Feather, a necklace from Vultros. You deal 10% more damage to enemies below 35% health.
 - A letter that you dry by a fire now leads to a strongbox of the letter's own level. Before, the strongbox was one tier higher, with far too much money and with gear you could not wear yet.
 - Food Crates in zones for levels 10 to 20 now always hold several pieces of food or drink, of kinds that creatures there also drop.
-- The Waterstrider Concoction now turns you into an air elemental instead of a water elemental, because it never let you breathe underwater. It still lets you walk on water.
+- The Waterstrider Concoction now turns you into a tallstrider instead of a water elemental, because it never let you breathe underwater. It still lets you walk on water.
 - You can now throw the Paper Flying Machine to a friend up to 80 yards away (was 40). It flies three loops on the way.
 
 ## Classes
@@ -46,6 +46,8 @@
 ## Interface
 - Fixed a bug where weapon skills, professions, and other skills were missing from the Skills tab of your character window. Your skills were never lost.
 - Fixed a bug where your belt took over Alt keys that you had set for other buttons.
+- Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your ability bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
+- Your spellbook now says "Not on a bar" below each ability that is on none of your bars.
 - The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
 - The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
 - When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
@@ -57,8 +59,10 @@
 
 ## Professions
 - Profession bags now hold every material of their profession.
-- Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14).
+- Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14). Merchants no longer sell the Herb Pouch, but you keep one that you already have.
 - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
+- Eight crafted Blacksmithing items made from a creature's part are now stronger: Bear-tooth Buckler, Raptorscale Girdle, Ivory-tusk Spear, Basilisk-spine Maul, Jagged Stone Halberd, Savage-claw Gauntlets, Sabertooth Glaive, and Raptor-skull Pauldrons.
+- Deadly Blunderbuss, Lovingly Crafted Boomstick, and Bronze Band of Force no longer need a Carved Ivory Grip, Engraved Silver Inlay, or Tidecaller's Pearl.
 - New Blacksmithing recipe: Iron Halberd, a two-handed polearm with Strength. Blacksmithing trainers teach it at skill 170.
 - Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
 - The Waterproofing Kit now has its own icon, a jug of oil.
