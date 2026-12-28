@@ -31,8 +31,8 @@
 - The Scouring Dust Devils in Westfall now fight like a storm. Blowing sand makes you miss more from far away, and they pull you in and throw you into the air. You can dodge or interrupt both moves.
 
 ## Quests
-- When a quest turns gray, you are now asked whether to abandon it. If you keep it, it leaves your quest log after 3 more hours of play. Progress on the quest starts the 3 hours again.
-- Finished quests, class, profession, dungeon, and raid quests never leave by themselves. Neither does a quest that was already gray when you took it.
+- When a quest turns gray, you are now asked once whether to let it go. If you keep it, it stays, and you are not asked about it again.
+- You are not asked about finished quests, or about class, profession, dungeon, and raid quests.
 
 ## Weather
 - The covered wagon now keeps you out of the weather. Rain, snow, sand, and lightning do not affect you, and you dry off as you do indoors.
@@ -47,12 +47,23 @@
   - There are now about a quarter fewer mobs, so a pull brings fewer of their friends. Bosses and patrols are all still there.
   - Mobs now drop scrap, as they do outside. You can work metal scrap and gears at the anvils in the Goblin Foundry.
   - Each mob now drops only one kind of cloth, food, and drink, so your bags hold fewer small stacks. Red Defias Masks are much rarer.
+  - Stones, Flasks of Oil, and the parts in Boxes of Assorted Parts now drop less often, but more at a time. You find about as many as before.
   - Goblin Craftsmen now drop Metalworking Gloves less often. They can also drop Burnished Gloves and a Stout Battlehammer.
 
 ## Items
 - Waterstrider Concoction: you now turn into an air elemental instead of a water elemental, because it never let you breathe underwater. It still lets you walk on water.
 - Paper Flying Machine: you can now throw it to a friend up to 80 yards away (was 40). It takes longer to get there, and flies three loops on the way.
-- New polearms with Strength: the Blackrock Pike from Blackrock Trackers and Hunters in Redridge, Dextren's Glaive from Dextren Ward in the Stockade, and the Lakeshire Halberd as a third reward for the quest Tharil'zun.
+- New polearms with Strength, for players around levels 20 to 55:
+  - Blackrock Pike, from Blackrock Trackers and Hunters in Redridge.
+  - Dextren's Glaive, from Dextren Ward in the Stockade.
+  - Torn Fin Pike, from Torn Fin Coastrunners and Tidehunters in Hillsbrad.
+  - Withered Pike, from Withered Spearhides in Razorfen Downs.
+  - Scarlet Halberd, from Scarlet Guardsmen in the Scarlet Monastery. Its hits can daze an enemy.
+  - Digmaster's Spade, from the rare Digmaster Shovelphlange in the Badlands.
+  - Hatecrest Pike, from Hatecrest Warriors in Feralas.
+  - Spitelash Trident, from Spitelash Myrmidons in Azshara.
+  - Flamescale Glaive, from Flamescale Dragonspawn in the Burning Steppes.
+  - Lakeshire Halberd and Stormpike Halberd, new reward choices for the quests Tharil'zun and The Hidden Chamber.
 - Food Crates in zones for levels 10 to 20 now always hold 3 to 6 pieces of food or drink, of kinds that creatures there also drop.
 - A letter that you dry by a fire now leads to a strongbox of the letter's own level. It was one tier higher, with far too much money and with gear you could not wear yet.
 - Rockslicer, from Rhahk'Zor in the Deadmines, now deals more damage and has 14 Strength (was 11).
@@ -64,9 +75,10 @@
 
 ## Professions
 - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
-- The Hide Hauler's Pack and other leatherworking bags now hold every Leatherworking material.
+- Profession bags now hold every material of their profession. Herb bags are now called Alchemy Bags and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots instead of 14.
 - The Waterproofing Kit now has its own icon, a jug of oil.
 - New Blacksmithing recipe: Iron Halberd, a two-handed polearm. Blacksmithing trainers teach it at skill 170.
+- Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
 
 ## Immersion
 - The screen no longer turns white for a moment when you walk outdoors by day.
