@@ -703,8 +703,13 @@ local function MarkSpell(self)
         self.slotKey:SetFont(NumberFontNormalSmall:GetFont(), 12, "OUTLINE");      -- the stock one has jagged edges
         self.slotKey:SetPoint("TOPRIGHT", -1, -2);
         rankColor = rankColor or { rank:GetTextColor() };
+        self.ring = self:CreateTexture(nil, "ARTWORK");             -- around a passive: hides the light edge painted into the icon
+        self.ring:SetPoint("TOPLEFT", -1, 1);
+        self.ring:SetPoint("BOTTOMRIGHT", 1, -1);
+        self.ring:SetTexture("Interface\\AddOns\\grizzle\\textures\\passive_ring");
     end
     self.slotKey:SetText("");
+    self.ring:Hide();
     rank:SetTextColor(unpack(rankColor));
     background:SetAlpha(1);
     edge:SetAlpha(1);
@@ -726,7 +731,9 @@ local function MarkSpell(self)
     if IsPassiveSpell(id, BOOKTYPE_SPELL) then
         background:SetAlpha(0);
         edge:SetAlpha(0);
-        pcall(SetPortraitToTexture, icon, GetSpellTexture(id, BOOKTYPE_SPELL));    -- cuts it round; an icon of another size stays square
+        if pcall(SetPortraitToTexture, icon, GetSpellTexture(id, BOOKTYPE_SPELL)) then     -- cuts it round; an icon of another size stays square
+            self.ring:Show();
+        end
         title:SetTextColor(NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b);
         return;
     end
