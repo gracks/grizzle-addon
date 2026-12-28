@@ -58,6 +58,7 @@
   - Witherheart the Stalker, a troll in the Hinterlands, can carry a new dagger that makes hits from behind much more dangerous. If he has it, don't turn your back on him.
   - Rare humans, dwarves, orcs, and other people are no longer much larger than normal.
   - Commander Felstrom now heals himself to full health once, when he is almost dead. You can interrupt it.
+- Fixed a bug where a hurt creature that ran away through water swam as fast as you, so you could not catch it.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do.
 - **Hillsbrad Foothills**
   - Hillsbrad now has a wider mix of creatures. Some of them are higher level than the others around them.
