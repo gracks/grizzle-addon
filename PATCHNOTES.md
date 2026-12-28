@@ -1,7 +1,7 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
-# v1.9 (in progress)
+# v1.9 (12/27/2026)
 # ================================================================================
 
 ## Ability Slots
@@ -22,6 +22,8 @@
   - Kicks and silences now stop a Hearthstone.
   - A tutor for the Alliance now camps west of Southshore in Hillsbrad Foothills, and teaches every class its spells from level 20 to 30.
 - **Druid**
+  - New ability at level 20: Lead the Herd. You lead your party as a herd of stags, and party members near you run 30% faster. In combat and indoors, you all take your own shapes, and become stags again afterward. Druid trainers teach it.
+  - As a stag, some of your words come out as snorts and bellows. Other stags understand you.
   - Druids can fly out of Moonglade again. Southwest of Nighthaven, Silva Fil'naveth sends Alliance Druids to Rut'theran Village, and Bunthen Plainswind sends Horde Druids to Thunder Bluff. There are still no flights to Moonglade.
 - **Mage**
   - Mages can no longer teleport or open portals to cities. Mages who already know these spells lose them.

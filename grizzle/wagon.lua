@@ -460,7 +460,7 @@ local function WhoIsMissing()
             table.insert(missing, (UnitName(unit)));
         end
     end
-    return #missing > 0 and "Not aboard: " .. table.concat(missing, ", ") or "Your party is aboard.";
+    return #missing > 0 and RED_FONT_COLOR_CODE .. "Not aboard: " .. table.concat(missing, ", ") .. FONT_COLOR_CODE_CLOSE or "Your party is aboard.";
 end
 
 local function ShowMissing(self)
@@ -475,7 +475,7 @@ end
 
 StaticPopupDialogs["GRIZZLE_WAGON_READY"] = {
     text = "Ready to leave?",
-    button1 = "Leave",
+    button1 = "Begin Journey",
     timeout = 0,
     whileDead = 1,
     OnShow = function(self)
