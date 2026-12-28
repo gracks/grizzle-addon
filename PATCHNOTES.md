@@ -110,6 +110,9 @@
 - Fixed a bug where signposts had no signs while you were on a wagon.
 - Fixed a bug where your camera could stay turned to the side after a wagon ride.
 
+## Weather
+- Rain now lasts about half as long on average. It eases off sooner, and heavy rain sometimes stops suddenly.
+
 ## Interface
 - Party members who are too far away for your spells now have a faded party frame.
 - A small map on a party member's portrait now shows that they are in another zone. Point at their party frame to see which one.
