@@ -21,6 +21,8 @@
   - Hits no longer cancel your Hearthstone. They set it back like any other cast.
   - Kicks and silences now stop a Hearthstone.
   - A tutor for the Alliance now camps west of Southshore in Hillsbrad Foothills, and teaches every class its spells from level 20 to 30.
+- **Druid**
+  - Druids can fly out of Moonglade again. Southwest of Nighthaven, Silva Fil'naveth sends Alliance Druids to Rut'theran Village, and Bunthen Plainswind sends Horde Druids to Thunder Bluff. There are still no flights to Moonglade.
 - **Mage**
   - Mages can no longer teleport or open portals to cities. Mages who already know these spells lose them.
   - Mages now learn teleports and portals to runestone circles in the wild instead (see Runestones). Portal Trainers teach them, starting at level 20 with Westfall, the Barrens, and Darkshore.
@@ -79,6 +81,9 @@
   - What you type now sounds like an ogre in ogre form, and like a troll in troll form.
   - Fixed a bug where you could be in two forms at the same time.
 
+## Death
+- When you get a new Death Wound, any others you have now lose half of the time they have left.
+
 ## Finds
 - While you have a treasure map, your world map now shows a hand-drawn circle around the area where the treasure is. Point at the circle to read the map's riddle.
 - Notes, letters, and keys that lead to something buried or to a locked strongbox also get a circle.
@@ -90,8 +95,9 @@
 - You can now hire an open wagon, pulled by a ram, between Kharanos, Thelsamar, and Menethil Harbor.
 - You can now hire a wagon only to a town you have already discovered. Friends who ride with you don't need to know the town, and discover it when they arrive.
 - The Wagon Master's map now shows only the places you have discovered, like your world map.
-- Wagons are now a little slower.
-- When you hire a wagon in a party, it now waits until you say that everyone is ready. A window shows who isn't aboard yet. Click **Leave** or press Enter to go.
+- Wagons are now a little slower uphill and in bends, but still go at full speed on open road.
+- Wagons now drive straighter, without the many small turns.
+- When you hire a wagon in a party, it now waits until you say that everyone is ready. A window shows who isn't aboard yet. Click **Begin Journey** or press Enter to go.
 - Your camera on a wagon is now calmer. It stays at the angle you choose and ignores the small swings of the road.
 - Fixed a bug where signposts had no signs while you were on a wagon.
 - Fixed a bug where your camera could stay turned to the side after a wagon ride.
