@@ -102,7 +102,7 @@
 - The Wagon Master's map now shows only the places you have discovered, like your world map.
 - Wagons now drive straighter, without the many small turns.
 - When you hire a wagon in a party, it now waits until you say that everyone is ready. A window shows who isn't aboard yet. Click **Begin Journey** or press Enter to go.
-- Your camera on a wagon is now calmer. It stays at the angle you choose and ignores the small swings of the road.
+- Your camera on a wagon is now calmer. It starts behind the wagon, stays still on small bends, and glides back behind the wagon after bigger ones. If you turn it with the mouse, it keeps your angle.
 - You can now hear a wagon's wheels rumble and creak, and its horses or ram are easier to hear.
 - You can no longer log out on a wagon. If you lose your connection, you return to your seat when you come back, as long as the wagon is still driving.
 - Fixed a bug where signposts had no signs while you were on a wagon.

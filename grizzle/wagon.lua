@@ -365,60 +365,88 @@ local camera = CreateFrame("Frame");
 camera:RegisterEvent("PLAYER_LOGIN");
 camera:SetScript("OnEvent", ResetDistance);
 
--- Turns the camera with the wagon, as the client leaves it at one compass direction: by the road's direction, which the server
--- sends averaged, so that its small swings don't show. It turns under the player's hand too, or the angle to the wagon that
--- they set with the mouse wouldn't stay the same.
--- FlipCameraYaw also moves what the client takes for "behind the character". So its own Camera Following Style is off
--- meanwhile, or every turn would count twice, and the turns are taken back afterwards
-local EASE = 0.4;               -- s in which the camera makes up about two thirds of what it is behind
+-- Keeps the camera behind the wagon, or at the angle to it that the player sets with the mouse, as the client leaves it at one
+-- compass direction. The server sends the road's direction, averaged so that its small swings don't show. The camera stands
+-- still until that is WAIT degrees off, then glides all the way there. It turns under the player's hand too, or the angle
+-- they set wouldn't stay the same.
+-- The client has two following styles: one for when the player moves, and one ("tracking") for when something else moves them.
+-- Both pull the camera to behind the rider, who may sit sideways, and don't know of FlipCameraYaw. So both are off meanwhile
+local WAIT = 25;                -- degrees
+local PACE = 2;                 -- 1/s: a glide takes about 2 s
 local FORESEE = 1;              -- s that the last message is good for
 local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
+local VIEW = 5;                 -- the saved view that a ride begins with: its default is right behind the rider
+local STYLES = { "cameraSmoothStyle", "cameraSmoothTrackingStyle" };
 local turner = CreateFrame("Frame");
 turner:Hide();
 local direction, turning, age;  -- the last message: degrees, degrees per second, s since
 local first, added;             -- degrees: the direction at the start, and what the camera was turned in this ride
+local gliding, speed;           -- speed in degrees per second
 
-local style;                    -- the player's own Camera Following Style, during a ride
-local function SetStyle(new)
-    style = style or GetCVar("cameraSmoothStyle");
-    SetCVar("cameraSmoothStyle", new);
+-- The player's own styles are kept in a saved variable, as the client would keep ours if it closes during a ride
+local function StylesOff()
+    if not GrizzleWagonCamera then
+        GrizzleWagonCamera = {};
+        for _, name in ipairs(STYLES) do
+            GrizzleWagonCamera[name] = GetCVar(name);
+        end
+    end
+    for _, name in ipairs(STYLES) do
+        SetCVar(name, "0");     -- "Never adjust camera"
+    end
 end
 
+local function StylesBack()
+    for name, style in pairs(GrizzleWagonCamera or {}) do
+        SetCVar(name, style);
+    end
+    GrizzleWagonCamera = nil;
+end
+
+local function TakeBackTurns()
+    if first then
+        FlipCameraYaw(-((added + 180) % 360 - 180));
+        first, direction = nil, nil;
+    end
+end
+
+-- A third number begins a ride: how many degrees it is from behind the rider to behind the wagon
 local function Take(message)
-    local now, rate = strsplit(" ", message);
-    direction, turning, age = tonumber(now), tonumber(rate), 0;
-    if not (direction and turning) then
-        direction = nil;
-    elseif not first then
-        first, added = direction, 0;
-        SetStyle("0");          -- "Never adjust camera"
+    local now, rate, aside = strsplit(" ", message);
+    now, rate, aside = tonumber(now), tonumber(rate), tonumber(aside);
+    if not (now and rate) or not (first or aside) then
+        return;
+    end
+    direction, turning, age = now, rate, 0;
+    if aside then
+        TakeBackTurns();
+        StylesOff();
+        ResetView(VIEW);
+        SetView(VIEW);
+        direction, first, added = now, now - aside, 0;
+        gliding, speed = true, 0;
         turner.resetIn = nil;
         turner:Show();
     end
 end
 
 local function EndRide()
-    if first then
-        FlipCameraYaw(-((added + 180) % 360 - 180));
-        first, direction = nil, nil;
-    end
-    if style then
-        SetCVar("cameraSmoothStyle", style);
-        style = nil;
-    end
+    TakeBackTurns();
+    StylesBack();
     turner.resetIn = RESET_DELAY;
     turner:Show();
 end
 
 turner:RegisterEvent("CHAT_MSG_ADDON");
 turner:RegisterEvent("PLAYER_LEAVING_WORLD");
+turner:RegisterEvent("PLAYER_LOGIN");
 turner:SetScript("OnEvent", function(_, event, prefix, message, channel)
     if event == "PLAYER_LEAVING_WORLD" then
         EndRide();
+    elseif event == "PLAYER_LOGIN" then
+        StylesBack();
     elseif prefix == "GRZ_WAGONVIEW" and channel == "WHISPER" then
-        if message == "behind" then
-            SetStyle("2");      -- "Always adjust camera": swings it behind the rider, until the turning begins (Take)
-        elseif message and message ~= "" then
+        if message and message ~= "" then
             Take(message);
         else
             EndRide();
@@ -439,11 +467,22 @@ turner:SetScript("OnUpdate", function(self, elapsed)
         return;
     end
     age = age + elapsed;
-    local behind = direction + turning * math.min(age, FORESEE) - first - added;
-    local turn = behind * (1 - math.exp(-elapsed / EASE));
-    if math.abs(turn) > 0.0001 then
-        FlipCameraYaw(turn);
-        added = added + turn;
+    local target = direction + turning * math.min(age, FORESEE) - first;
+    local off = added - target;
+    if not gliding then
+        if math.abs(off) < WAIT then
+            return;
+        end
+        gliding, speed = true, 0;
+    end
+    -- a spring without overshoot: starts and ends softly, and is exact at any frame rate
+    local pull, fade = speed + PACE * off, math.exp(-PACE * elapsed);
+    local turned = target + (off + pull * elapsed) * fade;
+    speed = (speed - PACE * pull * elapsed) * fade;
+    FlipCameraYaw(turned - added);
+    added = turned;
+    if math.abs(added - target) < 1.5 and math.abs(speed) < 3 then
+        gliding = false;
     end
 end);
 
