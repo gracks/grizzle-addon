@@ -14,7 +14,6 @@ local on = false;           -- as applied to the buttons
 local abilities = {};       -- slot -> spell ID, false for an empty slot; its length is the number of slots
 local belt = {};            -- slot -> item ID, the same
 local needsSlot = {};       -- spell name -> true
-local needsStealth = {};    -- spell name -> true: it can share a slot with an ability that doesn't
 local prepared = {};        -- spell name and rank -> slot
 local incoming = {};        -- the state being received
 local waiting;              -- a state to apply when combat ends
@@ -72,14 +71,16 @@ cover:SetTexture(0.05, 0.045, 0.04, 1);
 
 local buttons, beltButtons = {}, {};
 
--- A slot can hold two abilities: its main one, and an opener that works only in Stealth. The key casts by a macro, since the
--- client checks [stealth] as the key goes down, in combat too. What the button shows follows a moment later. A Rogue's Shadow
--- Dance (the third stance) lets openers work as Stealth does.
-local isRogue = select(2, UnitClass("player")) == "ROGUE";
+-- A Rogue's and a Druid's slots have a Stealth side: the same as the normal bar, but for the places the player changed while in
+-- Stealth. The key of such a place casts by a macro, since the client checks [stealth] as the key goes down, in combat too. What
+-- the button shows follows a moment later. A Rogue's Shadow Dance (the third stance) counts as Stealth.
+local class = select(2, UnitClass("player"));
+local isRogue = class == "ROGUE";
+local hasStealthSide = isRogue or class == "DRUID";
 local STEALTH = isRogue and "[stealth][stance:3]" or "[stealth]";
 
 local function InStealth()
-    return IsStealthed() or (isRogue and GetShapeshiftForm() == 3);
+    return hasStealthSide and (IsStealthed() or (isRogue and GetShapeshiftForm() == 3)) and true or false;
 end
 
 local function UpdateButton(self)
@@ -114,9 +115,6 @@ local function UpdateButton(self)
         end
     end
     icon:Show();
-    if self.other then
-        self.otherIcon.texture:SetTexture((select(3, GetSpellInfo(self.other))));
-    end
     if usable then
         icon:SetVertexColor(1, 1, 1);
     elseif noMana then
@@ -129,20 +127,14 @@ local function UpdateButton(self)
     end
 end
 
--- what the button shows and gives to the cursor: the opener in Stealth, the main ability out of it
-local function ShowHalf(self)
-    if self.isBelt then
-        return;
-    end
-    local hidden = self.opener and InStealth();
-    self.id = hidden and self.opener or self.main;
-    self.other = self.opener and (hidden and self.main or self.opener);
-    if self.other then self.otherIcon:Show(); else self.otherIcon:Hide(); end
+-- what the button shows
+local function ShowSide(self)
+    self.id = InStealth() and self.stealth or self.main;
 end
 
 local function UpdateAll()
     for _, button in ipairs(buttons) do
-        ShowHalf(button);
+        ShowSide(button);
         UpdateButton(button);
     end
     for _, button in ipairs(beltButtons) do
@@ -163,6 +155,7 @@ end
 local function Place(self)
     local kind, id, book = GetCursorInfo();
     local new, old = nil, self.id;
+    local stealth = not self.isBelt and InStealth();
     if kind == "spell" then
         local name = GetSpellName(id, book);
         if not needsSlot[name or ""] then
@@ -173,10 +166,8 @@ local function Place(self)
             return;
         end
         new = tonumber(GetSpellLink(id, book):match("spell:(%d+)"));
-        -- an ability takes the place of one of its own kind; the server works out the same (SetAbility)
-        old = self.main;
-        if old and needsStealth[name] ~= needsStealth[GetSpellInfo(old)] then
-            old = needsStealth[name] and self.opener or nil;
+        if stealth then             -- a place that is still the same as the normal bar's: that ability stays there
+            old = self.stealth;
         end
     elseif kind == "macro" or kind == "companion" then
         SendToUtility(kind == "macro" and "Macros go" or "Mounts and companions go");
@@ -188,7 +179,7 @@ local function Place(self)
         return;
     end
     ClearCursor();
-    Ask(self.isBelt and "beltset" or "set", self.slot, new);
+    Ask(self.isBelt and "beltset" or "set", self.slot, new, stealth and 1 or 0);
     if old and old ~= new then
         if self.isBelt then
             PickupItem(old);
@@ -214,7 +205,7 @@ local function Lift(self)
     if self.isBelt then
         Ask("beltclear", self.slot);
     else
-        Ask("clear", self.slot, self.opener and self.id == self.opener and 1 or 0);
+        Ask("clear", self.slot, InStealth() and 1 or 0);    -- a place without a Stealth ability of its own stays as it is
     end
 end
 
@@ -224,11 +215,15 @@ local function SetAction(self)
         self:SetAttribute("item", self.id and "item:" .. self.id or nil);
         return;
     end
-    self:SetAttribute("type", self.main and (self.opener and "macro" or "spell") or nil);
+    self:SetAttribute("type", self.stealth and "macro" or self.main and "spell" or nil);
     self:SetAttribute("spell", self.main or nil);
-    if self.main and self.opener then              -- button:2: a right click casts on yourself, as on the other buttons
-        local main = FullName(self.main);
-        self:SetAttribute("macrotext", "/cast " .. STEALTH .. " " .. FullName(self.opener) .. "; [button:2,target=player] " .. main .. "; " .. main);
+    if self.stealth then                           -- button:2: a right click casts on yourself, as on the other buttons
+        local text = "/cast " .. STEALTH .. " " .. FullName(self.stealth);
+        if self.main then
+            local main = FullName(self.main);
+            text = text .. "; [button:2,target=player] " .. main .. "; " .. main;
+        end
+        self:SetAttribute("macrotext", text);
     end
 end
 
@@ -248,21 +243,6 @@ local function MakeButton(name, slot, isBelt)
         back:SetTexture(0.05, 0.045, 0.04, 1);
     end
     _G[name .. "Icon"]:SetDrawLayer("BORDER");
-    if not isBelt then                             -- the ability that shares the slot, small in the corner
-        local other = CreateFrame("Frame", nil, button);
-        other:SetSize(15, 15);
-        other:SetPoint("BOTTOMLEFT", 1, 1);
-        other:SetFrameLevel(button:GetFrameLevel() + 2);
-        local edge = other:CreateTexture(nil, "BACKGROUND");
-        edge:SetAllPoints(other);
-        edge:SetTexture(0, 0, 0, 1);
-        other.texture = other:CreateTexture(nil, "ARTWORK");
-        other.texture:SetPoint("TOPLEFT", 1, -1);
-        other.texture:SetPoint("BOTTOMRIGHT", -1, 1);
-        other.texture:SetTexCoord(0.08, 0.92, 0.08, 0.92);
-        other:Hide();
-        button.otherIcon = other;
-    end
     button:SetScript("PreClick", function(self)
         self.placing = GetCursorInfo() and not InCombatLockdown();
         if self.placing then
@@ -745,18 +725,15 @@ local function Apply(state)
         return;
     end
 
-    abilities, belt, needsSlot, needsStealth, prepared = state.abilities, state.belt, {}, {}, {};
+    abilities, belt, needsSlot, prepared = state.abilities, state.belt, {}, {};
     for _, id in ipairs(state.known) do
         needsSlot[GetSpellInfo(id) or ""] = true;
     end
-    for _, id in ipairs(state.stealthy or {}) do   -- none in a state saved before Dec 28 2026
-        needsStealth[GetSpellInfo(id) or ""] = true;
-    end
     for i, button in ipairs(buttons) do
         button.main = abilities[i] or nil;
-        button.opener = button.main and state.openers and state.openers[i] or nil;
-        ShowHalf(button);
-        for _, id in ipairs({ button.main, button.opener }) do
+        button.stealth = hasStealthSide and state.stealth and state.stealth[i] or nil;
+        ShowSide(button);
+        for _, id in pairs({ button.main, button.stealth }) do
             prepared[FullName(id) or ""] = i;
         end
         SetAction(button);
@@ -796,19 +773,16 @@ local function Receive(message)
         incoming = {};
         Apply({ on = false });
     elseif what == "abilities" then
-        incoming = { on = true, known = {}, stealthy = {}, openers = {}, belt = {}, abilities = Numbers(text) };
+        incoming = { on = true, known = {}, stealth = {}, belt = {}, abilities = Numbers(text) };
     elseif not incoming.on then
         return;
-    elseif what == "openers" then
-        incoming.openers = Numbers(text);
+    elseif what == "stealth" then
+        incoming.stealth = Numbers(text);
     elseif what == "belt" then
         incoming.belt = Numbers(text);
     elseif what == "known" then
-        for id, stealthy in text:gmatch("(%d+)(s?)") do
+        for id in text:gmatch("%d+") do
             tinsert(incoming.known, tonumber(id));
-            if stealthy == "s" then
-                tinsert(incoming.stealthy, tonumber(id));
-            end
         end
     elseif what == "end" then
         Apply(incoming);

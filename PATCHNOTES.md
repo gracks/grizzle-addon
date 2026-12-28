@@ -4,81 +4,72 @@
 # v1.10 (in progress)
 # ================================================================================
 
-## Interface
-- Fixed a bug where weapon skills and other skills were missing from the Skills tab of your character window. Your skills were never lost.
-- The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
-- Fixed a bug where your belt took over Alt keys that you had set for other buttons.
-- The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
-- When something you track first appears on the compass, its mark now flashes once.
-- When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
+## Creatures
+- Fixed a bug where a creature could keep hitting you while none of your attacks could hurt it.
+- Fixed a bug where a creature on patrol could hit you once, walk on with its back to you, and then go home while nothing could hurt it. It now stops and fights you.
+- Fixed a bug where your character looked ready to attack but never swung, after you attacked a creature that was evading.
+- A creature that swings at you while you are in Stealth now ends your Stealth, even if it misses.
+- **Dustwallow Marsh**
+  - Hayoc, a rare wind serpent, now flies much faster, has twice as much health, and drops two items that no other creature has (see Items).
+- **Westfall**
+  - Vultros is now faster, and he dives at you and knocks you down. Dodge the dive, or interrupt his scream. He is also smaller, so he no longer flies over your head.
+  - Scouring Dust Devils now fight like a storm. Their blowing sand makes you miss more from far away, and they pull you in and throw you into the air. You can dodge or interrupt both moves.
+
+## Dungeons and Raids
+- **The Deadmines**
+  - There are now about a quarter fewer creatures, so a pull brings fewer of their friends. Bosses and patrols are all still there.
+  - Creatures now drop scrap, as they do outside. You can work metal scrap and gears at the anvils in the Goblin Foundry.
+  - Your bags now fill up more slowly. Each creature drops only one kind of cloth, food, and drink, stones and Flasks of Oil come in larger stacks but less often, and Red Defias Masks are much rarer.
+  - Goblin Craftsmen now drop Metalworking Gloves less often, but can also drop Burnished Gloves and a Stout Battlehammer.
+  - Rockslicer, from Rhahk'Zor, now deals more damage and has 14 Strength (was 11).
+
+## Items
+- Eleven new polearms with Strength now fill the gap between levels 20 and 55. Most drop from creatures that already carry such a weapon, such as the Blackrock Pike from orcs in Redridge and the Scarlet Halberd from guardsmen in the Scarlet Monastery. The quests Tharil'zun and The Hidden Chamber each offer one as a new reward choice.
+- The Windscale Cloak, from Hayoc, replaces the Cloak of Vultros. Use it to walk on air for 2 minutes. If you already have a Cloak of Vultros, you keep it, and it still works.
+- With either cloak, you now sink faster while you stand still, so you can get down. If the effect ends in the air, you now fall and take falling damage.
+- New item: Hayoc's Fang, a dagger for casters, from Hayoc.
+- New item: Carrion Feather, a necklace from Vultros. You deal 10% more damage to enemies below 35% health.
+- A letter that you dry by a fire now leads to a strongbox of the letter's own level. Before, the strongbox was one tier higher, with far too much money and with gear you could not wear yet.
+- Food Crates in zones for levels 10 to 20 now always hold several pieces of food or drink, of kinds that creatures there also drop.
+- The Waterstrider Concoction now turns you into an air elemental instead of a water elemental, because it never let you breathe underwater. It still lets you walk on water.
+- You can now throw the Paper Flying Machine to a friend up to 80 yards away (was 40). It flies three loops on the way.
 
 ## Classes
 - **Druid**
-  - On your ability bar, Ravage or Pounce can now share a slot with an ability that does not need Prowl.
+  - Your ability bar can now be different while you Prowl. Change it while you Prowl, and it remembers those abilities. The places you do not change stay the same as on your normal bar.
 - **Rogue**
-  - Two abilities can now share a slot on your ability bar if one of them needs Stealth, such as Backstab and Ambush. Drag one onto the other. The key uses Ambush in Stealth and Backstab outside of it.
+  - Your ability bar can now be different in Stealth. Change it while you are in Stealth, and it remembers those abilities. The places you do not change stay the same as on your normal bar. For example, one key can use Ambush in Stealth and Backstab outside of it.
   - Pick Lock no longer needs a slot on your ability bar.
   - After you dodge an attack, you can now use Sucker Punch on any enemy, not only on the one you dodged.
   - Fixed a bug where Keryn Sylvius in Goldshire offered you the letter for The Manor, Ravenholdt when you already had that quest.
 
-## Creatures
-- Fixed a bug where a creature on patrol could hit you once, walk on with its back to you, and then go home while nothing could hurt it. It now stops and fights you.
-- Fixed a bug where a creature could keep hitting you while none of your attacks could hurt it.
-- Fixed a bug where your character looked ready to attack but never swung, after you attacked a creature that was evading.
-- A creature that swings at you while you are in Stealth now ends your Stealth, even if it misses.
-- Vultros in Westfall is now faster, and he dives at you and knocks you down. Dodge the dive, or interrupt his scream. He is also smaller, so he no longer flies over your head.
-- Hayoc, a rare wind serpent in Dustwallow Marsh, now flies much faster, has twice as much health, and has two items of its own.
-- The Scouring Dust Devils in Westfall now fight like a storm. Blowing sand makes you miss more from far away, and they pull you in and throw you into the air. You can dodge or interrupt both moves.
+## Interface
+- Fixed a bug where weapon skills, professions, and other skills were missing from the Skills tab of your character window. Your skills were never lost.
+- Fixed a bug where your belt took over Alt keys that you had set for other buttons.
+- The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
+- The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
+- When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
+- When something you track first appears on the compass, its mark now flashes once.
 
 ## Quests
-- When a quest turns gray, you are now asked once whether to let it go. If you keep it, it stays, and you are not asked about it again.
+- When quests turn gray, you are now asked once whether to let them go. If you keep them, they stay, and you are not asked about them again.
 - You are not asked about finished quests, or about class, profession, dungeon, and raid quests.
+
+## Professions
+- Profession bags now hold every material of their profession.
+- Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14).
+- The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
+- New Blacksmithing recipe: Iron Halberd, a two-handed polearm with Strength. Blacksmithing trainers teach it at skill 170.
+- Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
+- The Waterproofing Kit now has its own icon, a jug of oil.
 
 ## Weather
 - The covered wagon now keeps you out of the weather. Rain, snow, sand, and lightning do not affect you, and you dry off as you do indoors.
 - A waterproof cloak no longer gives you the Rain-slicked buff in the rain. It still keeps you from getting Drenched, and you still take 10% less Fire damage.
 
 ## Travel
-- Fixed a bug where the wagon and its horses stood and drove a little above the road.
+- Fixed a bug where wagons and their horses stood and drove a little above the road.
 - At Sentinel Hill, the empty wagon now turns around and leaves by the road. It no longer drives off over the open grass.
-
-## Dungeons
-- **The Deadmines**
-  - There are now about a quarter fewer mobs, so a pull brings fewer of their friends. Bosses and patrols are all still there.
-  - Mobs now drop scrap, as they do outside. You can work metal scrap and gears at the anvils in the Goblin Foundry.
-  - Each mob now drops only one kind of cloth, food, and drink, so your bags hold fewer small stacks. Red Defias Masks are much rarer.
-  - Stones, Flasks of Oil, and the parts in Boxes of Assorted Parts now drop less often, but more at a time. You find about as many as before.
-  - Goblin Craftsmen now drop Metalworking Gloves less often. They can also drop Burnished Gloves and a Stout Battlehammer.
-
-## Items
-- Waterstrider Concoction: you now turn into an air elemental instead of a water elemental, because it never let you breathe underwater. It still lets you walk on water.
-- Paper Flying Machine: you can now throw it to a friend up to 80 yards away (was 40). It takes longer to get there, and flies three loops on the way.
-- New polearms with Strength, for players around levels 20 to 55:
-  - Blackrock Pike, from Blackrock Trackers and Hunters in Redridge.
-  - Dextren's Glaive, from Dextren Ward in the Stockade.
-  - Torn Fin Pike, from Torn Fin Coastrunners and Tidehunters in Hillsbrad.
-  - Withered Pike, from Withered Spearhides in Razorfen Downs.
-  - Scarlet Halberd, from Scarlet Guardsmen in the Scarlet Monastery. Its hits can daze an enemy.
-  - Digmaster's Spade, from the rare Digmaster Shovelphlange in the Badlands.
-  - Hatecrest Pike, from Hatecrest Warriors in Feralas.
-  - Spitelash Trident, from Spitelash Myrmidons in Azshara.
-  - Flamescale Glaive, from Flamescale Dragonspawn in the Burning Steppes.
-  - Lakeshire Halberd and Stormpike Halberd, new reward choices for the quests Tharil'zun and The Hidden Chamber.
-- Food Crates in zones for levels 10 to 20 now always hold 3 to 6 pieces of food or drink, of kinds that creatures there also drop.
-- A letter that you dry by a fire now leads to a strongbox of the letter's own level. It was one tier higher, with far too much money and with gear you could not wear yet.
-- Rockslicer, from Rhahk'Zor in the Deadmines, now deals more damage and has 14 Strength (was 11).
-- Cloak of Vultros: you now sink three times as fast while you stand still, so you can get down. When the effect ends in the air, you now fall and take falling damage.
-- Vultros no longer drops the Cloak of Vultros. If you have one, it still works.
-- New item: Windscale Cloak, from Hayoc. Use it to walk on air for 2 minutes.
-- New item: Hayoc's Fang, a dagger for casters, from Hayoc.
-- New item: Carrion Feather, a necklace from Vultros. You deal 10% more damage to enemies below 35% health.
-
-## Professions
-- The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
-- Profession bags now hold every material of their profession. Herb bags are now called Alchemy Bags and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots instead of 14.
-- The Waterproofing Kit now has its own icon, a jug of oil.
-- New Blacksmithing recipe: Iron Halberd, a two-handed polearm. Blacksmithing trainers teach it at skill 170.
-- Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
 
 ## Immersion
 - The screen no longer turns white for a moment when you walk outdoors by day.
