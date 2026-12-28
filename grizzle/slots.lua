@@ -17,12 +17,13 @@ local needsSlot = {};       -- spell name -> true
 local prepared = {};        -- spell name and rank -> slot
 local incoming = {};        -- the state being received
 local waiting;              -- a state to apply when combat ends
+local loadout;              -- 0 or 1: the one in use; nil until the server says
 
 local function Ask(...)
     SendAddonMessage(PREFIX, strjoin("\t", ...), "WHISPER", UnitName("player"));
 end
 
-local LOCKED = "You can't change your bar or belt in combat.";
+local LOCKED = "You can't change your bar, belt, or loadout in combat.";
 
 local function Error(text)
     UIErrorsFrame:AddMessage(text, 1, 0.1, 0.1, 1);
@@ -334,6 +335,101 @@ for i = 1, MAX_BELT do
         button:SetPoint("LEFT", beltButtons[i - 1], "RIGHT", GAP, 0);
     end
     beltButtons[i] = button;
+end
+
+-- --- loadouts ----------------------------------------------------------------------------------
+
+-- Two of them, each with its ability bar, Stealth side and belt. The control is the stock bar's page arrows and page number, which
+-- have no use while our bar covers that one: our own two buttons and number stand on the same places.
+local arrows, pageNumber = {}, bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
+pageNumber:SetPoint("CENTER", MainMenuBarPageNumber, "CENTER", 0, 0);
+
+local function LoadoutName(i)
+    return GrizzleLoadouts and GrizzleLoadouts[i + 1] or "Loadout " .. i + 1;
+end
+
+BINDING_HEADER_GRIZZLE_SLOTS = "Veilmoor Ability Slots";
+BINDING_NAME_GRIZZLE_LOADOUT = "Change Loadout";
+
+function GrizzleSlots_ChangeLoadout()          -- also the key's (Bindings.xml)
+    if not on then
+        return;
+    elseif InCombatLockdown() then
+        Error(LOCKED);
+    else
+        PlaySound("UChatScrollButton");
+        Ask("loadout");
+    end
+end
+
+local function UpdateArrows(fight)
+    pageNumber:SetText((loadout or 0) + 1);
+    for _, arrow in ipairs(arrows) do
+        arrow:GetNormalTexture():SetDesaturated(fight and 1 or nil);
+        arrow:GetNormalTexture():SetVertexColor(fight and 0.5 or 1, fight and 0.5 or 1, fight and 0.5 or 1);
+    end
+end
+
+local function SaveName(popup)
+    local name = strtrim(popup.editBox:GetText());
+    GrizzleLoadouts = GrizzleLoadouts or {};
+    GrizzleLoadouts[popup.data + 1] = name ~= "" and name or nil;
+end
+
+StaticPopupDialogs["GRIZZLE_LOADOUT_NAME"] = {
+    text = "Name this loadout:",
+    button1 = ACCEPT,
+    button2 = CANCEL,
+    hasEditBox = 1,
+    maxLetters = 20,
+    OnShow = function(self)
+        self.editBox:SetText(LoadoutName(loadout or 0));
+        self.editBox:HighlightText();
+        self.editBox:SetFocus();
+    end,
+    OnAccept = SaveName,
+    EditBoxOnEnterPressed = function(self)
+        SaveName(self:GetParent());
+        self:GetParent():Hide();
+    end,
+    EditBoxOnEscapePressed = function(self)
+        self:GetParent():Hide();
+    end,
+    timeout = 0,
+    whileDead = 1,
+    hideOnEscape = 1,
+};
+
+for _, way in ipairs({ "Up", "Down" }) do
+    local stock, art = _G["ActionBar" .. way .. "Button"], "Interface\\MainMenuBar\\UI-MainMenu-Scroll" .. way .. "Button-";
+    local arrow = CreateFrame("Button", "GrizzleLoadout" .. way .. "Button", bar);
+    arrow:SetAllPoints(stock);
+    arrow:SetHitRectInsets(6, 6, 7, 7);        -- as the stock one: the art is smaller than the button
+    arrow:SetNormalTexture(art .. "Up");
+    arrow:SetPushedTexture(art .. "Down");
+    arrow:SetHighlightTexture(art .. "Highlight", "ADD");
+    arrow:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+    arrow:SetScript("OnClick", function(_, mouse)
+        if mouse == "RightButton" then
+            local popup = StaticPopup_Show("GRIZZLE_LOADOUT_NAME");
+            if popup then
+                popup.data = loadout or 0;
+            end
+        else
+            GrizzleSlots_ChangeLoadout();
+        end
+    end);
+    arrow:SetScript("OnEnter", function(self)
+        GameTooltip_SetDefaultAnchor(GameTooltip, self);
+        GameTooltip:SetText(LoadoutName(loadout or 0));
+        GameTooltip:AddLine("Click to change to " .. LoadoutName(1 - (loadout or 0)) .. ". Each loadout has its own ability bar and belt.", 1, 1, 1, 1);
+        GameTooltip:AddLine("Right-click to name this one.", 1, 1, 1, 1);
+        GameTooltip:Show();
+    end);
+    arrow:SetScript("OnLeave", function()
+        GameTooltip:Hide();
+    end);
+    tinsert(arrows, arrow);
 end
 
 -- --- keys --------------------------------------------------------------------------------------
@@ -783,6 +879,7 @@ local function Apply(state)
             bar:SetAttribute("state-slots", nil);
             ClearOverrideBindings(bar);
             bar:Hide();
+            MainMenuBarPageNumber:Show();
             HideStockRows(false);
             UpdateStock();
             UpdateSpellbook();
@@ -813,6 +910,7 @@ local function Apply(state)
     local first = not on;
     on = true;
     if first then
+        MainMenuBarPageNumber:Hide();
         HideStockRows(true);
         RegisterStateDriver(bar, "slots", "[bonusbar:5] hide; [target=vehicle,exists] hide; show");
     end
@@ -820,6 +918,12 @@ local function Apply(state)
     UpdateAll();
     UpdateStock();
     UpdateSpellbook();
+    if loadout and state.loadout and loadout ~= state.loadout then
+        UIErrorsFrame:AddMessage(LoadoutName(state.loadout), 1, 0.82, 0, 1);
+        GameTooltip:Hide();                        -- it may still name the old one
+    end
+    loadout = state.loadout or loadout;
+    UpdateArrows();
 end
 
 -- "1,0,3" -> { 1, false, 3 }
@@ -837,10 +941,12 @@ local function Receive(message)
     if what == "off" then
         incoming = {};
         Apply({ on = false });
-    elseif what == "abilities" then
-        incoming = { on = true, known = {}, stealth = {}, belt = {}, abilities = Numbers(text) };
+    elseif what == "loadout" then
+        incoming = { on = true, loadout = tonumber(text), known = {}, stealth = {}, belt = {}, abilities = {} };
     elseif not incoming.on then
         return;
+    elseif what == "abilities" then
+        incoming.abilities = Numbers(text);
     elseif what == "stealth" then
         incoming.stealth = Numbers(text);
     elseif what == "belt" then
@@ -890,8 +996,11 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
     else
         UpdateAll();
     end
-    if event == "PLAYER_REGEN_ENABLED" then
+    if event == "PLAYER_REGEN_DISABLED" then
+        UpdateArrows(true);     -- InCombatLockdown isn't true yet
+    elseif event == "PLAYER_REGEN_ENABLED" then
         UpdateKeys();
+        UpdateArrows();
     end
 end);
 

@@ -2,4 +2,7 @@
     <Binding name="GRIZZLE_JOURNAL" header="GRIZZLE">
         GrizzleJournal_Toggle();
     </Binding>
+    <Binding name="GRIZZLE_LOADOUT" header="GRIZZLE_SLOTS">
+        GrizzleSlots_ChangeLoadout();
+    </Binding>
 </Bindings>

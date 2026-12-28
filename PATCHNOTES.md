@@ -46,6 +46,8 @@
 ## Interface
 - Fixed a bug where weapon skills, professions, and other skills were missing from the Skills tab of your character window. Your skills were never lost.
 - Fixed a bug where your belt took over Alt keys that you had set for other buttons.
+- You can now have two loadouts, for example one for playing alone and one for a group. Each has its own ability bar and belt. Click the arrows to the right of your main bar to change between them, or set a key in Key Bindings, under Veilmoor Ability Slots. You can't change your loadout in combat.
+  - Your second loadout starts as a copy of your bar and belt. Right-click the arrows to name the loadout that you are using.
 - Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your ability bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
 - Your spellbook now says "Not on a bar" below each ability that is on none of your bars.
 - The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
@@ -61,6 +63,12 @@
 - Profession bags now hold every material of their profession.
 - Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14). Merchants no longer sell the Herb Pouch, but you keep one that you already have.
 - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
+- **Blacksmithing**
+  - More than 100 recipes for weapons and armor now need fewer kinds of materials.
+  - Weapons and armor no longer need flux or plain stone. Armor no longer needs grinding stones.
+  - Weapons that cut or stab can need claws or fangs, and armor can need scales. Maces and hammers now need cloth instead of leather, claws, or bones.
+  - Nine blue recipes, from Runed Copper Pants to Thorium Armor, need a part that you must hunt for. Its name tells you what to hunt, such as a Naga Scale or a Turtle Scale.
+  - Recipes no longer need a Painted War Figurine, Tempered Steel Fitting, Black Oak Haft, or other parts of that kind. If you still have some, sell them.
 - Eight crafted Blacksmithing items made from a creature's part are now stronger: Bear-tooth Buckler, Raptorscale Girdle, Ivory-tusk Spear, Basilisk-spine Maul, Jagged Stone Halberd, Savage-claw Gauntlets, Sabertooth Glaive, and Raptor-skull Pauldrons.
 - Deadly Blunderbuss, Lovingly Crafted Boomstick, and Bronze Band of Force no longer need a Carved Ivory Grip, Engraved Silver Inlay, or Tidecaller's Pearl.
 - New Blacksmithing recipe: Iron Halberd, a two-handed polearm with Strength. Blacksmithing trainers teach it at skill 170.
