@@ -14,7 +14,7 @@ local on = false;           -- as applied to the buttons
 local abilities = {};       -- slot -> spell ID, false for an empty slot; its length is the number of slots
 local belt = {};            -- slot -> item ID, the same
 local needsSlot = {};       -- spell name -> true
-local prepared = {};        -- spell name -> slot
+local prepared = {};        -- spell name and rank -> slot
 local incoming = {};        -- the state being received
 local waiting;              -- a state to apply when combat ends
 
@@ -29,8 +29,7 @@ local function Error(text)
 end
 
 -- the name that the spell functions take for exactly this rank
-local function FullName(id)
-    local name, rank = GetSpellInfo(id);
+local function WithRank(name, rank)
     if not name then
         return nil;
     end
@@ -38,6 +37,10 @@ local function FullName(id)
         return name .. "(" .. rank .. ")";
     end
     return name:find("%(") and name .. "()" or name;
+end
+
+local function FullName(id)
+    return WithRank(GetSpellInfo(id));
 end
 
 local function PickUpSpell(id)
@@ -418,7 +421,7 @@ local function SetLine(button, shown)
     _G[button:GetName() .. "Background"]:SetAlpha(shown and 0 or 1);
 end
 
--- The spellbook: an ability on the bar shows its key (only the best rank, the one the bar casts), one that isn't has a dark icon and a faded name (a dark icon alone
+-- The spellbook: an ability on the bar shows its key (only the rank that is on the bar), one that isn't has a dark icon and a faded name (a dark icon alone
 -- hardly shows on one that is gray anyway, like Revenge), and one that needs no slot has a thin line. This only reads and
 -- recolors: calling the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
 local function MarkSpell(self)
@@ -437,8 +440,8 @@ local function MarkSpell(self)
         return;
     end
     local spell, spellRank = GetSpellName(SpellBook_GetSpellID(self:GetID()), BOOKTYPE_SPELL);
-    local slot = spell and prepared[spell];
-    if slot and (select(2, GetSpellInfo(abilities[slot])) or "") == (spellRank or "") then
+    local slot = spell and prepared[WithRank(spell, spellRank)];
+    if slot then
         self.slotKey:SetText(_G["GrizzleSlotsButton" .. slot .. "HotKey"]:GetText() or "");
     elseif spell and needsSlot[spell] then
         icon:SetVertexColor(0.35, 0.35, 0.35);
@@ -515,7 +518,7 @@ local function Apply(state)
     for i, button in ipairs(buttons) do
         button.id = abilities[i] or nil;
         if button.id then
-            prepared[GetSpellInfo(button.id) or ""] = i;
+            prepared[FullName(button.id) or ""] = i;
         end
         SetAction(button);
         if i <= #abilities then button:Show(); else button:Hide(); end

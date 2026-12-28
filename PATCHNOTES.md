@@ -5,14 +5,15 @@
 # ================================================================================
 
 ## Ability Slots
-- You can now use only the abilities that are on your ability bar. You start with 10 slots, and get 2 more at levels 15, 20, 25, 30, and 35.
-- Your ability bar starts with the abilities from your old action bars, as many as fit. Check it before you fight, because abilities that you use only in macros may be missing.
-- Drag an ability from your spellbook to the bar to use it. In the spellbook, abilities that need a slot but are not on your bar are dark.
-- A new ability goes onto your bar by itself if there is an empty slot. A new rank takes the place of the old one, and you can't use the lower ranks.
-- Next to the ability bar is your belt, which holds 4 items. In combat, you can only use items that are on your belt. Quest items always work.
-- You can't change your bar or your belt in combat.
-- Passive abilities, stances, forms, Stealth, buffs that last 10 minutes or longer, Shaman weapon enchants, racial abilities, professions, and mounts don't need a slot. They have a thin blue-green border in your spellbook. Keep them on the bars on the right side of your screen.
-- The treasure map Sapper's Plan in Loch Modan now also gives Sapper's Bandolier. While you wear it, your belt holds 1 more item.
+- You can now use only the abilities that are on your ability bar, at the bottom of your screen. It has 10 slots, and you get 2 more at levels 15, 20, 25, 30, and 35.
+- To put an ability on your bar, drag it there from your spellbook. In the spellbook, an ability on your bar shows its key, and an ability that still needs a slot is dark.
+- You can't change your bar in combat.
+- Your bar starts with the abilities from your old action bars. Check it before your first fight, because an ability may be missing if there was no room for it or if you used it only in a macro.
+- Passive abilities, stances, forms, Stealth, long buffs such as Arcane Intellect, racial abilities, professions, and mounts don't need a slot. They have a thin blue-green border in your spellbook, and you can use them from the action bars on the right side of your screen.
+- A new ability goes into an empty slot by itself, and a higher rank replaces the one on your bar. You can also put a lower rank on your bar, but each rank needs its own slot.
+- Macros still work, but they can use only abilities that are on your bar or don't need a slot.
+- Next to your ability bar is your belt, which holds 4 items. In combat, you can use only potions, bandages, trinkets, and other items that are on your belt. Quest items always work. You can't change your belt in combat.
+- New item: Sapper's Bandolier, from the treasure map Sapper's Plan in Loch Modan. While you wear it, your belt holds 1 more item.
 
 ## Classes
 - **All Classes**
@@ -45,11 +46,12 @@
 
 ## Creatures
 - **Rare Creatures**
-  - Twenty-three rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
+  - Twenty-six rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
   - Killing other creatures no longer brings these rares out.
   - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other is harder to get, and special.
   - Sergeant Brashclaw drops Brashclaw's Chopper, which is now much stronger, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
   - Some rare creatures now use their special item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. Take the axe from him, and it does the same for you.
+  - The Blazing Emblem, the Cold Basilisk Eye, and the Ankh of Life are much stronger. Each now drops from only one rare creature: the Shadowforge Commander, Scale Belly, or Jin'Zallah the Sandbringer.
   - Rare humans, dwarves, orcs, and other people are no longer much larger than normal.
   - Commander Felstrom now heals himself to full health once, when he is almost dead. You can interrupt it.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do.
@@ -97,6 +99,8 @@
 ## Interface
 - Party members who are too far away for your spells now have a faded party frame.
 - A small map on a party member's portrait now shows that they are in another zone. Point at their party frame to see which one.
+- Show Map in the quest log now opens the map of the quest's zone, not of the zone you are in. For class and profession quests, it opens the zone where you hand the quest in.
+- After you use Show Map, a Quest Log button on the map takes you back to your quest log.
 
 ## Immersion
 - **Sight**
