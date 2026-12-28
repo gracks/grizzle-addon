@@ -9,8 +9,8 @@
 - To put an ability on your bar, drag it there from your spellbook. In the spellbook, an ability on your bar shows its key, and an ability that still needs a slot is dark.
 - You can't change your bar in combat.
 - Your bar starts with the abilities from your old action bars. Check it before your first fight, because an ability may be missing if there was no room for it or if you used it only in a macro.
-- Passive abilities, stances, forms, Stealth, long buffs such as Arcane Intellect, racial abilities, professions, and mounts don't need a slot. They have a thin blue-green border in your spellbook, and you can use them from the action bars on the right side of your screen. To give one a key, choose a key for its button in Key Bindings.
-- When you drag an ability or an item, the places where it belongs light up, and the others go dark.
+- Passive abilities, stances, forms, Stealth, long buffs such as Arcane Intellect, racial abilities, professions, and mounts don't need a slot. They have a thin blue-green border in your spellbook, and go on your utility bars, the action bars on the right side of your screen. To give one a key, choose a key for its button in Key Bindings.
+- When you drag an ability or an item, the places where it belongs light up, and the others go dark. An ability that needs a slot can't go on a utility bar.
 - A new ability goes into an empty slot by itself, and a higher rank replaces the one on your bar. You can also put a lower rank on your bar, but each rank needs its own slot.
 - Macros still work, but they can use only abilities that are on your bar or don't need a slot.
 - Next to your ability bar is your belt, which holds 4 items. In combat, you can use only potions, bandages, trinkets, and other items that are on your belt. Quest items always work. You can't change your belt in combat.
