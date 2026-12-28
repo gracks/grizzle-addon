@@ -6,33 +6,26 @@
 
 ## Ability Slots
 - You can now use only the abilities that are on your ability bar, at the bottom of your screen. It has 10 slots, and you get 2 more at levels 15, 20, 25, 30, and 35.
-- To put an ability on your bar, drag it there from your spellbook. In the spellbook, an ability on your bar shows its key, and an ability that still needs a slot is dark.
-- You can't change your bar in combat.
-- Your bar starts with the abilities from your old action bars. Check it before your first fight, because an ability may be missing if there was no room for it or if you used it only in a macro.
-- Passive abilities, stances, forms, Stealth, long buffs such as Arcane Intellect, racial abilities, professions, and mounts don't need a slot. They have a thin blue-green border in your spellbook, and go on your utility bars, the action bars on the right side of your screen. To give one a key, choose a key for its button in Key Bindings.
-- When you drag an ability or an item, the places where it belongs light up, and the others go dark. An ability that needs a slot can't go on a utility bar.
-- New characters start with all action bars on. For a character you already have, turn on Right Bar and Right Bar 2 in the Interface options, under ActionBars.
-- A new ability goes into an empty slot by itself, and a higher rank replaces the one on your bar. You can also put a lower rank on your bar, but each rank needs its own slot.
+- Next to it is your belt, which holds 4 items. In combat, you can use only potions, bandages, trinkets, and other items that are on your belt. Quest items always work.
+- You can't change your ability bar or your belt in combat.
+- Your bar starts with the abilities from your old action bars. Check it before your first fight, because an ability may be missing.
+- To put an ability on your bar, drag it there from your spellbook. The places where it belongs light up. A new ability goes into an empty slot by itself.
+- Stances, forms, Stealth, long buffs such as Arcane Intellect, racial abilities, professions, and mounts don't need a slot, and have a thin blue-green border in your spellbook. Put them on your utility bars, on the right side of your screen. If you don't see those bars, turn on Right Bar and Right Bar 2 in the Interface options, under ActionBars.
 - Macros still work, but they can use only abilities that are on your bar or don't need a slot.
-- Next to your ability bar is your belt, which holds 4 items. In combat, you can use only potions, bandages, trinkets, and other items that are on your belt. Quest items always work. You can't change your belt in combat.
 - New item: Sapper's Bandolier, from the treasure map Sapper's Plan in Loch Modan. While you wear it, your belt holds 1 more item.
 
 ## Classes
 - **All Classes**
   - Every hit you take while casting now sets your cast back a little, and harder hits set it back more. Before, only the first two hits counted, no matter how hard they were. Channeled spells follow the same rule.
-  - Hits no longer cancel your Hearthstone. They set it back like any other cast.
-  - Kicks and silences now stop a Hearthstone.
+  - Hits no longer cancel your Hearthstone. They set it back like any other cast. Kicks and silences now stop it.
   - A tutor for the Alliance now camps west of Southshore in Hillsbrad Foothills, and teaches every class its spells from level 20 to 30.
 - **Druid**
   - New ability at level 20: Lead the Herd. You lead your party as a herd of stags, and party members near you run 30% faster. In combat and indoors, you all take your own shapes, and become stags again afterward. Druid trainers teach it.
-  - As a stag, some of your words come out as snorts and bellows. Other stags understand you.
-  - Druids can fly out of Moonglade again. Southwest of Nighthaven, Silva Fil'naveth sends Alliance Druids to Rut'theran Village, and Bunthen Plainswind sends Horde Druids to Thunder Bluff. There are still no flights to Moonglade.
+  - Druids can fly out of Moonglade again. Southwest of Nighthaven, Silva Fil'naveth sends Alliance Druids to Rut'theran Village, and Bunthen Plainswind sends Horde Druids to Thunder Bluff.
 - **Mage**
   - Mages can no longer teleport or open portals to cities. Mages who already know these spells lose them.
-  - Mages now learn teleports and portals to runestone circles in the wild instead (see Runestones). Portal Trainers teach them, starting at level 20 with Westfall, the Barrens, and Darkshore.
-  - You can learn a teleport or portal before you discover its circle, but it works only after you discover it. The teleport's tooltip hints at where to look.
-  - A teleport takes only you. A portal also takes your party or raid, and most portals come 10 levels after the teleport to the same place.
-  - While you hold a portal open, friends click it to go through one at a time. Click it yourself when you want to follow. It closes behind you.
+  - Mages now learn teleports and portals to runestone circles in the wild instead (see Runestones). Portal Trainers teach them, starting at level 20. Each works only after you discover its circle, and the teleport's tooltip hints at where to look.
+  - A teleport takes only you. While you hold a portal open, your party or raid can click it to go through one at a time. Click it yourself when you want to follow, and it closes behind you.
   - Each teleport or portal uses a Rune of Portals. Each friend who goes through costs you another rune and more mana.
   - You can cast these teleports and portals in combat and in dungeons, but not while you are Haunted.
 - **Priest**
@@ -55,38 +48,29 @@
   - More than thirty rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
   - Killing other creatures no longer brings these rares out.
   - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other is harder to get, and special.
-  - Sergeant Brashclaw drops Brashclaw's Chopper, which is now much stronger, or a new dagger, Brashclaw's Long Tooth. If he has the dagger, you can see it in his hand.
-  - Some rare creatures now use their special item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. Take the axe from him, and it does the same for you.
-  - Witherheart the Stalker, a troll in the Hinterlands, can carry a new dagger that makes hits from behind much more dangerous. If he has it, don't turn your back on him.
-  - Seven of these rares can carry an item with an unusual power. Look for Vultros in Westfall, Thule Ravenclaw in Silverpine Forest, Hagg Taurenbane in the Barrens, Kazon in the Redridge Mountains, Garneg Charskull in the Wetlands, Gravis Slipknot in the Alterac Mountains, and Nimar the Slayer in the Arathi Highlands. One of them raises the dead, and one throws his spear.
+  - Some of these rares use their special item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. If Witherheart the Stalker has his dagger, don't turn your back on him.
   - Rare humans, dwarves, orcs, and other people are no longer much larger than normal.
-  - Commander Felstrom now heals himself to full health once, when he is almost dead. You can interrupt it.
 - Fixed a bug where a hurt creature that ran away through water swam as fast as you, so you could not catch it.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do.
 - **Hillsbrad Foothills**
   - Hillsbrad now has a wider mix of creatures. Some of them are higher level than the others around them.
   - New roamers now walk long routes through Hillsbrad and attack on sight. Two of them are huge: a Scar-eared Mountain Lion, and at night a Hulking Foothills Yeti.
-  - Spiders, bears, and mountain lions in Hillsbrad now walk much farther from where they start.
   - The dwarves of Dun Garok are elite again, as they were in Classic.
   - The spear throwers among the murlocs and naga now also make you bleed. Syndicate Shadow Mages now curse you with Curse of Weakness.
 
 ## Loot
-- Trinkets such as the Dented War Horn no longer drop at random from rare creatures and quest targets. Each of them now comes from one rare creature or one dungeon boss.
-- Most of these trinkets now bind to you when you pick them up. You can carry only one of each.
+- Trinkets such as the Dented War Horn no longer drop at random. Each of them now comes from one rare creature or one dungeon boss, and most bind to you when you pick them up. You can carry only one of each.
 - Fixed a bug where nobody could loot an item if everyone near it already had one and could carry only one.
 - In free-for-all loot, you now see when an item is still being rolled for.
-- The Spiritbound Totem now needs level 29 (was 32) and restores 185 mana when you kill an enemy (was 200).
 - More than twenty items, such as Brashclaw's Chopper, Noble's Robe, and Swampwalker Boots, are now stronger, but each drops only from one rare creature. Most of them also need a higher level, and some have different stats. If you already own one, it changes too.
-- The Blazing Emblem, the Cold Basilisk Eye, and the Ankh of Life are now much stronger, and their effects have changed. They drop only from the Shadowforge Commander, Scale Belly, and Jin'Zallah the Sandbringer.
+- The Blazing Emblem, the Cold Basilisk Eye, and the Ankh of Life are among these items, and now have new, much stronger effects.
 - Creatures in Hillsbrad Foothills now drop salvage scrap. Southshore now has a tanning rack, a loom, and an alchemy lab where you can work it.
 - Murlocs in Redridge and Ashenvale now sometimes drop Grime-encrusted Scales, as well as Brilliant Scales.
 - **Disguises**
   - Seven trinkets that turn you into a creature now also have strong stats: Tunneler's Candle Stub (kobold), Bundle of Harpy Down (harpy), Stonesplinter Idol (trogg), Riverpaw Totem Paw (gnoll), Imp in a Jar (imp), Grinning Skull (skeleton), and Stitched Ogre Hide (ogre). You get the stats while you wear the trinket, even when you are not transformed.
   - Each of the seven now drops only from one rare creature, and binds when you equip it. You can carry only one of each.
   - In kobold form, your candle now lights the dark around you. In harpy form, falls no longer hurt you. In skeleton form, you no longer need to breathe.
-  - You can now use your own spells and items as an imp, a worg, or a gorilla.
-  - Packlord's Pelt (worg) and Silverback Knuckle Wraps (gorilla) no longer give bonuses for being transformed. They keep their stats.
-  - What you type now sounds like an ogre in ogre form, and like a troll in troll form.
+  - You can now use your own spells and items as an imp, a worg, or a gorilla. The worg and gorilla forms no longer give bonuses.
   - Fixed a bug where you could be in two forms at the same time.
 
 ## Death
@@ -99,27 +83,22 @@
 - Hillsbrad Foothills now has treasure maps, bottles on the shore, more chests, new letters to find, and the dead to bury or rob.
 
 ## Wagons
-- Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale.
-- You can now hire an open wagon, pulled by a ram, between Kharanos, Thelsamar, and Menethil Harbor.
+- Wagons now also go to Rebel Camp, in the north of Stranglethorn Vale. You can also hire an open wagon, pulled by a ram, between Kharanos, Thelsamar, and Menethil Harbor.
 - You can now hire a wagon only to a town you have already discovered. Friends who ride with you don't need to know the town, and discover it when they arrive.
 - The Wagon Master's map now shows only the places you have discovered, like your world map.
-- Wagons now drive straighter, without the many small turns.
-- When you hire a wagon in a party, it now waits until you say that everyone is ready. A window shows who isn't aboard yet. Click **Begin Journey** or press Enter to go.
-- Your camera on a wagon is now calmer. It starts behind the wagon, stays still on small bends, and glides back behind the wagon after bigger ones. If you turn it with the mouse, it keeps your angle.
-- You can now hear a wagon's wheels rumble and creak, and its horses or ram are easier to hear.
+- When you hire a wagon in a party, it now waits until you say that everyone is ready. Click **Begin Journey** or press Enter to go.
+- Wagons now drive straighter, and your camera on a wagon is calmer.
+- You can now hear a wagon's wheels rumble and creak.
 - You can no longer log out on a wagon. If you lose your connection, you return to your seat when you come back, as long as the wagon is still driving.
 - Fixed a bug where you could fall through the world if you left the game on a wagon.
-- Fixed a bug where signposts had no signs while you were on a wagon.
-- Fixed a bug where your camera could stay turned to the side after a wagon ride.
 
 ## Weather
-- Rain now lasts about half as long on average. It eases off sooner, and heavy rain sometimes stops suddenly.
+- Rain now lasts about half as long on average, and heavy rain sometimes stops suddenly.
 
 ## Interface
 - Party members who are too far away for your spells now have a faded party frame.
 - A small map on a party member's portrait now shows that they are in another zone. Point at their party frame to see which one.
-- Show Map in the quest log now opens the map of the quest's zone, not of the zone you are in. For class and profession quests, it opens the zone where you hand the quest in.
-- After you use Show Map, a Quest Log button on the map takes you back to your quest log.
+- Show Map in the quest log now opens the map of the quest's zone, not of the zone you are in. A Quest Log button on the map takes you back.
 
 ## Immersion
 - **Sight**
