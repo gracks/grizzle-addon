@@ -124,21 +124,36 @@ local function UpdateAll()
     end
 end
 
+-- an ability that needs no slot, or a macro or mount, was dropped on a slot: the player wants a key for it, so say where to get one
+local function SendToSide(name)
+    if MultiBarRight:IsShown() then
+        Error(name .. " doesn't need a slot. Put it on a side bar, and choose a key for that button in Key Bindings.");
+    else
+        Error(name .. " doesn't need a slot. Turn on the right action bar in the Interface options, and put it there.");
+    end
+end
+
 -- puts what the cursor holds in this slot; what was there goes to the cursor, as on the stock bars
 local function Place(self)
     local kind, id, book = GetCursorInfo();
     local new;
-    if kind == "spell" and not self.isBelt then
-        local link = GetSpellLink(id, book);
-        new = link and tonumber(link:match("spell:(%d+)"));
-        if not new or not needsSlot[GetSpellInfo(new) or ""] then
-            Error("That doesn't need a slot.");
+    if kind == "spell" then
+        local name = GetSpellName(id, book);
+        if not needsSlot[name or ""] then
+            SendToSide(name or "That");
+            return;
+        elseif self.isBelt then
+            Error("Only items go on your belt.");
             return;
         end
+        new = tonumber(GetSpellLink(id, book):match("spell:(%d+)"));
+    elseif kind == "macro" or kind == "companion" then
+        SendToSide(kind == "macro" and "A macro" or "That");
+        return;
     elseif kind == "item" and self.isBelt then
         new = id;
     else
-        Error(self.isBelt and "Only items go on your belt." or "Only abilities go on your bar.");
+        Error(self.isBelt and "Only items go on your belt." or "Items go on your belt, not on your ability bar.");
         return;
     end
     local old = self.id;
@@ -214,16 +229,18 @@ local function MakeButton(name, slot, isBelt)
         end
     end);
     button:SetScript("OnEnter", function(self)
-        if self.isBelt and not self.id then
-            GameTooltip_SetDefaultAnchor(GameTooltip, self);
+        GameTooltip_SetDefaultAnchor(GameTooltip, self);
+        if self.id then
+            GameTooltip:SetHyperlink((self.isBelt and "item:" or "spell:") .. self.id);
+        elseif self.isBelt then
             GameTooltip:SetText("Belt");
             GameTooltip:AddLine("In combat, you can only use items that are on your belt.", 1, 1, 1, 1);
-            GameTooltip:Show();
-        elseif self.id then
-            GameTooltip_SetDefaultAnchor(GameTooltip, self);
-            GameTooltip:SetHyperlink((self.isBelt and "item:" or "spell:") .. self.id);
-            GameTooltip:Show();
+        else
+            GameTooltip:SetText("Ability Bar");
+            GameTooltip:AddLine("You can only use abilities that are on this bar. You can't change it in combat.", 1, 1, 1, 1);
+            GameTooltip:AddLine("Abilities with a blue-green border in your spellbook don't need to be here.", 1, 1, 1, 1);
         end
+        GameTooltip:Show();
     end);
     button:SetScript("OnLeave", function()
         GameTooltip:Hide();
@@ -285,12 +302,19 @@ local function ShortKey(binding)
     return modifiers .. (SHORT[key] or pad and "N" .. pad or mouse and "M" .. mouse or GetBindingText(key, "KEY_", 1));
 end
 
--- a slot's own keys, or else a modifier with the first key of the main bar's button in the same place
+local DEFAULT_KEYS = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=" };
+
+local function IsSideKey(key)
+    return (GetBindingAction(key) or ""):find("^MULTIACTIONBAR[34]BUTTON") ~= nil;
+end
+
+-- A slot's own keys, or else a modifier with the first key of the main bar's button in the same place. A key the player gave to a
+-- side bar stays there; the key with a modifier stays here.
 local function AddKeys(list, button, command, i, modifier)
     local keys = { GetBindingKey(command .. i) };
     if #keys == 0 and modifier then
-        local base = GetBindingKey("ACTIONBUTTON" .. i);
-        if base and (base == "-" or not base:find("-")) then
+        local base = IsSideKey(DEFAULT_KEYS[i]) and DEFAULT_KEYS[i] or GetBindingKey("ACTIONBUTTON" .. i);
+        if base and (base == "-" or not base:find("-")) and not IsSideKey(modifier .. "-" .. base) then
             keys[1] = modifier .. "-" .. base;
         end
     end
@@ -463,6 +487,67 @@ local function UpdateSpellbook()
     end
 end
 
+-- While you drag something, the places it belongs glow and the others go dark. This only guides: a side bar takes an ability that
+-- needs a slot too, and it works there while it is on the bar.
+local function SetHint(button, hint)
+    if hint and not button.hint then
+        button.hint = CreateFrame("Frame", nil, button);        -- a frame of its own, to lie over the cooldown
+        button.hint:SetAllPoints(button);
+        button.hint:SetFrameLevel(button:GetFrameLevel() + 3);
+        button.hint.texture = button.hint:CreateTexture(nil, "OVERLAY");
+        button.hint.texture:SetAllPoints(button.hint);
+    end
+    if not hint then
+        if button.hint then button.hint:Hide(); end
+        return;
+    end
+    if hint == "glow" then                                      -- the client's own light for a button under the mouse
+        button.hint.texture:SetTexture("Interface\\Buttons\\ButtonHilight-Square");
+        button.hint.texture:SetBlendMode("ADD");
+    else
+        button.hint.texture:SetTexture(0, 0, 0, 0.7);
+        button.hint.texture:SetBlendMode("BLEND");
+    end
+    button.hint:Show();
+end
+
+-- hints for the ability bar, the belt and the side bars
+local function HintsFor(kind, id, book)
+    if not on or InCombatLockdown() then
+        return;
+    elseif kind == "spell" and book ~= BOOKTYPE_PET then
+        if needsSlot[GetSpellName(id, book) or ""] then
+            return "glow", "dark", "dark";
+        end
+        return "dark", "dark", "glow";
+    elseif kind == "macro" or kind == "companion" then
+        return "dark", "dark", "glow";
+    elseif kind == "item" and GetItemSpell(id) then             -- one with a use; out of combat it works from a side bar too
+        return "dark", "glow", nil;
+    end
+end
+
+local shownHints = "";
+
+local function UpdateHints()
+    local abilityHint, beltHint, sideHint = HintsFor(GetCursorInfo());
+    local all = (abilityHint or "") .. "," .. (beltHint or "") .. "," .. (sideHint or "");
+    if all == shownHints then
+        return;
+    end
+    shownHints = all;
+    for _, button in ipairs(buttons) do
+        SetHint(button, abilityHint);
+    end
+    for _, button in ipairs(beltButtons) do
+        SetHint(button, beltHint);
+    end
+    for i = 1, ROW do
+        SetHint(_G["MultiBarRightButton" .. i], sideHint);
+        SetHint(_G["MultiBarLeftButton" .. i], sideHint);
+    end
+end
+
 -- The two stock bars under the second row and the belt go away with everything on them, or their other slots would look
 -- like more of ours. They keep their place in the client's layout, and come back when slots are turned off.
 local attic = CreateFrame("Frame", nil, UIParent);
@@ -608,6 +693,8 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
         UpdateKeys();
     end
 end);
+
+events:SetScript("OnUpdate", UpdateHints);      -- not the bar's: that one can hide in the middle of a drag
 
 -- out of range: the key turns red, as on the stock bars
 local since = 0;
