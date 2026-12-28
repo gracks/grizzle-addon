@@ -17,8 +17,7 @@ end);
 
 -- Show Map in the quest log opens the world map in the log's place. Two additions (doc/grizzle/small-features.md):
 -- * The client learns a quest's zone from its quest markers, which Grizzle turns off, so the map stayed on your own zone.
---   It now opens on the zone the quest is listed under in the log. For a class, profession or event
---   quest the server says where it is handed in (grizzle_quest_zones.cpp).
+--   The server says which zone to open instead (grizzle_quest_zones.cpp).
 -- * A button on the map goes back to the log.
 
 GrizzleQuestZones = GrizzleQuestZones or {};    -- quest ID -> zone (SavedVariablesPerCharacter, for a /reload)
@@ -31,18 +30,6 @@ zones:SetScript("OnEvent", function(_, _, prefix, message, channel)
         GrizzleQuestZones[tonumber(quest) or 0] = zone;
     end
 end);
-
-local function ListedUnder(questID)
-    local header;
-    for i = 1, GetNumQuestLogEntries() do
-        local title, _, _, _, isHeader, _, _, _, id = GetQuestLogTitle(i);
-        if isHeader then
-            header = title;
-        elseif id == questID then
-            return header;
-        end
-    end
-end
 
 local function ShowZone(name)
     for continent = 1, select("#", GetMapContinents()) do
@@ -79,8 +66,8 @@ hooksecurefunc("WorldMap_ToggleSizeDown", PlaceBack);
 hooksecurefunc("WorldMap_ToggleSizeUp", PlaceBack);
 
 hooksecurefunc("WorldMap_OpenToQuest", function(questID, log)
-    if GetQuestWorldMapAreaID(questID) == 0 then
-        ShowZone(GrizzleQuestZones[questID] or ListedUnder(questID));
+    if GrizzleQuestZones[questID] then
+        ShowZone(GrizzleQuestZones[questID]);
     end
     if log then                 -- not from the quest tracker
         back.log = log;
