@@ -688,12 +688,8 @@ local function OnUtilityBar(spell)
 end
 
 -- The spellbook answers two questions at a glance. What is it: the line for an ability that needs a slot, plain for a utility ability, and
--- round for a passive. Is it on a bar: its key on the icon, or "Not on a bar" in place of the rank. A lower rank keeps its rank:
--- nobody misses it. Icons stay bright, since the ones on no bar are those you compare. This only reads and
+-- round for a passive. Is it on a bar: its key on the icon, or "Not on a bar" below the rank, for each rank by itself. Icons stay bright, since the ones on no bar are those you compare. This only reads and
 -- recolors: calling the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
-local NOT_ON_BAR = "Not on a bar";
-local rankColor;                -- the stock color of the line under the name
-
 local function MarkSpell(self)
     local name = self:GetName();
     local icon, title, rank = _G[name .. "IconTexture"], _G[name .. "SpellName"], _G[name .. "SubSpellName"];
@@ -702,7 +698,11 @@ local function MarkSpell(self)
         self.slotKey = self:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall");
         self.slotKey:SetFont(NumberFontNormalSmall:GetFont(), 12, "OUTLINE");      -- the stock one has jagged edges
         self.slotKey:SetPoint("TOPRIGHT", -1, -2);
-        rankColor = rankColor or { rank:GetTextColor() };
+        self.missing = self:CreateFontString(nil, "ARTWORK", "SubSpellFont");
+        self.missing:SetSize(103, 18);
+        self.missing:SetJustifyH("LEFT");
+        self.missing:SetTextColor(0.54, 0.07, 0);
+        self.missing:SetText("Not on a bar");
         self.ring = self:CreateTexture(nil, "ARTWORK");             -- around a passive: hides the light edge painted into the icon
         self.ring:SetPoint("TOPLEFT", -1, 1);
         self.ring:SetPoint("BOTTOMRIGHT", 1, -1);
@@ -710,7 +710,7 @@ local function MarkSpell(self)
     end
     self.slotKey:SetText("");
     self.ring:Hide();
-    rank:SetTextColor(unpack(rankColor));
+    self.missing:Hide();
     background:SetAlpha(1);
     edge:SetAlpha(1);
     SetLine(self, false);
@@ -722,8 +722,9 @@ local function MarkSpell(self)
     if not spell then
         return;
     end
-    icon:SetTexture(GetSpellTexture(id, BOOKTYPE_SPELL));       -- square and with its rank again, when slots were turned off
-    rank:SetText(spellRank);
+    local hasRank = spellRank and spellRank ~= "";
+    icon:SetTexture(GetSpellTexture(id, BOOKTYPE_SPELL));       -- square again, when slots were turned off
+    title:SetPoint("LEFT", self, "RIGHT", 4, hasRank and 4 or 2);                  -- as stock has it
     if not on then
         return;
     end
@@ -750,9 +751,12 @@ local function MarkSpell(self)
     end
     if placed then
         self.slotKey:SetText(key or "");
-    elseif not CLICKED[spell] and GetSpellName(id + 1, BOOKTYPE_SPELL) ~= spell then
-        rank:SetText(NOT_ON_BAR);
-        rank:SetTextColor(0.54, 0.07, 0);
+    elseif not CLICKED[spell] then
+        if hasRank then                            -- three lines now: move them up, to stay beside the icon
+            title:SetPoint("LEFT", self, "RIGHT", 4, 9);
+        end
+        self.missing:SetPoint("TOPLEFT", rank, "TOPLEFT", 0, hasRank and -10 or 0);
+        self.missing:Show();
     end
 end
 hooksecurefunc("SpellButton_UpdateButton", MarkSpell);
@@ -969,7 +973,7 @@ local function Receive(message)
 end
 
 local events = CreateFrame("Frame");
-for _, event in ipairs({ "CHAT_MSG_ADDON", "PLAYER_LOGIN", "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "UPDATE_BINDINGS",
+for _, event in ipairs({ "CHAT_MSG_ADDON", "VARIABLES_LOADED", "PLAYER_LOGIN", "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "UPDATE_BINDINGS",
                          "SPELL_UPDATE_COOLDOWN", "SPELL_UPDATE_USABLE", "CURRENT_SPELL_CAST_CHANGED", "BAG_UPDATE", "BAG_UPDATE_COOLDOWN",
                          "UNIT_INVENTORY_CHANGED", "UPDATE_SHAPESHIFT_FORM", "UPDATE_STEALTH", "PLAYER_TARGET_CHANGED", "START_AUTOREPEAT_SPELL",
                          "STOP_AUTOREPEAT_SPELL", "ACTIONBAR_SLOT_CHANGED", "UPDATE_MACROS" }) do
@@ -979,6 +983,12 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
     if event == "CHAT_MSG_ADDON" then
         if prefix == PREFIX and sender == UnitName("player") then
             Receive(message);
+        end
+        return;
+    elseif event == "VARIABLES_LOADED" then        -- by now the character's saved settings are in, so they can't undo this
+        if not GrizzleSpellRanksSet then           -- once for each character: only the best ranks, until the player ticks the spellbook's box
+            GrizzleSpellRanksSet = true;
+            SetCVar("ShowAllSpellRanks", "0");
         end
         return;
     elseif event == "PLAYER_LOGIN" then

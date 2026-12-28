@@ -50,6 +50,7 @@
   - Your second loadout starts as a copy of your bar and belt. Right-click the arrows to name the loadout that you are using.
 - Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your ability bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
 - Your spellbook now says "Not on a bar" below each ability that is on none of your bars.
+- Your spellbook now shows only the best rank of each ability. To see all ranks, check Show All Spell Ranks at the top of the spellbook.
 - The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
 - The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
 - When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
