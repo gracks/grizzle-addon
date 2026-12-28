@@ -50,6 +50,7 @@
   - Goblin Craftsmen now drop Metalworking Gloves less often. They can also drop Burnished Gloves and a Stout Battlehammer.
 
 ## Items
+- Waterstrider Concoction: you now turn into an air elemental instead of a water elemental, because it never let you breathe underwater. It still lets you walk on water.
 - Paper Flying Machine: you can now throw it to a friend up to 80 yards away (was 40). It takes longer to get there, and flies three loops on the way.
 - New polearms with Strength: the Blackrock Pike from Blackrock Trackers and Hunters in Redridge, Dextren's Glaive from Dextren Ward in the Stockade, and the Lakeshire Halberd as a third reward for the quest Tharil'zun.
 - Food Crates in zones for levels 10 to 20 now always hold 3 to 6 pieces of food or drink, of kinds that creatures there also drop.
