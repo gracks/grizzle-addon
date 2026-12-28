@@ -34,6 +34,7 @@ local TAGS = {
     [19] = { "Victory",     "a335ee", "52207c" },   -- renegade killed
     [20] = { "Peril",       "ff8000", "8f4000" },   -- robbed by a renegade band
     [21] = { "Treasure",    "0070dd", "16348c" },   -- stolen money or pages back
+    [22] = { "Discovery",   "1eff00", "1f5a12" },   -- runestone circle
 };
 local OTHER_TAG = { "Misc", "999999", "4a4234" };
 

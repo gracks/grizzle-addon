@@ -1,24 +1,21 @@
 -- The wagon driver's map (doc/grizzle/wagon.md): takes the place of his gossip window. Point at a town to see the way,
 -- click it to choose it (again to take that back), and hire the wagon with the button. The towns and prices are his gossip
 -- options, "Lakeshire (1 silver)", so without this file the same choice is a plain list. He offers only towns the player
--- has been to, and the others are faint. The server says which town he stands in just before the menu.
--- The map is from gen_wagon_map.py (wagon_map.lua).
+-- has been to, and only those are on the map. The rest of it shows what the player's own world map shows: a place not yet
+-- discovered is blank. The server says which town he stands in just before the menu.
+-- There is a map for each network of roads, and the window shows the one with his town on it. They are from
+-- gen_wagon_map.py (wagon_map.lua).
 
-local MAP = GrizzleWagonMap;
-local WIDTH = 820;
-local SCALE = WIDTH / MAP.width;
-local HEIGHT = MAP.height * SCALE;
-local TEXTURES = "Interface\\AddOns\\grizzle\\textures\\wagon_";
-local PEN = TEXTURES .. "ink";                  -- a soft round spot: a row of them is a smooth line
+local SCALE = 820 / GrizzleWagonMaps[1].width;
+local TEXTURES = "Interface\\AddOns\\grizzle\\textures\\";
+local PEN = TEXTURES .. "wagon_ink";                  -- a soft round spot: a row of them is a smooth line
 local GLOW = { 1, 0.94, 0.75, 0.09 };           -- under a way; spots overlap, which adds up
 local CHOSEN_INK, HOVER_INK = { 0.6, 0.07, 0.03 }, { 0.35, 0.16, 0.04 };
 local SPACING = 1.5;                            -- between spots
 local RING = 60 * SCALE;                        -- size of a town's mark with its glow (gen_wagon_map.py: RING_SIZE)
-local UNKNOWN_ALPHA = 0.35;                     -- of the mark of a town the player hasn't been to
 local DRAW_TIME = 0.35;                         -- seconds in which the way to the chosen town is drawn
 
 local frame = CreateFrame("Frame", "GrizzleWagonMapFrame", UIParent);
-frame:SetSize(WIDTH + 28, HEIGHT + 86);
 frame:SetPoint("CENTER", 0, 30);
 frame:SetFrameStrata("DIALOG");
 frame:SetBackdrop({
@@ -38,31 +35,111 @@ title:SetPoint("TOP", 0, -16);
 local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton");
 close:SetPoint("TOPRIGHT", -5, -5);
 
-local page = CreateFrame("Frame", nil, frame);
-page:SetSize(WIDTH, HEIGHT);
-page:SetPoint("TOP", 0, -38);
-for half = 1, 2 do
-    local picture = page:CreateTexture(nil, "BACKGROUND");
-    picture:SetPoint(half == 1 and "TOPLEFT" or "TOPRIGHT");
-    picture:SetPoint(half == 1 and "BOTTOMRIGHT" or "BOTTOMLEFT", page, "BOTTOM");
-    picture:SetTexture(TEXTURES .. "map_" .. half);
-    picture:SetTexCoord(MAP.margin, 1 - MAP.margin, MAP.margin, 1 - MAP.margin);
+-- The maps' pages, of which one shows. A page's data is that of its map: towns, ways and pieces
+local pages = {};
+for _, map in ipairs(GrizzleWagonMaps) do
+    local page = CreateFrame("Frame", nil, frame);
+    page:SetSize(map.width * SCALE, map.height * SCALE);
+    page:SetPoint("TOP", 0, -38);
+    page:Hide();
+    page.map = map;
+    page.marks = {};
+    -- its two halves, on a frame of their own so that all of the page lies over them
+    local under = CreateFrame("Frame", nil, page);
+    under:SetAllPoints(page);
+    under:SetFrameLevel(math.max(page:GetFrameLevel() - 1, 0));
+    for half = 1, 2 do
+        local picture = under:CreateTexture(nil, "ARTWORK");
+        picture:SetPoint(half == 1 and "TOPLEFT" or "TOPRIGHT", page);
+        picture:SetPoint(half == 1 and "BOTTOMRIGHT" or "BOTTOMLEFT", page, "BOTTOM");
+        picture:SetTexture(TEXTURES .. map.textures .. "map_" .. half);
+        picture:SetTexCoord(map.margin, 1 - map.margin, map.margin, 1 - map.margin);
+    end
+    -- What the player has discovered lies over the blank map in pieces, the same ones as on the world map
+    for _, piece in ipairs(map.pieces) do
+        local left, right, top, bottom, x, y, width, height = unpack(piece);
+        local picture = page:CreateTexture(nil, piece.zone and "BACKGROUND" or "BORDER");   -- names over places
+        picture:SetTexture(TEXTURES .. map.textures .. "places_" .. piece.sheet);
+        picture:SetTexCoord(left, right, top, bottom);
+        picture:SetSize(width * SCALE, height * SCALE);
+        picture:SetPoint("TOPLEFT", x * SCALE, -y * SCALE);
+        piece.picture = picture;
+    end
+    tinsert(pages, page);
 end
+local page = pages[1];          -- the one that shows
 
 local info = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlightLarge");
-info:SetPoint("TOP", page, "BOTTOM", 0, -10);
+info:SetPoint("BOTTOM", 0, 24);
 
 local here;             -- the town he stands in
 local chosen, hovered;  -- towns
 local options = {};     -- by town the player has been to: the gossip option's number and its price
-local marks = {};
+
+-- The pieces the player has discovered, by "zone/name". The client gives only those of the map it shows, so this turns the
+-- world map to each zone and back
+local function Discovered()
+    local found = {};
+    local continent, zone, floor = GetCurrentMapContinent(), GetCurrentMapZone(), GetCurrentMapDungeonLevel();
+    local asked = {};
+    for _, piece in ipairs(page.map.pieces) do
+        if piece.zone and not asked[piece.zone] then
+            asked[piece.zone] = true;
+            SetMapByID(piece.zone);
+            for i = 1, GetNumMapOverlays() do
+                local name = string.match(GetMapOverlayInfo(i) or "", "([^\\]+)$");
+                if name then
+                    found[piece.zone .. "/" .. string.lower(name)] = true;
+                end
+            end
+        end
+    end
+    if WorldMapFrame:IsShown() and continent > 0 then
+        SetMapZoom(continent, zone);
+        if floor and floor > 0 then
+            SetDungeonMapLevel(floor);
+        end
+    else
+        SetMapToCurrentZone();
+    end
+    return found;
+end
+
+-- Lays out the pieces for this player. A town that can be hired to always shows, as one step into its area is enough for the
+-- server and may not be for the client's piece
+local function Uncover()
+    local found = Discovered();
+    local seen = {};            -- towns whose piece is discovered
+    for _, piece in ipairs(page.map.pieces) do
+        if piece.zone then
+            local shown = found[piece.zone .. "/" .. piece.name];
+            if piece.town then
+                seen[piece.town] = shown;
+                shown = shown or options[piece.town];
+            end
+            if shown then piece.picture:Show(); else piece.picture:Hide(); end
+        end
+    end
+    for _, piece in ipairs(page.map.pieces) do
+        if not piece.zone then
+            if options[piece.town] or piece.town == here and seen[here] then
+                piece.picture:Show();
+            else
+                piece.picture:Hide();
+            end
+        end
+    end
+    for town, mark in pairs(page.marks) do
+        if town == here or options[town] then mark:Show(); else mark:Hide(); end
+    end
+end
 
 local function Color(texture, color)
     texture:SetVertexColor(color[1], color[2], color[3], color[4] or 1);
 end
 
-local function Spot(layer, size, color)
-    local spot = page:CreateTexture(nil, layer);
+local function Spot(parent, layer, size, color)
+    local spot = parent:CreateTexture(nil, layer);
     spot:SetTexture(PEN);
     spot:SetSize(size, size);
     Color(spot, color);
@@ -78,7 +155,7 @@ local function Along(x0, y0, x1, y1, place)
 end
 
 -- A line of ink from here to a town: Set(town, time) draws it within that time, Set(nil) wipes it off
-local function NewWay(ink, size, glowSize)
+local function NewWay(page, ink, size, glowSize)
     local way = CreateFrame("Frame", nil, page);
     local spots, drawn, count, elapsed, time = {}, 0, 0, 0, 0;
 
@@ -103,7 +180,7 @@ local function NewWay(ink, size, glowSize)
             -- a quill's line, of uneven width
             local at = count * SPACING / SCALE;
             local width = 1 + 0.22 * math.sin(at * 0.11 + 1) * math.sin(at * 0.043) + 0.12 * math.sin(at * 0.31);
-            spot = { Spot("BORDER", glowSize, GLOW), Spot("ARTWORK", size * width, ink) };
+            spot = { Spot(page, "BORDER", glowSize, GLOW), Spot(page, "ARTWORK", size * width, ink) };
             spots[count] = spot;
         end
         for _, texture in ipairs(spot) do
@@ -123,8 +200,8 @@ local function NewWay(ink, size, glowSize)
             end
         end
         drawn, count, elapsed, time = 0, 0, 0, drawTime or 0;
-        local there = town and MAP.ways[here .. "/" .. town];
-        local back = town and not there and MAP.ways[town .. "/" .. here];
+        local there = town and page.map.ways[here .. "/" .. town];
+        local back = town and not there and page.map.ways[town .. "/" .. here];
         if there then
             for i = 1, #there - 3, 2 do
                 Along(there[i], there[i + 1], there[i + 2], there[i + 3], Place);
@@ -140,27 +217,28 @@ local function NewWay(ink, size, glowSize)
     return way;
 end
 
-local hoverWay = NewWay(HOVER_INK, 3.6, 10);
-local chosenWay = NewWay(CHOSEN_INK, 4.5, 12);
+for _, page in ipairs(pages) do
+    page.hoverWay = NewWay(page, HOVER_INK, 3.6, 10);
+    page.chosenWay = NewWay(page, CHOSEN_INK, 4.5, 12);
+end
 
 local ride = CreateFrame("Button", "GrizzleWagonMapRide", frame, "UIPanelButtonTemplate");
 ride:SetSize(180, 24);
-ride:SetPoint("TOPRIGHT", page, "BOTTOMRIGHT", 0, -8);
+ride:SetPoint("BOTTOMRIGHT", -14, 16);
 
 local function Refresh()
-    hoverWay:Set(hovered ~= chosen and options[hovered] and hovered or nil, 0);
-    chosenWay:Set(chosen, DRAW_TIME);
-    for name, mark in pairs(marks) do
-        mark.ring:SetTexture(TEXTURES .. "ring_"
+    page.hoverWay:Set(hovered ~= chosen and hovered or nil, 0);
+    page.chosenWay:Set(chosen, DRAW_TIME);
+    for name, mark in pairs(page.marks) do
+        mark.ring:SetTexture(TEXTURES .. "wagon_ring_"
             .. (name == here and "here" or name == chosen and "chosen"
-                or name == hovered and options[name] and "hover" or "town"));
-        mark.ring:SetAlpha((name == here or options[name]) and 1 or UNKNOWN_ALPHA);
+                or name == hovered and "hover" or "town"));
     end
     local town = hovered or chosen;
-    if town and not options[town] then
-        info:SetText("You haven't been to " .. town .. " yet.");
-    elseif town then
+    if town then
         info:SetText("|cffffd100" .. town .. "|r   " .. options[town].text);
+    elseif not next(options) then
+        info:SetText("You haven't discovered another town with a wagon yet.");
     else
         info:SetText(GetGossipText());
     end
@@ -177,35 +255,40 @@ ride:SetScript("OnClick", function()
     SelectGossipOption(options[chosen].index, "", true);        -- true: no question about the price, the map has shown it
 end);
 
-for name, spot in pairs(MAP.towns) do
-    local town = name;
-    local mark = CreateFrame("Button", nil, page);
-    mark:SetPoint("TOPLEFT", page, "TOPLEFT", spot[3] * SCALE, -spot[4] * SCALE);
-    mark:SetPoint("BOTTOMRIGHT", page, "TOPLEFT", spot[5] * SCALE, -spot[6] * SCALE);
-    mark:SetFrameLevel(page:GetFrameLevel() + 2);
-    mark.ring = mark:CreateTexture(nil, "ARTWORK");
-    mark.ring:SetSize(RING, RING);
-    mark.ring:SetPoint("CENTER", page, "TOPLEFT", spot[1] * SCALE, -spot[2] * SCALE);
-    mark:SetScript("OnEnter", function()
-        if town ~= here then
-            hovered = town;
-            Refresh();
-        end
-    end);
-    mark:SetScript("OnLeave", function()
-        if hovered == town then
-            hovered = nil;
-            Refresh();
-        end
-    end);
-    mark:SetScript("OnClick", function()
-        if options[town] then
-            PlaySound("igMainMenuOptionCheckBoxOn");
-            chosen = town ~= chosen and town or nil;
-            Refresh();
-        end
-    end);
-    marks[town] = mark;
+local function AddMarks(page)
+    for name, spot in pairs(page.map.towns) do
+        local town = name;
+        local mark = CreateFrame("Button", nil, page);
+        mark:SetPoint("TOPLEFT", page, "TOPLEFT", spot[3] * SCALE, -spot[4] * SCALE);
+        mark:SetPoint("BOTTOMRIGHT", page, "TOPLEFT", spot[5] * SCALE, -spot[6] * SCALE);
+        mark:SetFrameLevel(page:GetFrameLevel() + 2);
+        mark.ring = mark:CreateTexture(nil, "ARTWORK");
+        mark.ring:SetSize(RING, RING);
+        mark.ring:SetPoint("CENTER", page, "TOPLEFT", spot[1] * SCALE, -spot[2] * SCALE);
+        mark:SetScript("OnEnter", function()
+            if town ~= here then
+                hovered = town;
+                Refresh();
+            end
+        end);
+        mark:SetScript("OnLeave", function()
+            if hovered == town then
+                hovered = nil;
+                Refresh();
+            end
+        end);
+        mark:SetScript("OnClick", function()
+            if town ~= here then
+                PlaySound("igMainMenuOptionCheckBoxOn");
+                chosen = town ~= chosen and town or nil;
+                Refresh();
+            end
+        end);
+        page.marks[town] = mark;
+    end
+end
+for _, page in ipairs(pages) do
+    AddMarks(page);
 end
 
 local told;                     -- the town the server named, until the next gossip window
@@ -223,16 +306,24 @@ local function ReadOptions(...)
     wipe(options);
     here, told = told, nil;
     local count = select("#", ...) / 2;
-    if not here or not MAP.towns[here] or GetNumGossipAvailableQuests() + GetNumGossipActiveQuests() > 0 then
+    local found;
+    for _, other in ipairs(pages) do
+        if here and other.map.towns[here] then found = other; end
+    end
+    if not found or GetNumGossipAvailableQuests() + GetNumGossipActiveQuests() > 0 then
         return false;
     end
     for i = 1, count do
         local town, text = string.match((select(i * 2 - 1, ...)), "^(.-) %((%d.+)%)$");
-        if not town or not MAP.towns[town] then
+        if not town or not found.map.towns[town] then
             return false;
         end
         options[town] = { index = i, text = text };
     end
+    page:Hide();
+    page = found;
+    frame:SetSize(page.map.width * SCALE + 28, page.map.height * SCALE + 86);
+    page:Show();
     return true;
 end
 
@@ -241,8 +332,9 @@ GossipFrame:SetScript("OnEvent", function(self, event, ...)
     if event == "GOSSIP_SHOW" and ReadOptions(GetGossipOptions()) then
         title:SetText(UnitName("npc") or "");
         chosen, hovered = nil, nil;
-        hoverWay:Set(nil);          -- the ways start in another town now
-        chosenWay:Set(nil);
+        page.hoverWay:Set(nil);          -- the ways start in another town now
+        page.chosenWay:Set(nil);
+        Uncover();
         Refresh();
         frame:Show();
         return;
@@ -273,31 +365,99 @@ local camera = CreateFrame("Frame");
 camera:RegisterEvent("PLAYER_LOGIN");
 camera:SetScript("OnEvent", ResetDistance);
 
--- Turns the camera with the wagon. The server gives riders a viewpoint that keeps the wagon in sight when they zoom in, but
--- with it the client leaves the camera at one compass direction. So each frame it's turned by as much as the rider was.
--- Afterwards the client turns the camera with the rider again and would add these turns to that, so they are taken back
+-- Keeps the camera behind the wagon, or at the angle to it that the player sets with the mouse, as the client leaves it at one
+-- compass direction. The server sends the road's direction, averaged so that its small swings don't show. The camera stands
+-- still until that is WAIT degrees off, then glides all the way there. It turns under the player's hand too, or the angle
+-- they set wouldn't stay the same.
+-- The client has two following styles: one for when the player moves, and one ("tracking") for when something else moves them.
+-- Both pull the camera to behind the rider, who may sit sideways, and don't know of FlipCameraYaw. So both are off meanwhile
+local WAIT = 15;                -- degrees
+local PACE = 2;                 -- 1/s: a glide takes about 2 s
+local FORESEE = 1;              -- s that the last message is good for
 local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
+local VIEW = 5;                 -- the saved view that a ride begins with: its default is right behind the rider
+local STYLES = { "cameraSmoothStyle", "cameraSmoothTrackingStyle" };
 local turner = CreateFrame("Frame");
 turner:Hide();
-local facing;                   -- the rider's, in the last frame: radians, counter-clockwise
-local added = 0;                -- degrees the camera was turned in this ride
+local direction, turning, age;  -- the last message: degrees, degrees per second, s since
+local first, added;             -- degrees: the direction at the start, and what the camera was turned in this ride
+local gliding, speed;           -- speed in degrees per second
+
+-- The player's own styles are kept in a saved variable, as the client would keep ours if it closes during a ride
+local function StylesOff()
+    if not GrizzleWagonCamera then
+        GrizzleWagonCamera = {};
+        for _, name in ipairs(STYLES) do
+            GrizzleWagonCamera[name] = GetCVar(name);
+        end
+    end
+    for _, name in ipairs(STYLES) do
+        SetCVar(name, "0");     -- "Never adjust camera"
+    end
+end
+
+local function StylesBack()
+    for name, style in pairs(GrizzleWagonCamera or {}) do
+        SetCVar(name, style);
+    end
+    GrizzleWagonCamera = nil;
+end
+
+local function TakeBackTurns()
+    if first then
+        FlipCameraYaw(-((added + 180) % 360 - 180));
+        first, direction = nil, nil;
+    end
+end
+
+-- A third word begins a ride. The view starts behind whatever the client's camera follows, which may sit sideways: from there it
+-- turns to behind the wagon
+local function Take(message)
+    local now, rate, start = strsplit(" ", message);
+    now, rate = tonumber(now), tonumber(rate);
+    if not (now and rate) or not (first or start) then
+        return;
+    end
+    direction, turning, age = now, rate, 0;
+    if start then
+        TakeBackTurns();
+        StylesOff();
+        -- The client glides to a view, but jumps to the one it is already in, as it is after an earlier ride. So it leaves that
+        -- first, which doesn't show: the glide starts from where the camera is
+        if GetCVar("cameraView") == tostring(VIEW) then
+            SetView(VIEW - 1);
+        end
+        ResetView(VIEW);
+        SetView(VIEW);
+        local aside = (now - math.deg(GetPlayerFacing()) + 180) % 360 - 180;
+        first, added = now - aside, 0;
+        gliding, speed = true, 0;
+        turner.resetIn = nil;
+        turner:Show();
+    end
+end
+
+local function EndRide()
+    TakeBackTurns();
+    StylesBack();
+    turner.resetIn = RESET_DELAY;
+    turner:Show();
+end
 
 turner:RegisterEvent("CHAT_MSG_ADDON");
 turner:RegisterEvent("PLAYER_LEAVING_WORLD");
-turner:SetScript("OnEvent", function(self, event, prefix, message, channel)
-    if event == "CHAT_MSG_ADDON" and (prefix ~= "GRZ_WAGONVIEW" or channel ~= "WHISPER") then
-        return;
-    end
-    facing = nil;
-    if added ~= 0 then
-        FlipCameraYaw(-((added + 180) % 360 - 180));
-        added = 0;
-    end
-    if event == "CHAT_MSG_ADDON" and message == "1" then
-        self.resetIn = nil;
-        self:Show();
-    elseif self:IsShown() then
-        self.resetIn = RESET_DELAY;
+turner:RegisterEvent("PLAYER_LOGIN");
+turner:SetScript("OnEvent", function(_, event, prefix, message, channel)
+    if event == "PLAYER_LEAVING_WORLD" then
+        EndRide();
+    elseif event == "PLAYER_LOGIN" then
+        StylesBack();
+    elseif prefix == "GRZ_WAGONVIEW" and channel == "WHISPER" then
+        if message and message ~= "" then
+            Take(message);
+        else
+            EndRide();
+        end
     end
 end);
 turner:SetScript("OnUpdate", function(self, elapsed)
@@ -310,11 +470,101 @@ turner:SetScript("OnUpdate", function(self, elapsed)
         end
         return;
     end
-    local now = GetPlayerFacing();
-    if now and facing and now ~= facing then
-        local turned = math.deg((now - facing + math.pi) % (2 * math.pi) - math.pi);
-        FlipCameraYaw(turned);
-        added = added + turned;
+    if not direction then
+        return;
     end
-    facing = now;
+    age = age + elapsed;
+    local target = direction + turning * math.min(age, FORESEE) - first;
+    local off = added - target;
+    if not gliding then
+        if math.abs(off) < WAIT then
+            return;
+        end
+        gliding, speed = true, 0;
+    end
+    -- a spring without overshoot: starts and ends softly, and is exact at any frame rate
+    local pull, fade = speed + PACE * off, math.exp(-PACE * elapsed);
+    local turned = target + (off + pull * elapsed) * fade;
+    speed = (speed - PACE * pull * elapsed) * fade;
+    FlipCameraYaw(turned - added);
+    added = turned;
+    if math.abs(added - target) < 1.5 and math.abs(speed) < 3 then
+        gliding = false;
+    end
+end);
+
+-- In a party, the server asks whoever paid whether all are ready, once they are aboard. Enter answers too, but not in combat,
+-- when the client allows no new key bindings
+local READY = "GRZ_WAGONREADY";
+local keys = CreateFrame("Frame");
+keys:RegisterEvent("CHAT_MSG_ADDON");
+keys:RegisterEvent("PLAYER_REGEN_DISABLED");
+keys:RegisterEvent("PLAYER_REGEN_ENABLED");
+
+local function BindEnter()
+    local dialog = StaticPopup_Visible("GRIZZLE_WAGON_READY");
+    if not InCombatLockdown() then
+        ClearOverrideBindings(keys);
+        if dialog then
+            SetOverrideBindingClick(keys, true, "ENTER", dialog .. "Button1");
+        end
+    end
+end
+
+local function WhoIsMissing()
+    local missing = {};
+    for i = 1, GetNumPartyMembers() do
+        local unit = "party" .. i;
+        if UnitIsConnected(unit) and not UnitInVehicle(unit) then
+            table.insert(missing, (UnitName(unit)));
+        end
+    end
+    return #missing > 0 and RED_FONT_COLOR_CODE .. "Not aboard: " .. table.concat(missing, ", ") .. FONT_COLOR_CODE_CLOSE or "Your party is aboard.";
+end
+
+local function ShowMissing(self)
+    local town = self.data;
+    local text = "Ready to leave for " .. (town or "") .. "?|n|n" .. WhoIsMissing();
+    if text ~= self.wagonText then
+        self.wagonText = text;
+        _G[self:GetName() .. "Text"]:SetText(text);
+        StaticPopup_Resize(self, "GRIZZLE_WAGON_READY");
+    end
+end
+
+StaticPopupDialogs["GRIZZLE_WAGON_READY"] = {
+    text = "Ready to leave?",
+    button1 = "Begin Journey",
+    timeout = 0,
+    whileDead = 1,
+    OnShow = function(self)
+        self.wagonText = nil;
+    end,
+    OnUpdate = ShowMissing,
+    OnAccept = function()
+        SendAddonMessage(READY, "1", "WHISPER", UnitName("player"));
+    end,
+    OnHide = function()
+        if not InCombatLockdown() then
+            ClearOverrideBindings(keys);
+        end
+    end,
+};
+
+keys:SetScript("OnEvent", function(_, event, prefix, message, channel)
+    if event == "PLAYER_REGEN_DISABLED" then
+        ClearOverrideBindings(keys);        -- the last moment to do it: Enter must open the chat once the question is gone
+    elseif event == "PLAYER_REGEN_ENABLED" then
+        BindEnter();
+    elseif prefix == READY and channel == "WHISPER" then
+        if message and message ~= "" then
+            local dialog = StaticPopup_Show("GRIZZLE_WAGON_READY");
+            if dialog then
+                dialog.data = message;
+                BindEnter();
+            end
+        else
+            StaticPopup_Hide("GRIZZLE_WAGON_READY");
+        end
+    end
 end);
