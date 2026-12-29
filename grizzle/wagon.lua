@@ -371,7 +371,7 @@ camera:SetScript("OnEvent", ResetDistance);
 -- they set wouldn't stay the same.
 -- The client has two following styles: one for when the player moves, and one ("tracking") for when something else moves them.
 -- Both pull the camera to behind the rider, who may sit sideways, and don't know of FlipCameraYaw. So both are off meanwhile
-local WAIT = 15;                -- degrees
+local WAIT = 10;                -- degrees
 local PACE = 2;                 -- 1/s: a glide takes about 2 s
 local FORESEE = 1;              -- s that the last message is good for
 local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance

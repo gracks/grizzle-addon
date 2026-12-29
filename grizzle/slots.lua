@@ -77,7 +77,7 @@ cover:SetTexture(0.05, 0.045, 0.04, 1);
 
 local buttons, beltButtons = {}, {};
 
--- A thin verdigris line means "this takes a place on the ability bar": around the abilities in the spellbook that need one, and around
+-- A thin verdigris line means "this takes a place on the combat bar": around the abilities in the spellbook that need one, and around
 -- the bar's places. Old bronze gone green: a bright color would mean something else (equipped, rare, a quest), and brown is the belt's.
 local function MakeLine(button)
     local line = CreateFrame("Frame", nil, button);
@@ -232,7 +232,7 @@ local function Place(self)
             SendToUtility((name or "That") .. " goes");
             return;
         elseif self.isBelt then
-            Error(name .. " goes on your ability bar.");
+            Error(name .. " goes on your combat bar.");
             return;
         end
         new = tonumber(GetSpellLink(id, book):match("spell:(%d+)"));
@@ -357,7 +357,7 @@ local function MakeButton(name, slot, isBelt)
             GameTooltip:SetText("Belt");
             GameTooltip:AddLine("In combat, you can only use items that are on your belt.", 1, 1, 1, 1);
         else
-            GameTooltip:SetText("Ability Bar");
+            GameTooltip:SetText("Combat Bar");
             GameTooltip:AddLine("Abilities that have a blue-green border in your spellbook work only while they are on this bar. You can't change it in combat.", 1, 1, 1, 1);
         end
         GameTooltip:Show();
@@ -392,7 +392,7 @@ end
 
 -- --- loadouts ----------------------------------------------------------------------------------
 
--- Two of them, each with its ability bar, Stealth side and belt. The control is the stock bar's page arrows and page number, which
+-- Two of them, each with its combat bar, Stealth side and belt. The control is the stock bar's page arrows and page number, which
 -- have no use while our bar covers that one: our own two buttons and number stand on the same places.
 local arrows, pageNumber = {}, bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
 pageNumber:SetPoint("CENTER", MainMenuBarPageNumber, "CENTER", 0, 0);
@@ -401,7 +401,7 @@ local function LoadoutName(i)
     return GrizzleLoadouts and GrizzleLoadouts[i + 1] or "Loadout " .. i + 1;
 end
 
-BINDING_HEADER_GRIZZLE_SLOTS = "Veilmoor Ability Slots";
+BINDING_HEADER_GRIZZLE_SLOTS = "Veilmoor Combat Bar";
 BINDING_NAME_GRIZZLE_LOADOUT = "Change Loadout";
 
 function GrizzleSlots_ChangeLoadout()          -- also the key's (Bindings.xml)
@@ -475,7 +475,7 @@ for _, way in ipairs({ "Up", "Down" }) do
     arrow:SetScript("OnEnter", function(self)
         GameTooltip_SetDefaultAnchor(GameTooltip, self);
         GameTooltip:SetText(LoadoutName(loadout or 0));
-        GameTooltip:AddLine("Click to change to " .. LoadoutName(1 - (loadout or 0)) .. ". Each loadout has its own ability bar and belt.", 1, 1, 1, 1);
+        GameTooltip:AddLine("Click to change to " .. LoadoutName(1 - (loadout or 0)) .. ". Each loadout has its own combat bar and belt.", 1, 1, 1, 1);
         GameTooltip:AddLine("Right-click to name this one.", 1, 1, 1, 1);
         GameTooltip:Show();
     end);
@@ -618,7 +618,7 @@ local function MarkBindings()
         local command = button and button:IsVisible() and button.commandName or "";
         local row, slot = command:match("^MULTIACTIONBAR([12])BUTTON(%d+)$");
         if row then
-            _G["KeyBindingFrameBinding" .. i .. "Description"]:SetText(row == "1" and "Ability Bar Slot " .. slot + ROW or "Belt Slot " .. slot);
+            _G["KeyBindingFrameBinding" .. i .. "Description"]:SetText(row == "1" and "Combat Bar Slot " .. slot + ROW or "Belt Slot " .. slot);
             if not GetBindingKey(command) then
                 local spare = spareKeys[command];
                 button:SetText((spare and GRAY_FONT_COLOR_CODE .. GetBindingText(spare, "KEY_") or NORMAL_FONT_COLOR_CODE .. NOT_BOUND)
@@ -677,7 +677,7 @@ hooksecurefunc("ActionButton_SetTooltip", function(self)
         GameTooltip_SetDefaultAnchor(GameTooltip, self);        -- the stock tooltip found nothing to show, and closed
         GameTooltip:SetText("Utility Bar");
         GameTooltip:AddLine("For food, long buffs, mounts, professions, macros, and all other abilities that have no blue-green border in your spellbook. "
-            .. "They don't need a place on your ability bar.", 1, 1, 1, 1);
+            .. "They don't need a place on your combat bar, and many of them also work in combat.", 1, 1, 1, 1);
         GameTooltip:Show();
     end
 end);
@@ -712,7 +712,8 @@ for _, id in ipairs({ 6603, 2366, 2575, 8613 }) do     -- Auto Attack, Herb Gath
     CLICKED[GetSpellInfo(id) or ""] = true;
 end
 
--- Is this utility ability on a utility bar that shows, by itself or in a macro, or on the bar of stances and forms? Also its key.
+-- Is this utility ability on a utility bar that shows, by itself or in a macro, or on the bar of stances and forms? Also its key, and ""
+-- for the latter: such a button needs no name of a bar in the spellbook.
 local function OnUtilityBar(spell)
     for _, name in ipairs({ "MultiBarRight", "MultiBarLeft" }) do
         for i = 1, _G[name]:IsShown() and ROW or 0 do
@@ -734,17 +735,20 @@ local function OnUtilityBar(spell)
     end
     for i = 1, GetNumShapeshiftForms() do
         if select(2, GetShapeshiftFormInfo(i)) == spell then
-            return true, GetBindingKey("SHAPESHIFTBUTTON" .. i);
+            return true, GetBindingKey("SHAPESHIFTBUTTON" .. i), "";
         end
     end
     return false;
 end
 
--- below an ability that is on the bar of Stealth or a form, and not on the normal one
-local ON_SIDE = { stealth = "On Stealth bar", bear = "On Bear Form bar", cat = "On Cat Form bar", form = "On form bars" };
+-- Below an ability that is on the bar of Stealth or a form, and not on the normal one. One on the normal bar says only that: Stealth and
+-- the forms show it too, where the player put nothing else.
+local ON_SIDE = { stealth = "Stealth", bear = "Bear", cat = "Cat", form = "Forms" };
+local ON_COMBAT_BAR, ON_UTILITY_BAR = "Combat", "Utility";
+local BAR_BESIDE_RANK = true;       -- false: on a line of its own, below the rank
 
 -- The spellbook answers two questions at a glance. What is it: the line for an ability that needs a slot, plain for a utility ability, and
--- round for a passive. Is it on a bar: its key on the icon, or "Not on a bar" below the rank, for each rank by itself. Icons stay bright, since the ones on no bar are those you compare. This only reads and
+-- round for a passive. Is it on a bar: its key on the icon and the bar's name beside the rank, or a red X in the key's corner, for each rank by itself. Icons stay bright, since the ones on no bar are those you compare. This only reads and
 -- recolors: calling the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
 local function MarkSpell(self)
     local name = self:GetName();
@@ -754,9 +758,16 @@ local function MarkSpell(self)
         self.slotKey = self:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall");
         self.slotKey:SetFont(NumberFontNormalSmall:GetFont(), 12, "OUTLINE");      -- the stock one has jagged edges
         self.slotKey:SetPoint("TOPRIGHT", -1, -2);
-        self.missing = self:CreateFontString(nil, "ARTWORK", "SubSpellFont");
-        self.missing:SetSize(103, 18);
-        self.missing:SetJustifyH("LEFT");
+        self.place = self:CreateFontString(nil, "ARTWORK", "SubSpellFont");
+        self.place:SetSize(103, 18);
+        self.place:SetJustifyH("LEFT");
+        self.place:SetFont(SubSpellFont:GetFont(), 9);
+        self.place:SetShadowColor(0, 0, 0);
+        self.place:SetShadowOffset(1, -1);
+        self.cross = self:CreateTexture(nil, "OVERLAY");
+        self.cross:SetTexture("Interface\\RaidFrame\\ReadyCheck-NotReady");
+        self.cross:SetSize(13, 13);
+        self.cross:SetPoint("TOPRIGHT", -1, -1);
         self.ring = self:CreateTexture(nil, "ARTWORK");             -- around a passive: hides the light edge painted into the icon
         self.ring:SetPoint("TOPLEFT", -1, 1);
         self.ring:SetPoint("BOTTOMRIGHT", 1, -1);
@@ -764,7 +775,8 @@ local function MarkSpell(self)
     end
     self.slotKey:SetText("");
     self.ring:Hide();
-    self.missing:Hide();
+    self.place:Hide();
+    self.cross:Hide();
     background:SetAlpha(1);
     edge:SetAlpha(1);
     SetLine(self, false);
@@ -793,32 +805,39 @@ local function MarkSpell(self)
         return;
     end
 
-    local placed, key, side;
+    local placed, key, where;
     if needsSlot[spell] then
         background:SetAlpha(0);
         SetLine(self, true);
         local slot = prepared[WithRank(spell, spellRank)];
-        side = ON_SIDE[onlyOn[WithRank(spell, spellRank)] or ""];
+        where = ON_SIDE[onlyOn[WithRank(spell, spellRank)] or ""] or ON_COMBAT_BAR;
         placed, key = slot, slot and _G["GrizzleSlotsButton" .. slot .. "HotKey"]:GetText();
     else
-        placed, key = OnUtilityBar(spell);
+        placed, key, where = OnUtilityBar(spell);
         key = key and ShortKey(key);
+        where = where or ON_UTILITY_BAR;
     end
     if placed then
         self.slotKey:SetText(key or "");
     end
-    if side or not placed and not CLICKED[spell] then
-        self.missing:SetText(side or "Not on a bar");
-        if side then
-            self.missing:SetTextColor(0.1, 0.3, 0.27);     -- the line's verdigris, dark enough to read on the page
+    if placed and where ~= "" then
+        self.place:SetText(where);
+        if needsSlot[spell] then                   -- a light tone of the line's verdigris, or of the page
+            self.place:SetTextColor(0.80, 0.93, 0.89);
         else
-            self.missing:SetTextColor(0.54, 0.07, 0);
+            self.place:SetTextColor(0.94, 0.88, 0.75);
         end
-        if hasRank then                            -- three lines now: move them up, to stay beside the icon
+        if hasRank and BAR_BESIDE_RANK then
+            self.place:SetPoint("TOPLEFT", rank, "TOPLEFT", rank:GetStringWidth() + 6, 0);
+        elseif hasRank then                        -- three lines now: move them up, to stay beside the icon
             title:SetPoint("LEFT", self, "RIGHT", 4, 9);
+            self.place:SetPoint("TOPLEFT", rank, "TOPLEFT", 0, -10);
+        else
+            self.place:SetPoint("TOPLEFT", rank, "TOPLEFT", 0, 0);
         end
-        self.missing:SetPoint("TOPLEFT", rank, "TOPLEFT", 0, hasRank and -10 or 0);
-        self.missing:Show();
+        self.place:Show();
+    elseif not placed and not CLICKED[spell] then
+        self.cross:Show();
     end
 end
 hooksecurefunc("SpellButton_UpdateButton", MarkSpell);
@@ -833,14 +852,14 @@ local function UpdateSpellbook()
 end
 
 -- While you drag something, the places it belongs glow and the others go dark. Each glows in its own color: the
--- verdigris of its line for the ability bar, leather for the belt, and the client's blue for the utility bars.
+-- verdigris of its line for the combat bar, leather for the belt, and the client's blue for the utility bars.
 -- A dark utility button also takes the drop itself and says where the ability goes.
 local GLOW = { ability = { 0.45, 1, 0.85 }, belt = { 1, 0.65, 0.3 }, utility = { 0.6, 0.8, 1 } };
 
 local function RefuseDrop()
     local kind, id, book = GetCursorInfo();
     if kind == "spell" then
-        Error(GetSpellName(id, book) .. " goes on your ability bar.");
+        Error(GetSpellName(id, book) .. " goes on your combat bar.");
     elseif kind == "item" then
         Error((GetItemInfo(id) or "That") .. " goes on your belt.");
     end
@@ -876,7 +895,7 @@ local function SetHint(button, hint, place)
     button.hint:Show();
 end
 
--- hints for the ability bar, the belt and the utility bars
+-- hints for the combat bar, the belt and the utility bars
 local function HintsFor(kind, id, book)
     if not on or InCombatLockdown() then
         return;
@@ -899,6 +918,28 @@ local function HintsFor(kind, id, book)
     end
 end
 
+-- A border around the whole bar that takes what you drag: when all its places are full, the icons hide most of their glow.
+local outlines = {};
+
+local function Outline(index, place, shown, first, last)
+    local outline = outlines[index];
+    if not shown then
+        if outline then outline:Hide(); end
+        return;
+    end
+    if not outline then
+        outline = CreateFrame("Frame", nil, first:GetParent());
+        outline:SetBackdrop({ edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 16 });
+        outline:SetBackdropBorderColor(unpack(GLOW[place]));
+        outlines[index] = outline;
+    end
+    outline:SetFrameLevel(first:GetFrameLevel() + 4);          -- over the glow
+    outline:ClearAllPoints();
+    outline:SetPoint("TOPLEFT", first, "TOPLEFT", -7, 7);
+    outline:SetPoint("BOTTOMRIGHT", last, "BOTTOMRIGHT", 7, -7);
+    outline:Show();
+end
+
 local shownHints = "";
 
 local function UpdateHints()
@@ -918,6 +959,11 @@ local function UpdateHints()
         SetHint(_G["MultiBarRightButton" .. i], utilityHint, "utility");
         SetHint(_G["MultiBarLeftButton" .. i], utilityHint, "utility");
     end
+    Outline(1, "ability", abilityHint == "glow", buttons[1], buttons[math.min(ROW, #abilities)]);
+    Outline(2, "ability", abilityHint == "glow" and #abilities > ROW, buttons[ROW + 1], buttons[#abilities]);
+    Outline(3, "belt", beltHint == "glow" and #belt > 0, beltButtons[1], beltButtons[#belt]);
+    Outline(4, "utility", utilityHint == "glow", MultiBarRightButton1, MultiBarRightButton12);
+    Outline(5, "utility", utilityHint == "glow", MultiBarLeftButton1, MultiBarLeftButton12);
 end
 
 -- The two stock bars under the second row and the belt go away with everything on them, or their other slots would look
@@ -939,7 +985,7 @@ local function CheckStockBars()
     if not SHOW_MULTI_ACTIONBAR_1 then
         local _, right, side, side2 = GetActionBarToggles();
         SetActionBarToggles(1, right, side, side2);
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Ability slots:|r type /reload once, to make room for the second row.");
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Combat bar:|r type /reload once, to make room for the second row.");
     end
 end
 

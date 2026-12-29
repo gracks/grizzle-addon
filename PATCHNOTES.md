@@ -40,31 +40,33 @@
 
 ## Classes
 - **Druid**
-  - Your ability bar now changes with your form. Bear Form, Cat Form, and Prowl each have their own. Change the bar while you are in a form, and it remembers those abilities. The places you do not change stay the same as on your normal bar.
+  - Your combat bar now changes with your form. Bear Form, Cat Form, and Prowl each have their own. Change the bar while you are in a form, and it remembers those abilities. The places you do not change stay the same as on your normal bar.
   - Abilities that work only in Bear or Cat Form move to that form's bar by themselves.
   - The bar now has 8 slots in each form, 9 from level 25, and 10 from level 35 (was 10 to 20 for all forms together).
 - **Rogue**
-  - Your ability bar can now be different in Stealth. Change it while you are in Stealth, and it remembers those abilities. The places you do not change stay the same as on your normal bar. For example, one key can use Ambush in Stealth and Backstab outside of it.
+  - Your combat bar can now be different in Stealth. Change it while you are in Stealth, and it remembers those abilities. The places you do not change stay the same as on your normal bar. For example, one key can use Ambush in Stealth and Backstab outside of it.
   - Abilities that need Stealth move to the Stealth bar by themselves.
-  - Pick Lock no longer needs a slot on your ability bar.
+  - Pick Lock, Pick Pocket, and Disarm Trap no longer need a slot on your combat bar.
   - After you dodge an attack, you can now use Sucker Punch on any enemy, not only on the one you dodged.
   - Fixed a bug where Keryn Sylvius in Goldshire offered you the letter for The Manor, Ravenholdt when you already had that quest.
 
 ## Interface
 - Fixed a bug where weapon skills, professions, and other skills were missing from the Skills tab of your character window. Your skills were never lost.
 - Fixed a bug where your belt took over Alt keys that you had set for other buttons.
-- You can now have two loadouts, for example one for playing alone and one for a group. Each has its own ability bar and belt. Click the arrows to the right of your main bar to change between them, or set a key in Key Bindings, under Veilmoor Ability Slots. You can't change your loadout in combat.
+- The ability bar is now called the combat bar.
+- You can now have two loadouts, for example one for playing alone and one for a group. Each has its own combat bar and belt. Click the arrows to the right of your main bar to change between them, or set a key in Key Bindings, under Veilmoor Combat Bar. You can't change your loadout in combat.
   - Your second loadout starts as a copy of your bar and belt. Right-click the arrows to name the loadout that you are using.
-- Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your ability bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
-- Your spellbook now says "Not on a bar" below each ability that is on none of your bars. For a Rogue or a Druid, it also says when an ability is only on the bar of Stealth or a form.
+- Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your combat bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
+- Your spellbook now says which bar each ability is on, for example Combat, Utility, or Stealth. A red X means that it is on none of your bars.
+- When you drag an ability or an item, a border now shows the bar where you can put it.
 - Your spellbook now shows only the best rank of each ability. To see all ranks, check Show All Spell Ranks at the top of the spellbook.
-- The number of slots on your ability bar now depends on your class. All classes except Druids still start with 10. At level 35, a Priest now has 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). Warriors and Shamans have as many as before.
+- The number of slots on your combat bar now depends on your class. All classes except Druids still start with 10. At level 35, a Priest now has 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). Warriors and Shamans have as many as before.
 - Class abilities that are of no use in a fight no longer need a slot. Examples are Call Pet, Tame Beast, Summon Imp, Create Healthstone, and Resurrection. They move to your utility bars by themselves.
-- Racial abilities that you use in a fight, Shoot, and Throw now need a slot on your ability bar. They go into empty slots by themselves. If your bar is full, your spellbook shows "Not on a bar" below them. A Hunter's Auto Shot still needs no slot.
+- Racial abilities that you use in a fight, Shoot, and Throw now need a slot on your combat bar. They go into empty slots by themselves. If your bar is full, your spellbook shows a red X on them. A Hunter's Auto Shot still needs no slot.
 - Your belt now holds 2 items, 3 from level 20, and 4 from level 40 (was 4 at every level).
 - Each item now goes either on your belt or on your utility bars. Items that you use in a fight, such as potions, bombs, and bandages, go only on your belt. Food, elixirs, scrolls, poisons, and your Hearthstone go only on your utility bars.
   - Elixirs, scrolls, and poisons no longer need a place on your belt to work in combat.
-- The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
+- The Key Bindings window now names the slots of your combat bar and belt, and shows the keys they use in gray if you have not set your own.
 - The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
 - When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
 - When something you track first appears on the compass, its mark now flashes once.
@@ -95,6 +97,9 @@
 - The Rain-slicked buff no longer shows on your buff bar when you wear a waterproof cloak in the rain. Its effects have not changed.
 
 ## Travel
+- Your camera on a wagon now follows the road more closely.
+- You can now zoom in to first person on the open wagon too.
+- You can no longer use items that transform you while you are on a wagon.
 - Fixed a bug where wagons and their horses stood and drove a little above the road.
 - At Sentinel Hill, the empty wagon now turns around and leaves by the road. It no longer drives off over the open grass.
 
