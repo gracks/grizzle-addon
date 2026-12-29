@@ -11,6 +11,8 @@
 - A creature that swings at you while you are in Stealth now ends your Stealth, even if it misses.
 - Some creatures had an ability that was far too weak for their level, such as the Rake of mountain lions and Frostsabers. These abilities now deal much more damage.
 - The large, high-level roamers, such as the Giant Tarantula in the Redridge Mountains, now have much more health.
+- All bear roamers up to level 60 now rear up and slam the ground, as the Shaggy Forest Bear in Elwynn Forest does. Step out of the circle, or interrupt it. The Gaunt Winter Wolf in Dun Morogh now lunges, as other wolves do.
+- Spider roamers up to level 60, such as the Giant Tarantula, have a new move, Web Spray: the spider backs off, rears up, and sprays web that gets wider as it flies. It holds everyone it hits in place for 3 seconds. Step to the side, dodge, or interrupt it.
 - Eight elite rares that were too easy now have more health, and most of them also hit harder. Putridius in the Western Plaguelands changed the most.
 - **Dun Morogh** and **Loch Modan**
   - Each zone has eight new roamers that walk long routes, such as a Winter Wolf south of Iceflow Lake. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
