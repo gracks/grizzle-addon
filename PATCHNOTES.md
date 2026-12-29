@@ -5,12 +5,14 @@
 # ================================================================================
 
 ## Wagons
-- War wagons now also go to Camp Taurajo and Bloodhoof Village.
-- War wagons now keep to the right side of the road in the ravine south of Orgrimmar.
+- The Horde's wagons now also go to Camp Taurajo and Bloodhoof Village.
+- The Horde's wagons now keep to the right side of the road in the ravine south of Orgrimmar.
 
 ## Professions
 - You can now learn two gathering professions (was one). The limits of one crafting profession and one Survival skill stay the same.
 - The Skills page now lists your professions under Gathering, Crafting, and Survival.
+- **First Aid**
+  - New item: Field Dressing, one for each cloth from Linen to Runecloth. Put it on before a fight, and it heals you the next time you fall below 30% health. It lasts 1 hour, and any player can use it. Trainers teach the first at skill 45.
 
 # ================================================================================
 # v1.10 (12/29/2026)
@@ -181,7 +183,7 @@
 - Loch Modan has eight more chests, for example at Mo'grosh Stronghold and in Stonesplinter Valley. Only half of them are there at any time.
 
 ## Wagons
-- The Horde now has wagons too. You can hire a war wagon, pulled by two boars, between Orgrimmar, Razor Hill, the Crossroads, and Ratchet. Its hide roof keeps you out of the weather.
+- The Horde now has wagons too. You can hire a wagon, pulled by two boars, between Orgrimmar, Razor Hill, the Crossroads, and Ratchet. Its hide roof keeps you out of the weather.
 - When you get off a wagon, your camera now turns smoothly until it is behind you.
 - Fixed a bug where wagons and their horses stood and drove a little above the road.
 - Your camera on a wagon now follows the road more closely.
