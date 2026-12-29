@@ -307,6 +307,16 @@ function Show-Sections($View) {
         # Where each paragraph starts, in characters: what the box scrolls by
         $Starts = @(0)
         foreach ($L in $Notes.Lines) { $Starts += $Starts[-1] + $L.Length + 1 }
+        # Whose sections these are, level with the first heading of the notes
+        $C = New-Object Windows.Forms.Label
+        $C.Text = "In " + ($NoteLines[$View].Text -replace '^# (v\S+).*$', '$1')
+        $C.UseMnemonic = $false
+        $C.Font = $FontList
+        $C.ForeColor = $Gold
+        $C.Size = New-Object Drawing.Size($SectionsWidth, 26)
+        $C.Margin = New-Object Windows.Forms.Padding(0, 15, 0, 4)
+        $C.TextAlign = "MiddleLeft"
+        $Sections.Controls.Add($C)
         foreach ($X in $All) {
             $C = New-Object Windows.Forms.Label
             $C.Text = $X.Name
@@ -547,10 +557,12 @@ function Set-Columns {
     $Side = [int](($W - $Col) / 2)
     $List = $HasSections -and $W -ge 860
     $Sections.Visible = $List
+    $Divider.Visible = $List
     if ($List) {
-        $Side = [Math]::Max($Side, $SectionsWidth + 22)
+        $Side = [Math]::Max($Side, $SectionsWidth + 40)
         $Col = [Math]::Min(900, $W - $Side - 24)
-        $Sections.Bounds = New-Object Drawing.Rectangle(($Side - $SectionsWidth - 12), 0, $SectionsWidth, $Page.ClientSize.Height)
+        $Sections.Bounds = New-Object Drawing.Rectangle(($Side - $SectionsWidth - 26), 0, $SectionsWidth, $Page.ClientSize.Height)
+        $Divider.Bounds = New-Object Drawing.Rectangle(($Side - 18), 15, 1, [Math]::Max(1, $Page.ClientSize.Height - 30))
     }
     $Views.Padding = New-Object Windows.Forms.Padding(($Side - 4), 8, ($W - $Side - $Col), 2)   # 4: a label's own left margin
     $Page.Padding = New-Object Windows.Forms.Padding($Side, 0, 0, 0)
@@ -700,6 +712,7 @@ try {
     $Red     = [Drawing.Color]::FromArgb(215, 95, 80)
     $FontBody = New-Object Drawing.Font("Segoe UI", 10)
     $FontHead = New-Object Drawing.Font("Georgia", 20, [Drawing.FontStyle]::Bold)
+    $FontList = New-Object Drawing.Font("Georgia", 11, [Drawing.FontStyle]::Bold)   # over the list of sections
     $FontPlay = New-Object Drawing.Font("Georgia", 14, [Drawing.FontStyle]::Bold)
 
     $Form = New-Object Windows.Forms.Form
@@ -738,6 +751,11 @@ try {
     $Sections.Anchor = "Top, Bottom, Left"   # its height follows the window's
     $Sections.BackColor = $Panel
     $Page.Controls.Add($Sections)
+    $Divider = New-Object Windows.Forms.Panel   # a thin line between the list and the notes
+    $Divider.Anchor = "Top, Bottom, Left"
+    $Divider.BackColor = $Edge
+    $Divider.Visible = $false
+    $Page.Controls.Add($Divider)
     $Form.Controls.Add($Page)
 
     # Above the notes: the shown version's heading, and on the right the dropdown picking it (Read-Notes fills it)

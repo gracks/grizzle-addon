@@ -1,7 +1,7 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
-# v1.10 (in progress)
+# v1.10 (12/29/2026)
 # ================================================================================
 
 ## Combat Bar
@@ -24,7 +24,8 @@
   - To change your loadout, click the arrows to the right of your main bar, or set a key in Key Bindings, under Veilmoor Combat Bar. You can't change it in combat. Right-click the arrows to name the loadout that you are using.
 - **Spellbook**
   - A blue-green border now means that an ability needs a slot on your combat bar. Before, it meant the opposite. Abilities without the border go on your utility bars, and passive abilities are round.
-  - Your spellbook now says which bar each ability is on, for example Combat, Utility, or Stealth. For a Warrior, it names each stance whose bar you put the ability on, for example Battle, Berserker, and shows the key for your current stance. A red No Bar means that it is on none of your bars.
+  - Your spellbook now says which bar each ability is on, for example Combat, Utility, or Stealth. A red No Bar means that it is on none of your bars.
+  - For a Warrior, the spellbook names each stance whose bar has the ability, for example Battle, Berserker.
   - Your spellbook now shows only the best rank of each ability. To see all ranks, check Show All Spell Ranks at the top.
 - **Keys and Display**
   - When you drag an ability or an item, a border now shows the bar where you can put it.
