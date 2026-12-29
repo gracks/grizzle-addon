@@ -16,6 +16,8 @@
 - Eight elite rares that were too easy now have more health, and most of them also hit harder. Putridius in the Western Plaguelands changed the most.
 - **Dun Morogh** and **Loch Modan**
   - Each zone has eight new roamers that walk long routes, such as a Winter Wolf south of Iceflow Lake. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
+- **Wetlands**
+  - A second Scarred Razormaw now roams the east of the zone, and the Old Wetlands Crocolisk walks a longer route.
 - **Dustwallow Marsh**
   - Hayoc, a rare wind serpent, now flies much faster, has twice as much health, and drops two items that no other creature has (see Items).
 - **Westfall**
@@ -39,7 +41,7 @@
 - Thirteen new polearms with Strength now fill the gap between levels 20 and 55. Most drop from creatures that already carry such a weapon, such as the Blackrock Pike from orcs in Redridge and the Scarlet Halberd from guardsmen in the Scarlet Monastery. Two also have Intellect: the Blackfathom Trident from Blackfathom Myrmidons, and Wyrmak's Dreamspear from Lord Captain Wyrmak in the Swamp of Sorrows. The quests Tharil'zun and The Hidden Chamber each offer one as a new reward choice.
 - The Cloak of Vultros is gone. If you have one, it disappears from your bags.
 - New item: the Windscale Cloak, from Hayoc. Use it to walk on air for 2 minutes. Stand still to sink faster. If the effect ends in the air, you fall and take falling damage.
-- Gravewalker's skeleton now fights for you for 2 minutes (was 20 seconds), but has less health. A new one can rise every 5 minutes (was every minute).
+- Gravewalker's skeleton now fights for you for 2 minutes (was 20 seconds), but has less health and deals less damage. A new one can rise every 8 minutes (was every minute).
 - Nimar's Headtaker now has 18 Strength (was 18 Agility). Its spear throw now also slows the enemy by 50% for 4 seconds. Nimar's own throw slows you too.
 - Slipknot's Trick Noose is now called Trick Noose.
 - New item: Hayoc's Fang, a dagger for casters, from Hayoc.
@@ -51,7 +53,7 @@
 
 ## Classes
 - **Druid**
-  - New passive ability from the level 10 class quest: Kin of the Wild. Beasts don't attack you on sight, so their names are yellow to you instead of red. They still defend themselves and each other. Druids who have already finished the quest Great Bear Spirit know it now.
+  - New passive ability: Kin of the Wild. Every Druid has it from level 1. Beasts don't attack you on sight, so their names are yellow to you instead of red. They still defend themselves and each other.
   - Lead the Herd now takes 3 seconds to cast. The stags are smaller, so they look as fast as they are, and your camera is higher, whatever your race.
   - Your combat bar now changes with your form. Bear Form, Cat Form, and Prowl each have their own. Change the bar while you are in a form, and it remembers those abilities. The places you do not change stay the same as on your normal bar.
   - Abilities that work only in Bear or Cat Form move to that form's bar by themselves.
@@ -100,9 +102,13 @@
 - You are not asked about finished quests, or about class, profession, dungeon, and raid quests.
 
 ## Professions
+- You can now learn one gathering profession, one crafting profession, and one Survival skill (before, two gathering and two crafting professions). Cooking, Alchemy, and First Aid are the Survival skills. Fishing is still free for everyone. You keep what you already have.
+- You can now unlearn Cooking and First Aid on the Skills page, as you can with a profession.
 - Every character can now build a Basic Campfire, with or without Cooking.
 - You no longer need First Aid to use a bandage, only to make one. Better bandages now need a higher level instead, such as level 10 for a Wool Bandage and 20 for a Silk Bandage.
 - One merchant in each town now sells a few healing potions, mana potions, and bandages for the level of the area, and a few bars, pieces of leather and cloth, and herbs. The stock is small, all players share it, and it comes back slowly. It is the merchant who also pays more for certain items.
+- Leatherworking recipes now need a tanning rack, Tailoring recipes a loom, and Alchemy recipes an alchemist's cauldron, as Blacksmithing needs an anvil. You can still make bolts of cloth and turn scraps into leather anywhere.
+- Almost every town now has a tanning rack, a loom, and an alchemist's cauldron. The looms and stretched hides that were only decoration in many towns now work too. A campfire kit such as the Simmering Cauldron also works.
 - Profession bags now hold every material of their profession.
 - Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14). Merchants no longer sell the Herb Pouch, but you keep one that you already have.
 - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
