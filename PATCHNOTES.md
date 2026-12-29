@@ -1,6 +1,18 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.11 (in progress)
+# ================================================================================
+
+## Wagons
+- War wagons now also go to Camp Taurajo and Bloodhoof Village.
+- War wagons now keep to the right side of the road in the ravine south of Orgrimmar.
+
+## Professions
+- You can now learn two gathering professions (was one). The limits of one crafting profession and one Survival skill stay the same.
+- The Skills page now lists your professions under Gathering, Crafting, and Survival.
+
+# ================================================================================
 # v1.10 (12/29/2026)
 # ================================================================================
 
