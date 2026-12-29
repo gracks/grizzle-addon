@@ -50,10 +50,13 @@
 ## Classes
 - **Druid**
   - New passive ability from the level 10 class quest: Kin of the Wild. Beasts don't attack you on sight, so their names are yellow to you instead of red. They still defend themselves and each other. Druids who have already finished the quest Great Bear Spirit know it now.
-  - Lead the Herd now takes 3 seconds to cast. The stags are smaller, so they look as fast as they are, and your camera is higher.
+  - Lead the Herd now takes 3 seconds to cast. The stags are smaller, so they look as fast as they are, and your camera is higher, whatever your race.
   - Your combat bar now changes with your form. Bear Form, Cat Form, and Prowl each have their own. Change the bar while you are in a form, and it remembers those abilities. The places you do not change stay the same as on your normal bar.
   - Abilities that work only in Bear or Cat Form move to that form's bar by themselves.
   - The bar now has 8 slots in each form, 9 from level 25, and 10 from level 35 (was 10 to 20 for all forms together).
+- **Mage**
+  - Fire Ward and Frost Ward are now one spell, Elemental Ward. It absorbs Fire, Frost, and Arcane damage. You learn it at level 20, with a new rank every 10 levels.
+  - If you know either ward, you now know Elemental Ward, and it takes the place of the old one on your combat bar.
 - **Warrior**
   - Your combat bar now changes with your stance. Defensive Stance and Berserker Stance each have their own. Change the bar while you are in a stance, and it remembers those abilities. The places you do not change stay the same as in Battle Stance. For example, one key can use Overpower in Battle Stance and Revenge in Defensive Stance.
   - Abilities that do not work in Battle Stance, such as Shield Block and Intercept, move to the bar of their own stance by themselves.
@@ -72,6 +75,7 @@
 - The ability bar is now called the combat bar.
 - You can now have two loadouts, for example one for playing alone and one for a group. Each has its own combat bar and belt. Click the arrows to the right of your main bar to change between them, or set a key in Key Bindings, under Veilmoor Combat Bar. You can't change your loadout in combat.
   - Your second loadout starts as a copy of your bar and belt. Right-click the arrows to name the loadout that you are using.
+- When your bar changes with your stance, your form, or Stealth, small icons beside the stance buttons now show the abilities that you can't see and that are on cooldown, with the time left. Cooldowns of 6 seconds or less are not shown.
 - Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your combat bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
 - Your spellbook now says which bar each ability is on, for example Combat, Utility, or Stealth. A red No Bar means that it is on none of your bars.
 - When you drag an ability or an item, a border now shows the bar where you can put it.

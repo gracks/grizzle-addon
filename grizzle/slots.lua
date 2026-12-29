@@ -1195,3 +1195,98 @@ bar:SetScript("OnUpdate", function(_, elapsed)
         end
     end
 end);
+
+-- Beside the buttons of stances, forms, and Stealth: the abilities of your other bars that this one hides and that are on cooldown, with
+-- the time left, the first one ready on the left. One that isn't there is ready. Cooldowns of 6 seconds or less stay out: Overpower and
+-- Revenge share one of 5, so one of them would blink there all through a fight.
+local SHORT = 6;
+local hiddenRow = CreateFrame("Frame", nil, bar);       -- hides with the bar, as on a vehicle
+hiddenRow:SetSize(1, 1);
+hiddenRow.icons = {};
+
+local function HiddenIcon(i)
+    local icon = hiddenRow.icons[i];
+    if not icon then
+        icon = CreateFrame("Frame", nil, hiddenRow);
+        icon:SetSize(24, 24);
+        icon:SetPoint("LEFT", hiddenRow, "LEFT", (i - 1) * 29, 0);
+        local back = icon:CreateTexture(nil, "BACKGROUND");
+        back:SetPoint("TOPLEFT", -1, 1);
+        back:SetPoint("BOTTOMRIGHT", 1, -1);
+        back:SetTexture(0, 0, 0, 1);
+        icon.texture = icon:CreateTexture(nil, "ARTWORK");
+        icon.texture:SetAllPoints();
+        icon.texture:SetVertexColor(0.6, 0.6, 0.6);
+        icon.time = icon:CreateFontString(nil, "OVERLAY", "NumberFontNormal");
+        icon.time:SetPoint("CENTER", 1, 0);
+        icon.time:SetTextColor(NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b);
+        icon:EnableMouse(true);
+        icon:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
+            GameTooltip:SetText(self.name);
+            GameTooltip:AddLine("Not ready. On your " .. self.where .. " bar.", 1, 1, 1);
+            GameTooltip:Show();
+        end);
+        icon:SetScript("OnLeave", function() GameTooltip:Hide(); end);
+        icon:SetScript("OnHide", function(self)
+            if GameTooltip:IsOwned(self) then
+                GameTooltip:Hide();
+            end
+        end);
+        hiddenRow.icons[i] = icon;
+    end
+    return icon;
+end
+
+local function UpdateHidden()
+    local forms = GetNumShapeshiftForms();
+    local waits, seen = {}, {};
+    if on and forms > 0 and (isRogue or isDruid or isWarrior) then
+        for _, button in ipairs(buttons) do
+            if button.id and button:IsShown() then
+                seen[FullName(button.id) or ""] = true;
+            end
+        end
+        local function Look(id, where)
+            local spell = id and id ~= EMPTY and FullName(id);
+            if not spell or seen[spell] then
+                return;
+            end
+            seen[spell] = true;
+            local start, duration = GetSpellCooldown(spell);
+            local left = start and start > 0 and duration > SHORT and start + duration - GetTime() or 0;
+            if left > 0 then
+                tinsert(waits, { id = id, where = where, left = left });
+            end
+        end
+        for i = 1, #abilities do
+            local button = buttons[i];
+            for side, name in pairs(SIDES) do
+                Look(button.sides[side], ON_SIDE[name]);
+            end
+            Look(button.main, isWarrior and "Battle" or "Combat");
+        end
+        table.sort(waits, function(a, b) return a.left < b.left; end);
+        hiddenRow:ClearAllPoints();
+        hiddenRow:SetPoint("LEFT", _G["ShapeshiftButton" .. forms], "RIGHT", 12, 0);
+    end
+    for i, wait in ipairs(waits) do
+        local icon = HiddenIcon(i);
+        icon.name, icon.where = (GetSpellInfo(wait.id)), wait.where;
+        icon.texture:SetTexture((select(3, GetSpellInfo(wait.id))));
+        icon.time:SetText(wait.left >= 60 and math.ceil(wait.left / 60) .. "m" or math.ceil(wait.left));
+        icon:Show();
+    end
+    for i = #waits + 1, #hiddenRow.icons do
+        hiddenRow.icons[i]:Hide();
+    end
+end
+
+local sinceHidden = 0;
+hiddenRow:SetScript("OnUpdate", function(_, elapsed)
+    sinceHidden = sinceHidden + elapsed;
+    if sinceHidden >= 0.1 then
+        sinceHidden = 0;
+        UpdateHidden();
+    end
+end);
