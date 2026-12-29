@@ -370,11 +370,14 @@ camera:SetScript("OnEvent", ResetDistance);
 -- still until that is WAIT degrees off, then glides all the way there. It turns under the player's hand too, or the angle
 -- they set wouldn't stay the same.
 -- The client has two following styles: one for when the player moves, and one ("tracking") for when something else moves them.
--- Both pull the camera to behind the rider, who may sit sideways, and don't know of FlipCameraYaw. So both are off meanwhile
+-- Both pull the camera to behind the rider, who may sit sideways, and don't know of FlipCameraYaw. So both are off meanwhile.
+-- After the ride the camera glides to behind the character. All that wagon.lua turned it must be taken back for that, and the
+-- character lands facing another way than the camera reckoned with aboard. At once, either would be a jump
 local WAIT = 10;                -- degrees
 local PACE = 2;                 -- 1/s: a glide takes about 2 s
 local FORESEE = 1;              -- s that the last message is good for
 local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
+local HOP = 1;                  -- s in which a rider who gets off may still be turned by the server
 local VIEW = 5;                 -- the saved view that a ride begins with: its default is right behind the rider
 local STYLES = { "cameraSmoothStyle", "cameraSmoothTrackingStyle" };
 local turner = CreateFrame("Frame");
@@ -382,6 +385,7 @@ turner:Hide();
 local direction, turning, age;  -- the last message: degrees, degrees per second, s since
 local first, added;             -- degrees: the direction at the start, and what the camera was turned in this ride
 local gliding, speed;           -- speed in degrees per second
+local landing, facing;          -- s since the ride ended, until the camera is behind the character; the way they faced last
 
 -- The player's own styles are kept in a saved variable, as the client would keep ours if it closes during a ride
 local function StylesOff()
@@ -403,11 +407,34 @@ local function StylesBack()
     GrizzleWagonCamera = nil;
 end
 
+-- The shortest turn that comes to the same
+local function Short(degrees)
+    return (degrees + 180) % 360 - 180;
+end
+
 local function TakeBackTurns()
     if first then
-        FlipCameraYaw(-((added + 180) % 360 - 180));
-        first, direction = nil, nil;
+        FlipCameraYaw(-Short(added));
     end
+    first, direction, landing, facing = nil, nil, nil, nil;
+end
+
+-- A spring without overshoot: starts and ends softly, and is exact at any frame rate
+local function Glide(target, elapsed)
+    local off = added - target;
+    local pull, fade = speed + PACE * off, math.exp(-PACE * elapsed);
+    local turned = target + (off + pull * elapsed) * fade;
+    speed = (speed - PACE * pull * elapsed) * fade;
+    FlipCameraYaw(turned - added);
+    added = turned;
+    return math.abs(added - target) < 1.5 and math.abs(speed) < 3;
+end
+
+-- Keeps the view where it is while the character turns
+local function Hold(from, to)
+    local turn = Short(from - to);
+    FlipCameraYaw(turn);
+    added = added + turn;
 end
 
 -- A third word begins a ride. The view starts behind whatever the client's camera follows, which may sit sideways: from there it
@@ -415,10 +442,9 @@ end
 local function Take(message)
     local now, rate, start = strsplit(" ", message);
     now, rate = tonumber(now), tonumber(rate);
-    if not (now and rate) or not (first or start) then
+    if not (now and rate) or not (first and not landing or start) then
         return;
     end
-    direction, turning, age = now, rate, 0;
     if start then
         TakeBackTurns();
         StylesOff();
@@ -429,19 +455,46 @@ local function Take(message)
         end
         ResetView(VIEW);
         SetView(VIEW);
-        local aside = (now - math.deg(GetPlayerFacing()) + 180) % 360 - 180;
+        local aside = Short(now - math.deg(GetPlayerFacing()));
         first, added = now - aside, 0;
         gliding, speed = true, 0;
         turner.resetIn = nil;
         turner:Show();
     end
+    direction, turning, age = now, rate, 0;
 end
 
-local function EndRide()
-    TakeBackTurns();
-    StylesBack();
-    turner.resetIn = RESET_DELAY;
+local function EndRide(atOnce)
+    if first and not atOnce then
+        landing = landing or 0;
+    else
+        TakeBackTurns();
+        StylesBack();
+    end
+    turner.resetIn = turner.resetIn or RESET_DELAY;
     turner:Show();
+end
+
+-- From getting off until the camera is behind the character
+local function Land(elapsed)
+    landing = landing + elapsed;
+    if not facing and UnitInVehicle("player") then
+        if landing > HOP then
+            EndRide(true);
+        end
+        return;
+    end
+    local now = math.deg(GetPlayerFacing());
+    if not facing then          -- until now the camera reckoned with the way they faced when the ride began: `first`
+        Hold(first, now);
+        added, speed, landing = Short(added), 0, 0;
+    elseif landing < HOP and not IsMouselooking() then
+        Hold(facing, now);      -- not under the player's own hand
+    end
+    facing = now;
+    if Glide(0, elapsed) and landing >= HOP then
+        EndRide(true);
+    end
 end
 
 turner:RegisterEvent("CHAT_MSG_ADDON");
@@ -449,7 +502,7 @@ turner:RegisterEvent("PLAYER_LEAVING_WORLD");
 turner:RegisterEvent("PLAYER_LOGIN");
 turner:SetScript("OnEvent", function(_, event, prefix, message, channel)
     if event == "PLAYER_LEAVING_WORLD" then
-        EndRide();
+        EndRide(true);
     elseif event == "PLAYER_LOGIN" then
         StylesBack();
     elseif prefix == "GRZ_WAGONVIEW" and channel == "WHISPER" then
@@ -465,31 +518,22 @@ turner:SetScript("OnUpdate", function(self, elapsed)
         self.resetIn = self.resetIn - elapsed;
         if self.resetIn <= 0 then
             self.resetIn = nil;
-            self:Hide();
             ResetDistance();
         end
-        return;
     end
-    if not direction then
-        return;
-    end
-    age = age + elapsed;
-    local target = direction + turning * math.min(age, FORESEE) - first;
-    local off = added - target;
-    if not gliding then
-        if math.abs(off) < WAIT then
-            return;
+    if landing then
+        Land(elapsed);
+    elseif direction then
+        age = age + elapsed;
+        local target = direction + turning * math.min(age, FORESEE) - first;
+        if not gliding and math.abs(added - target) >= WAIT then
+            gliding, speed = true, 0;
         end
-        gliding, speed = true, 0;
-    end
-    -- a spring without overshoot: starts and ends softly, and is exact at any frame rate
-    local pull, fade = speed + PACE * off, math.exp(-PACE * elapsed);
-    local turned = target + (off + pull * elapsed) * fade;
-    speed = (speed - PACE * pull * elapsed) * fade;
-    FlipCameraYaw(turned - added);
-    added = turned;
-    if math.abs(added - target) < 1.5 and math.abs(speed) < 3 then
-        gliding = false;
+        if gliding and Glide(target, elapsed) then
+            gliding = false;
+        end
+    elseif not self.resetIn then
+        self:Hide();
     end
 end);
 

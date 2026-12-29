@@ -55,48 +55,53 @@
 - Almost every town now has a tanning rack, a loom, and a cauldron. The looms and stretched hides that were only decoration in many towns now work too. A campfire kit such as the Simmering Cauldron also works.
 - You no longer need First Aid to use a bandage, only to make one. Better bandages now need a higher level instead, such as level 10 for a Wool Bandage and 20 for a Silk Bandage.
 - Every character can now build a Basic Campfire, with or without Cooking.
-- **First Aid**
-  - New item: Pressure Bandage, one for each cloth from Linen to Runecloth. It stops all bleeding, and damage doesn't stop the healing, but it heals less than a Heavy Bandage. Trainers teach the first at skill 40.
-  - New item: Ankle Wraps. For 30 minutes, attacks from behind can't daze you, so they can't slow you or throw you off your mount. Trainers teach it at skill 40.
-  - New item: Smelling Salts. They wake a friend from a stun, sleep, fear, polymorph, or charm. Trainers teach it at skill 100.
-  - Any player can use these items, with or without First Aid.
 - One merchant in each town now sells a few healing potions, mana potions, and bandages for the level of the area, and a few bars, pieces of leather and cloth, and herbs. The stock is small, all players share it, and it comes back slowly. It is the merchant who also pays more for certain items.
-- **Blacksmithing**
-  - More than 100 recipes for weapons and armor now need fewer kinds of materials.
-  - Weapons and armor no longer need flux or plain stone. Armor no longer needs grinding stones.
-  - Weapons that cut or stab can need claws or fangs, and armor can need scales. Maces and hammers now need cloth instead of leather, claws, or bones.
-  - Six blue recipes, from Shining Silver Breastplate to Thorium Armor, each need one special part, such as a Flawless Naga Scale. One strong enemy always drops it: Old Serra'kis, Lady Sarevess, and Ghamoo-ra in Blackfathom Deeps, Agathelos the Raging in Razorfen Kraul, King Bangalash in Stranglethorn Vale, and Antu'sul in Zul'Farrak.
-  - You can also combine 8 Naga Scales, 8 Turtle Scales, or 5 Prismatic Basilisk Scales into a flawless one. Right-click the scales.
-  - Giant Clams underwater now hold an Iridescent Pearl much more often. Outdoors, most of them take longer to come back.
-  - Runed Copper Pants, Rough Bronze Cuirass, and Mithril Scale Pants need a few parts from a short hunt.
-  - Rare creatures now always drop the bear teeth, raptor scales, tusks, and other parts that green recipes need. Other raptors drop Flecked Raptor Scales more often.
-  - Merchants with Blacksmithing Supplies now sell one Swiftness Potion, Elixir of Ogre's Strength, Green Leather Armor, and Guardian Gloves at a time. All players share the stock, and it comes back after 2 hours.
-  - Recipes no longer need a Painted War Figurine, Tempered Steel Fitting, Black Oak Haft, or other parts of that kind. If you still have some, sell them.
-  - Eight items made from a creature's part are now stronger: Bear-tooth Buckler, Raptorscale Girdle, Ivory-tusk Spear, Basilisk-spine Maul, Jagged Stone Halberd, Savage-claw Gauntlets, Sabertooth Glaive, and Raptor-skull Pauldrons.
-  - New recipe: Iron Halberd, a two-handed polearm with Strength. Trainers teach it at skill 170.
-  - Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
+- **Rare materials in other professions**
+  - Barbaric Bracers and Moonsoul Crown now need 1 Iridescent Pearl instead of several Small Lustrous Pearls.
+  - Truesilver Breastplate, Feathered Breastplate, Ruby Crown of Restoration, and Black Pearl Panther now need only 1 Black Pearl.
+  - Gahz'rilla in Zul'Farrak always drops a Black Pearl. The Giant Clams off the coast of Stranglethorn Vale can now hold one too.
+  - Other Giant Clams now hold a Small Lustrous Pearl much more often.
+  - Dark Leather Gloves and Pilferer's Gloves no longer need Lucky Charms.
+  - Shadowskin Gloves now need 3 Shadow Silk (was 8). Thorium Armor no longer needs a Blue Sapphire.
 - Profession bags now hold every material of their profession.
 - Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14). Merchants no longer sell the Herb Pouch, but you keep one that you already have.
 - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
 - Copper Tube, Bronze Tube, and Practice Lock no longer need Weak Flux.
 - Deadly Blunderbuss, Lovingly Crafted Boomstick, and Bronze Band of Force no longer need a Carved Ivory Grip, Engraved Silver Inlay, or Tidecaller's Pearl.
+- **First Aid**
+  - New item: Pressure Bandage, one for each cloth from Linen to Runecloth. It stops all bleeding, and damage doesn't stop the healing, but it heals less than a Heavy Bandage. Trainers teach the first at skill 40.
+  - New item: Ankle Wraps. For 30 minutes, attacks from behind can't daze you, so they can't slow you or throw you off your mount. Trainers teach it at skill 40.
+  - New item: Smelling Salts. They wake a friend from a stun, sleep, fear, polymorph, or charm. Trainers teach it at skill 100.
+  - Any player can use these items, with or without First Aid.
+- **Blacksmithing**
+  - More than 100 recipes for weapons and armor now need fewer kinds of materials.
+  - Weapons and armor no longer need flux or plain stone. Armor no longer needs grinding stones.
+  - Weapons that cut or stab can need claws or fangs, and armor can need scales. Maces and hammers now need cloth instead of leather, claws, or bones.
+  - Six blue recipes, from Shining Silver Breastplate to Thorium Armor, each need one special part, such as a Flawless Naga Scale. One strong enemy always drops it: Old Serra'kis, Lady Sarevess, and Ghamoo-ra in Blackfathom Deeps, Agathelos the Raging in Razorfen Kraul, King Bangalash in Stranglethorn Vale, and Antu'sul in Zul'Farrak.
+  - You can also combine 4 Naga Scales, 4 Turtle Scales, or 3 Prismatic Basilisk Scales into a flawless one. Right-click the scales.
+  - Giant Clams underwater now hold an Iridescent Pearl much more often. Outdoors, most of them take longer to come back.
+  - Runed Copper Pants, Rough Bronze Cuirass, and Mithril Scale Pants need a few parts from a short hunt.
+  - Rare creatures now always drop the bear teeth, raptor scales, tusks, and other parts that green recipes need.
+  - Merchants with Blacksmithing Supplies now sell a few goods that Blacksmiths need from other professions, such as Elixir of Ogre's Strength and Green Leather Armor. The stock is small, and all players share it.
+  - Recipes no longer need a Painted War Figurine, Tempered Steel Fitting, Black Oak Haft, or other parts of that kind. If you still have some, sell them.
+  - Eight items made from a creature's part are now stronger: Bear-tooth Buckler, Raptorscale Girdle, Ivory-tusk Spear, Basilisk-spine Maul, Jagged Stone Halberd, Savage-claw Gauntlets, Sabertooth Glaive, and Raptor-skull Pauldrons.
+  - New recipe: Iron Halberd, a two-handed polearm with Strength. Trainers teach it at skill 170.
+  - Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
 
 ## Creatures
 - Fixed a bug where a creature could keep hitting you while none of your attacks could hurt it.
 - Fixed a bug where a creature on patrol could hit you once, walk on with its back to you, and then go home while nothing could hurt it. It now stops and fights you.
+- Fixed a bug where a creature could stop fighting and walk away when you stood still and did not hit back for a minute.
 - Fixed a bug where your character looked ready to attack but never swung, after you attacked a creature that was evading.
 - A creature that swings at you while you are in Stealth now ends your Stealth, even if it misses.
 - Some creatures had an ability that was far too weak for their level, such as the Rake of mountain lions and Frostsabers. These abilities now deal much more damage.
 - The large, high-level roamers, such as the Giant Tarantula in the Redridge Mountains, now have much more health.
-- Spider roamers up to level 60, such as the Giant Tarantula, have a new move, Web Spray: the spider backs off, rears up, and sprays web that gets wider as it flies. It holds everyone it hits in place for 6 seconds, and slows their attacks and casting by 30%. Step to the side, dodge, or interrupt it.
-- The Night Web Broodmother, the Black Widow Matriarch, and the Spindleweb Matriarch no longer jump high into the air when they bite.
-- Creatures from level 19 to 39 outside dungeons now hit a little harder, by up to 9% at level 30.
-- Fixed a bug where a creature could stop fighting and walk away when you stood still and did not hit back for a minute.
+- Spider roamers up to level 60, such as the Giant Tarantula, now throw a Thick Web at you. It holds you in place for 6 seconds, and slows your attacks and casting by 30%.
 - All bear roamers up to level 60 now rear up and slam the ground, as the Shaggy Forest Bear in Elwynn Forest does. Step out of the circle, or interrupt it. The Gaunt Winter Wolf in Dun Morogh now lunges, as other wolves do.
+- Fixed a bug where some spider roamers, such as the Night Web Broodmother, jumped high into the air when they bit you.
+- Creatures from level 19 to 39 outside dungeons now hit a little harder.
 - Eight elite rares that were too easy now have more health, and most of them also hit harder. Putridius in the Western Plaguelands changed the most.
 - More creatures now use poison: the basilisks of Stranglethorn Vale, the hydras of Azshara, the oozes of Felwood, and the chimaeras of Winterspring.
-- **Badlands**
-  - Red scorpids, the Crag Scorpids, now live on the sands of the Mirage Flats and the Dustbowl. Their sting is poisonous.
 - **Dun Morogh and Loch Modan**
   - Each zone has eight new roamers that walk long routes, such as a Winter Wolf south of Iceflow Lake. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
 - **Westfall**
@@ -104,9 +109,11 @@
   - Fixed a bug where Vultros hovered too high above the ground when you fought him.
   - Scouring Dust Devils now fight like a storm. Their blowing sand makes you miss more from far away, and they pull you in and throw you into the air. You can dodge or interrupt both moves.
 - **Wetlands**
-  - A second Scarred Razormaw now roams the east of the zone, and the Old Wetlands Crocolisk walks a longer route. The Razormaws are a little smaller than before.
+  - A second Scarred Razormaw now roams the east of the zone, and the Old Wetlands Crocolisk walks a longer route.
 - **Dustwallow Marsh**
   - Hayoc, a rare wind serpent, now flies much faster, has twice as much health, and drops two items that no other creature has (see Items).
+- **Badlands**
+  - Red scorpids, the Crag Scorpids, now live on the sands of the Mirage Flats and the Dustbowl. Their sting is poisonous.
 
 ## Renegades
 - Renegades now also hunt players in Loch Modan. They are level 10-20 there, and most of them belong to the Long Hunt.
@@ -145,17 +152,18 @@
 - Loch Modan has eight more chests, for example at Mo'grosh Stronghold and in Stonesplinter Valley. Half of them are there at a time.
 
 ## Wagons
+- The Horde now has wagons too. You can hire a war wagon, pulled by a kodo, between Orgrimmar, Razor Hill, the Crossroads, and Ratchet. Its hide roof keeps you out of the weather.
+- When you get off a wagon, your camera now turns smoothly until it is behind you. Before, it jumped.
 - Fixed a bug where wagons and their horses stood and drove a little above the road.
 - Your camera on a wagon now follows the road more closely.
 - You can now zoom in to first person on the open wagon too.
 - You can no longer use items that transform you while you are on a wagon.
+- The covered wagon now keeps you out of the weather. Rain, snow, sand, and lightning do not affect you, and you dry off as you do indoors.
 - Fixed a bug where the empty wagon at Sentinel Hill drove off over the open grass. It now leaves by the road.
 
 ## Weather
 - Dun Morogh now has only light snow, and less often, so you no longer become Snowbound there. The Whiteout Wraith, which came with heavy snow, no longer appears there.
-- Fixed a bug where you could not select some creatures in rain, snow, or sandstorms although you could still see them clearly. This happened most near the edges of zones and with very large creatures.
 - Stormwind now has the same weather as Elwynn Forest, so it no longer changes when you walk through the gate.
-- The covered wagon now keeps you out of the weather. Rain, snow, sand, and lightning do not affect you, and you dry off as you do indoors.
 - The Rain-slicked buff no longer shows on your buff bar when you wear a waterproof cloak in the rain. Its effects have not changed.
 
 ## Interface
@@ -168,6 +176,7 @@
 
 ## Immersion
 - The screen no longer turns white for a moment when you walk outdoors by day.
+- Fixed a bug where you could not select some creatures in rain, snow, or sandstorms although you could still see them clearly. This happened most near the edges of zones and with very large creatures.
 
 # ================================================================================
 # v1.9 (12/27/2026)
