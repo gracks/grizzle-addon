@@ -26,8 +26,11 @@
 
 ## Items
 - Thirteen new polearms with Strength now fill the gap between levels 20 and 55. Most drop from creatures that already carry such a weapon, such as the Blackrock Pike from orcs in Redridge and the Scarlet Halberd from guardsmen in the Scarlet Monastery. Two also have Intellect: the Blackfathom Trident from Blackfathom Myrmidons, and Wyrmak's Dreamspear from Lord Captain Wyrmak in the Swamp of Sorrows. The quests Tharil'zun and The Hidden Chamber each offer one as a new reward choice.
-- The Windscale Cloak, from Hayoc, replaces the Cloak of Vultros. Use it to walk on air for 2 minutes. If you already have a Cloak of Vultros, you keep it, and it still works.
-- With either cloak, you now sink faster while you stand still, so you can get down. If the effect ends in the air, you now fall and take falling damage.
+- The Cloak of Vultros is gone. If you have one, it disappears from your bags.
+- New item: the Windscale Cloak, from Hayoc. Use it to walk on air for 2 minutes. Stand still to sink faster. If the effect ends in the air, you fall and take falling damage.
+- Gravewalker's skeleton now fights for you for 2 minutes (was 20 seconds), but has less health. A new one can rise every 5 minutes (was every minute).
+- The spear throw of Nimar's Headtaker now also slows the enemy by 50% for 4 seconds. Nimar's own throw slows you too.
+- Slipknot's Trick Noose is now called Trick Noose.
 - New item: Hayoc's Fang, a dagger for casters, from Hayoc.
 - New item: Carrion Feather, a necklace from Vultros. You deal 10% more damage to enemies below 35% health.
 - A letter that you dry by a fire now leads to a strongbox of the letter's own level. Before, the strongbox was one tier higher, with far too much money and with gear you could not wear yet.
@@ -52,7 +55,8 @@
 - Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your ability bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
 - Your spellbook now says "Not on a bar" below each ability that is on none of your bars.
 - Your spellbook now shows only the best rank of each ability. To see all ranks, check Show All Spell Ranks at the top of the spellbook.
-- The number of slots on your ability bar now depends on your class. Everyone still starts with 10. At level 35, a Druid now has 22, a Priest 18, a Paladin or Mage 16, and a Rogue 14 (all were 20). Warriors, Hunters, Shamans, and Warlocks have as many as before.
+- The number of slots on your ability bar now depends on your class. Everyone still starts with 10. At level 35, a Druid now has 22, a Priest 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). Warriors and Shamans have as many as before.
+- Class abilities that are of no use in a fight no longer need a slot. Examples are Call Pet, Tame Beast, Summon Imp, Create Healthstone, Resurrection, and a Mage's teleports. They move to your utility bars by themselves, except teleports and portals that were not on your bar.
 - Racial abilities that you use in a fight, Shoot, and Throw now need a slot on your ability bar. They go into empty slots by themselves. If your bar is full, your spellbook shows "Not on a bar" below them. A Hunter's Auto Shot still needs no slot.
 - Your belt now holds 2 items, 3 from level 20, and 4 from level 40 (was 4 at every level).
 - The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
