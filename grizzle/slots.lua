@@ -15,9 +15,11 @@ local abilities = {};       -- slot -> spell ID, false for an empty slot; its le
 local belt = {};            -- slot -> item ID, the same
 local needsSlot = {};       -- spell name -> true
 local prepared = {};        -- spell name and rank -> slot
+local onlyOn = {};          -- spell name and rank -> the bar it is on, for one that is not on the normal bar
 local incoming = {};        -- the state being received
 local waiting;              -- a state to apply when combat ends
 local loadout;              -- 0 or 1: the one in use; nil until the server says
+local itemPlace = {};       -- item ID -> "belt" or "utility", as the server says; "" while it is asked
 
 local function Ask(...)
     SendAddonMessage(PREFIX, strjoin("\t", ...), "WHISPER", UnitName("player"));
@@ -60,10 +62,13 @@ end
 
 -- bar: the main row and the state driver; over the stock bar, and over the bar that stances and stealth put on top of it
 local bar = CreateFrame("Frame", "GrizzleSlotsBar", MainMenuBar, "SecureHandlerStateTemplate");
-bar:SetFrameStrata("HIGH");
+bar:SetFrameStrata("DIALOG");      -- above the stock bar of stealth, stances, and forms, which is in HIGH
 bar:SetFrameLevel(30);
 bar:SetPoint("BOTTOMLEFT", ActionButton1, "BOTTOMLEFT", -3, -3);
 bar:SetSize(ROW * (SIZE + GAP), SIZE + GAP);
+-- That stock bar also jumps in front of its layer when it shows or is clicked. In front of ours, it took what was dropped there, utility
+-- abilities too, and showed its own abilities. The bar while you control something else is the same one: ours hides then.
+BonusActionBarFrame:SetToplevel(false);
 bar:EnableMouse(true);
 bar:Hide();
 local cover = bar:CreateTexture(nil, "BACKGROUND");
@@ -100,16 +105,51 @@ local function MakeLine(button)
     return line;
 end
 
--- A Rogue's and a Druid's slots have a Stealth side: the same as the normal bar, but for the places the player changed while in
--- Stealth. The key of such a place casts by a macro, since the client checks [stealth] as the key goes down, in combat too. What
--- the button shows follows a moment later. A Rogue's Shadow Dance (the third stance) counts as Stealth.
+-- A Rogue's and a Druid's slots have other sides, for Stealth and for a Druid's forms: the same as the normal bar, but for the places
+-- the player changed while there. The key of such a place casts by a macro, since the client checks [stealth] and [stance] as the key
+-- goes down, in combat too. What the button shows follows a moment later. A Rogue's Shadow Dance (the third stance) counts as Stealth.
+-- A Druid who Prowls sees the Stealth side, then the Cat side, then the normal one.
 local class = select(2, UnitClass("player"));
 local isRogue = class == "ROGUE";
-local hasStealthSide = isRogue or class == "DRUID";
-local STEALTH = isRogue and "[stealth][stance:3]" or "[stealth]";
+local isDruid = class == "DRUID";
+local NORMAL, STEALTH, BEAR, CAT = 0, 1, 2, 3;     -- as the server counts them
+local FORMS = { [5487] = BEAR, [9634] = BEAR, [768] = CAT };       -- Bear Form, Dire Bear Form, Cat Form
 
-local function InStealth()
-    return hasStealthSide and (IsStealthed() or (isRogue and GetShapeshiftForm() == 3)) and true or false;
+-- the number that the client gives the form of this side among those the Druid knows: 0 if it isn't known
+local function FormNumber(side)
+    for i = 1, GetNumShapeshiftForms() do
+        local name = select(2, GetShapeshiftFormInfo(i));
+        for id, itsSide in pairs(FORMS) do
+            if itsSide == side and name and name == GetSpellInfo(id) then
+                return i;
+            end
+        end
+    end
+    return 0;
+end
+
+-- the side that a change goes to now
+local function CurrentSide()
+    if isRogue then
+        return (IsStealthed() or GetShapeshiftForm() == 3) and STEALTH or NORMAL;
+    elseif isDruid and GetShapeshiftForm() > 0 then
+        local form = GetShapeshiftForm();
+        if form == FormNumber(CAT) then
+            return IsStealthed() and STEALTH or CAT;
+        elseif form == FormNumber(BEAR) then
+            return BEAR;
+        end
+    end
+    return NORMAL;
+end
+
+-- what a macro asks to know that this side shows; nil if it can't
+local function Condition(side)
+    if isRogue then
+        return "[stealth][stance:3]";
+    end
+    local form = FormNumber(side == STEALTH and CAT or side);
+    return form > 0 and "[stance:" .. form .. (side == STEALTH and ",stealth]" or "]") or nil;
 end
 
 local function UpdateButton(self)
@@ -157,13 +197,14 @@ local function UpdateButton(self)
 end
 
 -- what the button shows
-local function ShowSide(self)
-    self.id = InStealth() and self.stealth or self.main;
+local function ShowSide(self, side)
+    self.id = self.sides[side] or (isDruid and side == STEALTH and self.sides[CAT]) or self.main;
 end
 
 local function UpdateAll()
+    local side = CurrentSide();
     for _, button in ipairs(buttons) do
-        ShowSide(button);
+        ShowSide(button, side);
         UpdateButton(button);
     end
     for _, button in ipairs(beltButtons) do
@@ -184,7 +225,7 @@ end
 local function Place(self)
     local kind, id, book = GetCursorInfo();
     local new, old = nil, self.id;
-    local stealth = not self.isBelt and InStealth();
+    local side = self.isBelt and NORMAL or CurrentSide();
     if kind == "spell" then
         local name = GetSpellName(id, book);
         if not needsSlot[name or ""] then
@@ -195,20 +236,24 @@ local function Place(self)
             return;
         end
         new = tonumber(GetSpellLink(id, book):match("spell:(%d+)"));
-        if stealth then             -- a place that is still the same as the normal bar's: that ability stays there
-            old = self.stealth;
+        if side ~= NORMAL then      -- a place that is still the same as the normal bar's: that ability stays there
+            old = self.sides[side];
         end
     elseif kind == "macro" or kind == "companion" then
         SendToUtility(kind == "macro" and "Macros go" or "Mounts and companions go");
         return;
     elseif kind == "item" and self.isBelt then
+        if itemPlace[id] == "utility" then
+            SendToUtility((GetItemInfo(id) or "That") .. " goes");
+            return;
+        end
         new = id;
     else
         Error(self.isBelt and "Only items go on your belt." or "Items go on your belt or your utility bar.");
         return;
     end
     ClearCursor();
-    Ask(self.isBelt and "beltset" or "set", self.slot, new, stealth and 1 or 0);
+    Ask(self.isBelt and "beltset" or "set", self.slot, new, side);
     if old and old ~= new then
         if self.isBelt then
             PickupItem(old);
@@ -234,7 +279,7 @@ local function Lift(self)
     if self.isBelt then
         Ask("beltclear", self.slot);
     else
-        Ask("clear", self.slot, InStealth() and 1 or 0);    -- a place without a Stealth ability of its own stays as it is
+        Ask("clear", self.slot, CurrentSide());     -- a place without an ability of its own on this side stays as it is
     end
 end
 
@@ -244,21 +289,29 @@ local function SetAction(self)
         self:SetAttribute("item", self.id and "item:" .. self.id or nil);
         return;
     end
-    self:SetAttribute("type", self.stealth and "macro" or self.main and "spell" or nil);
+    local parts = {};
+    for _, side in ipairs({ STEALTH, CAT, BEAR }) do       -- Stealth first: a Druid who Prowls is in Cat Form too
+        local condition = self.sides[side] and Condition(side);
+        if condition then
+            tinsert(parts, condition .. " " .. FullName(self.sides[side]));
+        end
+    end
+    self:SetAttribute("type", #parts > 0 and "macro" or self.main and "spell" or nil);
     self:SetAttribute("spell", self.main or nil);
-    if self.stealth then                           -- button:2: a right click casts on yourself, as on the other buttons
-        local text = "/cast " .. STEALTH .. " " .. FullName(self.stealth);
+    if #parts > 0 then                             -- button:2: a right click casts on yourself, as on the other buttons
         if self.main then
             local main = FullName(self.main);
-            text = text .. "; [button:2,target=player] " .. main .. "; " .. main;
+            tinsert(parts, "[button:2,target=player] " .. main);
+            tinsert(parts, main);
         end
-        self:SetAttribute("macrotext", text);
+        self:SetAttribute("macrotext", "/cast " .. table.concat(parts, "; "));
     end
 end
 
 local function MakeButton(name, slot, isBelt)
     local button = CreateFrame("CheckButton", name, bar, "SecureActionButtonTemplate,ActionButtonTemplate");
     button.slot, button.isBelt = slot, isBelt;     -- the server counts slots from 0
+    button.sides = {};                             -- the abilities of the other sides, where they differ from the normal one
     button:RegisterForClicks("AnyUp");
     button:RegisterForDrag("LeftButton", "RightButton");
     button:SetAttribute("unit2", "player");        -- a right click casts on yourself, as on the stock bars
@@ -623,7 +676,7 @@ hooksecurefunc("ActionButton_SetTooltip", function(self)
     if on and IsUtility(self) and not HasAction(self.action) then
         GameTooltip_SetDefaultAnchor(GameTooltip, self);        -- the stock tooltip found nothing to show, and closed
         GameTooltip:SetText("Utility Bar");
-        GameTooltip:AddLine("For long buffs, mounts, professions, macros, and all other abilities that have no blue-green border in your spellbook. "
+        GameTooltip:AddLine("For food, long buffs, mounts, professions, macros, and all other abilities that have no blue-green border in your spellbook. "
             .. "They don't need a place on your ability bar.", 1, 1, 1, 1);
         GameTooltip:Show();
     end
@@ -687,6 +740,9 @@ local function OnUtilityBar(spell)
     return false;
 end
 
+-- below an ability that is on the bar of Stealth or a form, and not on the normal one
+local ON_SIDE = { stealth = "On Stealth bar", bear = "On Bear Form bar", cat = "On Cat Form bar", form = "On form bars" };
+
 -- The spellbook answers two questions at a glance. What is it: the line for an ability that needs a slot, plain for a utility ability, and
 -- round for a passive. Is it on a bar: its key on the icon, or "Not on a bar" below the rank, for each rank by itself. Icons stay bright, since the ones on no bar are those you compare. This only reads and
 -- recolors: calling the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
@@ -701,8 +757,6 @@ local function MarkSpell(self)
         self.missing = self:CreateFontString(nil, "ARTWORK", "SubSpellFont");
         self.missing:SetSize(103, 18);
         self.missing:SetJustifyH("LEFT");
-        self.missing:SetTextColor(0.54, 0.07, 0);
-        self.missing:SetText("Not on a bar");
         self.ring = self:CreateTexture(nil, "ARTWORK");             -- around a passive: hides the light edge painted into the icon
         self.ring:SetPoint("TOPLEFT", -1, 1);
         self.ring:SetPoint("BOTTOMRIGHT", 1, -1);
@@ -739,11 +793,12 @@ local function MarkSpell(self)
         return;
     end
 
-    local placed, key;
+    local placed, key, side;
     if needsSlot[spell] then
         background:SetAlpha(0);
         SetLine(self, true);
         local slot = prepared[WithRank(spell, spellRank)];
+        side = ON_SIDE[onlyOn[WithRank(spell, spellRank)] or ""];
         placed, key = slot, slot and _G["GrizzleSlotsButton" .. slot .. "HotKey"]:GetText();
     else
         placed, key = OnUtilityBar(spell);
@@ -751,7 +806,14 @@ local function MarkSpell(self)
     end
     if placed then
         self.slotKey:SetText(key or "");
-    elseif not CLICKED[spell] then
+    end
+    if side or not placed and not CLICKED[spell] then
+        self.missing:SetText(side or "Not on a bar");
+        if side then
+            self.missing:SetTextColor(0.1, 0.3, 0.27);     -- the line's verdigris, dark enough to read on the page
+        else
+            self.missing:SetTextColor(0.54, 0.07, 0);
+        end
         if hasRank then                            -- three lines now: move them up, to stay beside the icon
             title:SetPoint("LEFT", self, "RIGHT", 4, 9);
         end
@@ -779,6 +841,8 @@ local function RefuseDrop()
     local kind, id, book = GetCursorInfo();
     if kind == "spell" then
         Error(GetSpellName(id, book) .. " goes on your ability bar.");
+    elseif kind == "item" then
+        Error((GetItemInfo(id) or "That") .. " goes on your belt.");
     end
 end
 
@@ -823,8 +887,15 @@ local function HintsFor(kind, id, book)
         return "dark", "dark", "glow";
     elseif kind == "macro" or kind == "companion" then
         return "dark", "dark", "glow";
-    elseif kind == "item" and GetItemSpell(id) then             -- one with a use; out of combat it works from a utility bar too
-        return "dark", "glow", nil;
+    elseif kind == "item" and GetItemSpell(id) then             -- one with a use
+        if not itemPlace[id] then
+            itemPlace[id] = "";
+            Ask("item", id);
+        elseif itemPlace[id] == "belt" then
+            return "dark", "glow", "dark";
+        elseif itemPlace[id] == "utility" then
+            return "dark", "dark", "glow";
+        end
     end
 end
 
@@ -898,19 +969,32 @@ local function Apply(state)
         return;
     end
 
-    abilities, belt, needsSlot, prepared = state.abilities, state.belt, {}, {};
+    abilities, belt, needsSlot, prepared, onlyOn = state.abilities, state.belt, {}, {}, {};
     for _, id in ipairs(state.known) do
         needsSlot[GetSpellInfo(id) or ""] = true;
     end
+    local side = CurrentSide();
     for i, button in ipairs(buttons) do
         button.main = abilities[i] or nil;
-        button.stealth = hasStealthSide and state.stealth and state.stealth[i] or nil;
-        ShowSide(button);
-        for _, id in pairs({ button.main, button.stealth }) do
-            prepared[FullName(id) or ""] = i;
+        button.sides = {};
+        for number, name in pairs({ [STEALTH] = "stealth", [BEAR] = "bear", [CAT] = "cat" }) do
+            local id = state[name] and state[name][i];
+            if id then
+                button.sides[number] = id;
+                local spell = FullName(id) or "";
+                prepared[spell] = prepared[spell] or i;
+                onlyOn[spell] = onlyOn[spell] and onlyOn[spell] ~= name and "form" or name;
+            end
         end
+        ShowSide(button, side);
         SetAction(button);
         if i <= #abilities then button:Show(); else button:Hide(); end
+    end
+    for i, button in ipairs(buttons) do         -- after all sides: the normal bar's place counts first
+        if button.main then
+            prepared[FullName(button.main) or ""] = i;
+            onlyOn[FullName(button.main) or ""] = nil;
+        end
     end
     for i, button in ipairs(beltButtons) do
         button.id = belt[i] or nil;
@@ -948,8 +1032,10 @@ local function Numbers(text)
 end
 
 local function Receive(message)
-    local what, text = strsplit("\t", message);
-    if what == "off" then
+    local what, text, place = strsplit("\t", message);
+    if what == "item" then
+        itemPlace[tonumber(text)] = place;
+    elseif what == "off" then
         incoming = {};
         Apply({ on = false });
     elseif what == "loadout" then
@@ -958,8 +1044,8 @@ local function Receive(message)
         return;
     elseif what == "abilities" then
         incoming.abilities = Numbers(text);
-    elseif what == "stealth" then
-        incoming.stealth = Numbers(text);
+    elseif what == "stealth" or what == "bear" or what == "cat" then
+        incoming[what] = Numbers(text);
     elseif what == "belt" then
         incoming.belt = Numbers(text);
     elseif what == "known" then
@@ -975,7 +1061,7 @@ end
 local events = CreateFrame("Frame");
 for _, event in ipairs({ "CHAT_MSG_ADDON", "VARIABLES_LOADED", "PLAYER_LOGIN", "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "UPDATE_BINDINGS",
                          "SPELL_UPDATE_COOLDOWN", "SPELL_UPDATE_USABLE", "CURRENT_SPELL_CAST_CHANGED", "BAG_UPDATE", "BAG_UPDATE_COOLDOWN",
-                         "UNIT_INVENTORY_CHANGED", "UPDATE_SHAPESHIFT_FORM", "UPDATE_STEALTH", "PLAYER_TARGET_CHANGED", "START_AUTOREPEAT_SPELL",
+                         "UNIT_INVENTORY_CHANGED", "UPDATE_SHAPESHIFT_FORM", "UPDATE_SHAPESHIFT_FORMS", "UPDATE_STEALTH", "PLAYER_TARGET_CHANGED", "START_AUTOREPEAT_SPELL",
                          "STOP_AUTOREPEAT_SPELL", "ACTIONBAR_SLOT_CHANGED", "UPDATE_MACROS" }) do
     events:RegisterEvent(event);
 end
@@ -1004,7 +1090,9 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
     if not on then
         return;
     end
-    if event == "UPDATE_BINDINGS" then
+    if event == "UPDATE_SHAPESHIFT_FORMS" and isDruid then
+        Apply(waiting or GrizzleSlots);            -- a new form may change the others' numbers in the keys' macros
+    elseif event == "UPDATE_BINDINGS" then
         UpdateKeys();
         UpdateSpellbook();
         MarkBindings();

@@ -29,7 +29,7 @@
 - The Cloak of Vultros is gone. If you have one, it disappears from your bags.
 - New item: the Windscale Cloak, from Hayoc. Use it to walk on air for 2 minutes. Stand still to sink faster. If the effect ends in the air, you fall and take falling damage.
 - Gravewalker's skeleton now fights for you for 2 minutes (was 20 seconds), but has less health. A new one can rise every 5 minutes (was every minute).
-- The spear throw of Nimar's Headtaker now also slows the enemy by 50% for 4 seconds. Nimar's own throw slows you too.
+- Nimar's Headtaker now has 18 Strength (was 18 Agility). Its spear throw now also slows the enemy by 50% for 4 seconds. Nimar's own throw slows you too.
 - Slipknot's Trick Noose is now called Trick Noose.
 - New item: Hayoc's Fang, a dagger for casters, from Hayoc.
 - New item: Carrion Feather, a necklace from Vultros. You deal 10% more damage to enemies below 35% health.
@@ -40,9 +40,12 @@
 
 ## Classes
 - **Druid**
-  - Your ability bar can now be different while you Prowl. Change it while you Prowl, and it remembers those abilities. The places you do not change stay the same as on your normal bar.
+  - Your ability bar now changes with your form. Bear Form, Cat Form, and Prowl each have their own. Change the bar while you are in a form, and it remembers those abilities. The places you do not change stay the same as on your normal bar.
+  - Abilities that work only in Bear or Cat Form move to that form's bar by themselves.
+  - The bar now has 8 slots in each form, 9 from level 25, and 10 from level 35 (was 10 to 20 for all forms together).
 - **Rogue**
   - Your ability bar can now be different in Stealth. Change it while you are in Stealth, and it remembers those abilities. The places you do not change stay the same as on your normal bar. For example, one key can use Ambush in Stealth and Backstab outside of it.
+  - Abilities that need Stealth move to the Stealth bar by themselves.
   - Pick Lock no longer needs a slot on your ability bar.
   - After you dodge an attack, you can now use Sucker Punch on any enemy, not only on the one you dodged.
   - Fixed a bug where Keryn Sylvius in Goldshire offered you the letter for The Manor, Ravenholdt when you already had that quest.
@@ -53,12 +56,14 @@
 - You can now have two loadouts, for example one for playing alone and one for a group. Each has its own ability bar and belt. Click the arrows to the right of your main bar to change between them, or set a key in Key Bindings, under Veilmoor Ability Slots. You can't change your loadout in combat.
   - Your second loadout starts as a copy of your bar and belt. Right-click the arrows to name the loadout that you are using.
 - Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your ability bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
-- Your spellbook now says "Not on a bar" below each ability that is on none of your bars.
+- Your spellbook now says "Not on a bar" below each ability that is on none of your bars. For a Rogue or a Druid, it also says when an ability is only on the bar of Stealth or a form.
 - Your spellbook now shows only the best rank of each ability. To see all ranks, check Show All Spell Ranks at the top of the spellbook.
-- The number of slots on your ability bar now depends on your class. Everyone still starts with 10. At level 35, a Druid now has 22, a Priest 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). Warriors and Shamans have as many as before.
-- Class abilities that are of no use in a fight no longer need a slot. Examples are Call Pet, Tame Beast, Summon Imp, Create Healthstone, Resurrection, and a Mage's teleports. They move to your utility bars by themselves, except teleports and portals that were not on your bar.
+- The number of slots on your ability bar now depends on your class. All classes except Druids still start with 10. At level 35, a Priest now has 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). Warriors and Shamans have as many as before.
+- Class abilities that are of no use in a fight no longer need a slot. Examples are Call Pet, Tame Beast, Summon Imp, Create Healthstone, and Resurrection. They move to your utility bars by themselves.
 - Racial abilities that you use in a fight, Shoot, and Throw now need a slot on your ability bar. They go into empty slots by themselves. If your bar is full, your spellbook shows "Not on a bar" below them. A Hunter's Auto Shot still needs no slot.
 - Your belt now holds 2 items, 3 from level 20, and 4 from level 40 (was 4 at every level).
+- Each item now goes either on your belt or on your utility bars. Items that you use in a fight, such as potions, bombs, and bandages, go only on your belt. Food, elixirs, scrolls, poisons, and your Hearthstone go only on your utility bars.
+  - Elixirs, scrolls, and poisons no longer need a place on your belt to work in combat.
 - The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
 - The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
 - When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
