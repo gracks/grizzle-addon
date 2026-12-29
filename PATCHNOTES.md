@@ -66,6 +66,9 @@
   - Abilities that do not work in Battle Stance, such as Shield Block and Intercept, move to the bar of their own stance by themselves.
   - The bar now has 10 slots in each stance, 11 from level 30, and 12 from level 35 (was 10 to 20 for all stances together).
 - **Rogue**
+  - You now make your own poisons from venom sacs, and vendors no longer sell poisons. One venom sac makes five poisons, anywhere. New recipes come as you level.
+  - Any creature that can poison you may now drop a venom sac, such as spiders, scorpids, and some murlocs, gnolls, and rogues.
+  - The quests Klaven's Tower and Mission: Possible But Not Probable, both from level 20, teach you Poisons and give you your first venom sacs.
   - Your combat bar can now be different in Stealth. Change it while you are in Stealth, and it remembers those abilities. The places you do not change stay the same as on your normal bar. For example, one key can use Ambush in Stealth and Backstab outside of it.
   - To leave a place empty in Stealth, drag the ability off the bar while you are in Stealth. It stays on your normal bar.
   - Abilities that need Stealth move to the Stealth bar by themselves.
@@ -98,6 +101,7 @@
 - The compass now shows up to 10 herbs, veins, or other things that you track, and up to 10 creatures (was 3 of each).
 
 ## Quests
+- The Horde Rogue quests named Hinott's Assistance are gone, and Gallywix's Lockbox no longer curses you with the Touch of Zanzil.
 - When quests turn gray, you are now asked once whether to let them go. If you keep them, they stay, and you are not asked about them again.
 - You are not asked about finished quests, or about class, profession, dungeon, and raid quests.
 
@@ -107,8 +111,8 @@
 - Every character can now build a Basic Campfire, with or without Cooking.
 - You no longer need First Aid to use a bandage, only to make one. Better bandages now need a higher level instead, such as level 10 for a Wool Bandage and 20 for a Silk Bandage.
 - One merchant in each town now sells a few healing potions, mana potions, and bandages for the level of the area, and a few bars, pieces of leather and cloth, and herbs. The stock is small, all players share it, and it comes back slowly. It is the merchant who also pays more for certain items.
-- Leatherworking recipes now need a tanning rack, Tailoring recipes a loom, and Alchemy recipes an alchemist's cauldron, as Blacksmithing needs an anvil. You can still make bolts of cloth and turn scraps into leather anywhere.
-- Almost every town now has a tanning rack, a loom, and an alchemist's cauldron. The looms and stretched hides that were only decoration in many towns now work too. A campfire kit such as the Simmering Cauldron also works.
+- Leatherworking recipes now need a tanning rack, Tailoring recipes a loom, and Alchemy recipes a cauldron, as Blacksmithing needs an anvil. You can still make bolts of cloth and turn scraps into leather anywhere.
+- Almost every town now has a tanning rack, a loom, and a cauldron. The looms and stretched hides that were only decoration in many towns now work too. A campfire kit such as the Simmering Cauldron also works.
 - Profession bags now hold every material of their profession.
 - Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14). Merchants no longer sell the Herb Pouch, but you keep one that you already have.
 - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
