@@ -56,7 +56,7 @@
 - **Rogue**
   - You now make your own poisons from venom sacs, and vendors no longer sell poisons. One venom sac makes five poisons, anywhere. New recipes come as you level.
   - The quests Klaven's Tower (Alliance) and Mission: Possible But Not Probable (Horde), both from level 20, teach you Poisons and give you your first venom sacs. If you finished one of them before, you already know Poisons.
-  - Any creature that can poison you may now drop a venom sac, such as spiders, scorpids, and some murlocs, gnolls, and rogues.
+  - Outside dungeons, every creature that can poison you may now drop a venom sac. Before, it was mostly spiders, scorpids, and other venomous animals. Now some murlocs, gnolls, and rogues drop them too.
   - Stealth now has its own combat bar (see Combat Bar).
   - Pick Lock, Pick Pocket, and Disarm Trap no longer need a slot on your combat bar.
   - After you dodge an attack, you can now use Sucker Punch on any enemy, not only on the one you dodged.
@@ -66,7 +66,7 @@
   - Your combat bar now has 10 slots in each stance, 11 from level 30, and 12 from level 35 (was 10 to 20 for all stances together).
 
 ## Professions
-- You can now learn one gathering profession, one crafting profession, and one Survival skill (before, two gathering and two crafting professions). Cooking, Alchemy, and First Aid are the Survival skills. Fishing is still free for everyone. You keep what you already have.
+- You can now learn one gathering profession, one crafting profession, and one Survival skill: Cooking, Alchemy, or First Aid. Before, you could learn two gathering and two crafting professions, Alchemy was one of the crafting professions, and Cooking and First Aid had no limit. Fishing is still free for everyone. You keep what you already have.
 - You can now unlearn Cooking and First Aid on the Skills page, as you can with a profession.
 - Leatherworking recipes now need a tanning rack, Tailoring recipes a loom, and Alchemy recipes a cauldron, as Blacksmithing needs an anvil. You also need them to make bolts of cloth and to turn scraps into leather.
 - Almost every town now has a tanning rack, a loom, and a cauldron. The looms and stretched hides that were only decoration in many towns now work too. A campfire kit such as the Simmering Cauldron also works.
@@ -88,7 +88,7 @@
   - You can also make the flawless scales yourself: right-click 4 Naga Scales, 4 Turtle Scales, or 3 Prismatic Basilisk Scales to combine them.
   - Runed Copper Pants and Rough Bronze Cuirass now need Slimy Murloc Scales, and Mithril Scale Pants need Worn Dragonscales.
   - Eight items made from a creature's part are now stronger: Bear-tooth Buckler, Raptorscale Girdle, Ivory-tusk Spear, Basilisk-spine Maul, Jagged Stone Halberd, Savage-claw Gauntlets, Sabertooth Glaive, and Raptor-skull Pauldrons.
-  - Rare creatures now always drop the bear teeth, raptor scales, tusks, and other parts that recipes for green items need.
+  - Rare creatures now always drop the part that their kind has for green recipes, such as bear teeth from a rare bear or scales from a rare raptor.
   - Merchants with Blacksmithing Supplies now sell a few goods that Blacksmiths need from other professions, such as Elixir of Ogre's Strength and Green Leather Armor. The stock is small, and all players share it.
   - New recipe: Iron Halberd, a two-handed polearm with Strength. Trainers teach it at skill 170.
   - Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
@@ -100,7 +100,6 @@
   - Shadowskin Gloves now need 3 Shadow Silk (was 8).
   - Dark Leather Gloves and Pilferer's Gloves no longer need Lucky Charms, and Thorium Armor no longer needs a Blue Sapphire.
   - Totem of the Gathering Storm now needs 2 Long Elegant Feathers instead of 2 Carved Ivory Bones.
-  - Winter Veil vendors now sell Small Eggs, so you can make Gingerbread Cookies and Egg Nog again.
   - The stags of Ashenvale and the Stonetalon Mountains now drop Broken Antlers, which the Antler-limb Crossbow needs.
   - Tomb Dust, for the Gravedust Staff, now drops more often. The undead of Silverpine Forest now drop it too.
   - Deadly Blunderbuss, Lovingly Crafted Boomstick, and Bronze Band of Force no longer need a Carved Ivory Grip, Engraved Silver Inlay, or Tidecaller's Pearl.
