@@ -89,6 +89,7 @@
 - Some creatures had an ability that was far too weak for their level, such as the Rake of mountain lions and Frostsabers. These abilities now deal much more damage.
 - The large, high-level roamers, such as the Giant Tarantula in the Redridge Mountains, now have much more health.
 - Spider roamers up to level 60, such as the Giant Tarantula, have a new move, Web Spray: the spider backs off, rears up, and sprays web that gets wider as it flies. It holds everyone it hits in place for 6 seconds, and slows their attacks and casting by 30%. Step to the side, dodge, or interrupt it.
+- The Night Web Broodmother, the Black Widow Matriarch, and the Spindleweb Matriarch no longer jump high into the air when they bite.
 - Creatures from level 19 to 39 outside dungeons now hit a little harder, by up to 9% at level 30.
 - Fixed a bug where a creature could stop fighting and walk away when you stood still and did not hit back for a minute.
 - All bear roamers up to level 60 now rear up and slam the ground, as the Shaggy Forest Bear in Elwynn Forest does. Step out of the circle, or interrupt it. The Gaunt Winter Wolf in Dun Morogh now lunges, as other wolves do.
@@ -152,6 +153,7 @@
 
 ## Weather
 - Dun Morogh now has only light snow, and less often, so you no longer become Snowbound there. The Whiteout Wraith, which came with heavy snow, no longer appears there.
+- Fixed a bug where you could not select some creatures in rain, snow, or sandstorms although you could still see them clearly. This happened most near the edges of zones and with very large creatures.
 - Stormwind now has the same weather as Elwynn Forest, so it no longer changes when you walk through the gate.
 - The covered wagon now keeps you out of the weather. Rain, snow, sand, and lightning do not affect you, and you dry off as you do indoors.
 - The Rain-slicked buff no longer shows on your buff bar when you wear a waterproof cloak in the rain. Its effects have not changed.
