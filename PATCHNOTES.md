@@ -121,6 +121,8 @@
   - Scouring Dust Devils now fight like a storm. Their blowing sand makes you miss more from far away, and they pull you in and throw you into the air. You can dodge or interrupt both moves.
 - **Dustwallow Marsh**
   - Hayoc, a rare wind serpent, now flies much faster, has twice as much health, and drops two items that no other creature has (see Items).
+- **Hillsbrad Foothills**
+  - Wild Gryphons now walk around. Before, they always stood in one place.
 - **Badlands**
   - New creature: the Crag Scorpid, a red scorpid on the sands of the Mirage Flats and the Dustbowl. Its sting is poisonous.
 
@@ -185,6 +187,7 @@
 - Tracking abilities, such as Find Minerals and Track Beasts, now show On or Off on your bars and in your spellbook. Use one again to turn it off.
 - When something you track first appears on the compass, its mark now flashes once.
 - The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
+- The launcher now shows a list of sections beside long patch notes. Click one to go to it.
 - When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
 
 ## Immersion
