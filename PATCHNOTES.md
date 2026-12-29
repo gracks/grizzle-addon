@@ -69,7 +69,8 @@
 - **Blacksmithing**
   - More than 100 recipes for weapons and armor now need fewer kinds of materials.
   - Weapons and armor no longer need flux or plain stone. Armor no longer needs grinding stones.
-  - Weapons that cut or stab can need claws or fangs, and armor can need scales. Maces and hammers now need cloth instead of leather, claws, or bones.
+  - Claws and fangs are now only in recipes for weapons that cut or stab, and scales only in recipes for armor. Not every such recipe needs them.
+  - Maces and hammers now need cloth instead of leather, claws, or bones.
   - Recipes no longer need a Painted War Figurine, Tempered Steel Fitting, Black Oak Haft, or other parts of that kind. If you still have some, sell them.
   - Six blue recipes, from Shining Silver Breastplate to Thorium Armor, now each need one special part, such as a Flawless Naga Scale. One strong enemy always drops it: Old Serra'kis, Lady Sarevess, and Ghamoo-ra in Blackfathom Deeps, Agathelos the Raging in Razorfen Kraul, King Bangalash in Stranglethorn Vale, and Antu'sul in Zul'Farrak.
   - You can also make a flawless scale from 4 Naga Scales, 4 Turtle Scales, or 3 Prismatic Basilisk Scales. Right-click the scales.
@@ -94,7 +95,8 @@
   - Copper Tube, Bronze Tube, and Practice Lock no longer need Weak Flux.
 - **Bags**
   - Profession bags now hold every material of their profession.
-  - Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14). Merchants no longer sell the Herb Pouch, but you keep one that you already have.
+  - The Herbalist's Pouch, which Tailors make, is now called the Alchemist's Pouch. It holds herbs and every other Alchemy material, and has 16 slots (was 14).
+  - Merchants no longer sell the Herb Pouch. The Alchemist's Pouch takes its place.
   - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
 
 ## Creatures
