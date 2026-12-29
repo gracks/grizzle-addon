@@ -327,7 +327,8 @@ end);
 
 -- What you're tracking (doc/grizzle/travel.md "Tracking on the compass"): creatures are arrowheads like the party's,
 -- in a color by kind; herbs, ore and other things are still, four-pointed glints. Nearer is bigger and brighter. The
--- server whispers GRZ_TRACK <mark> <mark>..., each mark <kind><id>:<degrees>:<yards>, or nothing when there's nothing.
+-- server whispers GRZ_TRACK <mark> <mark>..., each mark <kind><id>:<degrees>:<yards>, or nothing when there's nothing;
+-- a list too long for one message goes on in more, which start with "+".
 local TRACK_PREFIX = "GRZ_TRACK";
 local TRACK_RANGE = 80;                         -- yd, the server's RANGE
 local TRACK_GLIDE = 0.2;                        -- s, time constant of the glide
@@ -349,7 +350,13 @@ local TRACK_GLINTS = {
     t = { 1, 0.85, 0.3 },           -- treasure
     f = { 0.5, 0.8, 0.95 },         -- schools of fish
 };
+-- A mark that is new flashes once: a glint that swells over it and is gone. One that was here a moment ago doesn't: the server sends
+-- only the nearest few, so marks come and go as you walk.
+local FLASH_TIME = 0.7;                         -- s
+local FLASH_AGAIN = 60;                         -- s a mark must be away before it flashes again
+local FLASH_SIZE = { arrow = 2.2, glint = 3.5 };        -- times the mark's size, at the height of the flash
 local trackMarks, spareMarks = {}, {};          -- by kind and id; textures to use again
+local lastMarked = {};                          -- kind and id -> when the mark went
 
 local function Between(range, near)
     return range[1] + (range[2] - range[1]) * near;
@@ -363,7 +370,9 @@ trackFrame:SetScript("OnUpdate", function(self, elapsed)
         m.shown = math.max(0, math.min(1, m.shown + (m.gone and -elapsed or elapsed) / TRACK_FADE));
         if m.gone and m.shown == 0 then
             m.texture:Hide();
+            m.texture.flash:Hide();
             table.insert(spareMarks, m.texture);
+            lastMarked[id] = GetTime();
             trackMarks[id] = nil;               -- clearing the current key is safe in pairs
         else
             m.bearing = (m.bearing + ((m.target - m.bearing + 540) % 360 - 180) * glide) % 360;
@@ -380,6 +389,19 @@ trackFrame:SetScript("OnUpdate", function(self, elapsed)
             m.texture:ClearAllPoints();
             m.texture:SetPoint("TOP", compass, "BOTTOM", delta * COMPASS_WIDTH / 180, -1);
             m.texture:Show();
+            if m.flash then
+                m.flash = m.flash + elapsed / FLASH_TIME;
+                if m.flash >= 1 then
+                    m.flash = nil;
+                    m.texture.flash:Hide();
+                else
+                    local swell = math.sin(m.flash * math.pi);
+                    local flashSize = size * (1 + (FLASH_SIZE[m.arrow and "arrow" or "glint"] - 1) * swell);
+                    m.texture.flash:SetSize(flashSize, flashSize);
+                    m.texture.flash:SetAlpha(swell * (math.abs(delta) == 90 and 0.6 or 1));     -- behind you: dimmer, as the mark is
+                    m.texture.flash:Show();
+                end
+            end
         end
     end
     if not next(trackMarks) then
@@ -393,18 +415,33 @@ trackEvents:SetScript("OnEvent", function(self, event, prefix, message, channel)
     if prefix ~= TRACK_PREFIX or channel ~= "WHISPER" then
         return;
     end
-    for _, m in pairs(trackMarks) do
-        m.gone = true;
+    message = message or "";
+    if message:sub(1, 1) ~= "+" then            -- "+": more marks of the list just sent
+        for _, m in pairs(trackMarks) do
+            m.gone = true;
+        end
     end
-    for id, angle, yards in (message or ""):gmatch("(%w+):(%d+):(%d+)") do
+    for id, angle, yards in message:gmatch("(%w+):(%d+):(%d+)") do
         local arrow = TRACK_ARROWS[id:match("^c%d+")] or (id:find("^c") and { 1, 1, 1 });
         local color = arrow or TRACK_GLINTS[id:sub(1, 1)] or TRACK_GLINTS.t;
         local target = (360 - tonumber(angle)) % 360;
         local near = math.max(0, 1 - tonumber(yards) / TRACK_RANGE);
         local m = trackMarks[id];
         if not m then
-            m = { bearing = target, near = near, shown = 0, arrow = arrow and true or false,
-                texture = table.remove(spareMarks) or dial:CreateTexture(nil, "ARTWORK") };
+            local texture = table.remove(spareMarks);
+            if not texture then
+                texture = dial:CreateTexture(nil, "ARTWORK");
+                texture.flash = dial:CreateTexture(nil, "OVERLAY");
+                texture.flash:SetTexture("Interface\\AddOns\\grizzle\\textures\\compass_glint");
+                texture.flash:SetBlendMode("ADD");
+                texture.flash:SetPoint("CENTER", texture, "CENTER");
+                texture.flash:Hide();
+            end
+            m = { bearing = target, near = near, shown = 0, arrow = arrow and true or false, texture = texture };
+            if GetTime() - (lastMarked[id] or -FLASH_AGAIN) >= FLASH_AGAIN then
+                m.flash = 0;
+            end
+            texture.flash:SetVertexColor((1 + color[1]) / 2, (1 + color[2]) / 2, (1 + color[3]) / 2);      -- halfway to white
             m.texture:SetTexture("Interface\\AddOns\\grizzle\\textures\\" .. (arrow and "compass_marker" or "compass_glint"));
             m.texture:SetVertexColor(color[1], color[2], color[3]);
             trackMarks[id] = m;

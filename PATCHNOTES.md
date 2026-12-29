@@ -1,6 +1,201 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.10 (12/29/2026)
+# ================================================================================
+
+## Combat Bar
+- The ability bar is now called the combat bar.
+- **Slots**
+  - Your class now decides how many slots your combat bar has. At level 35, a Shaman still has 20, a Priest has 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). A Warrior has 12 in each stance, and a Druid 10 in each form.
+  - Racial abilities that you use in a fight, Shoot, and Throw now need a slot. They go into empty slots by themselves. A Hunter's Auto Shot still needs no slot.
+  - Class abilities that are of no use in a fight no longer need a slot, such as Call Pet, Summon Imp, Create Healthstone, and Resurrection. They move to your utility bars by themselves.
+- **Stances, Forms, and Stealth**
+  - A Warrior's combat bar now changes with the stance, a Druid's with the form, and a Rogue's in Stealth. One key can then use two abilities, such as Ambush in Stealth and Backstab outside of it.
+  - To set up such a bar, enter the stance, form, or Stealth and change your combat bar. Places that you don't change stay the same as on your normal bar. To leave a place empty there, drag its ability off the bar.
+  - Abilities that work only in one stance, in one form, or in Stealth move to that bar by themselves.
+  - Small icons beside the stance buttons now show abilities on your other bars that are on cooldown, with the time left. Cooldowns of 6 seconds or less are not shown.
+- **Belt**
+  - Your belt now holds 2 items, 3 from level 20, and 4 from level 40 (was 4 at every level).
+  - Items that you use in a fight, such as potions, bombs, and bandages, now go only on your belt. All other items, such as food, elixirs, scrolls, poisons, and your Hearthstone, go only on your utility bars.
+  - Elixirs, scrolls, and poisons no longer need a place on your belt to work in combat.
+- **Loadouts**
+  - You can now have two loadouts, for example one for playing alone and one for a group. Each has its own combat bar and belt. The second starts as a copy of the first.
+  - To change your loadout, click the arrows to the right of your main bar, or set a key in Key Bindings, under Veilmoor Combat Bar. You can't change it in combat. Right-click the arrows to name the loadout that you are using.
+- **Spellbook**
+  - A blue-green border now means that an ability needs a slot on your combat bar. Before, it meant the opposite. Abilities without the border go on your utility bars, and passive abilities are round.
+  - Your spellbook now says which bar each ability is on, for example Combat, Utility, or Stealth. A red No Bar means that it is on none of your bars.
+  - For a Warrior, the spellbook names each stance whose bar has the ability, for example Battle, Berserker.
+  - Your spellbook now shows only the best rank of each ability. To see all ranks, check Show All Spell Ranks at the top.
+- **Keys and Display**
+  - When you drag an ability or an item, a border now shows the bar where you can put it.
+  - The Key Bindings window now names the slots of your combat bar and belt. If you have not set a key for a slot, it shows the key that the slot uses in gray.
+  - Fixed a bug where your belt took over Alt keys that you had set for other buttons.
+  - Fixed a gap below the buttons of stances, forms, and Stealth when your combat bar has only one row.
+
+## Classes
+- **Druid**
+  - New passive ability: Kin of the Wild. Every Druid has it from level 1. Beasts don't attack you on sight, so their names are yellow to you instead of red. They still defend themselves and each other.
+  - Bear Form, Cat Form, and Prowl now each have their own combat bar (see Combat Bar). It has 8 slots in each form, 9 from level 25, and 10 from level 35 (was 10 to 20 for all forms together).
+  - Lead the Herd now takes 3 seconds to cast. The stags are smaller, and your camera is higher.
+- **Mage**
+  - Fire Ward and Frost Ward are now one spell, Elemental Ward. It absorbs Fire, Frost, and Arcane damage. You learn it at level 20, with a new rank every 10 levels.
+  - If you know either ward, you now know Elemental Ward, and it takes the place of the old one on your combat bar.
+- **Rogue**
+  - You now make your own poisons from venom sacs, and vendors no longer sell poisons. One venom sac makes five poisons, anywhere. New recipes come as you level.
+  - The quests Klaven's Tower (Alliance) and Mission: Possible But Not Probable (Horde), both from level 20, teach you Poisons and give you your first venom sacs. If you finished one of them before, you already know Poisons.
+  - Any creature that can poison you may now drop a venom sac, such as spiders, scorpids, and some murlocs, gnolls, and rogues.
+  - Stealth now has its own combat bar (see Combat Bar).
+  - Pick Lock, Pick Pocket, and Disarm Trap no longer need a slot on your combat bar.
+  - After you dodge an attack, you can now use Sucker Punch on any enemy, not only on the one you dodged.
+  - Fixed a bug where Keryn Sylvius in Goldshire offered you the letter for The Manor, Ravenholdt when you already had that quest.
+- **Warrior**
+  - Defensive Stance and Berserker Stance now each have their own combat bar (see Combat Bar). For example, one key can use Overpower in Battle Stance and Revenge in Defensive Stance.
+  - Your combat bar now has 10 slots in each stance, 11 from level 30, and 12 from level 35 (was 10 to 20 for all stances together).
+
+## Professions
+- You can now learn one gathering profession, one crafting profession, and one Survival skill (before, two gathering and two crafting professions). Cooking, Alchemy, and First Aid are the Survival skills. Fishing is still free for everyone. You keep what you already have.
+- You can now unlearn Cooking and First Aid on the Skills page, as you can with a profession.
+- Leatherworking recipes now need a tanning rack, Tailoring recipes a loom, and Alchemy recipes a cauldron, as Blacksmithing needs an anvil. This includes bolts of cloth and leather made from scraps.
+- Almost every town now has a tanning rack, a loom, and a cauldron. The looms and stretched hides that were only decoration in many towns now work too. A campfire kit such as the Simmering Cauldron also works.
+- One merchant in each town now sells a few healing potions, mana potions, and bandages for the level of the area, and a few bars, pieces of leather and cloth, and herbs. It is the merchant who also pays more for certain items. The stock is small, all players share it, and it comes back slowly.
+- Every character can now build a Basic Campfire, with or without Cooking.
+- **First Aid**
+  - You no longer need First Aid to use a bandage, only to make one. Better bandages now need a higher level instead, such as level 10 for a Wool Bandage and 20 for a Silk Bandage.
+  - First Aid can now make three new kinds of items. Any player can use them.
+  - New item: Pressure Bandage, one for each cloth from Linen to Runecloth. It stops all bleeding, and damage doesn't stop the healing, but it heals less than a Heavy Bandage. Trainers teach the first at skill 40.
+  - New item: Ankle Wraps. For 30 minutes, attacks from behind can't daze you, so they can't slow you or throw you off your mount. Trainers teach it at skill 40.
+  - New item: Smelling Salts. They wake a friend from a stun, sleep, fear, polymorph, or charm. Trainers teach it at skill 100.
+- **Blacksmithing**
+  - More than 100 recipes for weapons and armor now need fewer kinds of materials.
+  - Weapons and armor no longer need flux or plain stone. Armor no longer needs grinding stones.
+  - Weapons that cut or stab can need claws or fangs, and armor can need scales. Maces and hammers now need cloth instead of leather, claws, or bones.
+  - Recipes no longer need a Painted War Figurine, Tempered Steel Fitting, Black Oak Haft, or other parts of that kind. If you still have some, sell them.
+  - Six blue recipes, from Shining Silver Breastplate to Thorium Armor, now each need one special part, such as a Flawless Naga Scale. One strong enemy always drops it: Old Serra'kis, Lady Sarevess, and Ghamoo-ra in Blackfathom Deeps, Agathelos the Raging in Razorfen Kraul, King Bangalash in Stranglethorn Vale, and Antu'sul in Zul'Farrak.
+  - You can also make a flawless scale from 4 Naga Scales, 4 Turtle Scales, or 3 Prismatic Basilisk Scales. Right-click the scales.
+  - Runed Copper Pants, Rough Bronze Cuirass, and Mithril Scale Pants now need a few parts from a short hunt.
+  - Eight items made from a creature's part are now stronger: Bear-tooth Buckler, Raptorscale Girdle, Ivory-tusk Spear, Basilisk-spine Maul, Jagged Stone Halberd, Savage-claw Gauntlets, Sabertooth Glaive, and Raptor-skull Pauldrons.
+  - Rare creatures now always drop the bear teeth, raptor scales, tusks, and other parts that green recipes need.
+  - Merchants with Blacksmithing Supplies now sell a few goods that Blacksmiths need from other professions, such as Elixir of Ogre's Strength and Green Leather Armor. The stock is small, and all players share it.
+  - New recipe: Iron Halberd, a two-handed polearm with Strength. Trainers teach it at skill 170.
+  - Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
+- **Pearls and Other Rare Materials**
+  - Giant Clams now hold pearls much more often: Iridescent and Small Lustrous Pearls in most places, and Black Pearls off the coast of Stranglethorn Vale. Outdoors, most of them take longer to come back.
+  - Gahz'rilla in Zul'Farrak now always drops a Black Pearl.
+  - Barbaric Bracers and Moonsoul Crown now need 1 Iridescent Pearl instead of several Small Lustrous Pearls.
+  - Truesilver Breastplate, Feathered Breastplate, Ruby Crown of Restoration, and Black Pearl Panther now need only 1 Black Pearl.
+  - Shadowskin Gloves now need 3 Shadow Silk (was 8).
+  - Dark Leather Gloves and Pilferer's Gloves no longer need Lucky Charms, and Thorium Armor no longer needs a Blue Sapphire.
+  - Totem of the Gathering Storm now needs 2 Long Elegant Feathers instead of 2 Carved Ivory Bones.
+  - Winter Veil vendors now sell Small Eggs, so you can make Gingerbread Cookies and Egg Nog again.
+  - The stags of Ashenvale and the Stonetalon Mountains now drop Broken Antlers for the Antler-limb Crossbow.
+  - Tomb Dust for the Gravedust Staff now drops more often, and the undead of Silverpine Forest now drop it too.
+  - Deadly Blunderbuss, Lovingly Crafted Boomstick, and Bronze Band of Force no longer need a Carved Ivory Grip, Engraved Silver Inlay, or Tidecaller's Pearl.
+  - Copper Tube, Bronze Tube, and Practice Lock no longer need Weak Flux.
+- **Bags**
+  - Profession bags now hold every material of their profession.
+  - Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14). Merchants no longer sell the Herb Pouch, but you keep one that you already have.
+  - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
+
+## Creatures
+- Fixed a bug where a creature could keep hitting you while none of your attacks could hurt it.
+- Fixed a bug where a creature on patrol could hit you once, walk on with its back to you, and then go home while nothing could hurt it. It now stops and fights you.
+- Fixed a bug where a creature could stop fighting and walk away when you stood still and did not hit back for a minute.
+- Fixed a bug where your character looked ready to attack but never swung, after you attacked a creature that was evading.
+- A creature that swings at you while you are in Stealth now ends your Stealth, even if it misses.
+- Creatures from level 19 to 39 outside dungeons now hit a little harder.
+- Some creatures had an ability that was far too weak for their level, such as the Rake of mountain lions and Frostsabers. These abilities now deal much more damage.
+- More creatures now use poison: the basilisks of Stranglethorn Vale, the hydras of Azshara, the oozes of Felwood, and the chimaeras of Winterspring.
+- Eight elite rares that were too easy now have more health, and most of them also hit harder. Putridius in the Western Plaguelands changed the most.
+- **Roamers**
+  - The large, high-level roamers, such as the Giant Tarantula in the Redridge Mountains, now have much more health.
+  - Bear roamers now rear up and slam the ground, as the Shaggy Forest Bear in Elwynn Forest does. Run out of the circle, or interrupt the slam.
+  - The slam of a bear roamer now knocks you down for 2 seconds. For 10 seconds, it also slows you and makes you take 20% more physical damage.
+  - Spider roamers now throw a Thick Web at you. It holds you in place for 6 seconds, and slows your attacks and casting by 30%.
+  - Dun Morogh and Loch Modan each have eight new roamers that walk long routes, such as a Winter Wolf south of Iceflow Lake. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
+  - A second Scarred Razormaw now roams the east of the Wetlands, and the Old Wetlands Crocolisk walks a longer route.
+  - The Gaunt Winter Wolf in Dun Morogh now lunges, as other wolves do.
+  - Fixed a bug where some spider roamers, such as the Night Web Broodmother, jumped high into the air when they bit you.
+- **Westfall**
+  - Vultros is now faster, and he dives at you and knocks you down. Dodge the dive, or interrupt his scream.
+  - Fixed a bug where Vultros hovered too high above the ground when you fought him.
+  - Scouring Dust Devils now fight like a storm. Their blowing sand makes you miss more from far away, and they pull you in and throw you into the air. You can dodge or interrupt both moves.
+- **Dustwallow Marsh**
+  - Hayoc, a rare wind serpent, now flies much faster, has twice as much health, and drops two items that no other creature has (see Items).
+- **Hillsbrad Foothills**
+  - Wild Gryphons now walk around. Before, they always stood in one place.
+- **Badlands**
+  - New creature: the Crag Scorpid, a red scorpid on the sands of the Mirage Flats and the Dustbowl. Its sting is poisonous.
+
+## Renegades
+- Renegades now also hunt players in Loch Modan. They are level 10-20 there, and most of them belong to the Long Hunt.
+
+## Dungeons and Raids
+- **The Deadmines**
+  - There are now about a quarter fewer creatures, so a pull brings fewer of their friends. Bosses and patrols are all still there.
+  - Creatures now drop scrap, as they do outside. You can work metal scrap and gears at the anvils in the Goblin Foundry.
+  - Your bags now fill up more slowly. Each creature drops only one kind of cloth, food, and drink, stones and Flasks of Oil come in larger stacks but less often, and Red Defias Masks are much rarer.
+  - Rockslicer, from Rhahk'Zor, now deals more damage and has 14 Strength (was 11).
+- **The Stockade**
+  - There are now about a fifth fewer creatures, so a pull brings fewer of their friends. Bosses are all still there.
+  - Creatures now drop scrap, as they do outside, and only one kind of cloth, food, and drink each.
+
+## Items
+- A letter that you dry by a fire now leads to a strongbox of the letter's own level. Before, the strongbox was one tier higher, with far too much money and with gear you could not wear yet.
+- Food Crates in zones for levels 10 to 20 now always hold several pieces of food or drink, of kinds that creatures there also drop.
+- The Waterstrider Concoction now turns you into a tallstrider instead of a water elemental, because it never let you breathe underwater. It still lets you walk on water.
+- You can now throw the Paper Flying Machine to a friend up to 80 yards away (was 40). It flies three loops on the way.
+- **Polearms**
+  - Thirteen new polearms with Strength now fill the gap between levels 20 and 55. Most drop from creatures that already carry such a weapon, such as the Blackrock Pike from orcs in Redridge and the Scarlet Halberd from guardsmen in the Scarlet Monastery.
+  - Two of them also have Intellect: the Blackfathom Trident from Blackfathom Myrmidons, and Wyrmak's Dreamspear from Lord Captain Wyrmak in the Swamp of Sorrows.
+  - The quests Tharil'zun and The Hidden Chamber each offer one of them as a new reward choice.
+- **Items from Rare Creatures**
+  - New item: the Windscale Cloak, from Hayoc. Use it to walk on air for 2 minutes. Stand still to sink faster. If the effect ends in the air, you fall and take falling damage.
+  - New item: Hayoc's Fang, a dagger for casters, from Hayoc.
+  - New item: Carrion Feather, a necklace from Vultros. You deal 10% more damage to enemies below 35% health.
+  - The Cloak of Vultros is gone. If you have one, it disappears from your bags.
+  - Gravewalker's skeleton now fights for you for 2 minutes (was 20 seconds), but has less health and deals less damage. A new one can rise every 8 minutes (was every minute).
+  - Nimar's Headtaker now has 18 Strength (was 18 Agility). Its spear throw now also slows the enemy by 50% for 4 seconds.
+
+## New Characters
+- New Dwarves and Gnomes now start in Coldridge Valley, their own starting zone. All other races still start in Northshire. To meet friends who started in the other place, take the Deeprun Tram between Ironforge and Stormwind.
+
+## Quests
+- When quests turn gray, you are now asked once whether to let them go. If you keep them, they stay, and you are not asked about them again.
+- The Horde Rogue quests named Hinott's Assistance are gone, and Gallywix's Lockbox no longer curses you with the Touch of Zanzil.
+
+## Finds
+- Loch Modan has eight more chests, for example at Mo'grosh Stronghold and in Stonesplinter Valley. Half of them are there at a time.
+
+## Wagons
+- The Horde now has wagons too. You can hire a war wagon, pulled by two boars, between Orgrimmar, Razor Hill, the Crossroads, and Ratchet. Its hide roof keeps you out of the weather.
+- When you get off a wagon, your camera now turns smoothly until it is behind you.
+- Fixed a bug where wagons and their horses stood and drove a little above the road.
+- Your camera on a wagon now follows the road more closely.
+- You can now zoom in to first person on the open wagon, as on the covered one.
+- You can no longer use items that transform you while you are on a wagon.
+- The covered wagon now keeps you out of the weather. Rain, snow, sand, and lightning do not affect you, and you dry off as you do indoors.
+- Fixed a bug where the empty wagon at Sentinel Hill drove off over the open grass. It now leaves by the road.
+
+## Weather
+- Dun Morogh now has only light snow, and less often, so you no longer become Snowbound there. The Whiteout Wraith, which came with heavy snow, no longer appears there.
+- Stormwind now has the same weather as Elwynn Forest, so it no longer changes when you walk through the gate.
+- The Rain-slicked buff no longer shows on your buff bar when you wear a waterproof cloak in the rain. Its effects have not changed.
+
+## Interface
+- Fixed a bug where weapon skills, professions, and other skills were missing from the Skills tab of your character window. Your skills were never lost.
+- The compass now shows up to 10 herbs, veins, or other things that you track, and up to 10 creatures (was 3 of each).
+- Tracking abilities, such as Find Minerals and Track Beasts, now show On or Off on your bars and in your spellbook. Use one again to turn it off.
+- When something you track first appears on the compass, its mark now flashes once.
+- The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
+- The launcher now shows a list of sections beside long patch notes. Click one to go to it.
+- When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
+
+## Immersion
+- The screen no longer turns white for a moment when you walk outdoors by day.
+- Fixed a bug where you could not select some creatures in rain, snow, or sandstorms although you could still see them clearly. This happened most near the edges of zones and with very large creatures.
+
+# ================================================================================
 # v1.9 (12/27/2026)
 # ================================================================================
 
@@ -18,7 +213,6 @@
 - **All Classes**
   - Every hit you take while casting now sets your cast back a little, and harder hits set it back more. Before, only the first two hits counted, no matter how hard they were. Channeled spells follow the same rule.
   - Hits no longer cancel your Hearthstone. They set it back like any other cast. Kicks and silences now stop it.
-  - A tutor for the Alliance now camps west of Southshore in Hillsbrad Foothills, and teaches every class its spells from level 20 to 30.
 - **Druid**
   - New ability at level 20: Lead the Herd. You lead your party as a herd of stags, and party members near you run 30% faster. In combat and indoors, you all take your own shapes, and become stags again afterward. Druid trainers teach it.
   - Druids can fly out of Moonglade again. Southwest of Nighthaven, Silva Fil'naveth sends Alliance Druids to Rut'theran Village, and Bunthen Plainswind sends Horde Druids to Thunder Bluff.
@@ -39,16 +233,17 @@
 
 ## Runestones
 - Thirteen circles of tall, ancient runestones now stand in the wilds of the Eastern Kingdoms and Kalimdor. Mages can open portals to them.
-- To discover a circle, walk in between its stones, or arrive there through a Mage's portal. Every class can discover circles.
-- Your world map and journal now record each circle you discover, and the crystals in its stones stay lit for you.
+- A Mage discovers a circle by walking in between its stones, or by arriving there through another Mage's portal. Friends can go through a portal without having discovered its circle.
+- When a Mage discovers a circle, its stones light up, and their crystals stay lit for that Mage.
+- Your world map and journal now record each circle you find, whatever your class.
 - A circle lights up when someone arrives by teleport or portal. Everyone nearby can see and hear it.
 
 ## Creatures
 - **Rare Creatures**
-  - More than thirty rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a day or more.
+  - More than thirty rare creatures, such as Sergeant Brashclaw, Yowler, and Lo'Grosh, no longer wait at one place. Each now appears at one of several places where its kind lives, and stays until someone kills it. Then it is gone for a while, and can come back at a different place.
   - Killing other creatures no longer brings these rares out.
-  - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other is harder to get, and special.
-  - Some of these rares use their special item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. If Witherheart the Stalker has his dagger, don't turn your back on him.
+  - Each of these rares always drops one of two items that no other creature has. One is stronger than most blues of its level. The other drops less often, and is usually a trinket or a piece of gear with an effect.
+  - Some of these rares use their own item against you. If Foe Reaper 4000 has Gilnid's Harvester, he sometimes spins and strikes everyone near him. If Witherheart the Stalker has his dagger, don't turn your back on him.
   - Rare humans, dwarves, orcs, and other people are no longer much larger than normal.
 - Fixed a bug where a hurt creature that ran away through water swam as fast as you, so you could not catch it.
 - Creatures and pets now stay Drenched for 1 minute after they leave the rain or water, like you do.

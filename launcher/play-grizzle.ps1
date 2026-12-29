@@ -284,6 +284,68 @@ function Format-NoteLine([string]$Line) {
     "\pard$Space\sl264\slmult1\tx$Tab\f0\fs22\cf1$Indent " + $Body + "\par`n"
 }
 
+# A version's sections ("## ..." headings): each one's name and the number of its paragraph in the box, where every line
+# that Add-Version keeps is one paragraph
+function Get-Sections([int]$Start) {
+    $N = 0
+    for ($I = $Start + 1; $I -lt $NoteLines.Count; $I++) {
+        $T = $NoteLines[$I].Text
+        if ($T -match '^# v') { break }
+        if (-not $T.Trim() -or $T -match '^# =+\s*$') { continue }
+        if ($T -match '^## (.+?)\s*$') { @{ Name = $Matches[1]; Line = $N } }
+        $N++
+    }
+}
+
+# Fills the list of sections left of the notes. Only for a long version: a short one has none to skip.
+function Show-Sections($View) {
+    $All = @(if ($null -ne $View) { Get-Sections $View })
+    $script:HasSections = $All.Count -gt 6
+    $Sections.SuspendLayout()
+    foreach ($C in @($Sections.Controls)) { $C.Dispose() }   # also takes it out of the list
+    if ($HasSections) {
+        # Where each paragraph starts, in characters: what the box scrolls by
+        $Starts = @(0)
+        foreach ($L in $Notes.Lines) { $Starts += $Starts[-1] + $L.Length + 1 }
+        # Whose sections these are, level with the first heading of the notes
+        $C = New-Object Windows.Forms.Label
+        $C.Text = "In " + ($NoteLines[$View].Text -replace '^# (v\S+).*$', '$1')
+        $C.UseMnemonic = $false
+        $C.Font = $FontList
+        $C.ForeColor = $Gold
+        $C.Size = New-Object Drawing.Size($SectionsWidth, 26)
+        $C.Margin = New-Object Windows.Forms.Padding(0, 15, 0, 4)
+        $C.TextAlign = "MiddleLeft"
+        $Sections.Controls.Add($C)
+        foreach ($X in $All) {
+            $C = New-Object Windows.Forms.Label
+            $C.Text = $X.Name
+            $C.Tag = $Starts[$X.Line]
+            $C.UseMnemonic = $false
+            $C.AutoEllipsis = $true
+            $C.Size = New-Object Drawing.Size($SectionsWidth, 26)
+            $C.Margin = New-Object Windows.Forms.Padding(0)
+            $C.TextAlign = "MiddleLeft"
+            $C.ForeColor = $Dim
+            $C.Cursor = [Windows.Forms.Cursors]::Hand
+            $C.add_MouseEnter({ param($S, $E) $S.ForeColor = $Gold })
+            $C.add_MouseLeave({ param($S, $E) $S.ForeColor = $Dim })
+            $C.add_Click({
+                param($S, $E)
+                try {
+                    [void]$Notes.Focus()   # so the mouse wheel and the arrow keys go on from there
+                    $Notes.Select($S.Tag, 0)
+                    $Notes.ScrollToCaret()   # puts the heading at the top, or as high as the end of the notes lets it
+                }
+                catch { $Status.Text = $_.Exception.Message }
+            })
+            $Sections.Controls.Add($C)
+        }
+    }
+    $Sections.ResumeLayout()
+    Set-Columns
+}
+
 # View: the index of a version's heading line in $NoteLines ($null when there are no versions). Built as one RTF
 # string: appending to the box piece by piece took seconds for the whole file.
 function Show-Notes($View = $null) {
@@ -299,6 +361,7 @@ function Show-Notes($View = $null) {
     }
     [void]$Rtf.Append('}')
     $Notes.Rtf = $Rtf.ToString()
+    try { Show-Sections $View } catch { }   # the notes are fine without the list
     # New text keeps the old scroll offset, so after scrolling down a shorter view showed only its last lines: start
     # every view at the top
     $Notes.SelectionStart = 0
@@ -485,13 +548,23 @@ function Update-Timers {
 }
 
 # The notes' text column: at most 900 px, so lines stay readable, and centered. The box itself runs to the window's
-# right edge, to keep its scroll bar there.
+# right edge, to keep its scroll bar there. The list of sections stands in the left margin; in a narrower window the
+# column gives it room, and below 860 px the list goes.
 function Set-Columns {
     $W = $Form.ClientSize.Width
     if ($W -lt 200) { return }   # minimized
     $Col = [Math]::Min(900, $W - 48)
     $Side = [int](($W - $Col) / 2)
-    $Views.Padding = New-Object Windows.Forms.Padding(($Side - 4), 8, $Side, 2)   # 4: a label's own left margin
+    $List = $HasSections -and $W -ge 860
+    $Sections.Visible = $List
+    $Divider.Visible = $List
+    if ($List) {
+        $Side = [Math]::Max($Side, $SectionsWidth + 40)
+        $Col = [Math]::Min(900, $W - $Side - 24)
+        $Sections.Bounds = New-Object Drawing.Rectangle(($Side - $SectionsWidth - 26), 0, $SectionsWidth, $Page.ClientSize.Height)
+        $Divider.Bounds = New-Object Drawing.Rectangle(($Side - 18), 15, 1, [Math]::Max(1, $Page.ClientSize.Height - 30))
+    }
+    $Views.Padding = New-Object Windows.Forms.Padding(($Side - 4), 8, ($W - $Side - $Col), 2)   # 4: a label's own left margin
     $Page.Padding = New-Object Windows.Forms.Padding($Side, 0, 0, 0)
     $Notes.RightMargin = $Col
 }
@@ -639,6 +712,7 @@ try {
     $Red     = [Drawing.Color]::FromArgb(215, 95, 80)
     $FontBody = New-Object Drawing.Font("Segoe UI", 10)
     $FontHead = New-Object Drawing.Font("Georgia", 20, [Drawing.FontStyle]::Bold)
+    $FontList = New-Object Drawing.Font("Georgia", 11, [Drawing.FontStyle]::Bold)   # over the list of sections
     $FontPlay = New-Object Drawing.Font("Georgia", 14, [Drawing.FontStyle]::Bold)
 
     $Form = New-Object Windows.Forms.Form
@@ -668,6 +742,20 @@ try {
     $Page.Dock = "Fill"
     $Page.BackColor = $Panel
     $Page.Controls.Add($Notes)
+    # Left of the notes: a long version's sections; a click scrolls to one (Show-Sections fills it, Set-Columns places it)
+    $script:HasSections = $false
+    $SectionsWidth = 152
+    $Sections = New-Object Windows.Forms.FlowLayoutPanel
+    $Sections.FlowDirection = "TopDown"
+    $Sections.WrapContents = $false
+    $Sections.Anchor = "Top, Bottom, Left"   # its height follows the window's
+    $Sections.BackColor = $Panel
+    $Page.Controls.Add($Sections)
+    $Divider = New-Object Windows.Forms.Panel   # a thin line between the list and the notes
+    $Divider.Anchor = "Top, Bottom, Left"
+    $Divider.BackColor = $Edge
+    $Divider.Visible = $false
+    $Page.Controls.Add($Divider)
     $Form.Controls.Add($Page)
 
     # Above the notes: the shown version's heading, and on the right the dropdown picking it (Read-Notes fills it)

@@ -75,3 +75,97 @@ hooksecurefunc("WorldMap_OpenToQuest", function(questID, log)
         back:Show();
     end
 end);
+
+-- Quests that turned gray: a prompt suggests abandoning them, once (doc/grizzle/gray-quests.md). The server sends one
+-- "GRZ_GRAYQ" "quest\t<id>\t<title>" for each, then "ask". Keeping them needs no answer: it doesn't ask about them again.
+
+local GRAY = "GRZ_GRAYQ";
+local GREEN = "Interface\\AddOns\\grizzle\\textures\\button_green_";
+local RED = "Interface\\Buttons\\UI-DialogBox-Button-";
+local incoming, asked = {}, {};     -- { id, title } of each quest: still arriving; in the open prompt
+
+local function ColorButton(button, art)
+    button:GetNormalTexture():SetTexture(art .. "Up");
+    button:GetPushedTexture():SetTexture(art .. "Down");
+    button:GetHighlightTexture():SetTexture(art .. "Highlight");
+end
+
+-- the client's popup frames are shared, so the gold frame and the green button go again when it hides
+StaticPopupDialogs["GRIZZLE_GRAY_QUESTS"] = {
+    text = "%s",
+    button1 = "Let It Go",
+    button2 = "Keep It",
+    timeout = 0,
+    whileDead = 1,
+    hideOnEscape = 1,
+    OnShow = function(self)
+        self.grizzleBackdrop = self:GetBackdrop();
+        self:SetBackdrop({
+            bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background-Dark",
+            edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border",
+            tile = true, tileSize = 32, edgeSize = 32,
+            insets = { left = 11, right = 12, top = 12, bottom = 11 },
+        });
+        ColorButton(self.button1, GREEN);
+    end,
+    OnAccept = function()
+        local message = "abandon";
+        for _, quest in ipairs(asked) do
+            message = message .. "\t" .. quest.id;
+        end
+        SendAddonMessage(GRAY, message, "WHISPER", UnitName("player"));
+        PlaySound("igQuestLogAbandonQuest");
+    end,
+    OnHide = function(self)
+        asked = {};
+        if self.grizzleBackdrop then
+            self:SetBackdrop(self.grizzleBackdrop);
+            self.grizzleBackdrop = nil;
+        end
+        ColorButton(self.button1, RED);
+    end,
+};
+
+local function Ask()
+    -- quests of a prompt that is still open join the new one
+    local quests = {};
+    for _, quest in ipairs(asked) do
+        table.insert(quests, quest);
+    end
+    for _, quest in ipairs(incoming) do
+        table.insert(quests, quest);
+    end
+    incoming = {};
+    if #quests == 0 then
+        return;
+    end
+
+    local many = #quests > 1;
+    local text = "|TInterface\\QuestFrame\\UI-QuestLog-BookIcon:40|t|n|cffffd200You have outgrown "
+        .. (many and "these quests" or "this quest") .. "|r|n";
+    for _, quest in ipairs(quests) do
+        text = text .. "|n|cffa0a0a0" .. quest.title .. "|r";
+    end
+    text = text .. "|n|n" .. (many and "Their challenge is" or "Its challenge is") .. " behind you. Let "
+        .. (many and "them" or "it") .. " go, and make room for new adventures.";
+    StaticPopup_Hide("GRIZZLE_GRAY_QUESTS");
+    StaticPopupDialogs["GRIZZLE_GRAY_QUESTS"].button1 = many and "Let Them Go" or "Let It Go";
+    StaticPopupDialogs["GRIZZLE_GRAY_QUESTS"].button2 = many and "Keep Them" or "Keep It";
+    if StaticPopup_Show("GRIZZLE_GRAY_QUESTS", text) then
+        asked = quests;
+    end
+end
+
+local gray = CreateFrame("Frame");
+gray:RegisterEvent("CHAT_MSG_ADDON");
+gray:SetScript("OnEvent", function(_, _, prefix, message, channel)
+    if prefix ~= GRAY or channel ~= "WHISPER" then
+        return;
+    end
+    local kind, id, title = strsplit("\t", message);
+    if kind == "quest" then
+        table.insert(incoming, { id = id, title = title });
+    elseif kind == "ask" then
+        Ask();
+    end
+end);
