@@ -15,7 +15,7 @@ local abilities = {};       -- slot -> spell ID, false for an empty slot; its le
 local belt = {};            -- slot -> item ID, the same
 local needsSlot = {};       -- spell name -> true
 local prepared = {};        -- spell name and rank -> slot
-local onlyOn = {};          -- spell name and rank -> the bar it is on, for one that is not on the normal bar
+local places = {};          -- spell name and rank -> { side -> slot }, for each side the player put it on
 local incoming = {};        -- the state being received
 local waiting;              -- a state to apply when combat ends
 local loadout;              -- 0 or 1: the one in use; nil until the server says
@@ -759,11 +759,31 @@ local function OnUtilityBar(spell)
     return false;
 end
 
--- Below an ability that is on the bar of Stealth or a form, and not on the normal one. One on the normal bar says only that: Stealth and
--- the forms show it too, where the player put nothing else.
-local ON_SIDE = { stealth = "Stealth", bear = "Bear", cat = "Cat", defensive = "Defensive", berserker = "Berserker", form = isWarrior and "Stances" or "Forms" };
-local ON_COMBAT_BAR, ON_UTILITY_BAR = "Combat", "Utility";
+local ON_SIDE = { stealth = "Stealth", bear = "Bear", cat = "Cat", defensive = "Defensive", berserker = "Berserker" };
+-- A Warrior's normal bar is the one for Battle Stance.
+local ON_COMBAT_BAR, ON_UTILITY_BAR = isWarrior and "Battle" or "Combat", "Utility";
 local ON_NO_BAR = "No Bar";
+
+-- The bar's name for an ability on the combat bar, and the slot whose key to show; nil if it is on none. One on the normal bar says only
+-- that: Stealth and the forms show it too, where the player put nothing else. A Warrior's says each stance whose bar the player put it on,
+-- since "Battle" alone would sound like the only one, and shows the key for the stance you are in.
+local function OnCombatBar(spell)
+    local slots = places[spell];
+    if not slots then
+        return nil;
+    end
+    local names, first = {}, nil;
+    for side = NORMAL, CAT do
+        if slots[side] then
+            tinsert(names, side == NORMAL and ON_COMBAT_BAR or ON_SIDE[SIDES[side]]);
+            first = first or slots[side];
+        end
+    end
+    if isWarrior then
+        return #names == 3 and "All Stances" or table.concat(names, ", "), slots[CurrentSide()] or first;
+    end
+    return (slots[NORMAL] or #names == 1) and names[1] or "Forms", first;
+end
 
 -- The spellbook answers two questions at a glance. What is it: the line for an ability that needs a slot, plain for a utility ability, and
 -- round for a passive. Is it on a bar: its key on the icon and the bar's name below the rank, or "No Bar" in red, for each rank by itself. Icons stay bright, since the ones on no bar are those you compare. This only reads and
@@ -777,7 +797,7 @@ local function MarkSpell(self)
         self.slotKey:SetFont(NumberFontNormalSmall:GetFont(), 12, "OUTLINE");      -- the stock one has jagged edges
         self.slotKey:SetPoint("TOPRIGHT", -1, -2);
         self.place = self:CreateFontString(nil, "ARTWORK", "SubSpellFont");
-        self.place:SetSize(103, 18);
+        self.place:SetSize(114, 18);                    -- up to the next column: "Defensive, Berserker" is long
         self.place:SetJustifyH("LEFT");
         self.place:SetFont(SubSpellFont:GetFont(), 9);
         self.place:SetShadowColor(0, 0, 0);
@@ -822,8 +842,8 @@ local function MarkSpell(self)
     if needsSlot[spell] then
         background:SetAlpha(0);
         SetLine(self, true);
-        local slot = prepared[WithRank(spell, spellRank)];
-        where = ON_SIDE[onlyOn[WithRank(spell, spellRank)] or ""] or ON_COMBAT_BAR;
+        local slot;
+        where, slot = OnCombatBar(WithRank(spell, spellRank));
         placed, key = slot, slot and _G["GrizzleSlotsButton" .. slot .. "HotKey"]:GetText();
     else
         placed, key, where = OnUtilityBar(spell);
@@ -1045,9 +1065,14 @@ local function Apply(state)
         return;
     end
 
-    abilities, belt, needsSlot, prepared, onlyOn = state.abilities, state.belt, {}, {}, {};
+    abilities, belt, needsSlot, prepared, places = state.abilities, state.belt, {}, {}, {};
     for _, id in ipairs(state.known) do
         needsSlot[GetSpellInfo(id) or ""] = true;
+    end
+    local function Place(id, itsSide, slot)
+        local spell = FullName(id) or "";
+        places[spell] = places[spell] or {};
+        places[spell][itsSide] = places[spell][itsSide] or slot;
     end
     local side = CurrentSide();
     for i, button in ipairs(buttons) do
@@ -1061,7 +1086,9 @@ local function Apply(state)
             if id and id ~= EMPTY then
                 local spell = FullName(id) or "";
                 prepared[spell] = prepared[spell] or i;
-                onlyOn[spell] = onlyOn[spell] and onlyOn[spell] ~= name and "form" or name;
+                if id ~= button.main then       -- the same one as on the normal bar is not a choice for this side
+                    Place(id, number, i);
+                end
             end
         end
         ShowSide(button, side);
@@ -1071,7 +1098,7 @@ local function Apply(state)
     for i, button in ipairs(buttons) do         -- after all sides: the normal bar's place counts first
         if button.main then
             prepared[FullName(button.main) or ""] = i;
-            onlyOn[FullName(button.main) or ""] = nil;
+            Place(button.main, NORMAL, i);
         end
     end
     for i, button in ipairs(beltButtons) do
@@ -1179,6 +1206,9 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
         UpdateSpellbook();      -- the utility bars changed
     else
         UpdateAll();
+        if event == "UPDATE_SHAPESHIFT_FORM" and isWarrior then
+            UpdateSpellbook();  -- the keys are those of the stance
+        end
     end
     if event == "PLAYER_REGEN_DISABLED" then
         UpdateArrows(true);     -- InCombatLockdown isn't true yet
@@ -1282,7 +1312,7 @@ local function UpdateHidden()
             for side, name in pairs(SIDES) do
                 Look(button.sides[side], ON_SIDE[name]);
             end
-            Look(button.main, isWarrior and "Battle" or "Combat");
+            Look(button.main, ON_COMBAT_BAR);
         end
         table.sort(waits, function(a, b) return a.left < b.left; end);
         hiddenRow:ClearAllPoints();
