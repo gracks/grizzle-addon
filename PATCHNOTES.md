@@ -10,6 +10,7 @@
 - Fixed a bug where your character looked ready to attack but never swung, after you attacked a creature that was evading.
 - A creature that swings at you while you are in Stealth now ends your Stealth, even if it misses.
 - Some creatures had an ability that was far too weak for their level, such as the Rake of mountain lions and Frostsabers. These abilities now deal much more damage.
+- Rare creatures that drop their own items, such as Sergeant Brashclaw, no longer change when the server restarts. One that is out stays where it is, and one that you killed does not come back early.
 - **Dustwallow Marsh**
   - Hayoc, a rare wind serpent, now flies much faster, has twice as much health, and drops two items that no other creature has (see Items).
 - **Westfall**
