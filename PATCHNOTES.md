@@ -12,7 +12,8 @@
 - **Dustwallow Marsh**
   - Hayoc, a rare wind serpent, now flies much faster, has twice as much health, and drops two items that no other creature has (see Items).
 - **Westfall**
-  - Vultros is now faster, and he dives at you and knocks you down. Dodge the dive, or interrupt his scream. He is also smaller, so he no longer flies over your head.
+  - Vultros is now faster, and he dives at you and knocks you down. Dodge the dive, or interrupt his scream.
+  - Fixed a bug where Vultros hovered too high above the ground when you fought him.
   - Scouring Dust Devils now fight like a storm. Their blowing sand makes you miss more from far away, and they pull you in and throw you into the air. You can dodge or interrupt both moves.
 
 ## Dungeons and Raids
@@ -51,6 +52,9 @@
 - Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your ability bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
 - Your spellbook now says "Not on a bar" below each ability that is on none of your bars.
 - Your spellbook now shows only the best rank of each ability. To see all ranks, check Show All Spell Ranks at the top of the spellbook.
+- The number of slots on your ability bar now depends on your class. Everyone still starts with 10. At level 35, a Druid now has 22, a Priest 18, a Paladin or Mage 16, and a Rogue 14 (all were 20). Warriors, Hunters, Shamans, and Warlocks have as many as before.
+- Racial abilities that you use in a fight, Shoot, and Throw now need a slot on your ability bar. They go into empty slots by themselves. If your bar is full, your spellbook shows "Not on a bar" below them. A Hunter's Auto Shot still needs no slot.
+- Your belt now holds 2 items, 3 from level 20, and 4 from level 40 (was 4 at every level).
 - The Key Bindings window now names the slots of your ability bar and belt, and shows the keys they use in gray if you have not set your own.
 - The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
 - When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
@@ -79,7 +83,7 @@
 
 ## Weather
 - The covered wagon now keeps you out of the weather. Rain, snow, sand, and lightning do not affect you, and you dry off as you do indoors.
-- A waterproof cloak no longer gives you the Rain-slicked buff in the rain. It still keeps you from getting Drenched, and you still take 10% less Fire damage.
+- The Rain-slicked buff no longer shows on your buff bar when you wear a waterproof cloak in the rain. Its effects have not changed.
 
 ## Travel
 - Fixed a bug where wagons and their horses stood and drove a little above the road.
