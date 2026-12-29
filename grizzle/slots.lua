@@ -990,6 +990,21 @@ local function HideStockRows(hide)
     MultiBarBottomRight:SetParent(hide and attic or UIParent);
 end
 
+-- The client puts stances, pets, and the chat above the Bottom Left Bar while that bar counts as shown, also in the attic. So it only
+-- counts as shown while we have a second row, or there would be a gap under them.
+local function MakeRoom()
+    if InCombatLockdown() then
+        return;                 -- again when the fight ends
+    end
+    local show = SHOW_MULTI_ACTIONBAR_1 and MainMenuBar.state == "player" and (not on or #abilities > ROW);
+    if (show and true or false) ~= (MultiBarBottomLeft:IsShown() and true or false) then
+        if show then MultiBarBottomLeft:Show(); else MultiBarBottomLeft:Hide(); end
+        UIParent_ManageFramePositions();
+    end
+end
+
+hooksecurefunc("MultiActionBar_Update", MakeRoom);      -- the client shows the bar again at login, after a vehicle, and from its options
+
 -- Without the stock Bottom Left Bar the client puts stances and pets where the second row stands. Its setting is only
 -- safe to change through this function, and takes a reload to show. The client reads its own settings a moment after
 -- login: asked earlier, they look all off, and writing them back would turn the player's other bars off.
@@ -1023,6 +1038,7 @@ local function Apply(state)
             bar:Hide();
             MainMenuBarPageNumber:Show();
             HideStockRows(false);
+            MakeRoom();
             UpdateStock();
             UpdateSpellbook();
         end
@@ -1071,6 +1087,7 @@ local function Apply(state)
         HideStockRows(true);
         RegisterStateDriver(bar, "slots", "[bonusbar:5] hide; [target=vehicle,exists] hide; show");
     end
+    MakeRoom();
     UpdateKeys(first);
     UpdateAll();
     UpdateStock();
@@ -1166,6 +1183,7 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
     if event == "PLAYER_REGEN_DISABLED" then
         UpdateArrows(true);     -- InCombatLockdown isn't true yet
     elseif event == "PLAYER_REGEN_ENABLED" then
+        MakeRoom();
         UpdateKeys();
         UpdateArrows();
     end

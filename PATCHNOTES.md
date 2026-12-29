@@ -6,7 +6,7 @@
 
 ## Combat Bar
 - The ability bar is now called the combat bar.
-- The number of slots on your combat bar now depends on your class. All classes except Druids still start with 10. Warriors and Druids have fewer than before, but in each stance or form. At level 35, a Priest now has 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). Shamans have as many as before.
+- The number of slots on your combat bar now depends on your class. All classes except Druids still start with 10. Warriors and Druids now have a separate bar for each stance or form, and each of those bars has fewer slots than the old single bar (see Classes). At level 35, a Priest now has 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). Shamans have as many as before.
 - Racial abilities that you use in a fight, Shoot, and Throw now need a slot on your combat bar. They go into empty slots by themselves. If your bar is full, your spellbook shows a red No Bar below them. A Hunter's Auto Shot still needs no slot.
 - Class abilities that are of no use in a fight no longer need a slot. Examples are Call Pet, Tame Beast, Summon Imp, Create Healthstone, and Resurrection. They move to your utility bars by themselves.
 - Your belt now holds 2 items, 3 from level 20, and 4 from level 40 (was 4 at every level).
@@ -20,6 +20,7 @@
 - When your bar changes with your stance, your form, or Stealth, small icons beside the stance buttons now show the abilities that you can't see and that are on cooldown, with the time left. Cooldowns of 6 seconds or less are not shown.
 - When you drag an ability or an item, a border now shows the bar where you can put it.
 - Fixed a bug where your belt took over Alt keys that you had set for other buttons.
+- Fixed a gap below the buttons of stances, forms, and Stealth when your combat bar has only one row.
 - The Key Bindings window now names the slots of your combat bar and belt, and shows the keys they use in gray if you have not set your own.
 
 ## Classes
@@ -50,16 +51,26 @@
 ## Professions
 - You can now learn one gathering profession, one crafting profession, and one Survival skill (before, two gathering and two crafting professions). Cooking, Alchemy, and First Aid are the Survival skills. Fishing is still free for everyone. You keep what you already have.
 - You can now unlearn Cooking and First Aid on the Skills page, as you can with a profession.
-- Leatherworking recipes now need a tanning rack, Tailoring recipes a loom, and Alchemy recipes a cauldron, as Blacksmithing needs an anvil. You can still make bolts of cloth and turn scraps into leather anywhere.
+- Leatherworking recipes now need a tanning rack, Tailoring recipes a loom, and Alchemy recipes a cauldron, as Blacksmithing needs an anvil. This includes bolts of cloth and leather made from scraps.
 - Almost every town now has a tanning rack, a loom, and a cauldron. The looms and stretched hides that were only decoration in many towns now work too. A campfire kit such as the Simmering Cauldron also works.
 - You no longer need First Aid to use a bandage, only to make one. Better bandages now need a higher level instead, such as level 10 for a Wool Bandage and 20 for a Silk Bandage.
 - Every character can now build a Basic Campfire, with or without Cooking.
+- **First Aid**
+  - New item: Pressure Bandage, one for each cloth from Linen to Runecloth. It stops all bleeding, and damage doesn't stop the healing, but it heals less than a Heavy Bandage. Trainers teach the first at skill 40.
+  - New item: Ankle Wraps. For 30 minutes, attacks from behind can't daze you, so they can't slow you or throw you off your mount. Trainers teach it at skill 40.
+  - New item: Smelling Salts. They wake a friend from a stun, sleep, fear, polymorph, or charm. Trainers teach it at skill 100.
+  - Any player can use these items, with or without First Aid.
 - One merchant in each town now sells a few healing potions, mana potions, and bandages for the level of the area, and a few bars, pieces of leather and cloth, and herbs. The stock is small, all players share it, and it comes back slowly. It is the merchant who also pays more for certain items.
 - **Blacksmithing**
   - More than 100 recipes for weapons and armor now need fewer kinds of materials.
   - Weapons and armor no longer need flux or plain stone. Armor no longer needs grinding stones.
   - Weapons that cut or stab can need claws or fangs, and armor can need scales. Maces and hammers now need cloth instead of leather, claws, or bones.
-  - Nine blue recipes, from Runed Copper Pants to Thorium Armor, need a part that you must hunt for. Its name tells you what to hunt, such as a Naga Scale or a Turtle Scale.
+  - Six blue recipes, from Shining Silver Breastplate to Thorium Armor, each need one special part, such as a Flawless Naga Scale. One strong enemy always drops it: Old Serra'kis, Lady Sarevess, and Ghamoo-ra in Blackfathom Deeps, Agathelos the Raging in Razorfen Kraul, King Bangalash in Stranglethorn Vale, and Antu'sul in Zul'Farrak.
+  - You can also combine 8 Naga Scales, 8 Turtle Scales, or 5 Prismatic Basilisk Scales into a flawless one. Right-click the scales.
+  - Giant Clams underwater now hold an Iridescent Pearl much more often. Outdoors, most of them take longer to come back.
+  - Runed Copper Pants, Rough Bronze Cuirass, and Mithril Scale Pants need a few parts from a short hunt.
+  - Rare creatures now always drop the bear teeth, raptor scales, tusks, and other parts that green recipes need. Other raptors drop Flecked Raptor Scales more often.
+  - Merchants with Blacksmithing Supplies now sell one Swiftness Potion, Elixir of Ogre's Strength, Green Leather Armor, and Guardian Gloves at a time. All players share the stock, and it comes back after 2 hours.
   - Recipes no longer need a Painted War Figurine, Tempered Steel Fitting, Black Oak Haft, or other parts of that kind. If you still have some, sell them.
   - Eight items made from a creature's part are now stronger: Bear-tooth Buckler, Raptorscale Girdle, Ivory-tusk Spear, Basilisk-spine Maul, Jagged Stone Halberd, Savage-claw Gauntlets, Sabertooth Glaive, and Raptor-skull Pauldrons.
   - New recipe: Iron Halberd, a two-handed polearm with Strength. Trainers teach it at skill 170.
@@ -82,6 +93,9 @@
 - Fixed a bug where a creature could stop fighting and walk away when you stood still and did not hit back for a minute.
 - All bear roamers up to level 60 now rear up and slam the ground, as the Shaggy Forest Bear in Elwynn Forest does. Step out of the circle, or interrupt it. The Gaunt Winter Wolf in Dun Morogh now lunges, as other wolves do.
 - Eight elite rares that were too easy now have more health, and most of them also hit harder. Putridius in the Western Plaguelands changed the most.
+- More creatures now use poison: the basilisks of Stranglethorn Vale, the hydras of Azshara, the oozes of Felwood, and the chimaeras of Winterspring.
+- **Badlands**
+  - Red scorpids, the Crag Scorpids, now live on the sands of the Mirage Flats and the Dustbowl. Their sting is poisonous.
 - **Dun Morogh and Loch Modan**
   - Each zone has eight new roamers that walk long routes, such as a Winter Wolf south of Iceflow Lake. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
 - **Westfall**

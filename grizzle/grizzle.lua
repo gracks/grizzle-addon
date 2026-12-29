@@ -265,8 +265,8 @@ local MARKER_TEXT = {
         mobText = "Takes 10% less Fire damage and 10% more Frost damage. Shortens how far enemies are noticed.",
     },
     [90000] = {          -- Snowbound (Snowbound.SpellId)
-        mobOld = "Deep snow slows movement, attacks, and casting.",
-        mobText = "Deep snow slows movement, attacks, and casting. Shortens how far enemies are noticed.",
+        mobOld = "Driving snow slows movement, attacks, and casting.",
+        mobText = "Driving snow slows movement, attacks, and casting. Shortens how far enemies are noticed.",
     },
     [90001] = {          -- Sandblasted (Sandblasted.SpellId)
         mobOld = "Blowing sand makes attacks and spells against distant targets miss more often. Mana regenerates more slowly unless sitting.",
