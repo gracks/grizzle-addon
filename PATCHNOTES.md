@@ -5,7 +5,7 @@
 # ================================================================================
 
 ## Wagons
-- The Horde's wagons now also go to Camp Taurajo and Bloodhoof Village.
+- The Horde's wagons now also go to Camp Taurajo, Bloodhoof Village, and Thunder Bluff. At Thunder Bluff, the wagon stops at the foot of the western lifts.
 - The Horde's wagons now keep to the right side of the road in the ravine south of Orgrimmar.
 
 ## Professions
@@ -13,6 +13,10 @@
 - The Skills page now lists your professions under Gathering, Crafting, and Survival.
 - **First Aid**
   - New item: Field Dressing, one for each cloth from Linen to Runecloth. Put it on before a fight, and it heals you the next time you fall below 30% health. It lasts 1 hour, and any player can use it. Trainers teach the first at skill 45.
+  - New ability: Bloodletting. For 10 minutes, you have 20% less maximum health, but you attack 8% faster and cast 15% faster. You can't use it in combat or cancel it. Trainers teach it at skill 100.
+  - New item: Heart Starter. For 8 seconds, you run 50% faster and nothing can slow you. Then you are 40% slower for 8 seconds. Trainers teach it at skill 90.
+  - New item: Numbing Paste. For 8 seconds, you feel only half of the damage you take. The other half hurts you over the next 8 seconds. Trainers teach it at skill 140.
+  - The tooltips of regular bandages now say that taking damage stops the healing.
 
 # ================================================================================
 # v1.10 (12/29/2026)
