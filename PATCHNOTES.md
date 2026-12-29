@@ -97,7 +97,7 @@
 - Some creatures had an ability that was far too weak for their level, such as the Rake of mountain lions and Frostsabers. These abilities now deal much more damage.
 - The large, high-level roamers, such as the Giant Tarantula in the Redridge Mountains, now have much more health.
 - Spider roamers up to level 60, such as the Giant Tarantula, now throw a Thick Web at you. It holds you in place for 6 seconds, and slows your attacks and casting by 30%.
-- All bear roamers up to level 60 now rear up and slam the ground, as the Shaggy Forest Bear in Elwynn Forest does. Step out of the circle, or interrupt it. The Gaunt Winter Wolf in Dun Morogh now lunges, as other wolves do.
+- All bear roamers up to level 60 now rear up and slam the ground, as the Shaggy Forest Bear in Elwynn Forest does. The slam now knocks you down for 2 seconds. For 10 seconds, it also slows you and makes you take 20% more physical damage. Run out of the circle, or interrupt it. The Gaunt Winter Wolf in Dun Morogh now lunges, as other wolves do.
 - Fixed a bug where some spider roamers, such as the Night Web Broodmother, jumped high into the air when they bit you.
 - Creatures from level 19 to 39 outside dungeons now hit a little harder.
 - Eight elite rares that were too easy now have more health, and most of them also hit harder. Putridius in the Western Plaguelands changed the most.
