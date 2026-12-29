@@ -63,6 +63,7 @@
   - Other Giant Clams now hold a Small Lustrous Pearl much more often.
   - Dark Leather Gloves and Pilferer's Gloves no longer need Lucky Charms.
   - Shadowskin Gloves now need 3 Shadow Silk (was 8). Thorium Armor no longer needs a Blue Sapphire.
+  - Totem of the Gathering Storm now needs 2 Long Elegant Feathers instead of 2 Carved Ivory Bones.
 - Profession bags now hold every material of their profession.
 - Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14). Merchants no longer sell the Herb Pouch, but you keep one that you already have.
 - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
@@ -152,7 +153,7 @@
 - Loch Modan has eight more chests, for example at Mo'grosh Stronghold and in Stonesplinter Valley. Half of them are there at a time.
 
 ## Wagons
-- The Horde now has wagons too. You can hire a war wagon, pulled by a kodo, between Orgrimmar, Razor Hill, the Crossroads, and Ratchet. Its hide roof keeps you out of the weather.
+- The Horde now has wagons too. You can hire a war wagon, pulled by two boars, between Orgrimmar, Razor Hill, the Crossroads, and Ratchet. Its hide roof keeps you out of the weather.
 - When you get off a wagon, your camera now turns smoothly until it is behind you. Before, it jumped.
 - Fixed a bug where wagons and their horses stood and drove a little above the road.
 - Your camera on a wagon now follows the road more closely.
