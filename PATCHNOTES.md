@@ -10,7 +10,10 @@
 - Fixed a bug where your character looked ready to attack but never swung, after you attacked a creature that was evading.
 - A creature that swings at you while you are in Stealth now ends your Stealth, even if it misses.
 - Some creatures had an ability that was far too weak for their level, such as the Rake of mountain lions and Frostsabers. These abilities now deal much more damage.
-- Rare creatures that drop their own items, such as Sergeant Brashclaw, no longer change when the server restarts. One that is out stays where it is, and one that you killed does not come back early.
+- The large, high-level roamers, such as the Giant Tarantula in the Redridge Mountains, now have much more health.
+- Eight elite rares that were too easy now have more health, and most of them also hit harder. Putridius in the Western Plaguelands changed the most.
+- **Dun Morogh** and **Loch Modan**
+  - Each zone has eight new roamers that walk long routes, such as a Winter Wolf south of Iceflow Lake. They are 2 or 3 levels higher than the creatures around them, and attack on sight.
 - **Dustwallow Marsh**
   - Hayoc, a rare wind serpent, now flies much faster, has twice as much health, and drops two items that no other creature has (see Items).
 - **Westfall**
@@ -46,7 +49,7 @@
 
 ## Classes
 - **Druid**
-  - New passive ability from the level 10 class quest: Kin of the Wild. Beasts don't attack you on sight. They still defend themselves and each other. Druids who have already finished the quest Great Bear Spirit know it now.
+  - New passive ability from the level 10 class quest: Kin of the Wild. Beasts don't attack you on sight, so their names are yellow to you instead of red. They still defend themselves and each other. Druids who have already finished the quest Great Bear Spirit know it now.
   - Lead the Herd now takes 3 seconds to cast. The stags are smaller, so they look as fast as they are, and your camera is higher.
   - Your combat bar now changes with your form. Bear Form, Cat Form, and Prowl each have their own. Change the bar while you are in a form, and it remembers those abilities. The places you do not change stay the same as on your normal bar.
   - Abilities that work only in Bear or Cat Form move to that form's bar by themselves.
@@ -91,6 +94,9 @@
 - You are not asked about finished quests, or about class, profession, dungeon, and raid quests.
 
 ## Professions
+- Every character can now build a Basic Campfire, with or without Cooking.
+- You no longer need First Aid to use a bandage, only to make one. Better bandages now need a higher level instead, such as level 10 for a Wool Bandage and 20 for a Silk Bandage.
+- One merchant in each town now sells a few healing potions, mana potions, and bandages for the level of the area, and a few bars, pieces of leather and cloth, and herbs. The stock is small, all players share it, and it comes back slowly. It is the merchant who also pays more for certain items.
 - Profession bags now hold every material of their profession.
 - Herb bags are now called Alchemy Bags, and also hold every Alchemy material. The Herbalist's Pouch is now the Alchemist's Pouch, with 16 slots (was 14). Merchants no longer sell the Herb Pouch, but you keep one that you already have.
 - The Prospector's Sack no longer needs copper bars. A Leatherworker can now make it with only Light Leather.
@@ -106,6 +112,9 @@
 - New Blacksmithing recipe: Iron Halberd, a two-handed polearm with Strength. Blacksmithing trainers teach it at skill 170.
 - Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
 - The Waterproofing Kit now has its own icon, a jug of oil.
+
+## Finds
+- Loch Modan has eight more chests, for example at Mo'grosh Stronghold and in Stonesplinter Valley. Half of them are there at a time.
 
 ## Weather
 - Stormwind now has the same weather as Elwynn Forest, so it no longer changes when you walk through the gate.
