@@ -105,15 +105,20 @@ local function MakeLine(button)
     return line;
 end
 
--- A Rogue's and a Druid's slots have other sides, for Stealth and for a Druid's forms: the same as the normal bar, but for the places
+-- A Rogue's, a Druid's, and a Warrior's slots have other sides, for Stealth, for a Druid's forms, and for Defensive and Berserker Stance: the same as the normal bar, but for the places
 -- the player changed while there. The key of such a place casts by a macro, since the client checks [stealth] and [stance] as the key
 -- goes down, in combat too. What the button shows follows a moment later. A Rogue's Shadow Dance (the third stance) counts as Stealth.
 -- A Druid who Prowls sees the Stealth side, then the Cat side, then the normal one.
 local class = select(2, UnitClass("player"));
 local isRogue = class == "ROGUE";
 local isDruid = class == "DRUID";
+local isWarrior = class == "WARRIOR";
 local NORMAL, STEALTH, BEAR, CAT = 0, 1, 2, 3;     -- as the server counts them
-local FORMS = { [5487] = BEAR, [9634] = BEAR, [768] = CAT };       -- Bear Form, Dire Bear Form, Cat Form
+local DEFENSIVE, BERSERKER = BEAR, CAT;            -- a Warrior's; the normal bar is that of Battle Stance
+local SIDES = isWarrior and { [DEFENSIVE] = "defensive", [BERSERKER] = "berserker" } or { [STEALTH] = "stealth", [BEAR] = "bear", [CAT] = "cat" };
+local EMPTY = 1;                                   -- in place of a spell: the player took the normal bar's ability away on this side
+local FORMS = { [5487] = BEAR, [9634] = BEAR, [768] = CAT,         -- Bear Form, Dire Bear Form, Cat Form
+                [71] = DEFENSIVE, [2458] = BERSERKER };                    -- Defensive Stance, Berserker Stance
 
 -- the number that the client gives the form of this side among those the Druid knows: 0 if it isn't known
 local function FormNumber(side)
@@ -138,6 +143,12 @@ local function CurrentSide()
             return IsStealthed() and STEALTH or CAT;
         elseif form == FormNumber(BEAR) then
             return BEAR;
+        end
+    elseif isWarrior and GetShapeshiftForm() > 0 then
+        for side in pairs(SIDES) do
+            if GetShapeshiftForm() == FormNumber(side) then
+                return side;
+            end
         end
     end
     return NORMAL;
@@ -198,7 +209,8 @@ end
 
 -- what the button shows
 local function ShowSide(self, side)
-    self.id = self.sides[side] or (isDruid and side == STEALTH and self.sides[CAT]) or self.main;
+    local id = self.sides[side] or (isDruid and side == STEALTH and self.sides[CAT]) or self.main;
+    self.id = id ~= EMPTY and id or nil;
 end
 
 local function UpdateAll()
@@ -237,7 +249,7 @@ local function Place(self)
         end
         new = tonumber(GetSpellLink(id, book):match("spell:(%d+)"));
         if side ~= NORMAL then      -- a place that is still the same as the normal bar's: that ability stays there
-            old = self.sides[side];
+            old = self.sides[side] ~= EMPTY and self.sides[side] or nil;
         end
     elseif kind == "macro" or kind == "companion" then
         SendToUtility(kind == "macro" and "Macros go" or "Mounts and companions go");
@@ -279,7 +291,7 @@ local function Lift(self)
     if self.isBelt then
         Ask("beltclear", self.slot);
     else
-        Ask("clear", self.slot, CurrentSide());     -- a place without an ability of its own on this side stays as it is
+        Ask("clear", self.slot, CurrentSide());     -- on another side, the normal bar's ability shows again; if this was that one, the place is empty there
     end
 end
 
@@ -289,22 +301,28 @@ local function SetAction(self)
         self:SetAttribute("item", self.id and "item:" .. self.id or nil);
         return;
     end
-    local parts = {};
+    local parts, stops = {}, "";
     for _, side in ipairs({ STEALTH, CAT, BEAR }) do       -- Stealth first: a Druid who Prowls is in Cat Form too
         local condition = self.sides[side] and Condition(side);
-        if condition then
+        if condition and self.sides[side] == EMPTY then
+            if side == CAT and self.sides[STEALTH] then
+                condition = condition:gsub("%]", ",nostealth]");
+            end
+            stops = stops .. "/stopmacro " .. condition .. "\n";
+        elseif condition then
             tinsert(parts, condition .. " " .. FullName(self.sides[side]));
         end
     end
-    self:SetAttribute("type", #parts > 0 and "macro" or self.main and "spell" or nil);
+    local isMacro = #parts > 0 or (stops ~= "" and self.main);
+    self:SetAttribute("type", isMacro and "macro" or self.main and "spell" or nil);
     self:SetAttribute("spell", self.main or nil);
-    if #parts > 0 then                             -- button:2: a right click casts on yourself, as on the other buttons
+    if isMacro then                                -- button:2: a right click casts on yourself, as on the other buttons
         if self.main then
             local main = FullName(self.main);
             tinsert(parts, "[button:2,target=player] " .. main);
             tinsert(parts, main);
         end
-        self:SetAttribute("macrotext", "/cast " .. table.concat(parts, "; "));
+        self:SetAttribute("macrotext", stops .. "/cast " .. table.concat(parts, "; "));
     end
 end
 
@@ -743,12 +761,12 @@ end
 
 -- Below an ability that is on the bar of Stealth or a form, and not on the normal one. One on the normal bar says only that: Stealth and
 -- the forms show it too, where the player put nothing else.
-local ON_SIDE = { stealth = "Stealth", bear = "Bear", cat = "Cat", form = "Forms" };
+local ON_SIDE = { stealth = "Stealth", bear = "Bear", cat = "Cat", defensive = "Defensive", berserker = "Berserker", form = isWarrior and "Stances" or "Forms" };
 local ON_COMBAT_BAR, ON_UTILITY_BAR = "Combat", "Utility";
-local BAR_BESIDE_RANK = true;       -- false: on a line of its own, below the rank
+local ON_NO_BAR = "No Bar";
 
 -- The spellbook answers two questions at a glance. What is it: the line for an ability that needs a slot, plain for a utility ability, and
--- round for a passive. Is it on a bar: its key on the icon and the bar's name beside the rank, or a red X in the key's corner, for each rank by itself. Icons stay bright, since the ones on no bar are those you compare. This only reads and
+-- round for a passive. Is it on a bar: its key on the icon and the bar's name below the rank, or "No Bar" in red, for each rank by itself. Icons stay bright, since the ones on no bar are those you compare. This only reads and
 -- recolors: calling the stock SpellButton_UpdateButton from here would make the client block casting from the spellbook.
 local function MarkSpell(self)
     local name = self:GetName();
@@ -764,10 +782,6 @@ local function MarkSpell(self)
         self.place:SetFont(SubSpellFont:GetFont(), 9);
         self.place:SetShadowColor(0, 0, 0);
         self.place:SetShadowOffset(1, -1);
-        self.cross = self:CreateTexture(nil, "OVERLAY");
-        self.cross:SetTexture("Interface\\RaidFrame\\ReadyCheck-NotReady");
-        self.cross:SetSize(13, 13);
-        self.cross:SetPoint("TOPRIGHT", -1, -1);
         self.ring = self:CreateTexture(nil, "ARTWORK");             -- around a passive: hides the light edge painted into the icon
         self.ring:SetPoint("TOPLEFT", -1, 1);
         self.ring:SetPoint("BOTTOMRIGHT", 1, -1);
@@ -776,7 +790,6 @@ local function MarkSpell(self)
     self.slotKey:SetText("");
     self.ring:Hide();
     self.place:Hide();
-    self.cross:Hide();
     background:SetAlpha(1);
     edge:SetAlpha(1);
     SetLine(self, false);
@@ -820,24 +833,25 @@ local function MarkSpell(self)
     if placed then
         self.slotKey:SetText(key or "");
     end
-    if placed and where ~= "" then
+    if not placed then
+        where = CLICKED[spell] and "" or ON_NO_BAR;
+    end
+    if where ~= "" then
         self.place:SetText(where);
-        if needsSlot[spell] then                   -- a light tone of the line's verdigris, or of the page
+        if not placed then
+            self.place:SetTextColor(1, 0.3, 0.22);
+        elseif needsSlot[spell] then                   -- a light tone of the line's verdigris, or of the page
             self.place:SetTextColor(0.80, 0.93, 0.89);
         else
             self.place:SetTextColor(0.94, 0.88, 0.75);
         end
-        if hasRank and BAR_BESIDE_RANK then
-            self.place:SetPoint("TOPLEFT", rank, "TOPLEFT", rank:GetStringWidth() + 6, 0);
-        elseif hasRank then                        -- three lines now: move them up, to stay beside the icon
+        if hasRank then                            -- three lines now: move them up, to stay beside the icon
             title:SetPoint("LEFT", self, "RIGHT", 4, 9);
             self.place:SetPoint("TOPLEFT", rank, "TOPLEFT", 0, -10);
         else
             self.place:SetPoint("TOPLEFT", rank, "TOPLEFT", 0, 0);
         end
         self.place:Show();
-    elseif not placed and not CLICKED[spell] then
-        self.cross:Show();
     end
 end
 hooksecurefunc("SpellButton_UpdateButton", MarkSpell);
@@ -1023,10 +1037,12 @@ local function Apply(state)
     for i, button in ipairs(buttons) do
         button.main = abilities[i] or nil;
         button.sides = {};
-        for number, name in pairs({ [STEALTH] = "stealth", [BEAR] = "bear", [CAT] = "cat" }) do
+        for number, name in pairs(SIDES) do
             local id = state[name] and state[name][i];
             if id then
                 button.sides[number] = id;
+            end
+            if id and id ~= EMPTY then
                 local spell = FullName(id) or "";
                 prepared[spell] = prepared[spell] or i;
                 onlyOn[spell] = onlyOn[spell] and onlyOn[spell] ~= name and "form" or name;
@@ -1090,7 +1106,7 @@ local function Receive(message)
         return;
     elseif what == "abilities" then
         incoming.abilities = Numbers(text);
-    elseif what == "stealth" or what == "bear" or what == "cat" then
+    elseif what == "stealth" or what == "bear" or what == "cat" or what == "defensive" or what == "berserker" then
         incoming[what] = Numbers(text);
     elseif what == "belt" then
         incoming.belt = Numbers(text);
@@ -1136,8 +1152,8 @@ events:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
     if not on then
         return;
     end
-    if event == "UPDATE_SHAPESHIFT_FORMS" and isDruid then
-        Apply(waiting or GrizzleSlots);            -- a new form may change the others' numbers in the keys' macros
+    if event == "UPDATE_SHAPESHIFT_FORMS" and (isDruid or isWarrior) then
+        Apply(waiting or GrizzleSlots);            -- a new form or stance may change the others' numbers in the keys' macros
     elseif event == "UPDATE_BINDINGS" then
         UpdateKeys();
         UpdateSpellbook();

@@ -327,7 +327,8 @@ end);
 
 -- What you're tracking (doc/grizzle/travel.md "Tracking on the compass"): creatures are arrowheads like the party's,
 -- in a color by kind; herbs, ore and other things are still, four-pointed glints. Nearer is bigger and brighter. The
--- server whispers GRZ_TRACK <mark> <mark>..., each mark <kind><id>:<degrees>:<yards>, or nothing when there's nothing.
+-- server whispers GRZ_TRACK <mark> <mark>..., each mark <kind><id>:<degrees>:<yards>, or nothing when there's nothing;
+-- a list too long for one message goes on in more, which start with "+".
 local TRACK_PREFIX = "GRZ_TRACK";
 local TRACK_RANGE = 80;                         -- yd, the server's RANGE
 local TRACK_GLIDE = 0.2;                        -- s, time constant of the glide
@@ -414,10 +415,13 @@ trackEvents:SetScript("OnEvent", function(self, event, prefix, message, channel)
     if prefix ~= TRACK_PREFIX or channel ~= "WHISPER" then
         return;
     end
-    for _, m in pairs(trackMarks) do
-        m.gone = true;
+    message = message or "";
+    if message:sub(1, 1) ~= "+" then            -- "+": more marks of the list just sent
+        for _, m in pairs(trackMarks) do
+            m.gone = true;
+        end
     end
-    for id, angle, yards in (message or ""):gmatch("(%w+):(%d+):(%d+)") do
+    for id, angle, yards in message:gmatch("(%w+):(%d+):(%d+)") do
         local arrow = TRACK_ARROWS[id:match("^c%d+")] or (id:find("^c") and { 1, 1, 1 });
         local color = arrow or TRACK_GLINTS[id:sub(1, 1)] or TRACK_GLINTS.t;
         local target = (360 - tonumber(angle)) % 360;

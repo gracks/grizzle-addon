@@ -9,6 +9,7 @@
 - Fixed a bug where a creature on patrol could hit you once, walk on with its back to you, and then go home while nothing could hurt it. It now stops and fights you.
 - Fixed a bug where your character looked ready to attack but never swung, after you attacked a creature that was evading.
 - A creature that swings at you while you are in Stealth now ends your Stealth, even if it misses.
+- Some creatures had an ability that was far too weak for their level, such as the Rake of mountain lions and Frostsabers. These abilities now deal much more damage.
 - **Dustwallow Marsh**
   - Hayoc, a rare wind serpent, now flies much faster, has twice as much health, and drops two items that no other creature has (see Items).
 - **Westfall**
@@ -23,6 +24,10 @@
   - Your bags now fill up more slowly. Each creature drops only one kind of cloth, food, and drink, stones and Flasks of Oil come in larger stacks but less often, and Red Defias Masks are much rarer.
   - Goblin Craftsmen now drop Metalworking Gloves less often, but can also drop Burnished Gloves and a Stout Battlehammer.
   - Rockslicer, from Rhahk'Zor, now deals more damage and has 14 Strength (was 11).
+
+- **The Stockade**
+  - There are now about a fifth fewer creatures, so a pull brings fewer of their friends. Bosses are all still there.
+  - Creatures now drop scrap, as they do outside, and only one kind of cloth, food, and drink each.
 
 ## Items
 - Thirteen new polearms with Strength now fill the gap between levels 20 and 55. Most drop from creatures that already carry such a weapon, such as the Blackrock Pike from orcs in Redridge and the Scarlet Halberd from guardsmen in the Scarlet Monastery. Two also have Intellect: the Blackfathom Trident from Blackfathom Myrmidons, and Wyrmak's Dreamspear from Lord Captain Wyrmak in the Swamp of Sorrows. The quests Tharil'zun and The Hidden Chamber each offer one as a new reward choice.
@@ -40,11 +45,18 @@
 
 ## Classes
 - **Druid**
+  - New passive ability from the level 10 class quest: Kin of the Wild. Beasts don't attack you on sight. They still defend themselves and each other. Druids who have already finished the quest Great Bear Spirit know it now.
+  - Lead the Herd now takes 3 seconds to cast. The stags are smaller, so they look as fast as they are, and your camera is higher.
   - Your combat bar now changes with your form. Bear Form, Cat Form, and Prowl each have their own. Change the bar while you are in a form, and it remembers those abilities. The places you do not change stay the same as on your normal bar.
   - Abilities that work only in Bear or Cat Form move to that form's bar by themselves.
   - The bar now has 8 slots in each form, 9 from level 25, and 10 from level 35 (was 10 to 20 for all forms together).
+- **Warrior**
+  - Your combat bar now changes with your stance. Defensive Stance and Berserker Stance each have their own. Change the bar while you are in a stance, and it remembers those abilities. The places you do not change stay the same as in Battle Stance. For example, one key can use Overpower in Battle Stance and Revenge in Defensive Stance.
+  - Abilities that do not work in Battle Stance, such as Shield Block and Intercept, move to the bar of their own stance by themselves.
+  - The bar now has 10 slots in each stance, 11 from level 30, and 12 from level 35 (was 10 to 20 for all stances together).
 - **Rogue**
   - Your combat bar can now be different in Stealth. Change it while you are in Stealth, and it remembers those abilities. The places you do not change stay the same as on your normal bar. For example, one key can use Ambush in Stealth and Backstab outside of it.
+  - To leave a place empty in Stealth, drag the ability off the bar while you are in Stealth. It stays on your normal bar.
   - Abilities that need Stealth move to the Stealth bar by themselves.
   - Pick Lock, Pick Pocket, and Disarm Trap no longer need a slot on your combat bar.
   - After you dodge an attack, you can now use Sucker Punch on any enemy, not only on the one you dodged.
@@ -57,12 +69,12 @@
 - You can now have two loadouts, for example one for playing alone and one for a group. Each has its own combat bar and belt. Click the arrows to the right of your main bar to change between them, or set a key in Key Bindings, under Veilmoor Combat Bar. You can't change your loadout in combat.
   - Your second loadout starts as a copy of your bar and belt. Right-click the arrows to name the loadout that you are using.
 - Your spellbook now shows more clearly what each ability is. A blue-green border now means that the ability needs a slot on your combat bar, and the slots have the same border. Abilities without the border go on your utility bars. Passive abilities are round.
-- Your spellbook now says which bar each ability is on, for example Combat, Utility, or Stealth. A red X means that it is on none of your bars.
+- Your spellbook now says which bar each ability is on, for example Combat, Utility, or Stealth. A red No Bar means that it is on none of your bars.
 - When you drag an ability or an item, a border now shows the bar where you can put it.
 - Your spellbook now shows only the best rank of each ability. To see all ranks, check Show All Spell Ranks at the top of the spellbook.
-- The number of slots on your combat bar now depends on your class. All classes except Druids still start with 10. At level 35, a Priest now has 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). Warriors and Shamans have as many as before.
+- The number of slots on your combat bar now depends on your class. All classes except Druids still start with 10. Warriors and Druids have fewer than before, but in each stance or form. At level 35, a Priest now has 18, a Hunter, Mage, or Paladin 16, a Warlock 15, and a Rogue 14 (all were 20). Shamans have as many as before.
 - Class abilities that are of no use in a fight no longer need a slot. Examples are Call Pet, Tame Beast, Summon Imp, Create Healthstone, and Resurrection. They move to your utility bars by themselves.
-- Racial abilities that you use in a fight, Shoot, and Throw now need a slot on your combat bar. They go into empty slots by themselves. If your bar is full, your spellbook shows a red X on them. A Hunter's Auto Shot still needs no slot.
+- Racial abilities that you use in a fight, Shoot, and Throw now need a slot on your combat bar. They go into empty slots by themselves. If your bar is full, your spellbook shows a red No Bar below them. A Hunter's Auto Shot still needs no slot.
 - Your belt now holds 2 items, 3 from level 20, and 4 from level 40 (was 4 at every level).
 - Each item now goes either on your belt or on your utility bars. Items that you use in a fight, such as potions, bombs, and bandages, go only on your belt. Food, elixirs, scrolls, poisons, and your Hearthstone go only on your utility bars.
   - Elixirs, scrolls, and poisons no longer need a place on your belt to work in combat.
@@ -70,6 +82,8 @@
 - The combat log no longer shows the spells and abilities of party and raid members who are far away from you.
 - When you click an item link in chat, it now shows the same Crafting Material, Curio, and meal lines as the item in your bags.
 - When something you track first appears on the compass, its mark now flashes once.
+- Tracking abilities, such as Find Minerals and Track Beasts, now show On or Off on your bars and in your spellbook. Use one again to turn it off.
+- The compass now shows up to 10 herbs, veins, or other things that you track, and up to 10 creatures (was 3 of each).
 
 ## Quests
 - When quests turn gray, you are now asked once whether to let them go. If you keep them, they stay, and you are not asked about them again.
@@ -93,10 +107,13 @@
 - The Waterproofing Kit now has its own icon, a jug of oil.
 
 ## Weather
+- Stormwind now has the same weather as Elwynn Forest, so it no longer changes when you walk through the gate.
+- Dun Morogh now has only light snow, and less often, so you no longer become Snowbound there. The Whiteout Wraith, which came with heavy snow, no longer appears there.
 - The covered wagon now keeps you out of the weather. Rain, snow, sand, and lightning do not affect you, and you dry off as you do indoors.
 - The Rain-slicked buff no longer shows on your buff bar when you wear a waterproof cloak in the rain. Its effects have not changed.
 
 ## Travel
+- New Dwarves and Gnomes now start in Coldridge Valley, not in Northshire. Friends who start in the human lands can meet them by the Deeprun Tram, between Ironforge and Stormwind.
 - Your camera on a wagon now follows the road more closely.
 - You can now zoom in to first person on the open wagon too.
 - You can no longer use items that transform you while you are on a wagon.

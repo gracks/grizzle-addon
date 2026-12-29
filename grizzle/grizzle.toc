@@ -24,6 +24,7 @@ realm.lua
 getpos.lua
 knacks.lua
 slots.lua
+tracking.lua
 shrink.lua
 reagents.lua
 curios.lua
