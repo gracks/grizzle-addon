@@ -22,12 +22,13 @@
   - The tooltips of regular bandages now say that taking damage stops the healing.
 
 ## Items
+- The gem Bloodstone is now called Rough Bloodstone. Zalas Witherbark in the Arathi Highlands drops a new trinket with its old name.
 - Gravewalker's skeleton is now always a little smaller than a human. It also has a buff, Lifetime, that shows how long it will still fight for you.
 
 ## Creatures
 - **Rare Creatures**
-  - Eleven more rare creatures, such as Boahn, Ro'Bark, and Cyclok the Mad, now each appear at one of several places and always drop one of two items that no other creature has.
-  - Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, and Ancient's Bough roots an enemy that hits you.
+  - 22 more rare creatures, such as Boahn, Den Mother, and Cyclok the Mad, now each appear at one of several places and always drop one of two or three items that no other creature has.
+  - Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, Oakpaw's Acorn makes you look like a tree, and Nefaru's Fang can turn you into a worgen.
   - Some of these rares use their own item against you. Flagglemurk the Cruel may throw his net at you, and Firecaller Radison may call down a pillar of fire.
 
 # ================================================================================
