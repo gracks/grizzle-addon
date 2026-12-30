@@ -27,6 +27,8 @@ slots.lua
 tracking.lua
 shrink.lua
 camera.lua
+encumbrance_weights.lua
+encumbrance.lua
 reagents.lua
 curios.lua
 journal.lua

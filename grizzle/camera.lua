@@ -4,7 +4,7 @@
 local CAP = 7;              -- yards
 local MOST = 15;            -- yards, for the biggest shapes: the client's own default
 local STOCK_CAP = "15";     -- cameraDistanceMax's default, for a player whose own setting can't be read
-local SLOW = "0.1";         -- cameraYawMoveSpeed: the least that the client takes, 0.1 degrees for 1000 pixels
+local SLOW = "1";           -- cameraYawMoveSpeed: about 1 degree for 1000 pixels. The client refuses 0.1
 local STOCK_SPEED = "180";
 local INTERVAL = 0.25;      -- s between two looks at the distance
 local PREFIX = "GRZ_CAMERA";
@@ -51,7 +51,7 @@ local function CheckDistance()
     local max = math.min(CAP + (GrizzleCameraExtra or 0), MOST) / factor;
     if math.abs((tonumber(GetCVar("cameraDistanceMax")) or 0) - max) > 0.01 then
         SetCVar("cameraDistanceMax", string.format("%.3f", max));
-        CameraZoomIn(0.01);     -- the client applies a new limit only as the camera zooms
+        CameraZoomOut(0.01);    -- the client applies a lower limit only as the camera zooms out
     end
 end
 
@@ -79,7 +79,7 @@ frame:SetScript("OnEvent", function(self, event, prefix, message, channel)
         end
     elseif event == "PLAYER_LOGIN" then
         -- Left over from a client that closed without PLAYER_LOGOUT
-        if (tonumber(GetCVar("cameraYawMoveSpeed")) or 0) < 1 then
+        if (tonumber(GetCVar("cameraYawMoveSpeed")) or 0) <= tonumber(SLOW) then
             SetCVar("cameraYawMoveSpeed", STOCK_SPEED);
         end
         ownMax = GetCVar("cameraDistanceMax") or STOCK_CAP;
