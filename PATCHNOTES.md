@@ -35,7 +35,7 @@
 - **Camera**
   - You can no longer turn the camera around your character with the left mouse button. The right mouse button still turns your character and the camera together, so others can see where you look.
   - On a wagon or a flight, you can still turn the camera freely. On a wagon, it stays within 15 yards of you (was 50).
-  - The camera now stays within 7 yards of your character (was 15 to 30, depending on your options). It can go a little farther out while you are transformed into something bigger, such as a bear.
+  - The camera now stays within about 7 yards of your character (was 15 to 30, depending on your options). It can go a little farther out if you are big, such as a Tauren or a Druid in Bear Form, and a little less far if you are small, such as a Gnome.
 
 # ================================================================================
 # v1.10 (12/29/2026)

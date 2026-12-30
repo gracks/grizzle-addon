@@ -94,17 +94,6 @@ local function AddWeight(tooltip)
     local _, link = tooltip:GetItem();
     local weight = ItemWeight(link);
     if not weight then return; end
-    -- "+10 Strength" also says what it does for your limit
-    if perStrength and perStrength > 0 then
-        for i = 2, tooltip:NumLines() do
-            local line = _G[tooltip:GetName() .. "TextLeft" .. i];
-            local text = line and line:GetText();
-            local strength = text and text:match("^%+(%d+) Strength$");
-            if strength then
-                line:SetText(text .. " (+" .. Pounds(strength * perStrength) .. " carry weight)");
-            end
-        end
-    end
     tooltip:AddLine("Weight: " .. Pounds(weight), 1, 1, 1);
     tooltip:Show();
 end
@@ -121,7 +110,7 @@ hooksecurefunc(GameTooltip, "SetBagItem", function(self, bag, slot)
     for i = 2, self:NumLines() do
         local line = _G["GameTooltipTextLeft" .. i];
         if line and line:GetText() == one then
-            line:SetText("Weight: " .. Pounds(weight * count) .. " (" .. Pounds(weight) .. " each)");
+            line:SetText("Weight: " .. Pounds(weight * count));
             self:Show();
             return;
         end

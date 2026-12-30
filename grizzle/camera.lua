@@ -1,7 +1,7 @@
 -- The camera stays close and behind you, so that others can tell from your character where you look (doc/grizzle/camera.md).
 -- Dragging with the left button no longer swings it sideways, and it can't go farther out than CAP.
 
-local CAP = 7;              -- yards
+local CAP = 7;              -- yards, for a human
 local MOST = 15;            -- yards, for the biggest shapes: the client's own default
 local STOCK_CAP = "15";     -- cameraDistanceMax's default, for a player whose own setting can't be read
 local SLOW = "1";           -- cameraYawMoveSpeed: about 1 degree for 1000 pixels. The client refuses 0.1
@@ -39,7 +39,7 @@ hooksecurefunc("TurnOrActionStop", function() right = nil; CheckSpeed(); end);
 
 -- Distance. The client multiplies cameraDistanceMax by the Max Camera Distance slider (1 to 2). The slider is left as the player
 -- has it and divided out. The wagons' seats have a limit of their own. The server sends how many yards bigger than a human your
--- shape is (grizzle_camera.cpp): that much farther out the camera goes. GrizzleCameraExtra keeps it for /reload.
+-- shape is, below 0 if smaller (grizzle_camera.cpp): that much farther out the camera goes. GrizzleCameraExtra keeps it for /reload.
 
 local ownMax;               -- the player's cameraDistanceMax
 
