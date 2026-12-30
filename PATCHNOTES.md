@@ -31,6 +31,12 @@
   - Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, Oakpaw's Acorn makes you look like a tree, and Nefaru's Fang can turn you into a worgen.
   - Some of these rares use their own item against you. Flagglemurk the Cruel may throw his net at you, and Firecaller Radison may call down a pillar of fire.
 
+## Interface
+- **Camera**
+  - You can no longer turn the camera around your character with the left mouse button. The right mouse button still turns your character and the camera together, so others can see where you look.
+  - On a wagon or a flight, you can still turn the camera freely.
+  - The camera now stays within 7 yards of your character (was 15 to 30, depending on your options). It can go out to 15 yards while you are transformed, for example in Bear Form.
+
 # ================================================================================
 # v1.10 (12/29/2026)
 # ================================================================================

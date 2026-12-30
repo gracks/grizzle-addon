@@ -26,6 +26,7 @@ knacks.lua
 slots.lua
 tracking.lua
 shrink.lua
+camera.lua
 reagents.lua
 curios.lua
 journal.lua
