@@ -355,16 +355,6 @@ frame:SetScript("OnHide", function(self)
     end
 end);
 
--- The client keeps one camera distance for vehicles, and opens the first ride at its farthest, 50 yards, while it has none.
--- Each ride starts at this distance, not zoomed in as the last one ended
-local START_DISTANCE = 12;
-local function ResetDistance()
-    SetCVar("cameraSavedVehicleDistance", START_DISTANCE);
-end
-local camera = CreateFrame("Frame");
-camera:RegisterEvent("PLAYER_LOGIN");
-camera:SetScript("OnEvent", ResetDistance);
-
 -- Keeps the camera behind the wagon, or at the angle to it that the player sets with the mouse, as the client leaves it at one
 -- compass direction. The server sends the road's direction, averaged so that its small swings don't show. The camera stands
 -- still until that is WAIT degrees off, then glides all the way there. It turns under the player's hand too, or the angle
@@ -376,7 +366,6 @@ camera:SetScript("OnEvent", ResetDistance);
 local WAIT = 10;                -- degrees
 local PACE = 2;                 -- 1/s: a glide takes about 2 s
 local FORESEE = 1;              -- s that the last message is good for
-local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
 local HOP = 1;                  -- s in which a rider who gets off may still be turned by the server
 local VIEW = 5;                 -- the saved view that a ride begins with: its default is right behind the rider
 local STYLES = { "cameraSmoothStyle", "cameraSmoothTrackingStyle" };
@@ -458,7 +447,6 @@ local function Take(message)
         local aside = Short(now - math.deg(GetPlayerFacing()));
         first, added = now - aside, 0;
         gliding, speed = true, 0;
-        turner.resetIn = nil;
         turner:Show();
     end
     direction, turning, age = now, rate, 0;
@@ -471,7 +459,6 @@ local function EndRide(atOnce)
         TakeBackTurns();
         StylesBack();
     end
-    turner.resetIn = turner.resetIn or RESET_DELAY;
     turner:Show();
 end
 
@@ -514,13 +501,6 @@ turner:SetScript("OnEvent", function(_, event, prefix, message, channel)
     end
 end);
 turner:SetScript("OnUpdate", function(self, elapsed)
-    if self.resetIn then
-        self.resetIn = self.resetIn - elapsed;
-        if self.resetIn <= 0 then
-            self.resetIn = nil;
-            ResetDistance();
-        end
-    end
     if landing then
         Land(elapsed);
     elseif direction then
@@ -532,7 +512,7 @@ turner:SetScript("OnUpdate", function(self, elapsed)
         if gliding and Glide(target, elapsed) then
             gliding = false;
         end
-    elseif not self.resetIn then
+    else
         self:Hide();
     end
 end);

@@ -2,36 +2,27 @@
 -- Dragging with the left button no longer swings it sideways, and it can't go farther out than CAP.
 
 local CAP = 7;              -- yards
-local FORM_CAP = 15;        -- yards, while transformed: the client's own default
+local MOST = 15;            -- yards, for the biggest shapes: the client's own default
 local STOCK_CAP = "15";     -- cameraDistanceMax's default, for a player whose own setting can't be read
 local SLOW = "0.1";         -- cameraYawMoveSpeed: the least that the client takes, 0.1 degrees for 1000 pixels
 local STOCK_SPEED = "180";
-local INTERVAL = 0.25;      -- s between two looks at the cap
+local INTERVAL = 0.25;      -- s between two looks at the distance
+local PREFIX = "GRZ_CAMERA";
 
-local FORMS = {};           -- buffs that turn you into something else, by spell ID
-for _, spellId in ipairs({
-    5487, 9634, 768, 783, 1066, 24858, 33891, 33943, 40120, -- Druid: bear, dire bear, cat, travel, aquatic, moonkin, tree, flight
-    99412, 99413,           -- Lead the Herd's stags
-    2645, 47241,            -- Ghost Wolf, Metamorphosis
-    90093,                  -- Disguised
-    95001, 95004, 95007, 95008, 95010, 95011, 95013, 95014, 95015, 95016, 95017, 95022, 95023, 95027, 95028, 95029, 95033,
-    95034,                  -- curios
-    99261, 99263, 99264, 99265, -- concoctions
-    99675, 99679, 99684,    -- Oakpaw's Acorn, Nefaru's Fang, The Regent's Amulet
-}) do
-    FORMS[spellId] = true;
-end
+-- Turning. The two mouse buttons' key bindings call these functions of the client, so they tell for certain which drag it is.
+-- Only the left button alone is slowed: with the right one down, your character turns along.
 
--- Turning. Only the left button alone is slowed: with the right one down, your character turns along.
-
+local left, right;          -- true while the button is down
 local ownSpeed;             -- the player's Mouse Look Speed while it is slowed, otherwise nil
+local on;                   -- between login and logout
 
 -- Where your character can't turn along, the camera is free: aboard a wagon, on a flight, lying dead
 local function CanLookAround()
     return UnitInVehicle("player") or UnitOnTaxi("player") or UnitIsDead("player");
 end
 
-local function Slow(slow)
+local function CheckSpeed()
+    local slow = on and left and not right and not CanLookAround();
     if slow and not ownSpeed then
         ownSpeed = GetCVar("cameraYawMoveSpeed") or STOCK_SPEED;
         SetCVar("cameraYawMoveSpeed", SLOW);
@@ -41,37 +32,26 @@ local function Slow(slow)
     end
 end
 
-local function CheckButtons()
-    Slow(IsMouseButtonDown("LeftButton") and not IsMouseButtonDown("RightButton") and not IsMouselooking()
-        and not CanLookAround());
-end
+hooksecurefunc("CameraOrSelectOrMoveStart", function() left = true; CheckSpeed(); end);
+hooksecurefunc("CameraOrSelectOrMoveStop", function() left = nil; CheckSpeed(); end);
+hooksecurefunc("TurnOrActionStart", function() right = true; CheckSpeed(); end);
+hooksecurefunc("TurnOrActionStop", function() right = nil; CheckSpeed(); end);
 
 -- Distance. The client multiplies cameraDistanceMax by the Max Camera Distance slider (1 to 2). The slider is left as the player
--- has it and divided out. Vehicle seats have a limit of their own, so wagons aren't held to this one.
+-- has it and divided out. The wagons' seats have a limit of their own. The server sends how many yards bigger than a human your
+-- shape is (grizzle_camera.cpp): that much farther out the camera goes. GrizzleCameraExtra keeps it for /reload.
 
 local ownMax;               -- the player's cameraDistanceMax
-
-local function Cap()
-    for i = 1, 40 do
-        local name, _, _, _, _, _, _, _, _, _, spellId = UnitBuff("player", i);
-        if not name then
-            break;
-        end
-        if FORMS[spellId] then
-            return FORM_CAP;
-        end
-    end
-    return CAP;
-end
 
 local function CheckDistance()
     local factor = tonumber(GetCVar("cameraDistanceMaxFactor")) or 1;
     if factor <= 0 then
         factor = 1;
     end
-    local max = Cap() / factor;
+    local max = math.min(CAP + (GrizzleCameraExtra or 0), MOST) / factor;
     if math.abs((tonumber(GetCVar("cameraDistanceMax")) or 0) - max) > 0.01 then
         SetCVar("cameraDistanceMax", string.format("%.3f", max));
+        CameraZoomIn(0.01);     -- the client applies a new limit only as the camera zooms
     end
 end
 
@@ -79,7 +59,6 @@ local frame = CreateFrame("Frame");
 frame:Hide();
 local since = 0;
 frame:SetScript("OnUpdate", function(_, elapsed)
-    CheckButtons();
     since = since + elapsed;
     if since >= INTERVAL then
         since = 0;
@@ -89,28 +68,29 @@ end);
 
 frame:RegisterEvent("PLAYER_LOGIN");
 frame:RegisterEvent("PLAYER_LOGOUT");
-frame:SetScript("OnEvent", function(self, event)
-    if event == "PLAYER_LOGIN" then
+frame:RegisterEvent("CHAT_MSG_ADDON");
+frame:SetScript("OnEvent", function(self, event, prefix, message, channel)
+    if event == "CHAT_MSG_ADDON" then
+        if prefix == PREFIX and channel == "WHISPER" then
+            GrizzleCameraExtra = tonumber(message) or 0;
+            if on then
+                CheckDistance();
+            end
+        end
+    elseif event == "PLAYER_LOGIN" then
         -- Left over from a client that closed without PLAYER_LOGOUT
         if (tonumber(GetCVar("cameraYawMoveSpeed")) or 0) < 1 then
             SetCVar("cameraYawMoveSpeed", STOCK_SPEED);
         end
         ownMax = GetCVar("cameraDistanceMax") or STOCK_CAP;
+        on = true;
         CheckDistance();
         self:Show();
     else
         -- The client keeps these settings, also for playing without the addon
+        on = nil;
         self:Hide();
-        Slow(false);
+        CheckSpeed();
         SetCVar("cameraDistanceMax", ownMax or STOCK_CAP);
-    end
-end);
-
--- At the press itself, before the mouse moves; OnUpdate alone would be a frame late
-WorldFrame:HookScript("OnMouseDown", function(_, button)
-    if button == "LeftButton" and frame:IsShown() and not IsMouseButtonDown("RightButton") and not CanLookAround() then
-        Slow(true);
-    elseif button == "RightButton" then
-        Slow(false);
     end
 end);
