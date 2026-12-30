@@ -17,7 +17,7 @@
   - New item: Heart Starter. It breaks the roots and slows that are on you, and you run 50% faster for 8 seconds. Then you are 40% slower for 8 seconds. Trainers teach it at skill 90.
   - New item: Numbing Paste. For 12 seconds, you feel only half of the damage you take. The other half hurts you over the next 8 seconds. Trainers teach it at skill 140.
   - New item: Blood Tincture. For 10 seconds, your spells cost health instead of mana. Trainers teach it at skill 110.
-  - New item: Wrist Wraps. For 30 minutes, the next 8 hits that would delay your spells don't. You can't put them on in combat. Trainers teach them at skill 60.
+  - New item: Wrist Wraps. For 30 minutes, hits have a 50% chance of not delaying your spells. You can't put them on in combat. Trainers teach them at skill 60.
   - New item: Cold Compress, one for each cloth from Linen to Runecloth. It restores mana over 8 seconds, but taking damage stops it. A player can't get a Cold Compress and a bandage within the same minute. Trainers teach the first at skill 50.
   - The tooltips of regular bandages now say that taking damage stops the healing.
 
