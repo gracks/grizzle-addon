@@ -58,6 +58,7 @@
 ## Wagons
 - The Horde's wagons now also go to Camp Taurajo, Bloodhoof Village, and Thunder Bluff. At Thunder Bluff, the wagon stops at the foot of the western lifts.
 - On a wagon, your camera now starts inside with you and stays steady in bends. You can still zoom out to see the wagon from outside, up to 15 yards away (was 50).
+- Wagon Masters now talk like their own people. Trolls, orcs, dwarves, and humans each sound different, and each driver has their own way to call out when the wagon leaves.
 
 # ================================================================================
 # v1.10 (12/29/2026)
