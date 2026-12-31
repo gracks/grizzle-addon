@@ -6,7 +6,7 @@
 
 ## Encumbrance
 - Everything you wear and carry now has a weight. If you go over your limit, you move at least 20% slower, even on a mount. At 50% over your limit, you can't move until you get rid of something. What is in your bank doesn't count.
-- Your limit depends on your class, your level, and your Strength. Every 2 Strength let you carry 1 more pound.
+- Your limit depends on your class, your level, and your Strength. For every 2 Strength, you can carry 1 more pound.
 - The title of your backpack shows your load and your limit, and each item's tooltip shows its weight. Metal, stone, and plate armor are the heaviest.
 - Items in the better Blacksmithing & Mining Bags weigh less: 10% less in the new Iron-Buckled Smith's Pack, and 20% less in the bags from Outland and Northrend.
 
