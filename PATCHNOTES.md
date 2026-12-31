@@ -7,6 +7,10 @@
 ## Wagons
 - The Horde's wagons now also go to Camp Taurajo, Bloodhoof Village, and Thunder Bluff. At Thunder Bluff, the wagon stops at the foot of the western lifts.
 - The Horde's wagons now keep to the right side of the road in the ravine south of Orgrimmar.
+- You now gain rested XP from the moment you get on a wagon.
+
+## Rested XP
+- Rested XP now starts to build after 2 minutes out of combat (was 5).
 
 ## Professions
 - You can now learn two gathering professions (was one). The limits of one crafting profession and one Survival skill stay the same.
@@ -22,6 +26,7 @@
   - The tooltips of regular bandages now say that taking damage stops the healing.
 
 ## Items
+- Mining bags, such as the Prospector's Sack, now also hold every Blacksmithing material and every gem that you can find in ore veins.
 - The gem Bloodstone is now called Rough Bloodstone. Zalas Witherbark in the Arathi Highlands drops a new trinket with its old name.
 - Gravewalker's skeleton is now always a little smaller than a human. It also has a buff, Lifetime, that shows how long it will still fight for you.
 
