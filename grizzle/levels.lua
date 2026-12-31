@@ -1,14 +1,21 @@
 -- Grizzle hidden levels (doc/grizzle/discovery.md "Not seeing a mob's level"): a creature's level number is gone from
 -- the target and focus frames, the unit tooltip and the nameplates. The danger color takes its place: a thin ring
 -- round the target's portrait, a dot on nameplates, the rest of the tooltip's level line. The "??" skull stays.
--- Players and what they control (pets, totems) keep their numbers. No switch to show them: players don't get one.
+-- Players and what they control (pets, totems) look the same on the frames and nameplates. Only the tooltip of a friendly one
+-- keeps the number, in the danger color. No switch to show the rest: players don't get one.
 
 local TEXTURES = "Interface\\AddOns\\grizzle\\textures\\";
 local DOT = TEXTURES .. "level_dot";                  -- apps/grizzle/gen_level_dot.py
 local RING_BRIGHTNESS = 0.85;                         -- how much of the danger color the ring shows
 
-local function Hiding(unit)
-    return unit and not UnitIsPlayer(unit) and not UnitPlayerControlled(unit);
+local function OfAPlayer(unit)
+    return UnitIsPlayer(unit) or UnitPlayerControlled(unit);
+end
+
+-- A player of your side, or in your party, and their pets. Not by who can attack whom: a friend in a duel stays one.
+local function IsAlly(unit)
+    return OfAPlayer(unit) and (UnitFactionGroup(unit) == UnitFactionGroup("player")
+        or UnitPlayerOrPetInParty(unit) or UnitPlayerOrPetInRaid(unit));
 end
 
 -- The client reports "??" (level -1) for creatures 10 or more levels above you and for bosses, but a GM gets the real
@@ -61,8 +68,8 @@ end
 
 -- --- target and focus frames: the portrait's ring in the danger color ----------------------------
 
--- The level circle is painted into the frame art, so creatures get copies that leave it out, and a thin ring over the
--- portrait's gold one, tinted for creatures you can attack (apps/grizzle/gen_target_frames.py). The "??" skull sits
+-- The level circle is painted into the frame art, so all units get copies that leave it out, and a thin ring over the
+-- portrait's gold one, tinted for players and for creatures you can attack (apps/grizzle/gen_target_frames.py). The "??" skull sits
 -- on the ring where the circle was. Keyed by the art Blizzard picked (normal, elite, rare, rare elite).
 local FRAME_ART = {
     ["interface\\targetingframe\\ui-targetingframe"] = TEXTURES .. "target_frame",
@@ -109,7 +116,7 @@ local function UpdateFrame(self)
     local stock = self.grizzleStockArt;
     local art = stock and FRAME_ART[stock:lower():gsub("%.blp$", "")];
     local unit = self.unit;
-    if not Hiding(unit) or UnitIsCorpse(unit) then
+    if not unit or UnitIsCorpse(unit) then
         if art then
             border:SetTexture(stock);
         end
@@ -133,11 +140,11 @@ local function UpdateFrame(self)
     text:Hide();
     local level = UnitLevel(unit);
     local skull = Skull(unit, level);
+    self.highLevelTexture:Hide();              -- the skull goes on the ring instead
     if skull then
-        self.highLevelTexture:Hide();          -- the skull goes on the ring instead
         parts.skull:Show();
     end
-    if UnitCanAttack("player", unit) then
+    if OfAPlayer(unit) or UnitCanAttack("player", unit) then
         local color = skull and QuestDifficultyColors["impossible"] or GetQuestDifficultyColor(level);
         parts.ring:SetTexCoord(border:GetTexCoord());
         parts.ring:SetVertexColor(color.r * RING_BRIGHTNESS, color.g * RING_BRIGHTNESS, color.b * RING_BRIGHTNESS);
@@ -152,14 +159,15 @@ end);
 hooksecurefunc("TargetFrame_CheckLevel", UpdateFrame);
 
 -- --- tooltip: "Level 24 Beast (Elite)" becomes "Beast (Elite)" in the danger color ---------------
--- "Level ??" (10 or more levels above you, or a boss) becomes the skull in front of the rest.
+-- "Level ??" (10 or more levels above you, or a boss) becomes the skull in front of the rest. An ally's line keeps its
+-- words, and the number takes the color.
 
 local LEVEL_PATTERN = "^" .. LEVEL .. " [%d%?]+%s*(.*)$";
 local SKULL = "|TInterface\\TargetingFrame\\UI-TargetingFrame-Skull:0|t ";
 
 GameTooltip:HookScript("OnTooltipSetUnit", function(self)
     local _, unit = self:GetUnit();
-    if not Hiding(unit) then
+    if not unit or UnitIsUnit(unit, "player") then
         return;
     end
     for i = 2, self:NumLines() do
@@ -169,10 +177,16 @@ GameTooltip:HookScript("OnTooltipSetUnit", function(self)
         if rest then
             local level = UnitLevel(unit);
             local skull = Skull(unit, level);
-            if UnitCanAttack("player", unit) then
-                local color = skull and QuestDifficultyColors["impossible"] or GetQuestDifficultyColor(level);
-                rest = string.format("|cff%02x%02x%02x%s|r", math.floor(color.r * 255), math.floor(color.g * 255),
-                    math.floor(color.b * 255), rest);
+            local color = skull and QuestDifficultyColors["impossible"] or GetQuestDifficultyColor(level);
+            local code = string.format("|cff%02x%02x%02x", math.floor(color.r * 255), math.floor(color.g * 255),
+                math.floor(color.b * 255));
+            if IsAlly(unit) then
+                line:SetText((text:gsub("%d+", code .. "%0|r", 1)));
+                self:Show();
+                return;
+            end
+            if OfAPlayer(unit) or UnitCanAttack("player", unit) then
+                rest = code .. rest .. "|r";
             end
             if skull then
                 rest = SKULL .. rest;

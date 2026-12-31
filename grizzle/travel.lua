@@ -258,6 +258,7 @@ end);
 -- you: at the nearer end of the strip, dimmer. Bearings come from the map positions; a zone map's yards run 3:2.
 local PARTY_SIZE = 7;
 local PARTY_ALPHA = 0.9;
+local PARTY_GLIDE = 0.2;    -- s
 local partyMarks = {};
 for i = 1, 4 do
     local m = dial:CreateTexture(nil, "OVERLAY");
@@ -268,28 +269,43 @@ for i = 1, 4 do
     partyMarks[i] = m;
 end
 
-local function PlaceParty()
+-- Who shows, and which way they are (a few times a second)
+local function FindParty()
     local px, py = GetPlayerMapPosition("player");
     for i = 1, 4 do
         local m, unit = partyMarks[i], "party" .. i;
         local x, y = GetPlayerMapPosition(unit);
         if not UnitExists(unit) or not px or (px == 0 and py == 0) or not x or (x == 0 and y == 0)
             or CheckInteractDistance(unit, 2) then
+            m.target, m.bearing = nil, nil;
             m:Hide();
         else
-            local bearing = math.deg(math.atan2((x - px) * 1.5, py - y)) % 360;
-            local delta = (bearing - heading + 540) % 360 - 180;
-            local alpha = PARTY_ALPHA;
-            if math.abs(delta) > 90 then
-                delta = delta > 0 and 90 or -90;
-                alpha = alpha * 0.5;
-            end
+            m.target = math.deg(math.atan2((x - px) * 1.5, py - y)) % 360;
+            m.bearing = m.bearing or m.target;
             local _, class = UnitClass(unit);
             local color = class and RAID_CLASS_COLORS[class];
             if color then
                 m:SetVertexColor(color.r, color.g, color.b);
             else
                 m:SetVertexColor(1, 1, 1);
+            end
+        end
+    end
+end
+
+-- Every frame, or the marks fall behind the letters as you turn. A new direction comes in steps (a far member's position twice a second), so
+-- the marks glide to it
+local function PlaceParty(elapsed)
+    local glide = 1 - math.exp(-elapsed / PARTY_GLIDE);
+    for i = 1, 4 do
+        local m = partyMarks[i];
+        if m.target then
+            m.bearing = (m.bearing + ((m.target - m.bearing + 540) % 360 - 180) * glide) % 360;
+            local delta = (m.bearing - heading + 540) % 360 - 180;
+            local alpha = PARTY_ALPHA;
+            if math.abs(delta) > 90 then
+                delta = delta > 0 and 90 or -90;
+                alpha = alpha * 0.5;
             end
             m:SetAlpha(alpha);
             m:ClearAllPoints();
@@ -312,17 +328,11 @@ WorldMapFrame:HookScript("OnHide", SetMapToCurrentZone);
 local partyElapsed = 0;
 partyFrame:SetScript("OnUpdate", function(self, elapsed)
     partyElapsed = partyElapsed + elapsed;
-    if partyElapsed < 0.1 then
-        return;
+    if partyElapsed >= 0.1 then
+        partyElapsed = 0;
+        FindParty();
     end
-    partyElapsed = 0;
-    if GetNumPartyMembers() == 0 then
-        for i = 1, 4 do
-            partyMarks[i]:Hide();
-        end
-        return;
-    end
-    PlaceParty();
+    PlaceParty(elapsed);
 end);
 
 -- What you're tracking (doc/grizzle/travel.md "Tracking on the compass"): creatures are arrowheads like the party's,

@@ -76,13 +76,13 @@ hooksecurefunc("WorldMap_OpenToQuest", function(questID, log)
     end
 end);
 
--- Quests that turned gray: a prompt suggests abandoning them, once (doc/grizzle/gray-quests.md). The server sends one
--- "GRZ_GRAYQ" "quest\t<id>\t<title>" for each, then "ask". Keeping them needs no answer: it doesn't ask about them again.
+-- Quests that turned gray: a button in the quest log lists them and abandons them (doc/grizzle/gray-quests.md). Nothing opens by
+-- itself. The server sends one "GRZ_GRAYQ" "quest\t<id>\t<title>" for each, then "end", whenever the list changes.
 
 local GRAY = "GRZ_GRAYQ";
 local GREEN = "Interface\\AddOns\\grizzle\\textures\\button_green_";
 local RED = "Interface\\Buttons\\UI-DialogBox-Button-";
-local incoming, asked = {}, {};     -- { id, title } of each quest: still arriving; in the open prompt
+local incoming, outgrown, asked = {}, {}, {};       -- { id, title } of each quest: still arriving; in the log; in the open list
 
 local function ColorButton(button, art)
     button:GetNormalTexture():SetTexture(art .. "Up");
@@ -127,15 +127,7 @@ StaticPopupDialogs["GRIZZLE_GRAY_QUESTS"] = {
 };
 
 local function Ask()
-    -- quests of a prompt that is still open join the new one
-    local quests = {};
-    for _, quest in ipairs(asked) do
-        table.insert(quests, quest);
-    end
-    for _, quest in ipairs(incoming) do
-        table.insert(quests, quest);
-    end
-    incoming = {};
+    local quests = outgrown;
     if #quests == 0 then
         return;
     end
@@ -156,16 +148,34 @@ local function Ask()
     end
 end
 
+-- on the bottom edge, between the log's own buttons on the left and Close
+local letGo = CreateFrame("Button", "GrizzleOutgrownQuestsButton", QuestLogFrame, "UIPanelButtonTemplate");
+letGo:SetSize(190, 22);
+letGo:SetPoint("RIGHT", QuestLogFrameCancelButton, "LEFT", -30, 0);
+letGo:SetText("Abandon Outgrown Quests");
+letGo:Hide();
+letGo:SetScript("OnClick", Ask);
+
 local gray = CreateFrame("Frame");
 gray:RegisterEvent("CHAT_MSG_ADDON");
-gray:SetScript("OnEvent", function(_, _, prefix, message, channel)
-    if prefix ~= GRAY or channel ~= "WHISPER" then
+gray:RegisterEvent("PLAYER_LOGIN");
+gray:SetScript("OnEvent", function(_, event, prefix, message, channel)
+    if event == "PLAYER_LOGIN" then
+        SendAddonMessage(GRAY, "hello", "WHISPER", UnitName("player"));
+        return;
+    elseif prefix ~= GRAY or channel ~= "WHISPER" then
         return;
     end
     local kind, id, title = strsplit("\t", message);
     if kind == "quest" then
         table.insert(incoming, { id = id, title = title });
-    elseif kind == "ask" then
-        Ask();
+    elseif kind == "end" then
+        outgrown, incoming = incoming, {};
+        if #outgrown > 0 then
+            letGo:Show();
+        else
+            letGo:Hide();
+            StaticPopup_Hide("GRIZZLE_GRAY_QUESTS");
+        end
     end
 end);

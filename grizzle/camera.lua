@@ -1,5 +1,5 @@
 -- The camera stays close and behind you, so that others can tell from your character where you look (doc/grizzle/camera.md).
--- Dragging with the left button is only a glance to the side, and the camera can't go farther out than CAP.
+-- It can't go farther out than CAP. What dragging with the left button does is the player's choice: /m1.
 
 local CAP = 7;              -- yards, for a human
 local MOST = 15;            -- yards, for the biggest shapes: the client's own default
@@ -11,9 +11,12 @@ local INTERVAL = 0.25;      -- s between two looks at the distance
 local PREFIX = "GRZ_CAMERA";
 
 -- Turning. The two mouse buttons' key bindings call these functions of the client, so they tell for certain which drag it is.
--- The left button alone is a glance to the side, as by turning your head: the longer it is held, the stiffer the camera turns, and at the
--- release it swings back behind you. Its tilt stays where you leave it, as each player likes another. An addon can't read the camera's angle or the mouse during a drag, so there is no exact limit.
--- With the right button down, your character turns along.
+-- With the right button down, your character turns along. The left button alone goes by GrizzleLeftButton (saved, for the account):
+--   free     the client's own: the camera turns freely. The default
+--   locked   it only tilts, and doesn't turn sideways
+--   stiff    a glance to the side, as by turning your head: the longer it is held, the stiffer the camera turns, and at the release it
+--            swings back behind you. Its tilt stays where you leave it, as each player likes another. An addon can't read the
+--            camera's angle or the mouse during a drag, so there is no exact limit
 
 local SOFT, STIFF = 0.5, 0.08;  -- the turning speed at the press and after a while, as shares of the player's own
 local STIFFEN = 0.35;       -- s in which most of the difference goes
@@ -22,8 +25,8 @@ local BACK = 2;             -- s that the client may take to swing back
 local SWING = { cameraSmoothStyle = "2", cameraSmoothViewDataAlwaysPitchFactor = "0" };
 
 local left, right;          -- true while the button is down
-local ownSpeeds;            -- the player's own STOCK_SPEEDS settings during a glance, otherwise nil
-local ownSwing;             -- the player's own SWING settings from a glance until the camera is back, otherwise nil
+local ownSpeeds;            -- the player's own STOCK_SPEEDS settings that a drag has changed, otherwise nil
+local ownSwing;             -- the player's own SWING settings while the camera swings back, otherwise nil
 local held, back;           -- s since the press, and until ownSwing is put back
 local on;                   -- between login and logout
 
@@ -32,10 +35,26 @@ local function CanLookAround()
     return UnitInVehicle("player") or UnitOnTaxi("player") or UnitIsDead("player");
 end
 
+local function Mode()
+    return GrizzleLeftButton or "free";
+end
+
 local function SetSpeeds()
-    local share = STIFF + (SOFT - STIFF) * math.exp(-held / STIFFEN);
+    local share = Mode() == "stiff" and STIFF + (SOFT - STIFF) * math.exp(-held / STIFFEN) or 0;
     for name, speed in pairs(ownSpeeds) do
         SetCVar(name, string.format("%.1f", math.max(speed * share, 1)));   -- the client refuses 0.1
+    end
+end
+
+local function SwingOn()
+    if not ownSwing then
+        ownSwing = {};
+        for name, value in pairs(SWING) do
+            ownSwing[name] = GetCVar(name);
+            if ownSwing[name] then
+                SetCVar(name, value);
+            end
+        end
     end
 end
 
@@ -50,31 +69,62 @@ local glance = CreateFrame("Frame");
 glance:Hide();
 
 local function CheckButtons()
-    local glancing = on and left and not right and not CanLookAround();
-    if glancing and not ownSpeeds then
+    local mode = Mode();
+    local dragging = on and left and not right and not CanLookAround();
+    if dragging and mode ~= "stiff" then
+        SwingOff();             -- still on after a ride: the camera stays where the player turns it now
+    end
+    if dragging and mode ~= "free" and not ownSpeeds then
         ownSpeeds = {};
         for name, stock in pairs(STOCK_SPEEDS) do
-            ownSpeeds[name] = tonumber(GetCVar(name)) or stock;
+            if mode == "stiff" or name == "cameraYawMoveSpeed" then
+                ownSpeeds[name] = tonumber(GetCVar(name)) or stock;
+            end
         end
         held, back = 0, nil;
         SetSpeeds();
-        if not ownSwing then
-            ownSwing = {};
-            for name, value in pairs(SWING) do
-                ownSwing[name] = GetCVar(name);
-                if ownSwing[name] then
-                    SetCVar(name, value);
-                end
-            end
+        if mode == "stiff" then
+            SwingOn();
         end
         glance:Show();
-    elseif not glancing and ownSpeeds then
+    elseif not dragging and ownSpeeds then
         for name, speed in pairs(ownSpeeds) do
             SetCVar(name, speed);
         end
-        ownSpeeds, back = nil, BACK;
+        ownSpeeds, back = nil, ownSwing and BACK;
     end
 end
+
+-- wagon.lua, as a rider lands: they may have turned the camera aside with the mouse. The client takes that back as they move, but only under a
+-- following style that does so, and only if it is on when they press the key
+function GrizzleCamera_SwingBack()
+    if on and not ownSpeeds then
+        SwingOn();
+        back = BACK;
+        glance:Show();
+    end
+end
+
+-- /m1 free, /m1 locked, /m1 stiff
+local MODES = {
+    free = "turns the camera freely.",
+    locked = "tilts the camera, but doesn't turn it sideways.",
+    stiff = "is a glance to the side, and the camera swings back when you let go.",
+};
+
+SLASH_GRIZZLELEFTBUTTON1 = "/m1";
+SlashCmdList["GRIZZLELEFTBUTTON"] = function(message)
+    local mode = strtrim(message or ""):lower();
+    if MODES[mode] then
+        left = nil;             -- ends a drag that goes on, in the mode it began in
+        CheckButtons();
+        GrizzleLeftButton = mode;
+    end
+    DEFAULT_CHAT_FRAME:AddMessage("Left mouse button (" .. Mode() .. "): " .. MODES[Mode()]);
+    if not MODES[mode] then
+        DEFAULT_CHAT_FRAME:AddMessage("To change it: /m1 free, /m1 locked, or /m1 stiff.");
+    end
+end;
 
 glance:SetScript("OnUpdate", function(self, elapsed)
     if ownSpeeds then

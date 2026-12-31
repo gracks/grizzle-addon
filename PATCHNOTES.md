@@ -1,6 +1,53 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.12 (in progress)
+# ================================================================================
+
+## Creatures
+- **Arathi Highlands**
+  - Most creatures in Stromgarde Keep are elite again, as they were in Classic. Bring a group.
+  - Fozruk, the giant who walks through the highlands, is elite again.
+  - The highlands now have a wider mix of creatures, and some of them are higher level than the others around them.
+  - More creatures in the highlands have a second move. For example, ogres can knock you down, and raptors can make you bleed or disarm you.
+  - The spiders of the highlands now poison you earlier in a fight.
+  - Striders, spiders, raptors, and buzzards in the highlands now walk much farther from where they start.
+
+## World
+- **Alterac Mountains**
+  - It now always snows here. In the high land around the Ruins of Alterac, the snow is always heavy.
+  - Heavy snow is now deadly, here and everywhere else. After a minute outside in it, you start to freeze, and the damage grows with each minute until it kills you. Warm up indoors or by a fire.
+  - Hot Haunch Stew [new recipe]: Keeps the cold off for 10 minutes. Cooking trainers teach it at skill 125.
+  - Hot Spiced Cider [new item]: Keeps the cold off for 5 minutes. The innkeepers in Southshore and Tarren Mill sell it.
+  - New quest: Wanted: Old Rimeback, from posters in Southshore and Tarren Mill. Bring a group. The reward is a cloak that keeps the cold off for good.
+  - Creatures in the snow are no longer slowed by it. They notice you and chase you as they do in clear weather.
+
+## Interface
+- **Camera**
+  - Dragging with the left mouse button turns the camera freely again, and it no longer swings back when you let go.
+  - If you liked the short glance to the side, type /m1 stiff to have it again. With /m1 locked, the left button only tilts the camera.
+  - Fixed a bug where the camera stayed off to the side after a wagon ride.
+- **Wagons**
+  - You now discover a town when you come near its wagon. Before, you could stand next to the wagon at Thelsamar and still not be able to travel there later.
+  - A message and a line in your journal now tell you when you discover a wagon stop.
+- **Mounts**
+  - A horse for hire now has the same price at every level: 2, 8, or 40 silver for each half hour, depending on the horse.
+  - Town criers now tell you who has horses for hire in their town.
+  - Many small hits in a short time can now throw you off your own mount. Before, only one heavy hit could.
+- **Compass and Combat Log**
+  - The marks of your party members on the compass now move smoothly when you turn.
+  - Fixed a bug where the combat log could show a hit from a distant fight with an impossible amount of damage.
+- **Combat Bar**
+  - Fixed a bug where a new rank of Backstab, and of other abilities that cost energy or rage, didn't work on the bar until you put it there again.
+- **Danger Colors**
+  - Players now have the same danger colors as creatures. When you target a player, a colored ring or a skull shows the danger instead of the level.
+  - The tooltip of an enemy player no longer shows the level.
+- **Quest Log**
+  - The question about abandoning outgrown quests no longer opens by itself. When you have such quests, the quest log has a new button, Abandon Outgrown Quests.
+- **Sooty Map**
+  - Soot on your world map now clears by itself 2 minutes after the last fire that hit you hard. You no longer wipe it off.
+
+# ================================================================================
 # v1.11 (12/30/2026)
 # ================================================================================
 

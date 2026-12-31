@@ -264,10 +264,6 @@ local MARKER_TEXT = {
         mobOld = "Drenched!",
         mobText = "Takes 10% less Fire damage and 10% more Frost damage. Shortens how far enemies are noticed.",
     },
-    [90000] = {          -- Snowbound (Snowbound.SpellId)
-        mobOld = "Driving snow slows movement, attacks, and casting.",
-        mobText = "Driving snow slows movement, attacks, and casting. Shortens how far enemies are noticed.",
-    },
     [90001] = {          -- Sandblasted (Sandblasted.SpellId)
         mobOld = "Blowing sand makes attacks and spells against distant targets miss more often. Mana regenerates more slowly unless sitting.",
         mobText = "Blowing sand makes attacks and spells against distant targets miss more often. Shortens how far enemies are noticed.",
@@ -401,9 +397,14 @@ local function FarLineKey(timestamp, event, srcGUID, _, _, dstGUID, _, _, arg9)
     return strjoin(":", tostring(timestamp), tostring(event), tostring(srcGUID), tostring(dstGUID), tostring(arg9));
 end
 
+local function IsMarkedSwing(...)
+    local _, event, _, _, _, _, _, _, _, overkill = ...;
+    return event == "SWING_DAMAGE" and overkill == FAR_SWING_OVERKILL;
+end
+
 local function IsFarFightEvent(...)
-    local _, event, srcGUID, _, srcFlags, dstGUID, _, dstFlags, _, overkill = ...;
-    if event == "SWING_DAMAGE" and overkill == FAR_SWING_OVERKILL then
+    local _, event, srcGUID, _, srcFlags, dstGUID, _, dstFlags = ...;
+    if IsMarkedSwing(...) then
         if srcGUID then nearUnits.Remove(srcGUID); end
         if dstGUID then nearUnits.Remove(dstGUID); end
         hiddenFarLines.Add(FarLineKey(...));
@@ -444,6 +445,7 @@ local function HookCombatLog()
         COMBATLOG.AddMessage = function(self, ...)
             if CombatLogUpdateFrame.refiltering and not addingLiveEvent
                 and (IsHiddenMarkerEvent(CombatLogGetCurrentEntry())
+                    or IsMarkedSwing(CombatLogGetCurrentEntry())    -- also after a /reload, which empties hiddenFarLines
                     or hiddenFarLines.Has(FarLineKey(CombatLogGetCurrentEntry()))) then
                 return;
             end

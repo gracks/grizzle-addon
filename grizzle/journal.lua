@@ -35,6 +35,7 @@ local TAGS = {
     [20] = { "Peril",       "ff8000", "8f4000" },   -- robbed by a renegade band
     [21] = { "Treasure",    "0070dd", "16348c" },   -- stolen money or pages back
     [22] = { "Discovery",   "1eff00", "1f5a12" },   -- runestone circle
+    [23] = { "Discovery",   "1eff00", "1f5a12" },   -- wagon stop
 };
 local OTHER_TAG = { "Misc", "999999", "4a4234" };
 

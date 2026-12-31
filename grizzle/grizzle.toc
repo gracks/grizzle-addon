@@ -2,7 +2,7 @@
 ## Title: Veilmoor
 ## Notes: Custom tooltip overrides for cold system and campfire
 ## Version: 1.0
-## SavedVariables: GrizzleSfxMuted
+## SavedVariables: GrizzleSfxMuted, GrizzleLeftButton
 ## SavedVariablesPerCharacter: GrizzleWagonCamera, GrizzleTombstone, GrizzleQuestTrackingSet, GrizzleLodestone, GrizzleSpires, GrizzleFinds, GrizzleSlots, GrizzleLoadouts, GrizzleSpellRanksSet, GrizzleQuestZones, GrizzleCameraExtra
 
 grizzle.lua

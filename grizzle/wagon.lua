@@ -363,7 +363,8 @@ end);
 -- on, with a little give.
 -- The client has two following styles: one for when the player moves, and one ("tracking") for when something else moves them.
 -- Both pull the camera to behind the rider, who may sit sideways, and don't know of FlipCameraYaw. So both are off meanwhile.
--- After the ride the camera glides to behind the character. All that wagon.lua turned it must be taken back for that, and the
+-- After the ride the camera glides to behind the character, and the client's own style takes back what the player turned it with
+-- the mouse (camera.lua). All that wagon.lua turned it must be taken back for that, and the
 -- character lands facing another way than the camera reckoned with aboard. At once, either would be a jump
 local WAIT = 10;                -- degrees
 local PACE = 2;                 -- 1/s: a glide takes about 2 s
@@ -502,6 +503,10 @@ local function Land(elapsed)
     if not facing then          -- until now the camera reckoned with the way they faced when the ride began: `first`
         Hold(first, now);
         added, speed, landing = Short(added), 0, 0;
+        StylesBack();           -- for what the player turned with the mouse, which Glide doesn't know of
+        if GrizzleCamera_SwingBack then
+            GrizzleCamera_SwingBack();
+        end
     elseif landing < HOP and not IsMouselooking() then
         Hold(facing, now);      -- not under the player's own hand
     end

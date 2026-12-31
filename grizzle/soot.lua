@@ -1,6 +1,6 @@
 -- The sooty map (doc/grizzle/weather.md "The sooty map"): an enemy's fire that hits you hard, or a campfire you step
 -- on, covers your world map in soot.
--- It stays until you wipe it off with the mouse, or get Drenched. Smoke drifts over it at first. The textures come from
+-- It lasts 2 minutes from the last such hit, or until you get Drenched. Smoke drifts over it at first. The textures come from
 -- apps/grizzle/gen_soot.py. Like the wet map, it's only for show: the server knows nothing of it.
 
 local HARD_HIT = 0.10;                          -- share of your health a fire hit must take
@@ -12,10 +12,8 @@ local STRIPS = 4;                               -- see wetmap.lua: a texture fad
 local SPREAD_TIME = 2;                          -- s for the soot to cover an open map
 local SPOTS = { { 0.45, 0.6 }, { 1.12, 0.2 }, { 0.93, 0.85 } };     -- where it starts (x 0-1.5, y 0-1)
 local FRONT = 0.35;                             -- share of the spreading a spot takes to go black
-local BRUSH = 0.17;                             -- radius of a stroke, in map heights
-local RUB = 0.8;                                -- share of the soot the middle of the brush takes at each dab
-local CLEAN = 0.12;                             -- with this much of the map still sooty, the rest goes by itself
-local LEAVE_TIME = 0.5;                         -- s for that
+local DURATION = 120;                           -- s until the map is clean
+local CLEAR_TIME = 10;                          -- the last s of them, in which the soot draws back to where it started
 local WASH_TIME = 5;                            -- s to wash off an open map; the wet map spreads as long (SOAK_TIME)
 local SMOKE_TIME, SMOKE_FADE = 14, 6;           -- s of thick smoke after the hit, and s it takes to thin
 local THICK_SMOKE, THIN_SMOKE = 0.8, 0.25;
@@ -131,7 +129,7 @@ end
 
 -- --- the smoke --------------------------------------------------------------------------------
 
--- It isn't wiped with the soot, it thins as the map gets cleaner. Each layer is two pieces, since the texture's end comes by.
+-- It thins as the soot draws back. Each layer is two pieces, since the texture's end comes by.
 local function MakeSmoke()
     for _, layer in ipairs(SMOKE) do
         for i = 1, 2 do
@@ -179,8 +177,13 @@ smudge:SetAllPoints();
 debuff:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT");
     GameTooltip:SetText("Sooty Map");
-    GameTooltip:AddLine("Fire has covered your world map in soot. Lasts until you wipe it off.", 1, 1, 1, true);
+    GameTooltip:AddLine("Fire has covered your world map in soot.", 1, 1, 1, true);
+    local time = math.max(1, math.ceil(self.timeLeft or 0));        -- as the stock tooltips count
+    GameTooltip:AddLine(time < 60 and SPELL_TIME_REMAINING_SEC:format(time) or SPELL_TIME_REMAINING_MIN:format(math.ceil(time / 60)));
     GameTooltip:Show();
+end);
+debuff:SetScript("OnLeave", function()
+    GameTooltip:Hide();
 end);
 
 -- the same places as DebuffButton_UpdateAnchors (BuffFrame.lua), which finds its buttons by name
@@ -212,12 +215,11 @@ hooksecurefunc("BuffFrame_Update", PlaceDebuff);
 local sooty = false;
 local hitAt = 0;                                -- when the fire hit
 local spread;                                   -- 0-1 while it spreads over an open map, else nil
-local leaving, washing;                         -- 1-0 while the last of it goes, or it washes off, else nil
-local left = 1;                                 -- share of the map still sooty
-local lastX, lastY;                             -- where the stroke was last frame
+local washing;                                  -- 1-0 while it washes off, else nil
+local drawn;                                    -- the share of the soot on the map now: 1 for all of it
 
 local function Clean()
-    sooty, spread, leaving, washing, lastX = false, nil, nil, nil, nil;
+    sooty, spread, washing = false, nil, nil;
     for _, point in ipairs(points) do
         point.soot = 0;
     end
@@ -227,20 +229,31 @@ local function Clean()
     WorldMapFrameAreaFrame:SetAlpha(1);
 end
 
+-- all of the soot at 1; below that it has drawn back toward the spots where it starts
+local function Cover(share)
+    if share == drawn then
+        return;
+    end
+    drawn = share;
+    for _, point in ipairs(points) do
+        point.soot = math.max(0, math.min(1, (share - point.starts) / FRONT));
+    end
+    Draw();
+end
+
+-- A new hit on a sooty map starts the time again, and soot that was drawing back spreads again from where it is.
 local function Blacken()
-    if sooty or GrizzleMapIsWet() then
+    if washing or GrizzleMapIsWet() then
         return;
     end
     if #tiles == 0 then
         MakeTiles();
         MakeSmoke();
     end
-    sooty, hitAt, left = true, GetTime(), 1;
-    spread = driver:IsVisible() and 0 or nil;
-    for _, point in ipairs(points) do
-        point.soot = spread and 0 or 1;
-    end
-    Draw();
+    spread = driver:IsVisible() and (sooty and drawn or 0) or nil;
+    sooty, hitAt, drawn = true, GetTime(), nil;
+    Cover(spread or 1);
+    debuff.timeLeft = DURATION;
     debuff:Show();
     PlaceDebuff();
 end
@@ -255,52 +268,11 @@ function GrizzleWashSoot()                      -- wetmap.lua, while you're Dren
     end
 end
 
-local function Dab(x, y)
-    for _, point in ipairs(points) do
-        if math.abs(point.y - y) < BRUSH and math.abs(point.x - x) < BRUSH then
-            local distance = math.sqrt((point.x - x) ^ 2 + (point.y - y) ^ 2);
-            if distance < BRUSH then
-                point.soot = math.max(0, point.soot - RUB * (1 - distance / BRUSH));
-            end
-        end
-    end
-end
-
-local function Wipe()
-    if not IsMouseButtonDown("LeftButton") or not lastX and not sheet:IsMouseOver() then
-        lastX = nil;
-        return;
-    end
-    local x, y = GetCursorPosition();
-    local scale = sheet:GetEffectiveScale();
-    x, y = (x / scale - sheet:GetLeft()) / HEIGHT, (sheet:GetTop() - y / scale) / HEIGHT;
-    if x == lastX and y == lastY then
-        return;
-    end
-    local fromX, fromY = lastX or x, lastX and lastY or y;
-    local dabs = math.min(20, math.max(1, math.ceil(math.sqrt((x - fromX) ^ 2 + (y - fromY) ^ 2) / (BRUSH * 0.3))));
-    for i = 1, dabs do
-        Dab(fromX + (x - fromX) * i / dabs, fromY + (y - fromY) * i / dabs);
-    end
-    lastX, lastY = x, y;
-
-    local count = 0;
-    for _, point in ipairs(points) do
-        count = count + (point.soot > 0.25 and 1 or 0);
-    end
-    left = count / #points;
-    if left < CLEAN then
-        leaving = 1;
-    end
-    Draw();
-end
-
 driver:SetScript("OnShow", function()
-    lastX = nil;
     if not sooty then
         return;
     end
-    if leaving or washing then                  -- closed while the last of it went
+    if washing then                             -- closed while it washed off
         Clean();
     elseif spread then
         spread = 1;
@@ -311,39 +283,49 @@ driver:SetScript("OnUpdate", function(self, elapsed)
     if not sooty then
         return;
     end
-    if washing or leaving then
-        washing = washing and washing - elapsed / WASH_TIME;
-        leaving = leaving and leaving - elapsed / LEAVE_TIME;
-        if (washing or 1) <= 0 or (leaving or 1) <= 0 then
+    if washing then
+        washing = washing - elapsed / WASH_TIME;
+        if washing <= 0 then
             Clean();
             return;
         end
-    elseif spread then
-        spread = math.min(1, spread + elapsed / SPREAD_TIME);
-        for _, point in ipairs(points) do
-            point.soot = math.max(0, math.min(1, (spread - point.starts) / FRONT));
-        end
-        Draw();
-        if spread == 1 then
-            spread = nil;
-        end
-    else
-        Wipe();
     end
+    if spread then
+        spread = spread + elapsed / SPREAD_TIME;
+        spread = spread < 1 and spread or nil;
+    end
+    local share = math.max(0, math.min(1, spread or 1, (hitAt + DURATION - GetTime()) / CLEAR_TIME));
+    Cover(share);
 
     -- under the wet page, over the quest areas and icons
     if sheet:GetFrameLevel() ~= WORLDMAP_POI_FRAMELEVEL + 40 then
         sheet:SetFrameLevel(WORLDMAP_POI_FRAMELEVEL + 40);
     end
     if not sheet:IsShown() then
-        sheet:EnableMouse(true);                -- nothing under it answers the mouse
+        sheet:EnableMouse(true);                -- nothing under the soot answers the mouse
         sheet:Show();
         WorldMapTooltip:Hide();
     end
-    sheet:SetAlpha(math.min(washing or 1, leaving or 1));
+    sheet:SetAlpha(washing or 1);
     local thick = 1 - Smooth((GetTime() - hitAt - SMOKE_TIME) / SMOKE_FADE);
-    DrawSmoke((THIN_SMOKE + (THICK_SMOKE - THIN_SMOKE) * thick) * left * (spread or 1));
+    DrawSmoke((THIN_SMOKE + (THICK_SMOKE - THIN_SMOKE) * thick) * share);
     WorldMapFrameAreaFrame:SetAlpha(0);         -- the name of the place you point at
+end);
+
+-- counts the time also while the map is closed
+CreateFrame("Frame"):SetScript("OnUpdate", function()
+    if not sooty then
+        return;
+    end
+    debuff.timeLeft = hitAt + DURATION - GetTime();
+    if debuff.timeLeft <= 0 then
+        Clean();
+        return;
+    end
+    AuraButton_UpdateDuration(debuff, debuff.timeLeft);
+    if GameTooltip:IsOwned(debuff) then
+        debuff:GetScript("OnEnter")(debuff);
+    end
 end);
 
 -- For testing, without a fire: /run GrizzleTestSoot()
@@ -352,8 +334,8 @@ GrizzleTestSoot = Blacken;
 -- a hard hit by an enemy's fire: a spell, shot or blow. Burns that tick and lava don't count.
 local HITS = { SPELL_DAMAGE = 12, RANGE_DAMAGE = 12, SWING_DAMAGE = 9 };    -- where the amount is; the school is 2 after it
 
--- A campfire's burn counts however small. It burns you again and again while you stand in it: only the first one makes soot,
--- so you can wipe the map clean there.
+-- A campfire's burn counts however small. It burns you again and again while you stand in it: only the first one counts,
+-- so the map can get clean there.
 local STEPPED_OUT = 10;                         -- s without a burn before a campfire counts again
 local burnedAt = -STEPPED_OUT;
 
