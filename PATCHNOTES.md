@@ -16,6 +16,13 @@
   - Dragging with the left mouse button is now a short glance to the side, as if you turned your head. The camera swings back behind you when you let go. The right mouse button still turns your character and the camera together.
   - On a wagon or a flight, you can still turn the camera freely.
 
+## Rare Creatures and Items
+- 25 more rare creatures, such as Boahn, Den Mother, and Cyclok the Mad, now have items of their own. These rares are level 11 to 48 and live in 18 zones.
+- The 25 rares have 54 items that no other creature drops. Each rare always drops one of its items, and it can appear at one of several places.
+- Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, Oakpaw's Acorn makes you look like a tree, and Nefaru's Fang can turn you into a worgen.
+- Some of these rares use their own item against you. Flagglemurk the Cruel may throw his net at you, and Firecaller Radison may call down a pillar of fire.
+- The skeleton that Gravewalker raises now has a buff that shows how long it will still fight for you.
+
 ## Professions
 - You can now learn two gathering professions (was one). The limits of one crafting profession and one Survival skill stay the same.
 - Fewer green recipes now need a part from a creature, such as a claw or a fang. Many have their original gems, pearls, and dyes again. In all, the materials of 140 recipes changed, most of them in Leatherworking, Tailoring, and Jewelcrafting.
@@ -34,21 +41,15 @@
   - New item: Blood Tincture. For 10 seconds, your spells cost health instead of mana. Trainers teach it at skill 110.
   - A Pressure Bandage now takes 3 pieces of cloth to make (was 2 Heavy Bandages).
 
-## Creatures
-- Fixed a bug where a creature far away could keep you in combat while you stood still.
-- Fixed a bug where you could stay in combat with nothing around you in some houses and graveyards of Duskwood.
-- **Rare Creatures**
-  - 25 more rare creatures, such as Boahn, Den Mother, and Cyclok the Mad, now have items of their own. These rares are level 11 to 48 and live in 18 zones.
-  - The 25 rares have 54 items that no other creature drops. Each rare always drops one of its items, and it can appear at one of several places.
-  - Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, Oakpaw's Acorn makes you look like a tree, and Nefaru's Fang can turn you into a worgen.
-  - Some of these rares use their own item against you. Flagglemurk the Cruel may throw his net at you, and Firecaller Radison may call down a pillar of fire.
-
 ## Items
 - Ore, metal bars, stone, and coal now stack to 20 (was 40).
 - Profession bags now also hold what the matching gathering profession finds. Blacksmithing, Engineering, and gem bags hold the ore and gems from ore veins, and Alchemy and Inscription bags hold every herb. Their tooltips say so: an Inscription Bag, for example, is now an Inscription & Herb Bag.
 - Mining bags are now called Blacksmithing & Mining Bags, and they now also hold every Blacksmithing material. The Prospector's Sack is now called the Smith's Satchel.
 - New bag: the Iron-Buckled Smith's Pack, a Blacksmithing & Mining Bag with 18 slots. Leatherworking trainers teach it at skill 165.
-- The skeleton that Gravewalker raises now has a buff that shows how long it will still fight for you.
+
+## Creatures
+- Fixed a bug where a creature far away could keep you in combat while you stood still.
+- Fixed a bug where you could stay in combat with nothing around you in some houses and graveyards of Duskwood.
 
 ## Rested XP
 - Rested XP now starts to build after 2 minutes out of combat (was 5).
