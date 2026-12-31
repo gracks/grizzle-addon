@@ -1,19 +1,6 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
-# v1.12 (in progress)
-# ================================================================================
-
-## Professions
-- The materials of 140 recipes changed, most of them in Leatherworking, Tailoring, and Jewelcrafting. Fewer recipes now need a creature part, and many have their original gems, pearls, and dyes again.
-- Early Blacksmithing recipes use gems again. For example, a Heavy Copper Broadsword now takes 2 Tigerseyes instead of 2 Sharp Claws.
-- 50 creature parts that no recipe needs are now gray, such as Thin Black Claw and Torn Furry Ear, so you know that you can sell them. Eight of them no longer drop.
-- The Crafting Material line now also names Inscription on herbs that you can mill, and Jewelcrafting on ore that you can prospect.
-
-## Items
-- The names of profession bags now also say which gathered materials they hold. For example, a Blacksmithing Bag is now a Blacksmithing & Mining Bag, and an Inscription Bag is now an Inscription & Herb Bag.
-
-# ================================================================================
 # v1.11 (12/30/2026)
 # ================================================================================
 
@@ -21,7 +8,7 @@
 - Everything you wear and carry now has a weight. If you go over your limit, you move at least 20% slower, even on a mount. At 50% over your limit, you can't move until you get rid of something. What is in your bank doesn't count.
 - Your limit depends on your class, your level, and your Strength. Every 2 Strength let you carry 1 more pound.
 - The title of your backpack shows your load and your limit, and each item's tooltip shows its weight. Metal, stone, and plate armor are the heaviest.
-- Items in the better Blacksmithing Bags weigh less: 10% less in the new Iron-Buckled Smith's Pack, and 20% less in the bags from Outland and Northrend.
+- Items in the better Blacksmithing & Mining Bags weigh less: 10% less in the new Iron-Buckled Smith's Pack, and 20% less in the bags from Outland and Northrend.
 
 ## Interface
 - **Camera**
@@ -31,6 +18,10 @@
 
 ## Professions
 - You can now learn two gathering professions (was one). The limits of one crafting profession and one Survival skill stay the same.
+- Fewer green recipes now need a part from a creature, such as a claw or a fang. Many have their original gems, pearls, and dyes again. In all, the materials of 140 recipes changed, most of them in Leatherworking, Tailoring, and Jewelcrafting.
+- Early Blacksmithing recipes use gems again. For example, a Heavy Copper Broadsword now takes 2 Tigerseyes instead of 2 Sharp Claws.
+- 50 creature parts that no recipe needs are now gray, such as Thin Black Claw and Torn Furry Ear, so you know that you can sell them.
+- The Crafting Material line in tooltips now also names Inscription on herbs that you can mill, and Jewelcrafting on ore that you can prospect.
 - The Skills page now lists your professions under Gathering, Crafting, and Survival.
 - **First Aid**
   - First Aid can now make seven new kinds of items. Any player can use them.
@@ -54,9 +45,9 @@
 
 ## Items
 - Ore, metal bars, stone, and coal now stack to 20 (was 40).
-- Profession bags now also hold what the matching gathering profession finds. Blacksmithing, Engineering, and gem bags hold the ore and gems from ore veins, and Alchemy and Inscription bags hold every herb.
-- Mining bags are now called Blacksmithing Bags, and they now also hold every Blacksmithing material. The Prospector's Sack is now called the Smith's Satchel.
-- New bag: the Iron-Buckled Smith's Pack, a Blacksmithing Bag with 18 slots. Leatherworking trainers teach it at skill 165.
+- Profession bags now also hold what the matching gathering profession finds. Blacksmithing, Engineering, and gem bags hold the ore and gems from ore veins, and Alchemy and Inscription bags hold every herb. Their tooltips say so: an Inscription Bag, for example, is now an Inscription & Herb Bag.
+- Mining bags are now called Blacksmithing & Mining Bags, and they now also hold every Blacksmithing material. The Prospector's Sack is now called the Smith's Satchel.
+- New bag: the Iron-Buckled Smith's Pack, a Blacksmithing & Mining Bag with 18 slots. Leatherworking trainers teach it at skill 165.
 - The skeleton that Gravewalker raises now has a buff that shows how long it will still fight for you.
 
 ## Rested XP
