@@ -4,24 +4,25 @@
 local CAP = 7;              -- yards, for a human
 local MOST = 15;            -- yards, for the biggest shapes: the client's own default
 local STOCK_CAP = "15";     -- cameraDistanceMax's default, for a player whose own setting can't be read
-local STOCK_SPEED = 180;    -- cameraYawMoveSpeed: degrees for 800 pixels
+-- The Mouse Look Speed, sideways (degrees for 800 pixels) and up and down (for 600), with the client's defaults
+local STOCK_SPEEDS = { cameraYawMoveSpeed = 180, cameraPitchMoveSpeed = 90 };
 local LEAST_SPEED = 10;     -- a lower one at login is left over from a glance
 local INTERVAL = 0.25;      -- s between two looks at the distance
 local PREFIX = "GRZ_CAMERA";
 
 -- Turning. The two mouse buttons' key bindings call these functions of the client, so they tell for certain which drag it is.
 -- The left button alone is a glance to the side, as by turning your head: the longer it is held, the stiffer the camera turns, and at the
--- release it swings back behind you. An addon can't read the camera's angle or the mouse during a drag, so there is no exact limit.
+-- release it swings back behind you. Its tilt stays where you leave it, as each player likes another. An addon can't read the camera's angle or the mouse during a drag, so there is no exact limit.
 -- With the right button down, your character turns along.
 
-local SOFT, STIFF = 0.5, 0.03;  -- the turning speed at the press and after a while, as shares of the player's own
+local SOFT, STIFF = 0.5, 0.08;  -- the turning speed at the press and after a while, as shares of the player's own
 local STIFFEN = 0.35;       -- s in which most of the difference goes
 local BACK = 2;             -- s that the client may take to swing back
 -- The client swings the camera back by itself under Camera Following Style "Always". Its tilt would go back too: not with the second one at 0
 local SWING = { cameraSmoothStyle = "2", cameraSmoothViewDataAlwaysPitchFactor = "0" };
 
 local left, right;          -- true while the button is down
-local ownSpeed;             -- the player's Mouse Look Speed during a glance, otherwise nil
+local ownSpeeds;            -- the player's own STOCK_SPEEDS settings during a glance, otherwise nil
 local ownSwing;             -- the player's own SWING settings from a glance until the camera is back, otherwise nil
 local held, back;           -- s since the press, and until ownSwing is put back
 local on;                   -- between login and logout
@@ -31,9 +32,11 @@ local function CanLookAround()
     return UnitInVehicle("player") or UnitOnTaxi("player") or UnitIsDead("player");
 end
 
-local function SetSpeed()
+local function SetSpeeds()
     local share = STIFF + (SOFT - STIFF) * math.exp(-held / STIFFEN);
-    SetCVar("cameraYawMoveSpeed", string.format("%.1f", math.max(ownSpeed * share, 1)));    -- the client refuses 0.1
+    for name, speed in pairs(ownSpeeds) do
+        SetCVar(name, string.format("%.1f", math.max(speed * share, 1)));   -- the client refuses 0.1
+    end
 end
 
 local function SwingOff()
@@ -48,10 +51,13 @@ glance:Hide();
 
 local function CheckButtons()
     local glancing = on and left and not right and not CanLookAround();
-    if glancing and not ownSpeed then
-        ownSpeed = tonumber(GetCVar("cameraYawMoveSpeed")) or STOCK_SPEED;
+    if glancing and not ownSpeeds then
+        ownSpeeds = {};
+        for name, stock in pairs(STOCK_SPEEDS) do
+            ownSpeeds[name] = tonumber(GetCVar(name)) or stock;
+        end
         held, back = 0, nil;
-        SetSpeed();
+        SetSpeeds();
         if not ownSwing then
             ownSwing = {};
             for name, value in pairs(SWING) do
@@ -62,16 +68,18 @@ local function CheckButtons()
             end
         end
         glance:Show();
-    elseif not glancing and ownSpeed then
-        SetCVar("cameraYawMoveSpeed", ownSpeed);
-        ownSpeed, back = nil, BACK;
+    elseif not glancing and ownSpeeds then
+        for name, speed in pairs(ownSpeeds) do
+            SetCVar(name, speed);
+        end
+        ownSpeeds, back = nil, BACK;
     end
 end
 
 glance:SetScript("OnUpdate", function(self, elapsed)
-    if ownSpeed then
+    if ownSpeeds then
         held = held + elapsed;
-        SetSpeed();
+        SetSpeeds();
     elseif back then
         back = back - elapsed;
         if back <= 0 or CanLookAround() then    -- wagon.lua has the styles during a ride
@@ -93,6 +101,27 @@ hooksecurefunc("TurnOrActionStop", function() right = nil; CheckButtons(); end);
 
 local ownMax;               -- the player's cameraDistanceMax
 
+-- After a wagon ride the client leaves the camera where it was aboard, too close or beyond the limit. All the way out is then the limit
+local aboard;
+local again;                -- looks left until the second call, in case the seat's own limit still counted at the first
+
+local function CheckRide()
+    local was = aboard;
+    aboard = UnitInVehicle("player");
+    if aboard then
+        again = nil;
+    elseif was then
+        CameraZoomOut(MOST);
+        again = 4;
+    elseif again then
+        again = again - 1;
+        if again == 0 then
+            CameraZoomOut(0.01);
+            again = nil;
+        end
+    end
+end
+
 local function CheckDistance()
     local factor = tonumber(GetCVar("cameraDistanceMaxFactor")) or 1;
     if factor <= 0 then
@@ -113,6 +142,7 @@ frame:SetScript("OnUpdate", function(_, elapsed)
     if since >= INTERVAL then
         since = 0;
         CheckDistance();
+        CheckRide();
     end
 end);
 
@@ -129,8 +159,10 @@ frame:SetScript("OnEvent", function(self, event, prefix, message, channel)
         end
     elseif event == "PLAYER_LOGIN" then
         -- Left over from a client that closed without PLAYER_LOGOUT
-        if (tonumber(GetCVar("cameraYawMoveSpeed")) or 0) < LEAST_SPEED then
-            SetCVar("cameraYawMoveSpeed", STOCK_SPEED);
+        for name, stock in pairs(STOCK_SPEEDS) do
+            if (tonumber(GetCVar(name)) or 0) < LEAST_SPEED then
+                SetCVar(name, stock);
+            end
         end
         ownMax = GetCVar("cameraDistanceMax") or STOCK_CAP;
         on = true;

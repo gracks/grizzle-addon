@@ -4,14 +4,17 @@
 # v1.11 (in progress)
 # ================================================================================
 
-## Wagons
-- On a wagon, your camera now starts inside with you and stays steady in bends. You can still zoom out to see the wagon from outside.
-- The Horde's wagons now also go to Camp Taurajo, Bloodhoof Village, and Thunder Bluff. At Thunder Bluff, the wagon stops at the foot of the western lifts.
-- The Horde's wagons now keep to the right side of the road in the ravine south of Orgrimmar.
-- You now gain rested XP from the moment you get on a wagon.
+## Encumbrance
+- Everything you wear and carry now has a weight. If you carry more than your limit, you are at least 20% slower, also on a mount. At 50% over your limit, you can't move until you drop something.
+- Your limit depends on your class, your level, and your Strength. Every 2 Strength let you carry 1 more pound.
+- The title of your backpack shows your load and your limit, and each item's tooltip shows its weight. Metal, stone, and plate armor are the heaviest.
+- Items in a Blacksmithing Bag weigh 10% less, or 20% less in the better bags.
 
-## Rested XP
-- Rested XP now starts to build after 2 minutes out of combat (was 5).
+## Interface
+- **Camera**
+  - Dragging with the left mouse button is now a short glance to the side, as if you turned your head. The camera swings back behind you when you let go. The right mouse button still turns your character and the camera together, so others can see where you look.
+  - On a wagon or a flight, you can still turn the camera freely. On a wagon, it stays within 15 yards of you (was 50).
+  - The camera now stays within about 7 yards of your character (was 15 to 30, depending on your options). It can go a little farther out if you are big, such as a Tauren or a Druid in Bear Form, and a little less far if you are small, such as a Gnome.
 
 ## Professions
 - You can now learn two gathering professions (was one). The limits of one crafting profession and one Survival skill stay the same.
@@ -27,6 +30,14 @@
   - A Pressure Bandage now takes 3 pieces of its cloth to make, instead of 2 Heavy Bandages.
   - The tooltips of regular bandages now say that taking damage stops the healing.
 
+## Creatures
+- Fixed a bug where you could stay in combat with nothing around you in some houses and graveyards of Duskwood.
+- Fixed a bug where a creature far away could keep you in combat while you stood still.
+- **Rare Creatures**
+  - 25 more rare creatures, such as Boahn, Den Mother, and Cyclok the Mad, now each appear at one of several places and always drop one of two or three items that no other creature has.
+  - Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, Oakpaw's Acorn makes you look like a tree, and Nefaru's Fang can turn you into a worgen.
+  - Some of these rares use their own item against you. Flagglemurk the Cruel may throw his net at you, and Firecaller Radison may call down a pillar of fire.
+
 ## Items
 - Ore, metal bars, stone, and coal now stack to 20 (was 40).
 - Mining bags are now Blacksmithing Bags, and the Prospector's Sack is now called the Smith's Satchel. They now also hold every Blacksmithing material.
@@ -34,18 +45,14 @@
 - The gem Bloodstone is now called Rough Bloodstone. Zalas Witherbark in the Arathi Highlands drops a new trinket with its old name.
 - Gravewalker's skeleton is now always a little smaller than a human. It also has a buff, Lifetime, that shows how long it will still fight for you.
 
-## Creatures
-- Fixed a bug where you could stay in combat with nothing around you in some houses and graveyards of Duskwood.
-- **Rare Creatures**
-  - 22 more rare creatures, such as Boahn, Den Mother, and Cyclok the Mad, now each appear at one of several places and always drop one of two or three items that no other creature has.
-  - Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, Oakpaw's Acorn makes you look like a tree, and Nefaru's Fang can turn you into a worgen.
-  - Some of these rares use their own item against you. Flagglemurk the Cruel may throw his net at you, and Firecaller Radison may call down a pillar of fire.
+## Wagons
+- On a wagon, your camera now starts inside with you and stays steady in bends. You can still zoom out to see the wagon from outside.
+- The Horde's wagons now also go to Camp Taurajo, Bloodhoof Village, and Thunder Bluff. At Thunder Bluff, the wagon stops at the foot of the western lifts.
+- The Horde's wagons now keep to the right side of the road in the ravine south of Orgrimmar.
+- You now gain rested XP from the moment you get on a wagon.
 
-## Interface
-- **Camera**
-  - Dragging with the left mouse button is now a short glance to the side, as if you turned your head. The camera swings back behind you when you let go. The right mouse button still turns your character and the camera together, so others can see where you look.
-  - On a wagon or a flight, you can still turn the camera freely. On a wagon, it stays within 15 yards of you (was 50).
-  - The camera now stays within about 7 yards of your character (was 15 to 30, depending on your options). It can go a little farther out if you are big, such as a Tauren or a Druid in Bear Form, and a little less far if you are small, such as a Gnome.
+## Rested XP
+- Rested XP now starts to build after 2 minutes out of combat (was 5).
 
 # ================================================================================
 # v1.10 (12/29/2026)

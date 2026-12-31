@@ -367,14 +367,16 @@ end);
 -- character lands facing another way than the camera reckoned with aboard. At once, either would be a jump
 local WAIT = 10;                -- degrees
 local PACE = 2;                 -- 1/s: a glide takes about 2 s
-local INSIDE = 5;               -- yards
+local INSIDE = 6;               -- yards
 local STIFF = 5;                -- the pace inside
 local STIFFEN = 2;              -- how much it rises to that in a second, so that coming in is soft
-local NEAR, FAR, MOST = 2.5, 13.88, 15; -- yards: a ride that begins inside, VIEW's own, the seats' limit (CAMERA in wagon.py)
-local SETTLE = 1;               -- s after which the distance is set again, if the client's glide to the view has changed it
+local NEAR, MOST = 2.5, 15;     -- yards: a ride that begins inside, the seats' limit (CAMERA in wagon.py)
+local SETTLE = 1.5;             -- s for the client to glide to CLOSE_VIEW, before the camera goes on to NEAR
 local FORESEE = 1;              -- s that the last message is good for
 local HOP = 1;                  -- s in which a rider who gets off may still be turned by the server
-local VIEW = 5;                 -- the saved view that a ride begins with: its default is right behind the rider
+-- The saved views that a ride begins with, inside and outside: their defaults are right behind the rider, this many yards away
+local CLOSE_VIEW, CLOSE = 2, 5.55;
+local FAR_VIEW, FAR = 5, 13.88;
 local STYLES = { "cameraSmoothStyle", "cameraSmoothTrackingStyle" };
 local turner = CreateFrame("Frame");
 turner:Hide();
@@ -384,7 +386,7 @@ local within, rate;             -- as direction and turning, of the wagon itself
 local ahead;                    -- degrees from the way the wagon points to the camera's: 180 looks back
 local pace;                     -- inside, now
 local distance = FAR;           -- yards, counted along, as 3.3.5 can't read it
-local settle;                   -- s until SETTLE is over; nil if the player has zoomed
+local settle;                   -- s until SETTLE is over; nil after that, or if the player has zoomed
 local gliding, speed;           -- speed in degrees per second
 local landing, facing;          -- s since the ride ended, until the camera is behind the character; the way they faced last
 
@@ -442,12 +444,6 @@ end
 hooksecurefunc("CameraZoomIn", function(yards) distance, settle = math.max(distance - yards, 0), nil; end);
 hooksecurefunc("CameraZoomOut", function(yards) distance, settle = math.min(distance + yards, MOST), nil; end);
 
--- All the way in first: then it's NEAR wherever it was
-local function ComeInside()
-    CameraZoomIn(50);
-    CameraZoomOut(NEAR);
-end
-
 -- A fifth word begins a ride: "ahead", "back" or "outside". The view starts behind whatever the client's camera follows, which may sit
 -- sideways: from there it turns to behind the wagon, or to ahead of it for "back"
 local function Take(message)
@@ -461,20 +457,18 @@ local function Take(message)
         StylesOff();
         -- The client glides to a view, but jumps to the one it is already in, as it is after an earlier ride. So it leaves that
         -- first, which doesn't show: the glide starts from where the camera is
-        if GetCVar("cameraView") == tostring(VIEW) then
-            SetView(VIEW - 1);
+        local inside = start ~= "outside";
+        local view = inside and CLOSE_VIEW or FAR_VIEW;
+        if GetCVar("cameraView") == tostring(view) then
+            SetView(3);
         end
-        ResetView(VIEW);
-        SetView(VIEW);
+        ResetView(view);
+        SetView(view);
         local aside = Short(now - math.deg(GetPlayerFacing()));
         first, added = now - aside, 0;
         gliding, speed, pace = true, 0, PACE;
         ahead = start == "back" and 180 or 0;
-        distance = FAR;
-        if start ~= "outside" then
-            ComeInside();
-            settle = SETTLE;
-        end
+        distance, settle = inside and CLOSE or FAR, inside and SETTLE or nil;
         turner:Show();
     end
     direction, turning, within, rate, age = now, turn, wagon, wagonTurn, 0;
@@ -536,7 +530,7 @@ turner:SetScript("OnUpdate", function(self, elapsed)
         if settle then
             settle = settle - elapsed;
             if settle <= 0 then
-                ComeInside();
+                CameraZoomIn(CLOSE - NEAR);     -- one call only: the client counts from where the camera is, not from where it goes
             end
         end
         local soon = math.min(age, FORESEE);
