@@ -9,7 +9,7 @@ local load, limit, slow, stopped, perStrength;      -- pounds, percent, true/fal
 local band = 0;                                     -- 0 fine, 1 nearly full, 2 over the limit, 3 stopped
 
 local COLORS = { [0] = { 1, 1, 1 }, { 1, 0.82, 0 }, { 1, 0.5, 0.25 }, { 1, 0.13, 0.13 } };
-local WARNINGS = { "Your bags are getting heavy.", "You are encumbered.", "You carry too much to move." };
+local WARNINGS = { [2] = "You are encumbered.", [3] = "You carry too much to move." };      -- nothing until there is a problem
 
 local function Pounds(value)
     local text = string.format("%.2f", value):gsub("0+$", ""):gsub("%.$", "");
@@ -54,7 +54,6 @@ local events = CreateFrame("Frame");
 events:RegisterEvent("CHAT_MSG_ADDON");
 events:SetScript("OnEvent", function(_, _, prefix, message, _, sender)
     if prefix ~= "GRZ_LOAD" or sender ~= UnitName("player") then return; end
-    local first = not load;
     local a, b, c, d, e = strsplit("\t", message);
     load, limit, slow, stopped, perStrength = tonumber(a), tonumber(b), tonumber(c), d == "1", tonumber(e);
     local was = band;
@@ -64,7 +63,7 @@ events:SetScript("OnEvent", function(_, _, prefix, message, _, sender)
         load, limit = load / 100, limit / 100;
         band = stopped and 3 or load > limit and 2 or load >= limit * NEARLY and 1 or 0;
     end
-    if band > was and not (first and band == 1) then
+    if band > was and WARNINGS[band] then
         UIErrorsFrame:AddMessage(WARNINGS[band], unpack(COLORS[band]));
     end
     ShowTitle();

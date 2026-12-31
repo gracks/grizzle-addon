@@ -370,12 +370,13 @@ local PACE = 2;                 -- 1/s: a glide takes about 2 s
 local INSIDE = 6;               -- yards
 local STIFF = 5;                -- the pace inside
 local STIFFEN = 2;              -- how much it rises to that in a second, so that coming in is soft
-local NEAR, MOST = 3.5, 15;     -- yards: the seats' own limits (NEAR inside only), in wagon.py. A ride inside begins at NEAR
+local NEAR, MOST = 4, 15;       -- yards: the seats' own limits (NEAR inside only), in wagon.py. A ride inside begins at NEAR
 local SETTLE = 1.5;             -- s for the client to glide to a view
 local FORESEE = 1;              -- s that the last message is good for
 local HOP = 1;                  -- s in which a rider who gets off may still be turned by the server
--- The saved views that a ride begins with, inside and outside: their defaults are right behind the rider, the second this many yards away
-local CLOSE_VIEW = 2;
+-- The saved views that a ride begins with, inside and outside: their defaults are right behind the rider, the second this many yards away.
+-- The first is the first-person view, the only one that is level (the others look down by 10 degrees or more); the seat's limit keeps it at NEAR
+local CLOSE_VIEW = 1;
 local FAR_VIEW, FAR = 5, 13.88;
 local STYLES = { "cameraSmoothStyle", "cameraSmoothTrackingStyle" };
 local turner = CreateFrame("Frame");
@@ -470,7 +471,7 @@ local function Take(message)
         ahead = tonumber(start) or 0;
         distance, least, settle = FAR, inside and NEAR or 0, nil;
         if inside then
-            CameraZoomIn(MOST);     -- in the same glide: the seat's limit stops it at NEAR. The view alone would be 5.55 yd away
+            CameraZoomIn(MOST);     -- in the same glide: with a zoom, the seat's limit stops it at NEAR
             settle = SETTLE;
         end
         turner:Show();
