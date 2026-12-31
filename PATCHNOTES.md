@@ -24,12 +24,13 @@
   - New item: Blood Tincture. For 10 seconds, your spells cost health instead of mana. Trainers teach it at skill 110.
   - New item: Wrist Wraps. For 30 minutes, hits have a 50% chance of not delaying your spells. You can't put them on in combat. Trainers teach them at skill 60.
   - New item: Cold Compress, one for each cloth from Linen to Runecloth. It restores mana over 8 seconds, but taking damage stops it. A player can't get a Cold Compress and a bandage within the same minute. Trainers teach the first at skill 50.
+  - A Pressure Bandage now takes 3 pieces of its cloth to make, instead of 2 Heavy Bandages.
   - The tooltips of regular bandages now say that taking damage stops the healing.
 
 ## Items
 - Ore, metal bars, stone, and coal now stack to 20 (was 40).
-- Mining bags are now Blacksmithing Bags, and the Prospector's Sack is now called the Smith's Satchel. They still hold everything a miner finds, and now also every Blacksmithing material and every gem from ore veins.
-- Engineering bags and gem bags now also hold ore.
+- Mining bags are now Blacksmithing Bags, and the Prospector's Sack is now called the Smith's Satchel. They now also hold every Blacksmithing material.
+- Profession bags now also hold what the matching gathering profession finds. Blacksmithing, Engineering, and gem bags hold the ore and gems from ore veins, and Alchemy and Inscription bags hold every herb.
 - The gem Bloodstone is now called Rough Bloodstone. Zalas Witherbark in the Arathi Highlands drops a new trinket with its old name.
 - Gravewalker's skeleton is now always a little smaller than a human. It also has a buff, Lifetime, that shows how long it will still fight for you.
 
@@ -42,7 +43,7 @@
 
 ## Interface
 - **Camera**
-  - You can no longer turn the camera around your character with the left mouse button. The right mouse button still turns your character and the camera together, so others can see where you look.
+  - Dragging with the left mouse button is now a short glance to the side, as if you turned your head. The camera swings back behind you when you let go. The right mouse button still turns your character and the camera together, so others can see where you look.
   - On a wagon or a flight, you can still turn the camera freely. On a wagon, it stays within 15 yards of you (was 50).
   - The camera now stays within about 7 yards of your character (was 15 to 30, depending on your options). It can go a little farther out if you are big, such as a Tauren or a Druid in Bear Form, and a little less far if you are small, such as a Gnome.
 
