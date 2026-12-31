@@ -93,7 +93,8 @@ end
 local function BagReduction(link)
     local _, _, _, level, _, kind, subkind = GetItemInfo(link or 0);
     if kind ~= "Container" or subkind ~= GrizzleWeights.bags.kind then return 0; end
-    return level >= GrizzleWeights.bags.betterLevel and GrizzleWeights.bags.better or GrizzleWeights.bags.less;
+    if level >= GrizzleWeights.bags.betterLevel then return GrizzleWeights.bags.better; end
+    return level >= GrizzleWeights.bags.level and GrizzleWeights.bags.less or 0;
 end
 
 local function AddWeight(tooltip)
