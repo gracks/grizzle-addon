@@ -355,35 +355,39 @@ frame:SetScript("OnHide", function(self)
     end
 end);
 
--- The client keeps one camera distance for vehicles, and opens the first ride at its farthest, 50 yards, while it has none.
--- Each ride starts at this distance, not zoomed in as the last one ended
-local START_DISTANCE = 12;
-local function ResetDistance()
-    SetCVar("cameraSavedVehicleDistance", START_DISTANCE);
-end
-local camera = CreateFrame("Frame");
-camera:RegisterEvent("PLAYER_LOGIN");
-camera:SetScript("OnEvent", ResetDistance);
-
 -- Keeps the camera behind the wagon, or at the angle to it that the player sets with the mouse, as the client leaves it at one
 -- compass direction. The server sends the road's direction, averaged so that its small swings don't show. The camera stands
 -- still until that is WAIT degrees off, then glides all the way there. It turns under the player's hand too, or the angle
 -- they set wouldn't stay the same.
+-- Zoomed in to INSIDE yards or less, it keeps to the wagon itself instead, or the cabin would swing around the rider: a stiff spring, always
+-- on, with a little give.
 -- The client has two following styles: one for when the player moves, and one ("tracking") for when something else moves them.
 -- Both pull the camera to behind the rider, who may sit sideways, and don't know of FlipCameraYaw. So both are off meanwhile.
 -- After the ride the camera glides to behind the character. All that wagon.lua turned it must be taken back for that, and the
 -- character lands facing another way than the camera reckoned with aboard. At once, either would be a jump
 local WAIT = 10;                -- degrees
 local PACE = 2;                 -- 1/s: a glide takes about 2 s
+local INSIDE = 6;               -- yards
+local STIFF = 5;                -- the pace inside
+local STIFFEN = 2;              -- how much it rises to that in a second, so that coming in is soft
+local NEAR, MOST = 4, 15;       -- yards: the seats' own limits (NEAR inside only), in wagon.py. A ride inside begins at NEAR
+local SETTLE = 1.5;             -- s for the client to glide to a view
 local FORESEE = 1;              -- s that the last message is good for
-local RESET_DELAY = 1;          -- s after a ride, when the client has saved its own distance
 local HOP = 1;                  -- s in which a rider who gets off may still be turned by the server
-local VIEW = 5;                 -- the saved view that a ride begins with: its default is right behind the rider
+-- The saved views that a ride begins with, inside and outside: their defaults are right behind the rider, the second this many yards away.
+-- The first is the first-person view, the only one that is level (the others look down by 10 degrees or more); the seat's limit keeps it at NEAR
+local CLOSE_VIEW = 1;
+local FAR_VIEW, FAR = 5, 13.88;
 local STYLES = { "cameraSmoothStyle", "cameraSmoothTrackingStyle" };
 local turner = CreateFrame("Frame");
 turner:Hide();
 local direction, turning, age;  -- the last message: degrees, degrees per second, s since
 local first, added;             -- degrees: the direction at the start, and what the camera was turned in this ride
+local within, rate;             -- as direction and turning, of the wagon itself
+local ahead;                    -- degrees from the way the wagon points to the camera's, to the left: 180 looks back
+local pace;                     -- inside, now
+local distance, least = FAR, 0; -- yards: counted along, as 3.3.5 can't read it, and the seat's own least
+local settle;                   -- s until SETTLE is over; nil after that, or if the player has zoomed
 local gliding, speed;           -- speed in degrees per second
 local landing, facing;          -- s since the ride ended, until the camera is behind the character; the way they faced last
 
@@ -420,11 +424,12 @@ local function TakeBackTurns()
 end
 
 -- A spring without overshoot: starts and ends softly, and is exact at any frame rate
-local function Glide(target, elapsed)
+local function Glide(target, elapsed, pace)
+    pace = pace or PACE;
     local off = added - target;
-    local pull, fade = speed + PACE * off, math.exp(-PACE * elapsed);
+    local pull, fade = speed + pace * off, math.exp(-pace * elapsed);
     local turned = target + (off + pull * elapsed) * fade;
-    speed = (speed - PACE * pull * elapsed) * fade;
+    speed = (speed - pace * pull * elapsed) * fade;
     FlipCameraYaw(turned - added);
     added = turned;
     return math.abs(added - target) < 1.5 and math.abs(speed) < 3;
@@ -437,12 +442,15 @@ local function Hold(from, to)
     added = added + turn;
 end
 
--- A third word begins a ride. The view starts behind whatever the client's camera follows, which may sit sideways: from there it
--- turns to behind the wagon
+hooksecurefunc("CameraZoomIn", function(yards) distance, settle = math.max(distance - yards, least), nil; end);
+hooksecurefunc("CameraZoomOut", function(yards) distance, settle = math.min(distance + yards, MOST), nil; end);
+
+-- A fifth word begins a ride: "outside", or for a view inside how many degrees to the left of the wagon's way it looks. The view starts
+-- behind whatever the client's camera follows, which may sit sideways, and turns from there
 local function Take(message)
-    local now, rate, start = strsplit(" ", message);
-    now, rate = tonumber(now), tonumber(rate);
-    if not (now and rate) or not (first and not landing or start) then
+    local now, turn, wagon, wagonTurn, start = strsplit(" ", message);
+    now, turn, wagon, wagonTurn = tonumber(now), tonumber(turn), tonumber(wagon), tonumber(wagonTurn);
+    if not (now and turn and wagon and wagonTurn) or not (first and not landing or start) then
         return;
     end
     if start then
@@ -450,18 +458,25 @@ local function Take(message)
         StylesOff();
         -- The client glides to a view, but jumps to the one it is already in, as it is after an earlier ride. So it leaves that
         -- first, which doesn't show: the glide starts from where the camera is
-        if GetCVar("cameraView") == tostring(VIEW) then
-            SetView(VIEW - 1);
+        local inside = start ~= "outside";
+        local view = inside and CLOSE_VIEW or FAR_VIEW;
+        if GetCVar("cameraView") == tostring(view) then
+            SetView(3);
         end
-        ResetView(VIEW);
-        SetView(VIEW);
+        ResetView(view);
+        SetView(view);
         local aside = Short(now - math.deg(GetPlayerFacing()));
         first, added = now - aside, 0;
-        gliding, speed = true, 0;
-        turner.resetIn = nil;
+        gliding, speed, pace = true, 0, PACE;
+        ahead = tonumber(start) or 0;
+        distance, least, settle = FAR, inside and NEAR or 0, nil;
+        if inside then
+            CameraZoomIn(MOST);     -- in the same glide: with a zoom, the seat's limit stops it at NEAR
+            settle = SETTLE;
+        end
         turner:Show();
     end
-    direction, turning, age = now, rate, 0;
+    direction, turning, within, rate, age = now, turn, wagon, wagonTurn, 0;
 end
 
 local function EndRide(atOnce)
@@ -471,7 +486,6 @@ local function EndRide(atOnce)
         TakeBackTurns();
         StylesBack();
     end
-    turner.resetIn = turner.resetIn or RESET_DELAY;
     turner:Show();
 end
 
@@ -514,25 +528,32 @@ turner:SetScript("OnEvent", function(_, event, prefix, message, channel)
     end
 end);
 turner:SetScript("OnUpdate", function(self, elapsed)
-    if self.resetIn then
-        self.resetIn = self.resetIn - elapsed;
-        if self.resetIn <= 0 then
-            self.resetIn = nil;
-            ResetDistance();
-        end
-    end
     if landing then
         Land(elapsed);
     elseif direction then
         age = age + elapsed;
-        local target = direction + turning * math.min(age, FORESEE) - first;
+        if settle then
+            settle = settle - elapsed;
+            if settle <= 0 then
+                CameraZoomIn(MOST);     -- in case the view's own distance won; at NEAR it does nothing
+            end
+        end
+        local soon = math.min(age, FORESEE);
+        if distance <= INSIDE then
+            pace = math.min(pace + STIFFEN * elapsed, STIFF);
+            Glide(within + rate * soon + ahead - first, elapsed, pace);
+            gliding = true;     -- zoomed out, it goes on from here
+            return;
+        end
+        pace = PACE;
+        local target = direction + turning * soon + ahead - first;
         if not gliding and math.abs(added - target) >= WAIT then
             gliding, speed = true, 0;
         end
         if gliding and Glide(target, elapsed) then
             gliding = false;
         end
-    elseif not self.resetIn then
+    else
         self:Hide();
     end
 end);

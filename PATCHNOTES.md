@@ -1,6 +1,66 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.11 (12/30/2026)
+# ================================================================================
+
+## Encumbrance
+- Everything you wear and carry now has a weight. If you go over your limit, you move at least 20% slower, even on a mount. At 50% over your limit, you can't move until you get rid of something. What is in your bank doesn't count.
+- Your limit depends on your class, your level, and your Strength. For every 2 Strength, you can carry 1 more pound.
+- The title of your backpack shows your load and your limit, and each item's tooltip shows its weight. Metal, stone, and plate armor are the heaviest.
+- Items in the better Blacksmithing & Mining Bags weigh less: 10% less in the new Iron-Buckled Smith's Pack, and 20% less in the bags from Outland and Northrend.
+
+## Interface
+- **Camera**
+  - The camera now stays within about 7 yards of your character (was 15 to 30, depending on your options). Big characters, such as a Tauren or a Druid in Bear Form, can zoom out a little farther. Small ones, such as a Gnome, can zoom out a little less.
+  - Dragging with the left mouse button is now a short glance to the side, as if you turned your head. The camera swings back behind you when you let go. The right mouse button still turns your character and the camera together.
+  - On a wagon or a flight, you can still turn the camera freely.
+
+## Rare Creatures and Items
+- 25 more rare creatures, such as Boahn, Den Mother, and Cyclok the Mad, now have items of their own. These rares are level 11 to 48 and live in 18 zones.
+- The 25 rares have 54 items that no other creature drops. Each rare always drops one of its items, and it can appear at one of several places.
+- Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, Oakpaw's Acorn makes you look like a tree, and Nefaru's Fang can turn you into a worgen.
+- Some of these rares use their own item against you. Flagglemurk the Cruel may throw his net at you, and Firecaller Radison may call down a pillar of fire.
+- The skeleton that Gravewalker raises now has a buff that shows how long it will still fight for you.
+
+## Professions
+- You can now learn two gathering professions (was one). The limits of one crafting profession and one Survival skill stay the same.
+- Fewer green recipes now need a part from a creature, such as a claw or a fang. Many have their original gems, pearls, and dyes again. In all, the materials of 140 recipes changed, most of them in Leatherworking, Tailoring, and Jewelcrafting.
+- Early Blacksmithing recipes use gems again. For example, a Heavy Copper Broadsword now takes 2 Tigerseyes instead of 2 Sharp Claws.
+- 50 creature parts that no recipe needs are now gray, such as Thin Black Claw and Torn Furry Ear, so you know that you can sell them.
+- The Crafting Material line in tooltips now also names Inscription on herbs that you can mill, and Jewelcrafting on ore that you can prospect.
+- The Skills page now lists your professions under Gathering, Crafting, and Survival.
+- **First Aid**
+  - First Aid can now make seven new kinds of items. Any player can use them.
+  - Field Dressing [new item]: Put it on before a fight, and it heals you the next time you fall below 30% health. It lasts 1 hour. There is one for each cloth from Linen to Runecloth, and trainers teach the first at skill 45.
+  - Cold Compress [new item]: It works like a bandage, but restores mana. After a Cold Compress or a bandage, you can't get either one for 1 minute. There is one for each cloth from Linen to Runecloth, and trainers teach the first at skill 50.
+  - Bloodletting Lancet [new item]: For 10 minutes, you attack 8% faster and cast 15% faster, but you have 20% less maximum health. You can't use it in combat. Trainers teach it at skill 100.
+  - Heart Starter [new item]: It breaks the roots and slows that are on you, and you run 50% faster for 8 seconds. Then you are 40% slower for 8 seconds. Trainers teach it at skill 90.
+  - Numbing Paste [new item]: For 12 seconds, only half of the damage you take hurts you at once. The other half hurts you over the 8 seconds after that. Trainers teach it at skill 140.
+  - Wrist Wraps [new item]: For 30 minutes, each hit that would delay your spell has a 50% chance not to. You can't put them on in combat. Trainers teach them at skill 60.
+  - Blood Tincture [new item]: For 10 seconds, your spells cost health instead of mana. Trainers teach it at skill 110.
+  - A Pressure Bandage now takes 3 pieces of cloth to make (was 2 Heavy Bandages).
+
+## Items
+- Profession bags now also hold what the matching gathering profession finds. Blacksmithing, Engineering, and gem bags hold the ore and gems from ore veins, and Alchemy and Inscription bags hold every herb. Their tooltips say so: an Inscription Bag, for example, is now an Inscription & Herb Bag.
+- Mining bags are now called Blacksmithing & Mining Bags, and they now also hold every Blacksmithing material. The Prospector's Sack is now called the Smith's Satchel.
+- Iron-Buckled Smith's Pack [new bag]: It is a Blacksmithing & Mining Bag with 18 slots. Leatherworking trainers teach it at skill 165.
+- Ore, metal bars, stone, and coal now stack to 20 (was 40).
+
+## Creatures
+- Fixed a bug where a creature far away could keep you in combat while you stood still.
+- Fixed a bug where you could stay in combat with nothing around you in some houses and graveyards of Duskwood.
+
+## Rested XP
+- Rested XP now starts to build after 2 minutes out of combat (was 5).
+- You now gain rested XP from the moment you get on a wagon.
+
+## Wagons
+- The Horde's wagons now also go to Camp Taurajo, Bloodhoof Village, and Thunder Bluff. At Thunder Bluff, the wagon stops at the foot of the western lifts.
+- On a wagon, your camera now starts inside with you and stays steady in bends. You can still zoom out to see the wagon from outside, up to 15 yards away (was 50).
+- Wagon Masters now talk like their own people. Trolls, orcs, dwarves, and humans each sound different, and each driver has their own way to call out when the wagon leaves.
+
+# ================================================================================
 # v1.10 (12/29/2026)
 # ================================================================================
 
@@ -44,7 +104,7 @@
 - **Rogue**
   - You now make your own poisons from venom sacs, and vendors no longer sell poisons. One venom sac makes five poisons, anywhere. New recipes come as you level.
   - The quests Klaven's Tower (Alliance) and Mission: Possible But Not Probable (Horde), both from level 20, teach you Poisons and give you your first venom sacs. If you finished one of them before, you already know Poisons.
-  - Any creature that can poison you may now drop a venom sac, such as spiders, scorpids, and some murlocs, gnolls, and rogues.
+  - Outside dungeons, every creature that can poison you may now drop a venom sac. Before, it was mostly spiders, scorpids, and other venomous animals. Now some murlocs, gnolls, and rogues drop them too.
   - Stealth now has its own combat bar (see Combat Bar).
   - Pick Lock, Pick Pocket, and Disarm Trap no longer need a slot on your combat bar.
   - After you dodge an attack, you can now use Sucker Punch on any enemy, not only on the one you dodged.
@@ -54,7 +114,7 @@
   - Your combat bar now has 10 slots in each stance, 11 from level 30, and 12 from level 35 (was 10 to 20 for all stances together).
 
 ## Professions
-- You can now learn one gathering profession, one crafting profession, and one Survival skill (before, two gathering and two crafting professions). Cooking, Alchemy, and First Aid are the Survival skills. Fishing is still free for everyone. You keep what you already have.
+- You can now learn one gathering profession, one crafting profession, and one Survival skill: Cooking, Alchemy, or First Aid. Before, you could learn two gathering and two crafting professions, Alchemy was one of the crafting professions, and Cooking and First Aid had no limit. Fishing is still free for everyone. You keep what you already have.
 - You can now unlearn Cooking and First Aid on the Skills page, as you can with a profession.
 - Leatherworking recipes now need a tanning rack, Tailoring recipes a loom, and Alchemy recipes a cauldron, as Blacksmithing needs an anvil. You also need them to make bolts of cloth and to turn scraps into leather.
 - Almost every town now has a tanning rack, a loom, and a cauldron. The looms and stretched hides that were only decoration in many towns now work too. A campfire kit such as the Simmering Cauldron also works.
@@ -76,7 +136,7 @@
   - You can also make the flawless scales yourself: right-click 4 Naga Scales, 4 Turtle Scales, or 3 Prismatic Basilisk Scales to combine them.
   - Runed Copper Pants and Rough Bronze Cuirass now need Slimy Murloc Scales, and Mithril Scale Pants need Worn Dragonscales.
   - Eight items made from a creature's part are now stronger: Bear-tooth Buckler, Raptorscale Girdle, Ivory-tusk Spear, Basilisk-spine Maul, Jagged Stone Halberd, Savage-claw Gauntlets, Sabertooth Glaive, and Raptor-skull Pauldrons.
-  - Rare creatures now always drop the bear teeth, raptor scales, tusks, and other parts that recipes for green items need.
+  - Rare creatures now always drop the part that their kind has for green recipes, such as bear teeth from a rare bear or scales from a rare raptor.
   - Merchants with Blacksmithing Supplies now sell a few goods that Blacksmiths need from other professions, such as Elixir of Ogre's Strength and Green Leather Armor. The stock is small, and all players share it.
   - New recipe: Iron Halberd, a two-handed polearm with Strength. Trainers teach it at skill 170.
   - Plans: Jagged Stone Halberd now also drop from rock elementals in the Badlands and the Arathi Highlands, and often from Ironaya in Uldaman.
@@ -88,7 +148,6 @@
   - Shadowskin Gloves now need 3 Shadow Silk (was 8).
   - Dark Leather Gloves and Pilferer's Gloves no longer need Lucky Charms, and Thorium Armor no longer needs a Blue Sapphire.
   - Totem of the Gathering Storm now needs 2 Long Elegant Feathers instead of 2 Carved Ivory Bones.
-  - Winter Veil vendors now sell Small Eggs, so you can make Gingerbread Cookies and Egg Nog again.
   - The stags of Ashenvale and the Stonetalon Mountains now drop Broken Antlers, which the Antler-limb Crossbow needs.
   - Tomb Dust, for the Gravedust Staff, now drops more often. The undead of Silverpine Forest now drop it too.
   - Deadly Blunderbuss, Lovingly Crafted Boomstick, and Bronze Band of Force no longer need a Carved Ivory Grip, Engraved Silver Inlay, or Tidecaller's Pearl.
@@ -170,7 +229,7 @@
 - Loch Modan has eight more chests, for example at Mo'grosh Stronghold and in Stonesplinter Valley. Only half of them are there at any time.
 
 ## Wagons
-- The Horde now has wagons too. You can hire a war wagon, pulled by two boars, between Orgrimmar, Razor Hill, the Crossroads, and Ratchet. Its hide roof keeps you out of the weather.
+- The Horde now has wagons too. You can hire a wagon, pulled by two boars, between Orgrimmar, Razor Hill, the Crossroads, and Ratchet. Its hide roof keeps you out of the weather.
 - When you get off a wagon, your camera now turns smoothly until it is behind you.
 - Fixed a bug where wagons and their horses stood and drove a little above the road.
 - Your camera on a wagon now follows the road more closely.
