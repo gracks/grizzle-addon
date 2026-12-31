@@ -5,6 +5,7 @@
 # ================================================================================
 
 ## Wagons
+- On a wagon, your camera now starts inside with you and stays steady in bends. You can still zoom out to see the wagon from outside.
 - The Horde's wagons now also go to Camp Taurajo, Bloodhoof Village, and Thunder Bluff. At Thunder Bluff, the wagon stops at the foot of the western lifts.
 - The Horde's wagons now keep to the right side of the road in the ravine south of Orgrimmar.
 - You now gain rested XP from the moment you get on a wagon.
@@ -26,11 +27,14 @@
   - The tooltips of regular bandages now say that taking damage stops the healing.
 
 ## Items
-- Mining bags, such as the Prospector's Sack, now also hold every Blacksmithing material and every gem that you can find in ore veins.
+- Ore, metal bars, stone, and coal now stack to 20 (was 40).
+- Mining bags are now Blacksmithing Bags, and the Prospector's Sack is now called the Smith's Satchel. They still hold everything a miner finds, and now also every Blacksmithing material and every gem from ore veins.
+- Engineering bags and gem bags now also hold ore.
 - The gem Bloodstone is now called Rough Bloodstone. Zalas Witherbark in the Arathi Highlands drops a new trinket with its old name.
 - Gravewalker's skeleton is now always a little smaller than a human. It also has a buff, Lifetime, that shows how long it will still fight for you.
 
 ## Creatures
+- Fixed a bug where you could stay in combat with nothing around you in some houses and graveyards of Duskwood.
 - **Rare Creatures**
   - 22 more rare creatures, such as Boahn, Den Mother, and Cyclok the Mad, now each appear at one of several places and always drop one of two or three items that no other creature has.
   - Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, Oakpaw's Acorn makes you look like a tree, and Nefaru's Fang can turn you into a worgen.

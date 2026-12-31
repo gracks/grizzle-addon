@@ -5,7 +5,7 @@ GrizzleWeights = {
     other = 20,
     -- by the type and subtype GetItemInfo returns; [1] is the rest of the type
     types = {
-        ["Consumable"] = { [1] = 20, ["Potion"] = 30, ["Elixir"] = 30, ["Flask"] = 30, ["Scroll"] = 10, ["Food & Drink"] = 50, ["Item Enhancement"] = 10, ["Bandage"] = 10 },
+        ["Consumable"] = { [1] = 20, ["Potion"] = 30, ["Elixir"] = 30, ["Flask"] = 30, ["Scroll"] = 10, ["Provisions"] = 50, ["Item Enhancement"] = 10, ["Bandage"] = 10, ["Meals"] = 50, ["Camp Stews"] = 50 },
         ["Container"] = { [1] = 100 },
         ["Weapon"] = { [1] = 400, ["Two-Handed Axes"] = 1000, ["Bows"] = 300, ["Guns"] = 800, ["Two-Handed Maces"] = 1000, ["Polearms"] = 900, ["Two-Handed Swords"] = 1000, ["Staves"] = 700, ["Fist Weapons"] = 300, ["Miscellaneous"] = 300, ["Daggers"] = 300, ["Thrown"] = 100, ["Spears"] = 800, ["Crossbows"] = 600, ["Wands"] = 100, ["Fishing Poles"] = 300 },
         ["Gem"] = { [1] = 5 },
@@ -28,6 +28,8 @@ GrizzleWeights = {
         ["Mail"] = { INVTYPE_CHEST = 600, INVTYPE_ROBE = 600, INVTYPE_LEGS = 400, INVTYPE_SHOULDER = 250, INVTYPE_HEAD = 150, INVTYPE_FEET = 200, INVTYPE_HAND = 150, INVTYPE_WAIST = 150, INVTYPE_WRIST = 100 },
         ["Plate"] = { INVTYPE_CHEST = 2200, INVTYPE_ROBE = 2200, INVTYPE_LEGS = 1800, INVTYPE_SHOULDER = 900, INVTYPE_HEAD = 700, INVTYPE_FEET = 700, INVTYPE_HAND = 600, INVTYPE_WAIST = 400, INVTYPE_WRIST = 300 },
     },
+    -- the bags whose contents weigh less, in percent, by the bag's item level
+    bags = { kind = "Blacksmithing Bag", less = 10, better = 20, betterLevel = 40 },
     items = {
         [555] = 1, [957] = 1500, [1284] = 3000, [1349] = 1500, [1922] = 1000, [1941] = 1500, [2252] = 1000, [2548] = 2500,
         [2636] = 100, [2666] = 2500, [2678] = 5, [2692] = 5, [2696] = 1500, [2702] = 200, [2712] = 4000, [2798] = 200,
@@ -49,7 +51,8 @@ GrizzleWeights = {
         [28421] = 50, [30429] = 200, [30454] = 200, [30646] = 200, [31952] = 200, [34647] = 1, [39354] = 1, [39501] = 1,
         [39502] = 1, [43007] = 5, [43622] = 200, [43624] = 200, [45986] = 200, [91901] = 200, [91902] = 200, [91903] = 200,
         [91911] = 200, [91912] = 200, [91913] = 200, [94021] = 200, [94022] = 200, [94023] = 200, [94031] = 200, [94032] = 200,
-        [94033] = 200, [94321] = 300, [94328] = 300, [94329] = 300, [94330] = 300, [94331] = 300, [94332] = 300, [94600] = 1000,
-        [94950] = 10, [95802] = 200, [95804] = 200, [95805] = 200, [95812] = 200, [95814] = 200, [95815] = 200, [96860] = 1,
+        [94033] = 200, [94321] = 300, [94328] = 300, [94329] = 300, [94330] = 300, [94331] = 300, [94332] = 300, [94600] = 1500,
+        [94950] = 10, [95601] = 100, [95602] = 100, [95603] = 100, [95604] = 100, [95605] = 100, [95802] = 200, [95804] = 200,
+        [95805] = 200, [95812] = 200, [95814] = 200, [95815] = 200, [96860] = 1,
     },
 };

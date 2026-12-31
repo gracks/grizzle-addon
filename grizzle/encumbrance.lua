@@ -89,11 +89,22 @@ local function ItemWeight(link)
     return weight / 100;
 end
 
+-- How many percent less a bag's contents weigh
+local function BagReduction(link)
+    local _, _, _, level, _, kind, subkind = GetItemInfo(link or 0);
+    if kind ~= "Container" or subkind ~= GrizzleWeights.bags.kind then return 0; end
+    return level >= GrizzleWeights.bags.betterLevel and GrizzleWeights.bags.better or GrizzleWeights.bags.less;
+end
+
 local function AddWeight(tooltip)
     if not load then return; end
     local _, link = tooltip:GetItem();
     local weight = ItemWeight(link);
     if not weight then return; end
+    local less = BagReduction(link);
+    if less > 0 then
+        tooltip:AddLine("Items in this bag weigh " .. less .. "% less.", 0, 1, 0);
+    end
     tooltip:AddLine("Weight: " .. Pounds(weight), 1, 1, 1);
     tooltip:Show();
 end
@@ -101,16 +112,19 @@ for _, tooltip in ipairs({ GameTooltip, ItemRefTooltip, ShoppingTooltip1, Shoppi
     tooltip:HookScript("OnTooltipSetItem", AddWeight);
 end
 
--- A stack in your bags: what all of it weighs
+-- In your bags: what the whole stack adds to your load, less in a Blacksmithing Bag
 hooksecurefunc(GameTooltip, "SetBagItem", function(self, bag, slot)
     local _, count = GetContainerItemInfo(bag, slot);
-    local weight = load and count and count > 1 and ItemWeight(GetContainerItemLink(bag, slot));
+    local weight = load and count and ItemWeight(GetContainerItemLink(bag, slot));
     if not weight then return; end
+    local less = bag >= 1 and bag <= NUM_BAG_SLOTS and BagReduction(GetInventoryItemLink("player", ContainerIDToInventoryID(bag))) or 0;
+    local total = weight * count * (100 - less) / 100;
+    if total == weight then return; end
     local one = "Weight: " .. Pounds(weight);
     for i = 2, self:NumLines() do
         local line = _G["GameTooltipTextLeft" .. i];
         if line and line:GetText() == one then
-            line:SetText("Weight: " .. Pounds(weight * count));
+            line:SetText("Weight: " .. Pounds(total));
             self:Show();
             return;
         end
