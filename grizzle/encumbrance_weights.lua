@@ -29,7 +29,7 @@ GrizzleWeights = {
         ["Plate"] = { INVTYPE_CHEST = 2200, INVTYPE_ROBE = 2200, INVTYPE_LEGS = 1800, INVTYPE_SHOULDER = 900, INVTYPE_HEAD = 700, INVTYPE_FEET = 700, INVTYPE_HAND = 600, INVTYPE_WAIST = 400, INVTYPE_WRIST = 300 },
     },
     -- the bags whose contents weigh less, in percent, by the bag's item level
-    bags = { kind = "Blacksmithing Bag", less = 10, level = 40, better = 20, betterLevel = 60 },
+    bags = { kind = "Blacksmithing & Mining Bag", less = 10, level = 40, better = 20, betterLevel = 60 },
     items = {
         [555] = 1, [957] = 1500, [1284] = 3000, [1349] = 1500, [1922] = 1000, [1941] = 1500, [2252] = 1000, [2548] = 2500,
         [2636] = 100, [2666] = 2500, [2678] = 5, [2692] = 5, [2696] = 1500, [2702] = 200, [2712] = 4000, [2798] = 200,

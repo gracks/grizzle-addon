@@ -1,6 +1,19 @@
 # "Veilmoor" Realm Patchnotes
 
 # ================================================================================
+# v1.12 (in progress)
+# ================================================================================
+
+## Professions
+- The materials of 140 recipes changed, most of them in Leatherworking, Tailoring, and Jewelcrafting. Fewer recipes now need a creature part, and many have their original gems, pearls, and dyes again.
+- Early Blacksmithing recipes use gems again. For example, a Heavy Copper Broadsword now takes 2 Tigerseyes instead of 2 Sharp Claws.
+- 50 creature parts that no recipe needs are now gray, such as Thin Black Claw and Torn Furry Ear, so you know that you can sell them. Eight of them no longer drop.
+- The Crafting Material line now also names Inscription on herbs that you can mill, and Jewelcrafting on ore that you can prospect.
+
+## Items
+- The names of profession bags now also say which gathered materials they hold. For example, a Blacksmithing Bag is now a Blacksmithing & Mining Bag, and an Inscription Bag is now an Inscription & Herb Bag.
+
+# ================================================================================
 # v1.11 (12/30/2026)
 # ================================================================================
 
@@ -34,7 +47,8 @@
 - Fixed a bug where a creature far away could keep you in combat while you stood still.
 - Fixed a bug where you could stay in combat with nothing around you in some houses and graveyards of Duskwood.
 - **Rare Creatures**
-  - 25 more rare creatures, such as Boahn, Den Mother, and Cyclok the Mad, now have items that no other creature drops. Each rare always drops one of its own items, and it can appear at one of several places.
+  - 25 more rare creatures, such as Boahn, Den Mother, and Cyclok the Mad, now have items of their own. These rares are level 11 to 48 and live in 18 zones.
+  - The 25 rares have 54 items that no other creature drops. Each rare always drops one of its items, and it can appear at one of several places.
   - Some of the new items have an unusual power. Flagglemurk's Net holds an enemy in place, Oakpaw's Acorn makes you look like a tree, and Nefaru's Fang can turn you into a worgen.
   - Some of these rares use their own item against you. Flagglemurk the Cruel may throw his net at you, and Firecaller Radison may call down a pillar of fire.
 
