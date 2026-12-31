@@ -32,20 +32,20 @@
 - The Skills page now lists your professions under Gathering, Crafting, and Survival.
 - **First Aid**
   - First Aid can now make seven new kinds of items. Any player can use them.
-  - New item: Field Dressing, one for each cloth from Linen to Runecloth. Put it on before a fight, and it heals you the next time you fall below 30% health. It lasts 1 hour. Trainers teach the first at skill 45.
-  - New item: Cold Compress, one for each cloth from Linen to Runecloth. It works like a bandage, but restores mana. After a Cold Compress or a bandage, you can't get either one for 1 minute. Trainers teach the first at skill 50.
-  - New item: Bloodletting Lancet. For 10 minutes, you attack 8% faster and cast 15% faster, but you have 20% less maximum health. You can't use it in combat. Trainers teach it at skill 100.
-  - New item: Heart Starter. It breaks the roots and slows that are on you, and you run 50% faster for 8 seconds. Then you are 40% slower for 8 seconds. Trainers teach it at skill 90.
-  - New item: Numbing Paste. For 12 seconds, only half of the damage you take hurts you at once. The other half hurts you over the 8 seconds after that. Trainers teach it at skill 140.
-  - New item: Wrist Wraps. For 30 minutes, each hit that would delay your spell has a 50% chance not to. You can't put them on in combat. Trainers teach them at skill 60.
-  - New item: Blood Tincture. For 10 seconds, your spells cost health instead of mana. Trainers teach it at skill 110.
+  - Field Dressing [new item]: Put it on before a fight, and it heals you the next time you fall below 30% health. It lasts 1 hour. There is one for each cloth from Linen to Runecloth, and trainers teach the first at skill 45.
+  - Cold Compress [new item]: It works like a bandage, but restores mana. After a Cold Compress or a bandage, you can't get either one for 1 minute. There is one for each cloth from Linen to Runecloth, and trainers teach the first at skill 50.
+  - Bloodletting Lancet [new item]: For 10 minutes, you attack 8% faster and cast 15% faster, but you have 20% less maximum health. You can't use it in combat. Trainers teach it at skill 100.
+  - Heart Starter [new item]: It breaks the roots and slows that are on you, and you run 50% faster for 8 seconds. Then you are 40% slower for 8 seconds. Trainers teach it at skill 90.
+  - Numbing Paste [new item]: For 12 seconds, only half of the damage you take hurts you at once. The other half hurts you over the 8 seconds after that. Trainers teach it at skill 140.
+  - Wrist Wraps [new item]: For 30 minutes, each hit that would delay your spell has a 50% chance not to. You can't put them on in combat. Trainers teach them at skill 60.
+  - Blood Tincture [new item]: For 10 seconds, your spells cost health instead of mana. Trainers teach it at skill 110.
   - A Pressure Bandage now takes 3 pieces of cloth to make (was 2 Heavy Bandages).
 
 ## Items
-- Ore, metal bars, stone, and coal now stack to 20 (was 40).
 - Profession bags now also hold what the matching gathering profession finds. Blacksmithing, Engineering, and gem bags hold the ore and gems from ore veins, and Alchemy and Inscription bags hold every herb. Their tooltips say so: an Inscription Bag, for example, is now an Inscription & Herb Bag.
 - Mining bags are now called Blacksmithing & Mining Bags, and they now also hold every Blacksmithing material. The Prospector's Sack is now called the Smith's Satchel.
-- New bag: the Iron-Buckled Smith's Pack, a Blacksmithing & Mining Bag with 18 slots. Leatherworking trainers teach it at skill 165.
+- Iron-Buckled Smith's Pack [new bag]: It is a Blacksmithing & Mining Bag with 18 slots. Leatherworking trainers teach it at skill 165.
+- Ore, metal bars, stone, and coal now stack to 20 (was 40).
 
 ## Creatures
 - Fixed a bug where a creature far away could keep you in combat while you stood still.
