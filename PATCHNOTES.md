@@ -35,6 +35,8 @@
   - Hot Spiced Cider [new item]: Keeps the cold off for 5 minutes. The innkeepers in Southshore and Tarren Mill sell it.
   - New quest: Wanted: Old Rimeback, from posters in Southshore and Tarren Mill. Bring a group. The reward is a cloak that keeps the cold off for good.
   - Creatures in the snow are no longer slowed by it. They notice you and chase you as they do in clear weather.
+- **Southshore**
+  - Southshore now has a banker, Wendell Ashby. He is in the office of the town hall.
 
 ## Loot
 - Quest rewards that common creatures drop now bind when you equip them, so you can give them to a friend. Blue ones and trinkets still bind when you pick them up.
