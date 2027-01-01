@@ -20,6 +20,7 @@
   - More chests now lie in the highlands.
   - You can now find the remains of the dead here, to bury or to rob.
   - Creatures here now drop scrap that you can salvage.
+  - A wandering tutor, Alden Thorpe, now camps on the hill south of Refuge Pointe. He trains Alliance players of every class from level 30 to 40, but not while the truce lasts.
   - The Bloodcrazed Thrasher and the Towering Burning Exile now walk much longer routes, so you will meet them more often.
 - **Hillsbrad Foothills**
   - Bears now rear up and slam the ground, which slows you. Run out of the circle.
@@ -45,6 +46,12 @@
 - **Stormwind**
   - Woo Ping, the weapon master, now also teaches bows.
 
+## Classes
+- **Druid**
+  - New ability: Greenwood. It replaces Slip, and works in every form. For 1 second, physical attacks against you deal 80% less damage, and the first one that hits you restores 15% of your mana, 15 rage, or 15 energy. Cooldown: 30 seconds.
+  - Entangling Roots, and the roots of Nature's Grasp, now tighten. They deal 50% more damage in total, most of it toward the end.
+  - Damage over time, such as the burn of Moonfire, no longer breaks those roots. Direct damage still does: one Wrath at level 8, and usually two later.
+
 ## Food and Drink
 - All food and drink now restore less, so rest between fights takes longer.
   - Plain food and drink restore half as much as before, in the same time.
@@ -55,10 +62,12 @@
 ## Loot
 - Quest rewards that common creatures drop now bind when you equip them, so you can give them to a friend. Blue ones and trinkets still bind when you pick them up.
 - The same quest reward no longer drops over and over in one area. The High Apothecary Cloak in Hillsbrad, for example, is now much rarer.
+- Creatures that became elite again now drop crafting patterns as often as other elites.
 - Fixed a bug where some chests stayed after you had emptied them, and some corpses could not be skinned.
 
 ## Encumbrance
 - Being over your weight limit now also lowers your Agility, by the same percent as your speed.
+- Falls now hurt more when you are over your weight limit: at least 40% more damage.
 - Cloth armor is lighter. A full suit now weighs 4.75 lb (was 7.5).
 - Daggers now weigh 2 lb (was 3), and empty vials 0.1 lb (was 0.2).
 - Fixed a bug where some rusted coffers weighed almost nothing. They now weigh 1 or 2 lb.
@@ -95,6 +104,7 @@
 - **Campfire Buffs**
   - The buffs from a campfire now share one icon, Warmth. Its tooltip lists what the stew and each kit give you.
 - **Wagons**
+  - A wagon line for the Forsaken now runs between Undercity, Brill, and the Sepulcher. You ride in a hearse, pulled by two skeletal horses. At Undercity it stops at the city gate.
   - Wagons now also go to Ironforge, from Kharanos, Thelsamar, and Menethil Harbor. They stop at the city gate.
   - You now discover a town when you come near its wagon. Before, you could stand next to the wagon at Thelsamar and still not be able to travel there later.
   - A message and a line in your journal now tell you when you discover a wagon stop.

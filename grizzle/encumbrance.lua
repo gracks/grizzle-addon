@@ -141,6 +141,7 @@ local function AddSlow(tooltip, unit, spellId)
                 line:SetText((text:gsub("lowered by the weight", "lowered by " .. slow .. "%% by the weight")));
             end
         end
+        tooltip:AddLine("Falls deal " .. slow * 2 .. "% more damage to you.", 1, 0.82, 0, true);       -- Encumbrance::GetFallDamageBonus
         tooltip:AddLine("Carrying " .. LoadText() .. ".", 1, 0.82, 0, true);
         tooltip:Show();
     end
