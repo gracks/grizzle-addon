@@ -51,6 +51,9 @@
   - New ability: Greenwood. It replaces Slip, and works in every form. For 1 second, physical attacks against you deal 80% less damage, and the first one that hits you restores 15% of your mana, 15 rage, or 15 energy. Cooldown: 30 seconds.
   - Entangling Roots, and the roots of Nature's Grasp, now tighten. They deal 50% more damage in total, most of it toward the end.
   - Damage over time, such as the burn of Moonfire, no longer breaks those roots. Direct damage still does: one Wrath at level 8, and usually two later.
+  - Thorns is now a short, strong spell. It lasts 10 seconds (was 20 minutes), takes 1.5 seconds to cast, costs as much mana as Wrath, and deals 2.5 to 6 times as much damage. At level 14, each hit on you deals 18 damage to the attacker (was 6).
+  - Thorns now takes a slot on your combat bar. If your bar is full, choose what to take out.
+  - Glyph of Thorns now makes Thorns last 2 seconds longer (was 50 minutes).
 
 ## Food and Drink
 - All food and drink now restore less, so rest between fights takes longer.
