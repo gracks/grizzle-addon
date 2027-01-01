@@ -22,6 +22,12 @@
   - Creatures here now drop scrap that you can salvage.
   - A wandering tutor, Alden Thorpe, now camps on the hill south of Refuge Pointe. He trains Alliance players of every class from level 30 to 40, but not while the truce lasts.
   - The Bloodcrazed Thrasher and the Towering Burning Exile now walk much longer routes, so you will meet them more often.
+- **Tirisfal Glades**
+  - Deathknell now has far fewer creatures, so you can walk through it without a fight at every step.
+  - The Night Web spiders' cave in Deathknell has fewer spiders, and some of them now walk around. Watch them before you go in.
+  - Tirisfal and Deathknell now have a wider mix of creatures, and some of them are higher level than the others around them.
+  - The walking dead and the Rot Hide gnolls have better moves. For example, Shambling Horrors can stun you, and Graverobbers throw dirt.
+  - Bats, darkhounds, scavengers, and spiders here now walk much farther from where they start.
 - **Hillsbrad Foothills**
   - Bears now rear up and slam the ground, which slows you. Run out of the circle.
   - Mountain lions, here and in the Alterac Mountains, now crouch and then claw three times at whatever is in front of them. Each claw makes you bleed more. Step to the side.
@@ -49,9 +55,10 @@
 ## Classes
 - **Druid**
   - New ability: Greenwood. It replaces Slip, and works in every form. For 1 second, physical attacks against you deal 80% less damage, and the first one that hits you restores 15% of your mana, 15 rage, or 15 energy. Cooldown: 30 seconds.
-  - Entangling Roots, and the roots of Nature's Grasp, now tighten. They deal 50% more damage in total, most of it toward the end.
-  - Damage over time, such as the burn of Moonfire, no longer breaks those roots. Direct damage still does: one Wrath at level 8, and usually two later.
-  - Thorns is now a short, strong spell. It lasts 10 seconds (was 20 minutes), takes 1.5 seconds to cast, costs as much mana as Wrath, and deals 2.5 to 6 times as much damage. At level 14, each hit on you deals 18 damage to the attacker (was 6).
+  - Damage over time, such as the burn of Moonfire, no longer breaks Entangling Roots or the roots of Nature's Grasp. Direct damage, such as Wrath, still does.
+  - Wrath now deals 10% less damage, but 30% more to enemies at least 15 yards away.
+  - Moonfire now takes 1.5 seconds to cast and costs half again as much mana. Its damage over time is twice as high.
+  - Thorns is now a short, strong spell. It lasts 20 seconds (was 20 minutes), takes 1.5 seconds to cast, costs half again as much mana as Wrath, and deals 2.5 to 6 times as much damage. At level 14, each hit on you deals 18 damage to the attacker (was 6).
   - Thorns now takes a slot on your combat bar. If your bar is full, choose what to take out.
   - Glyph of Thorns now makes Thorns last 2 seconds longer (was 50 minutes).
 
