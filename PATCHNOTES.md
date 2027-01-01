@@ -16,6 +16,10 @@
   - The spiders of the highlands now poison you earlier in a fight.
   - Striders, spiders, raptors, and buzzards in the highlands now walk much farther from where they start.
   - New roamers now walk long routes through the highlands and attack on sight. Two of them are huge: a Dust-backed Plains Creeper, and at night a Scar-snouted Fleshstalker.
+  - You can now find treasure maps, messages in bottles, and lost letters and keys here. Some lead to a new, richer strongbox.
+  - More chests now lie in the highlands.
+  - You can now find the remains of the dead here, to bury or to rob.
+  - Creatures here now drop scrap that you can salvage.
   - The Bloodcrazed Thrasher and the Towering Burning Exile now walk much longer routes, so you will meet them more often.
 - **Hillsbrad Foothills**
   - Bears now rear up and slam the ground, which slows you. Run out of the circle.
@@ -37,6 +41,16 @@
   - Creatures in the snow are no longer slowed by it. They notice you and chase you as they do in clear weather.
 - **Southshore**
   - Southshore now has a banker, Wendell Ashby. He is in the office of the town hall.
+  - Assassins no longer come for the Magistrate every few minutes, and the crier who warned of them is gone.
+- **Stormwind**
+  - Woo Ping, the weapon master, now also teaches bows.
+
+## Food and Drink
+- All food and drink now restore less, so rest between fights takes longer.
+  - Plain food and drink restore half as much as before, in the same time.
+  - Cooked and seasoned food and drink restore about a third less, and take as long as plain ones. They now restore almost twice as much as plain ones of the same level.
+  - Meals still take 10 seconds and give the same Well Fed, but heal about half as much while you eat.
+- Fixed a bug where the tooltips of most drinks showed less mana than they restored.
 
 ## Loot
 - Quest rewards that common creatures drop now bind when you equip them, so you can give them to a friend. Blue ones and trinkets still bind when you pick them up.
@@ -57,6 +71,10 @@
 - Thieves' Tools and Tangy Clam Meat are now gray, so you know that you can sell them.
 - A Dressing Station now takes 3 pieces of cloth to make (was 3 bandages).
 - Waterproofing Kit now has an icon of its own.
+
+## Rare Creatures and Items
+- Moongazer's Vigil now chimes only for enemies at least 5 levels above you, and already from 50 yards away (was 30). It also warns you of one that is there when you stop.
+- The skeleton that Gravewalker raises is now always level 18, like the staff. Before, it had your level.
 
 ## Professions
 - **Fieldcraft**
