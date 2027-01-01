@@ -194,7 +194,7 @@ local function PlaceDebuff()
     local index = DEBUFF_ACTUAL_DISPLAY + 1;
     debuff:ClearAllPoints();
     if index == 1 then
-        local buffs = BUFF_ACTUAL_DISPLAY + BuffFrame.numEnchants;
+        local buffs = BUFF_ACTUAL_DISPLAY + BuffFrame.numEnchants - GrizzleFoldedBuffs();    -- campbuffs.lua
         if BuffFrame.numConsolidated > 0 then
             buffs = buffs - BuffFrame.numConsolidated + 1;
         end

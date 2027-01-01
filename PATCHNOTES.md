@@ -5,6 +5,9 @@
 # ================================================================================
 
 ## Creatures
+- **Named Creatures**
+  - Named creatures that old quests asked you to kill, such as Baron Longshore, are now about as tough as rare creatures. They also carry more money.
+  - Muckrake, Glommus, Targ, and Mug'thol in the Ruins of Alterac are elite again, as they were in Classic.
 - **Arathi Highlands**
   - Most creatures in Stromgarde Keep are elite again, as they were in Classic. Bring a group.
   - Fozruk, the giant who walks through the highlands, is elite again.
@@ -12,8 +15,19 @@
   - More creatures in the highlands have a second move. For example, ogres can knock you down, and raptors can make you bleed or disarm you.
   - The spiders of the highlands now poison you earlier in a fight.
   - Striders, spiders, raptors, and buzzards in the highlands now walk much farther from where they start.
+  - New roamers now walk long routes through the highlands and attack on sight. Two of them are huge: a Dust-backed Plains Creeper, and at night a Scar-snouted Fleshstalker.
+  - The Bloodcrazed Thrasher and the Towering Burning Exile now walk much longer routes, so you will meet them more often.
+- **Hillsbrad Foothills**
+  - Bears now rear up and slam the ground, which slows you. Run out of the circle.
+  - Mountain lions, here and in the Alterac Mountains, now crouch and then claw three times at whatever is in front of them. Each claw makes you bleed more. Step to the side.
+  - Moss creepers now lay an egg sac when you have hurt them. Destroy it before the spiderlings hatch.
+  - The Mossback Broodmother now lays several egg sacs in a fight, and her poison is much stronger.
+- **Creatures of the Water**
+  - Frenzies, eels, and the bog beasts of swamps and lakes are now never Drenched.
 
 ## World
+- **Dungeons**
+  - A dungeon that you leave empty now resets by itself. It takes 2 hours if you killed a final boss there, and 24 hours if you did not.
 - **Alterac Mountains**
   - It now always snows here. In the high land around the Ruins of Alterac, the snow is always heavy.
   - Heavy snow is now deadly, here and everywhere else. After a minute outside in it, you start to freeze, and the damage grows with each minute until it kills you. Warm up indoors or by a fire.
@@ -22,12 +36,46 @@
   - New quest: Wanted: Old Rimeback, from posters in Southshore and Tarren Mill. Bring a group. The reward is a cloak that keeps the cold off for good.
   - Creatures in the snow are no longer slowed by it. They notice you and chase you as they do in clear weather.
 
+## Loot
+- Quest rewards that common creatures drop now bind when you equip them, so you can give them to a friend. Blue ones and trinkets still bind when you pick them up.
+- The same quest reward no longer drops over and over in one area. The High Apothecary Cloak in Hillsbrad, for example, is now much rarer.
+- Fixed a bug where some chests stayed after you had emptied them, and some corpses could not be skinned.
+
+## Encumbrance
+- Being over your weight limit now also lowers your Agility, by the same percent as your speed.
+- Cloth armor is lighter. A full suit now weighs 4.75 lb (was 7.5).
+- Daggers now weigh 2 lb (was 3), and empty vials 0.1 lb (was 0.2).
+- Fixed a bug where some rusted coffers weighed almost nothing. They now weigh 1 or 2 lb.
+
+## Items
+- Vendors who have only a few of something now have a different number of it each time.
+- Vendors now have only a few Lodestone Dust at a time, and more comes in every hour.
+- Engineering schematics now need the Engineering skill. Before, anyone could learn one and use it up for nothing.
+- Fish scales and fish oil now sell for more.
+- Thieves' Tools and Tangy Clam Meat are now gray, so you know that you can sell them.
+- A Dressing Station now takes 3 pieces of cloth to make (was 3 bandages).
+- Waterproofing Kit now has an icon of its own.
+
+## Professions
+- **Fieldcraft**
+  - First Aid is now called Fieldcraft. You keep your skill and your recipes, and everything you make works as before.
+  - If you have a macro that opens First Aid, change the name in it to Fieldcraft.
+
+## Quests
+- 40 dungeon quests up to level 42 are gone, such as The Color of Blood, Red Silk Bandanas, and most of the Gnomeregan quests in Ironforge. They only asked you to kill or collect a number of common enemies, or paid you a second time for a boss.
+- The gear those quests gave now drops in the same dungeons.
+- Quests with an escort, an event, or something special to find are still there. You can also still finish a quest that is already in your log.
+- Grel'borg the Miser in the Alterac Mountains now always drops the Perenolde Tiara. Alliance players can right-click it to start its quest.
+
 ## Interface
 - **Camera**
   - Dragging with the left mouse button turns the camera freely again, and it no longer swings back when you let go.
   - If you liked the short glance to the side, type /m1 stiff to have it again. With /m1 locked, the left button only tilts the camera.
   - Fixed a bug where the camera stayed off to the side after a wagon ride.
+- **Campfire Buffs**
+  - The buffs from a campfire now share one icon, Warmth. Its tooltip lists what the stew and each kit give you.
 - **Wagons**
+  - Wagons now also go to Ironforge, from Kharanos, Thelsamar, and Menethil Harbor. They stop at the city gate.
   - You now discover a town when you come near its wagon. Before, you could stand next to the wagon at Thelsamar and still not be able to travel there later.
   - A message and a line in your journal now tell you when you discover a wagon stop.
 - **Mounts**

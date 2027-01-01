@@ -134,7 +134,14 @@ end);
 -- The debuff names the slow, which its spell can't
 local function AddSlow(tooltip, unit, spellId)
     if spellId == ENCUMBERED and slow and slow > 0 and UnitIsUnit(unit, "player") then
-        tooltip:AddLine(slow .. "% slower. Carrying " .. LoadText() .. ".", 1, 0.82, 0, true);
+        for i = 2, tooltip:NumLines() do
+            local line = _G[tooltip:GetName() .. "TextLeft" .. i];
+            local text = line and line:GetText();
+            if text and text:find("lowered by the weight", 1, true) then
+                line:SetText((text:gsub("lowered by the weight", "lowered by " .. slow .. "%% by the weight")));
+            end
+        end
+        tooltip:AddLine("Carrying " .. LoadText() .. ".", 1, 0.82, 0, true);
         tooltip:Show();
     end
 end
