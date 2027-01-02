@@ -28,6 +28,13 @@
   - Tirisfal and Deathknell now have a wider mix of creatures, and some of them are higher level than the others around them.
   - The walking dead and the Rot Hide gnolls have better moves. For example, Shambling Horrors can stun you, and Graverobbers throw dirt.
   - Bats, darkhounds, scavengers, and spiders here now walk much farther from where they start.
+  - Some creatures a little stronger than the others around them now walk long loops through Tirisfal and Deathknell. Most are a little larger than normal.
+  - The Night Web Broodmother and the Black Hound of Brill now walk much longer routes. At night, a new roamer walks around Agamand Mills: the Towering Rattlecage.
+  - Lost packs, satchels, and stolen goods now lie around Tirisfal and Deathknell. Some hold a letter, a key, or something to return to its owner.
+  - More chests now lie in Tirisfal.
+  - You can now find the remains of the dead here, to bury or to rob.
+  - Creatures here now drop scrap that you can salvage.
+  - A wandering tutor, Ruth Calder, now camps on a hill east of Brill. She trains Alliance players of every class up to level 12, but not while the truce lasts.
 - **Hillsbrad Foothills**
   - Bears now rear up and slam the ground, which slows you. Run out of the circle.
   - Mountain lions, here and in the Alterac Mountains, now crouch and then claw three times at whatever is in front of them. Each claw makes you bleed more. Step to the side.

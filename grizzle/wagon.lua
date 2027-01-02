@@ -446,6 +446,58 @@ end
 hooksecurefunc("CameraZoomIn", function(yards) distance, settle = math.max(distance - yards, least), nil; end);
 hooksecurefunc("CameraZoomOut", function(yards) distance, settle = math.min(distance + yards, MOST), nil; end);
 
+-- The hearse's camera also tilts with the road, to keep its place in the low cabin. The client has no command that tilts it by an angle,
+-- only ones that tilt it at a speed, which keep exact time. So every TILT_STEP it gets the speed that brings it there by the next one.
+-- Zoomed out, and after the ride, it goes back to level. What the player tilts with the mouse adds to this
+local TILT_STEP = 0.25;         -- s
+local TILT_MOST = 30;           -- degrees per second
+local tilter = CreateFrame("Frame");
+tilter:Hide();
+local climb, climbing, heard;   -- the last message: degrees, degrees per second, s since
+local tilted, tiltSpeed, tiltNext = 0, 0, 0;    -- what it was tilted up in this ride, how fast it is now, s until the next step
+
+local function TiltAt(speed)
+    local most = tonumber(GetCVar("cameraPitchMoveSpeed")) or 0;
+    if math.abs(speed) < 0.1 or most < 1 then
+        speed = 0;
+    end
+    if tiltSpeed > 0 and speed <= 0 then
+        MoveViewDownStop();
+    elseif tiltSpeed < 0 and speed >= 0 then
+        MoveViewUpStop();
+    end
+    -- The names say where the camera goes: from lower down it looks up
+    if speed > 0 then
+        MoveViewDownStart(speed / most);
+    elseif speed < 0 then
+        MoveViewUpStart(-speed / most);
+    end
+    tiltSpeed = speed;
+end
+
+-- A view has just been set, which is level
+local function TiltAnew()
+    TiltAt(0);
+    climb, tilted = nil, 0;
+    tilter:Hide();
+end
+
+tilter:SetScript("OnUpdate", function(self, elapsed)
+    tilted = tilted + tiltSpeed * elapsed;
+    heard, tiltNext = heard + elapsed, tiltNext - elapsed;
+    if tiltNext > 0 then
+        return;
+    end
+    tiltNext = TILT_STEP;
+    local aboard = first and not landing;
+    local goal = aboard and climb and distance <= INSIDE and climb + climbing * math.min(heard + TILT_STEP, FORESEE) or 0;
+    TiltAt(math.max(-TILT_MOST, math.min((goal - tilted) / TILT_STEP, TILT_MOST)));
+    if not aboard and tiltSpeed == 0 then
+        climb = nil;
+        self:Hide();
+    end
+end);
+
 -- A fifth word begins a ride: "outside", or for a view inside how many degrees to the left of the wagon's way it looks. The view starts
 -- behind whatever the client's camera follows, which may sit sideways, and turns from there
 local function Take(message)
@@ -466,6 +518,7 @@ local function Take(message)
         end
         ResetView(view);
         SetView(view);
+        TiltAnew();
         local aside = Short(now - math.deg(GetPlayerFacing()));
         first, added = now - aside, 0;
         gliding, speed, pace = true, 0, PACE;
@@ -522,6 +575,7 @@ turner:RegisterEvent("PLAYER_LOGIN");
 turner:SetScript("OnEvent", function(_, event, prefix, message, channel)
     if event == "PLAYER_LEAVING_WORLD" then
         EndRide(true);
+        TiltAnew();
     elseif event == "PLAYER_LOGIN" then
         StylesBack();
     elseif prefix == "GRZ_WAGONVIEW" and channel == "WHISPER" then
@@ -529,6 +583,13 @@ turner:SetScript("OnEvent", function(_, event, prefix, message, channel)
             Take(message);
         else
             EndRide();
+        end
+    elseif prefix == "GRZ_WAGONTILT" and channel == "WHISPER" and first and not landing then
+        local now, perSecond = strsplit(" ", message or "");
+        now, perSecond = tonumber(now), tonumber(perSecond);
+        if now and perSecond then
+            climb, climbing, heard = now, perSecond, 0;
+            tilter:Show();
         end
     end
 end);
