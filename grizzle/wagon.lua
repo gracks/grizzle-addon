@@ -376,8 +376,9 @@ local SETTLE = 1.5;             -- s for the client to glide to a view
 local FORESEE = 1;              -- s that the last message is good for
 local HOP = 1;                  -- s in which a rider who gets off may still be turned by the server
 -- The saved views that a ride begins with, inside and outside: their defaults are right behind the rider, the second this many yards away.
--- The first is the first-person view, the only one that is level (the others look down by 10 degrees or more); the seat's limit keeps it at NEAR
-local CLOSE_VIEW = 1;
+-- The first is the first-person view, the only one that is level (the others look down by 10 degrees or more); the seat's limit keeps it at NEAR.
+-- DOWN_VIEW looks down by 20, over the dwarven wagon's lantern
+local CLOSE_VIEW, DOWN_VIEW = 1, 3;
 local FAR_VIEW, FAR = 5, 13.88;
 local STYLES = { "cameraSmoothStyle", "cameraSmoothTrackingStyle" };
 local turner = CreateFrame("Frame");
@@ -475,7 +476,7 @@ local function TiltAt(speed)
     tiltSpeed = speed;
 end
 
--- A view has just been set, which is level
+-- A view has just been set, with a tilt of its own
 local function TiltAnew()
     TiltAt(0);
     climb, tilted = nil, 0;
@@ -498,10 +499,11 @@ tilter:SetScript("OnUpdate", function(self, elapsed)
     end
 end);
 
--- A fifth word begins a ride: "outside", or for a view inside how many degrees to the left of the wagon's way it looks. The view starts
+-- A fifth word begins a ride: "outside", or for a view inside how many degrees to the left of the wagon's way it looks,
+-- with a sixth, "down", if it looks down from higher up. The view starts
 -- behind whatever the client's camera follows, which may sit sideways, and turns from there
 local function Take(message)
-    local now, turn, wagon, wagonTurn, start = strsplit(" ", message);
+    local now, turn, wagon, wagonTurn, start, down = strsplit(" ", message);
     now, turn, wagon, wagonTurn = tonumber(now), tonumber(turn), tonumber(wagon), tonumber(wagonTurn);
     if not (now and turn and wagon and wagonTurn) or not (first and not landing or start) then
         return;
@@ -512,9 +514,9 @@ local function Take(message)
         -- The client glides to a view, but jumps to the one it is already in, as it is after an earlier ride. So it leaves that
         -- first, which doesn't show: the glide starts from where the camera is
         local inside = start ~= "outside";
-        local view = inside and CLOSE_VIEW or FAR_VIEW;
+        local view = not inside and FAR_VIEW or down and DOWN_VIEW or CLOSE_VIEW;
         if GetCVar("cameraView") == tostring(view) then
-            SetView(3);
+            SetView(2);
         end
         ResetView(view);
         SetView(view);

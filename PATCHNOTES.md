@@ -5,6 +5,7 @@
 # ================================================================================
 
 ## Creatures
+- When you interrupt a creature's ability, it now comes back sooner, after about 40% of its cooldown. An ability that it uses once per fight gets one more try.
 - **Named Creatures**
   - Named creatures that old quests asked you to kill, such as Baron Longshore, are now about as tough as rare creatures. They also carry more money.
   - Muckrake, Glommus, Targ, and Mug'thol in the Ruins of Alterac are elite again, as they were in Classic.
@@ -35,6 +36,11 @@
   - You can now find the remains of the dead here, to bury or to rob.
   - Creatures here now drop scrap that you can salvage.
   - A wandering tutor, Ruth Calder, now camps on a hill east of Brill. She trains Alliance players of every class up to level 12, but not while the truce lasts.
+- **Silverpine Forest**
+  - The forest now has a wider mix of creatures, and some of them are higher level than the others around them.
+  - Bears now rear up and slam the ground, which slows you. Run out of the circle.
+  - Some worgen, gnolls, and Ravenclaw undead have better moves. For example, Moonrage Whitescalps leap at you, and Ravenclaw Raiders can stun you.
+  - Worgs, bears, and spiders here now walk much farther from where they start.
 - **Hillsbrad Foothills**
   - Bears now rear up and slam the ground, which slows you. Run out of the circle.
   - Mountain lions, here and in the Alterac Mountains, now crouch and then claw three times at whatever is in front of them. Each claw makes you bleed more. Step to the side.
@@ -43,12 +49,15 @@
 - **Creatures of the Water**
   - Frenzies, eels, and the bog beasts of swamps and lakes are now never Drenched.
 
+## Dungeons and Raids
+- Fixed a bug where some weak creatures in old dungeons hit as hard as the elites around them. This makes Maraudon, Blackrock Depths, and Stratholme a little easier.
+
 ## World
 - **Dungeons**
   - A dungeon that you leave empty now resets by itself. It takes 2 hours if you killed a final boss there, and 24 hours if you did not.
 - **Alterac Mountains**
   - It now always snows here. In the high land around the Ruins of Alterac, the snow is always heavy.
-  - Heavy snow is now deadly, here and everywhere else. After a minute outside in it, you start to freeze, and the damage grows with each minute until it kills you. Warm up indoors or by a fire.
+  - Heavy snow is now deadly, here and everywhere else. You start to freeze as soon as you are outside in it, and in less than a minute you are dead. Warm up indoors or by a fire.
   - Hot Haunch Stew [new recipe]: Keeps the cold off for 10 minutes. Cooking trainers teach it at skill 125.
   - Hot Spiced Cider [new item]: Keeps the cold off for 5 minutes. The innkeepers in Southshore and Tarren Mill sell it.
   - New quest: Wanted: Old Rimeback, from posters in Southshore and Tarren Mill. Bring a group. The reward is a cloak that keeps the cold off for good.
@@ -103,6 +112,7 @@
 - The skeleton that Gravewalker raises is now always level 18, like the staff. Before, it had your level.
 
 ## Professions
+- The Crafting Material line no longer appears on finished food and drink, such as Refreshing Spring Water. They are for using, like potions.
 - **Fieldcraft**
   - First Aid is now called Fieldcraft. You keep your skill and your recipes, and everything you make works as before.
   - If you have a macro that opens First Aid, change the name in it to Fieldcraft.
@@ -125,6 +135,7 @@
   - Wagons now also go to Ironforge, from Kharanos, Thelsamar, and Menethil Harbor. They stop at the city gate.
   - You now discover a town when you come near its wagon. Before, you could stand next to the wagon at Thelsamar and still not be able to travel there later.
   - A message and a line in your journal now tell you when you discover a wagon stop.
+  - On the dwarven wagons, your camera now starts higher up, so that the lantern no longer blocks your view.
 - **Mounts**
   - A horse for hire now has the same price at every level: 2, 8, or 40 silver for each half hour, depending on the horse.
   - Town criers now tell you who has horses for hire in their town.
